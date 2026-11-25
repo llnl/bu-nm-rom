@@ -1,0 +1,80 @@
+{
+  "boundary": {
+    "east": "homogeneous_dirichlet",
+    "north": "homogeneous_dirichlet",
+    "south": "homogeneous_dirichlet",
+    "west": "homogeneous_dirichlet"
+  },
+  "case": {
+    "description": "Parameterized dirichlet FOM on a 3x3 decomposition",
+    "id": "fom_parameterized_3x3_dirichlet"
+  },
+  "decomposition": {
+    "nsub_x": 3,
+    "nsub_y": 3
+  },
+  "domain": {
+    "x_max": 1.5,
+    "x_min": 0.0,
+    "y_max": 1.5,
+    "y_min": 0.0
+  },
+  "grid": {
+    "Nx": 75,
+    "Ny": 75
+  },
+  "initial_condition": {
+    "mode": "parameterized",
+    "source": "explicit",
+    "mu": [
+      [1.2, 0.0],
+      [0.0, -1.1],
+      [-0.8, 0.7],
+      [0.6, 1.3],
+      [-1.4, 0.0],
+      [0.0, -0.5],
+      [-1.0, 0.8],
+      [0.9, -1.5],
+      [1.5, 1.0]
+    ]
+  },
+  "linear_solver": {
+    "name": "sparse_direct",
+    "gmres": {
+      "atol": 0.0,
+      "rtol": 1e-10,
+      "restart": 100,
+      "maxiter": 1000,
+      "preconditioner": "ilu",
+      "ilu_drop_tolerance": 0.0001,
+      "ilu_fill_factor": 10.0
+    }
+  },
+  "logging": {
+    "flush": false,
+    "newton_records": true
+  },
+  "newton": {
+    "initial_guess": "previous_time_step_state",
+    "max_iterations": 20,
+    "absolute_residual_tolerance": 1e-10,
+    "relative_residual_tolerance": 0.0,
+    "damping": false,
+    "line_search": false
+  },
+  "output": {
+    "directory": "../outputs/fom_parameterized_3x3_dirichlet",
+    "solution_file": "solution.npz",
+    "summary_file": "summary.json"
+  },
+  "physics": {
+    "epsilon_up": 1.5e-06,
+    "nu": 0.005
+  },
+  "time": {
+    "T": 1.0,
+    "dt": 0.02,
+    "include_t0": true,
+    "t0": 0.0
+  }
+}

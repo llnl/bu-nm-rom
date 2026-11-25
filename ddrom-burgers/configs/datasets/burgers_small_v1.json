@@ -1,0 +1,92 @@
+{
+  "base_fom_config": {
+    "boundary": {
+      "east": "periodic",
+      "north": "periodic",
+      "south": "periodic",
+      "west": "periodic"
+    },
+    "case": {
+      "description": "",
+      "id": ""
+    },
+    "decomposition": {
+      "nsub_x": 3,
+      "nsub_y": 3
+    },
+    "domain": {
+      "x_max": 1.5,
+      "x_min": 0.0,
+      "y_max": 1.5,
+      "y_min": 0.0
+    },
+    "grid": {
+      "Nx": 75,
+      "Ny": 75
+    },
+    "initial_condition": {
+      "mode": "parameterized",
+      "source": "sample",
+      "seed": 20260721,
+      "p_xi": 0.5,
+      "p_eta": 0.5,
+      "gamma": {
+        "high": 1.5,
+        "low": 0.5
+      }
+    },
+    "linear_solver": {
+      "name": "sparse_direct",
+      "gmres": {
+        "atol": 0.0,
+        "rtol": 1e-10,
+        "restart": 100,
+        "maxiter": 1000,
+        "preconditioner": "ilu",
+        "ilu_drop_tolerance": 0.0001,
+        "ilu_fill_factor": 10.0
+      }
+    },
+    "logging": {
+      "flush": false,
+      "newton_records": true
+    },
+    "newton": {
+      "initial_guess": "previous_time_step_state",
+      "max_iterations": 20,
+      "absolute_residual_tolerance": 1e-10,
+      "relative_residual_tolerance": 0.0,
+      "damping": false,
+      "line_search": false
+    },
+    "output": {
+      "directory": ".",
+      "solution_file": "solution.npz",
+      "summary_file": "summary.json"
+    },
+    "physics": {
+      "epsilon_up": 1.5e-06,
+      "nu": 0.005
+    },
+    "time": {
+      "T": 1.0,
+      "dt": 0.02,
+      "include_t0": true,
+      "t0": 0.0
+    }
+  },
+  "dataset_name": "burgers_small_v1",
+  "output_root": "../../datasets/burgers_small_v1",
+  "parameter_seed": 20260721,
+  "splits": {
+    "test": {
+      "count": 2
+    },
+    "train": {
+      "count": 2
+    },
+    "validation": {
+      "count": 2
+    }
+  }
+}

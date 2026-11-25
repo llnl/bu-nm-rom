@@ -1,0 +1,84 @@
+{
+  "boundary": {
+    "east": "homogeneous_neumann",
+    "north": "homogeneous_neumann",
+    "south": "homogeneous_neumann",
+    "west": "homogeneous_neumann"
+  },
+  "case": {
+    "description": "POD DD-ROM benchmark pod_u_r120_v_r120 for Dataset burgers_15x15_v2, split test, case 000007",
+    "id": "burgers_15x15_v2_test_000007"
+  },
+  "decomposition": {
+    "nsub_x": 15,
+    "nsub_y": 15
+  },
+  "domain": {
+    "x_max": 7.5,
+    "x_min": 0,
+    "y_max": 7.5,
+    "y_min": 0
+  },
+  "grid": {
+    "Nx": 750,
+    "Ny": 750
+  },
+  "initial_condition": {
+    "gamma": {
+      "high": 1.5,
+      "low": 0.5
+    },
+    "mode": "parameterized",
+    "p_eta": 0.5,
+    "p_xi": 0.5,
+    "seed": 20260721,
+    "source": "sample"
+  },
+  "linear_solver": {
+    "name": "cg",
+    "cg": {
+      "atol": 0,
+      "rtol": 1.0e-4,
+      "maxiter": 1000
+    },
+    "preconditioner": {
+      "name": "block_jacobi",
+      "block_shift": 0,
+      "adaptive_shift": false,
+      "adaptive_initial_shift": 1e-14,
+      "adaptive_shift_growth": 10,
+      "adaptive_shift_max_attempts": 6
+    }
+  },
+  "logging": {
+    "flush": false,
+    "gauss_newton_records": true
+  },
+  "gauss_newton": {
+    "absolute_gradient_tolerance": 1e-8,
+    "relative_gradient_tolerance": 0,
+    "relative_residual_change_tolerance": 1e-2,
+    "hessian_symmetry_tolerance": 1e-12,
+    "max_iterations": 20
+  },
+  "output": {
+    "directory": "../../../../../outputs/benchmarks/burgers_15x15_v2/pod_u_r120_v_r120/case_000007/ddrom",
+    "solution_file": "solution.npz",
+    "summary_file": "summary.json"
+  },
+  "physics": {
+    "epsilon_up": 0.0000015,
+    "nu": 0.005
+  },
+  "time": {
+    "T": 1,
+    "dt": 0.02,
+    "include_t0": true,
+    "t0": 0
+  },
+  "manifold": {
+    "kind": "pod",
+    "u_artifact": "../../../../../basis/models_v2/nsub_03x03/pod/pod_u_r120.pkl",
+    "v_artifact": "../../../../../basis/models_v2/nsub_03x03/pod/pod_v_r120.pkl"
+  }
+}

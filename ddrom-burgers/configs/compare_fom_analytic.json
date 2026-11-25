@@ -1,0 +1,31 @@
+{
+  "analytic": {
+    "a0": 2.0,
+    "k": 4.1887902047863905
+  },
+  "case": {
+    "description": "FOM versus the existing analytic solution",
+    "id": "fom_analytic_comparison"
+  },
+  "domain": {
+    "x_max": 1.5,
+    "x_min": 0.0,
+    "y_max": 1.5,
+    "y_min": 0.0
+  },
+  "grid": {
+    "Nx": 75,
+    "Ny": 75
+  },
+  "input": {
+    "solution_path": "../outputs/fom_analytic/solution.npz"
+  },
+  "output": {
+    "comparison_file": "comparison.npz",
+    "directory": "../outputs/fom_analytic_comparison",
+    "summary_file": "summary.json"
+  },
+  "physics": {
+    "nu": 0.005
+  }
+}

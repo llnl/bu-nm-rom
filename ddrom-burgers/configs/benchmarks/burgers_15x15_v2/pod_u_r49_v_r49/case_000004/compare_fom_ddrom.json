@@ -1,0 +1,17 @@
+{
+  "case": {
+    "description": "FOM versus POD DD-ROM pod_u_r49_v_r49 comparison for case burgers_15x15_v2_test_000004",
+    "id": "burgers_15x15_v2_test_000004_pod_u_r49_v_r49"
+  },
+  "input": {
+    "ddrom_solution_path": "../../../../../outputs/benchmarks/burgers_15x15_v2/pod_u_r49_v_r49/case_000004/ddrom/solution.npz",
+    "ddrom_summary_path": "../../../../../outputs/benchmarks/burgers_15x15_v2/pod_u_r49_v_r49/case_000004/ddrom/summary.json",
+    "fom_solution_path": "../../../../../datasets/burgers_15x15_v2/test/case_000004/solution.npz",
+    "fom_summary_path": "../../../../../datasets/burgers_15x15_v2/test/case_000004/summary.json"
+  },
+  "output": {
+    "directory": "../../../../../outputs/benchmarks/burgers_15x15_v2/pod_u_r49_v_r49/case_000004/comparison",
+    "comparison_file": "comparison.npz",
+    "summary_file": "summary.json"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "case": {
+    "description": "FOM versus AE DD-ROM ae_u_z25_v_z25_h300-200-100_maskknn_b10_db1 comparison for case burgers_15x15_v2_test_000002",
+    "id": "burgers_15x15_v2_test_000002_ae_u_z25_v_z25_h300-200-100_maskknn_b10_db1"
+  },
+  "input": {
+    "ddrom_solution_path": "../../../../../outputs/benchmarks/burgers_15x15_v2/ae_u_z25_v_z25_h300-200-100_maskknn_b10_db1/case_000002/ddrom/solution.npz",
+    "ddrom_summary_path": "../../../../../outputs/benchmarks/burgers_15x15_v2/ae_u_z25_v_z25_h300-200-100_maskknn_b10_db1/case_000002/ddrom/summary.json",
+    "fom_solution_path": "../../../../../datasets/burgers_15x15_v2/test/case_000002/solution.npz",
+    "fom_summary_path": "../../../../../datasets/burgers_15x15_v2/test/case_000002/summary.json"
+  },
+  "output": {
+    "directory": "../../../../../outputs/benchmarks/burgers_15x15_v2/ae_u_z25_v_z25_h300-200-100_maskknn_b10_db1/case_000002/comparison",
+    "comparison_file": "comparison.npz",
+    "summary_file": "summary.json"
+  }
+}
