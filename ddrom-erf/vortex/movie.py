@@ -44,9 +44,9 @@ def render(full, rom, result, errors):
     text(
         0.05,
         0.881,
-        "Hyper-reduced DD-FEM for eight advecting vortices"
+        "Hyper-reduced DD-LS-ROM for eight advecting vortices"
         if hyper
-        else "DD-FEM transfers from one vortex to eight in compressible flow",
+        else "DD-LS-ROM transfers from one vortex to eight in compressible flow",
         size=26,
         weight="bold",
     )
@@ -62,7 +62,7 @@ def render(full, rom, result, errors):
     for i, title in enumerate(
         [
             "Full-grid density deficit (%)",
-            "DD-FEM density deficit (%)",
+            "DD-LS-ROM density deficit (%)",
             "Absolute error (percentage points)",
         ]
     ):
@@ -124,7 +124,7 @@ def render(full, rom, result, errors):
         text(
             0.055,
             0.089,
-            f"Five-run medians    •    Full grid {times['native_full']:.3f} s    •    Previous DD-FEM {times['hyper']:.3f} s    •    Reduced stages {times['reduced']:.3f} s    •    {result['speedup_vs_native_full']:.2f}× vs. full grid",
+            f"Five-run medians    •    Full grid {times['native_full']:.3f} s    •    Previous DD-LS-ROM {times['hyper']:.3f} s    •    Reduced stages {times['reduced']:.3f} s    •    {result['speedup_vs_native_full']:.2f}× vs. full grid",
             size=13,
         )
         text(
@@ -138,7 +138,7 @@ def render(full, rom, result, errors):
         text(
             0.055,
             0.089,
-            f"Median of five runs    •    Python full grid {times['full']:.3f} s    •    Python DD-FEM {times['rom']:.3f} s    •    C++ full grid {times['native_full']:.3f} s    •    C++ DD-FEM + QDEIM {times['hyper']:.3f} s",
+            f"Median of five runs    •    Python full grid {times['full']:.3f} s    •    Python DD-LS-ROM {times['rom']:.3f} s    •    C++ full grid {times['native_full']:.3f} s    •    C++ DD-LS-ROM + QDEIM {times['hyper']:.3f} s",
             size=12.5,
         )
         text(
@@ -152,7 +152,7 @@ def render(full, rom, result, errors):
         text(
             0.055,
             0.088,
-            f"Median runtime over five runs     •     Full grid {times['full']:.2f} s     •     DD-FEM {times['rom']:.2f} s     •     Both solvers evaluate fluxes on the full grid.",
+            f"Median runtime over five runs     •     Full grid {times['full']:.2f} s     •     DD-LS-ROM {times['rom']:.2f} s     •     Both solvers evaluate fluxes on the full grid.",
             size=13,
         )
         text(

@@ -1,35 +1,35 @@
 # Sheared-wind tracer performance
 
-The eight-plume run took **7.36 ms** with DD-FEM and **38.44 ms** with the
+The eight-plume run took **7.36 ms** with DD-LS-ROM and **38.44 ms** with the
 full-grid solver over 80 steps. The same 12 modes per patch were reused
 for 800 steps. The final relative error grew from 0.96% to 3.83%.
 
-[![Eight tracer plumes move in sheared wind. The panels compare the full grid, DD-FEM and absolute error.](ERF-DD-FEM-Scaleup.gif)](ERF-DD-FEM-Scaleup.mp4)
+![Eight tracer plumes move in sheared wind. The panels compare the full grid, DD-LS-ROM and absolute error.](ERF-DD-FEM-Scaleup.gif)
 
 <details>
 <summary>Single-plume animation</summary>
 
-[![A single plume crosses the periodic boundary in the reference and DD-FEM fields, alongside absolute error.](ERF-DD-FEM.gif)](ERF-DD-FEM.mp4)
+![A single plume crosses the periodic boundary in the reference and DD-LS-ROM fields, alongside absolute error.](ERF-DD-FEM.gif)
 
 </details>
 
 <details>
 <summary>800-step animation</summary>
 
-[![Eight plumes stretch over 800 steps as the error grows near the lower boundary.](ERF-DD-FEM-Long.gif)](ERF-DD-FEM-Long.mp4)
+![Eight plumes stretch over 800 steps as the error grows near the lower boundary.](ERF-DD-FEM-Long.gif)
 
 </details>
 
 ## Videos and measured results
 
 Each video compares the tracer fields and shows the absolute error. Times
-are median online wall times. Speedup is full-grid time divided by DD-FEM time.
+are median online wall times. Speedup is full-grid time divided by DD-LS-ROM time.
 
-| Video | Grid | Steps | Trials | Full grid | DD-FEM | Speedup | Final relative L² error |
+| Video | Grid | Steps | Trials | Full grid | DD-LS-ROM | Speedup | Final relative L² error |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Single plume](ERF-DD-FEM.mp4) | 64 × 64 | 80 | 101 | 2.928 ms | 0.654 ms | 4.48× | 1.90% |
-| [Eight plumes](ERF-DD-FEM-Scaleup.mp4) | 256 × 256 | 80 | 31 | 38.441 ms | 7.355 ms | 5.23× | 0.96% |
-| [Eight plumes, extended run](ERF-DD-FEM-Long.mp4) | 256 × 256 | 800 | 11 | 409.592 ms | 86.092 ms | 4.76× | 3.83% |
+| [Single plume](ERF-DD-FEM.gif) | 64 × 64 | 80 | 101 | 2.928 ms | 0.654 ms | 4.48× | 1.90% |
+| [Eight plumes](ERF-DD-FEM-Scaleup.gif) | 256 × 256 | 80 | 31 | 38.441 ms | 7.355 ms | 5.23× | 0.96% |
+| [Eight plumes, extended run](ERF-DD-FEM-Long.gif) | 256 × 256 | 800 | 11 | 409.592 ms | 86.092 ms | 4.76× | 3.83% |
 
 The single-plume reference at step 80 is the archived ERF field. The
 standalone Python/SciPy solver supplies intermediate states and both
@@ -53,6 +53,25 @@ error of 2.2 × 10⁻¹⁵. These measurements do not time the ERF executable.
 Maximum relative mass drift was below 8 × 10⁻¹⁶. Mass conservation does
 not guarantee positivity. The minimum predicted value at step 800 was
 −0.0378. The lowest 4 m accounted for about 81% of the final squared error.
+
+## Additional layouts
+
+We froze the supplied 12-mode basis before testing two new arrangements
+on the same 256 × 256 grid. The reflected layout maps each center to
+(32 − x, 32 − z) in meters. The paired layout places two plumes at each
+of four heights. Both keep the original radii and amplitudes. The table
+reports relative L² errors against the full-grid solver at each endpoint.
+
+| Layout | Step 80 | Step 800 |
+| --- | ---: | ---: |
+| Original, used in selection | 0.96% | 3.83% |
+| Reflected | 0.946% | 3.733% |
+| Paired | 0.959% | 2.546% |
+
+Run `python validate_layouts.py` from the tracer directory to write
+`layouts.json`. [Archived measurements](layouts.json) include each center,
+radius, amplitude, the frozen basis checksum and maximum relative mass drift.
+Both additional layouts conserved mass to within 10⁻¹² over 801 outputs.
 
 ## Reproduce and inspect
 

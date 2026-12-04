@@ -1,7 +1,6 @@
 // Adaptive 8x8 patches. K is the number of QDEIM sites at compile time.
-#define ACCELERATE_NEW_LAPACK
-#include <Accelerate/Accelerate.h>
-#include <dispatch/dispatch.h>
+#include "../blas.hpp"
+#include "../parallel.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -11,7 +10,7 @@ static_assert(K<=32);
 // Each job owns disjoint rows. Keep packed products in a small cache working set.
 template<class F> static inline void chunks(int n,int width,const F& fn) {
     if(n<=width) { fn(0,n); return; }
-    dispatch_apply((n+width-1)/width,DISPATCH_APPLY_AUTO,^(size_t j) {
+    parallel_for((n+width-1)/width,[&](int j) {
         int start=int(j)*width;
         fn(start,std::min(n,start+width));
     });
@@ -175,7 +174,7 @@ extern "C" int stage(int b,const double* z,const double* decoder,const double* b
             }
         });
     };
-    dispatch_apply(2,DISPATCH_APPLY_AUTO,^(size_t j) {
+    parallel_for(2,[&](int j) {
         if(j) linear(); else nonlinear();
     });
     const double weight=alpha;

@@ -1,32 +1,32 @@
 # Advecting isentropic vortex performance
 
-On the 2048 × 2048 grid, the two-stage DD-FEM solver took **0.506 s for
+On the 2048 × 2048 grid, the two-stage DD-LS-ROM solver took **0.506 s for
 64 vortices** and **1.214 s for 512 vortices**. The speedups were 13.33×
 and 6.23×, respectively. The sparse layout leaves more patches that can
 advance just three conserved means.
 
 ## Videos
 
-[![Eight moving vortices and the patches that switch between 3 and 64 modes.](ERF-DD-FEM-Vortex-Local.gif)](ERF-DD-FEM-Vortex-Local.mp4)
+![Eight moving vortices and the patches that switch between 3 and 64 modes.](ERF-DD-FEM-Vortex-Local.gif)
 
 <details>
 <summary>Mixed-core animation and moving rank map</summary>
 
-[![Four sharp and four smooth vortices move across the grid. The rank map tracks patches with 3, 64 or 160 modes.](ERF-DD-FEM-Vortex-Mixed.gif)](ERF-DD-FEM-Vortex-Mixed.mp4)
+![Four sharp and four smooth vortices move across the grid. The rank map tracks patches with 3, 64 or 160 modes.](ERF-DD-FEM-Vortex-Mixed.gif)
 
 </details>
 
-- [Eight smooth vortices](ERF-DD-FEM-Vortex-Local.mp4) shows the first row
+- [Eight smooth vortices](ERF-DD-FEM-Vortex-Local.gif) shows the first row
   of the table. The animation saves all 97 states in a separate run. The
   displayed benchmark returns only the final state.
-- [Four sharp and four smooth vortices](ERF-DD-FEM-Vortex-Mixed.mp4) shows
+- [Four sharp and four smooth vortices](ERF-DD-FEM-Vortex-Mixed.gif) shows
   patches switching among 3, 64 and 160 modes. This separate accuracy test
   reached 0.544% final density-deficit error. The speedups below apply only
   to the smooth-vortex solver.
 
 ## Smooth-vortex scaling
 
-Times are medians in seconds over three trials. Both DD-FEM columns use
+Times are medians in seconds over three trials. Both DD-LS-ROM columns use
 28 nonlinear flux samples per active patch. The three-stage column uses
 the original RK3 integration. The two-stage column uses RK3 for startup
 and the previous state thereafter. Error is the final relative L² error
@@ -48,7 +48,7 @@ The full-grid baseline is the standalone parallel C++ solver with fused
 RK updates. All methods advance 96 steps of 0.5 ms. The reduced timings
 include initial basis screening. Training, compilation, operator assembly,
 plotting and file I/O are excluded. The benchmark rotates execution order
-after warmup. It runs on macOS with Accelerate and libdispatch.
+after warmup. These measurements used macOS with Accelerate and libdispatch.
 
 These layouts repeat the same eight-vortex cluster along a diagonal or
 across the entire domain. The similar errors reflect that construction.
@@ -66,7 +66,7 @@ error against the archived 10-step sharp-core ERF regression.
 
 ## Reproduce and inspect
 
-Follow the [macOS setup](../../README.md) and run these commands from
+Follow the [native build instructions](../../README.md) and run these commands from
 the vortex directory. The scaling study requires several GB of memory.
 
 ```bash

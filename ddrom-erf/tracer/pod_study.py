@@ -7,12 +7,24 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from demo import BLOCK, DT, ROOT, STEPS, TracerROM, initial, integrate, transport
-from scaleup import N, PLUMES, load_modes
+from scaleup import N, PLUMES, RANK
+from demo import train, read_gold, rel
 from long_run import CHUNKS
 
 # Wind speed, radius, x center, z center. Each training run contains one bell.
 ORIGINAL = [(6, 1.1, 1.7, 1.6), (9, 1.3, 2.2, 2.4), (7, 1.5, 2, 2), (10, 1.2, 1.5, 2.1)]
 WIDE = [(6, 2.2, 3, 2.3), (9, 2.8, 3, 2.85), (7, 2.5, 3, 2.6), (10, 2.9, 3, 3)]
+
+
+def load_modes():
+    # Only the original four 32 x 32 trajectories enter training.
+    path = ROOT / "shared_pod.npy"
+    if not path.exists():
+        modes, _ = train()
+        small = TracerROM(modes, RANK).predict(initial(64, 2, 4, 4))
+        assert abs(rel(small[-1], read_gold()) - 0.009641610566478455) < 1e-10
+        np.save(path, modes[:, : RANK - 1])
+    return np.load(path, allow_pickle=False)
 
 
 def covariances(n, cases):

@@ -1,7 +1,12 @@
 # Shared local POD for three ERF-inspired examples
 
-These standalone DD-LS-ROM examples use 8 × 8 patches and a shared local
-POD basis. The tracer and vortex cases use Energy Research and Forecasting (ERF)
+These examples use domain decomposition with a linear subspace reduced-order
+model (DD-LS-ROM). Each 8 × 8 patch uses a shared proper orthogonal decomposition
+(POD) basis. The solvers project discrete flux balances onto local modes.
+They use finite-volume or staggered-grid stencils. The historical `ERF-DD-FEM`
+file prefix is retained for compatibility with existing scripts and results.
+
+The tracer and vortex cases use Energy Research and Forecasting (ERF)
 regression data. The density current uses a separate 2D Boussinesq reference. You can run them without building ERF.
 Timing comparisons use the standalone full-grid solvers in this directory.
 
@@ -9,53 +14,53 @@ Timing comparisons use the standalone full-grid solvers in this directory.
 
 ## Animated previews
 
-Select any animation to open the full-resolution MP4.
+Git tracks the seven looping GIFs. The reproduction commands below generate full-resolution MP4s locally.
 
 ### Tracer transport in sheared wind
 
-[![Eight tracer plumes move in sheared wind. The panels compare the full grid, DD-FEM and absolute error.](./tracer/results/ERF-DD-FEM-Scaleup.gif)](./tracer/results/ERF-DD-FEM-Scaleup.mp4)
+![Eight tracer plumes move in sheared wind. The panels compare the full grid, DD-LS-ROM and absolute error.](./tracer/results/ERF-DD-FEM-Scaleup.gif)
 
 <details>
 <summary>Single plume on the ERF regression grid</summary>
 
-[![A single plume crosses the periodic boundary in the reference and DD-FEM fields, alongside absolute error.](./tracer/results/ERF-DD-FEM.gif)](./tracer/results/ERF-DD-FEM.mp4)
+![A single plume crosses the periodic boundary in the reference and DD-LS-ROM fields, alongside absolute error.](./tracer/results/ERF-DD-FEM.gif)
 
 </details>
 
 <details>
 <summary>Eight plumes over 800 steps</summary>
 
-[![Eight plumes stretch over 800 steps as the error grows near the lower boundary.](./tracer/results/ERF-DD-FEM-Long.gif)](./tracer/results/ERF-DD-FEM-Long.mp4)
+![Eight plumes stretch over 800 steps as the error grows near the lower boundary.](./tracer/results/ERF-DD-FEM-Long.gif)
 
 </details>
 
 ### Advecting isentropic vortices
 
-[![Four sharp and four smooth vortices move across the grid. The rank map tracks patches with 3, 64 or 160 modes.](./vortex/results/ERF-DD-FEM-Vortex-Mixed.gif)](./vortex/results/ERF-DD-FEM-Vortex-Mixed.mp4)
+![Four sharp and four smooth vortices move across the grid. The rank map tracks patches with 3, 64 or 160 modes.](./vortex/results/ERF-DD-FEM-Vortex-Mixed.gif)
 
 <details>
 <summary>Eight smooth vortices with adaptive rank selection</summary>
 
-[![Eight moving vortices and the patches that switch between 3 and 64 modes.](./vortex/results/ERF-DD-FEM-Vortex-Local.gif)](./vortex/results/ERF-DD-FEM-Vortex-Local.mp4)
+![Eight moving vortices and the patches that switch between 3 and 64 modes.](./vortex/results/ERF-DD-FEM-Vortex-Local.gif)
 
 </details>
 
 ### Density current with adaptive residual sampling
 
-[![Two 12.8 km training runs and a 25.6 km prediction. The patch insets show 64 and 16 residual evaluations.](./density_current/results/Density-Current-Hyper-Grids.gif)](./density_current/results/Density-Current-Hyper-Grids.mp4)
+![Two 12.8 km training runs and a 25.6 km prediction. The patch insets show 64 and 16 residual evaluations.](./density_current/results/Density-Current-Hyper-Grids.gif)
 
 ### Density current hitting a wall without retraining
 
-[![The cold current stops short of the right wall during training. In the 25.6 km test, the current hits the wall and rises 5.125 km.](density_current/results/wall/optimized/Wall-impact.gif)](density_current/results/wall/optimized/Wall-impact.mp4)
+![The cold current stops short of the right wall during training. In the 25.6 km test, the current hits the wall and rises 5.125 km.](density_current/results/wall/optimized/Wall-impact.gif)
 
-## Videos and performance reports
+## Animations and performance reports
 
 | Example | Watch | Read |
 | --- | --- | --- |
-| Sheared-wind tracer | [Single plume](tracer/results/ERF-DD-FEM.mp4) · [Eight plumes](tracer/results/ERF-DD-FEM-Scaleup.mp4) · [800 steps](tracer/results/ERF-DD-FEM-Long.mp4) | [Tracer performance](tracer/results/README.md) |
-| Advecting isentropic vortex | [Smooth vortices](vortex/results/ERF-DD-FEM-Vortex-Local.mp4) · [Mixed core sizes](vortex/results/ERF-DD-FEM-Vortex-Mixed.mp4) | [Vortex performance](vortex/results/README.md) |
-| Density current | [Training and prediction](density_current/results/Density-Current-Hyper-Grids.mp4) | [Density-current performance](density_current/results/README.md) |
-| Wall impact | [Original RK4](density_current/results/wall/Wall-impact.mp4) · [Optimized](density_current/results/wall/optimized/Wall-impact.mp4) | [Two-domain benchmark](density_current/WALL.md) |
+| Sheared-wind tracer | [Single plume](tracer/results/ERF-DD-FEM.gif) · [Eight plumes](tracer/results/ERF-DD-FEM-Scaleup.gif) · [800 steps](tracer/results/ERF-DD-FEM-Long.gif) | [Tracer performance](tracer/results/README.md) |
+| Advecting isentropic vortex | [Smooth vortices](vortex/results/ERF-DD-FEM-Vortex-Local.gif) · [Mixed core sizes](vortex/results/ERF-DD-FEM-Vortex-Mixed.gif) | [Vortex performance](vortex/results/README.md) |
+| Density current | [Training and prediction](density_current/results/Density-Current-Hyper-Grids.gif) | [Density-current performance](density_current/results/README.md) |
+| Wall impact | [Original RK4](density_current/WALL.md#original-rk4-wall-experiment) · [Optimized](density_current/results/wall/optimized/Wall-impact.gif) | [Two-domain benchmark](density_current/WALL.md) |
 
 The reports link to the recorded JSON measurements. The tracer benchmark
 reconstructs every output. The vortex scaling benchmark returns only the
@@ -70,30 +75,17 @@ external data download or GPU is required.
 
 ### 1. Get the code and prepare Python
 
-For a fresh checkout, clone the branch containing the examples. If you
-already have it, start in the root of that checkout.
+Use the shared Python 3.11 environment in the [main README](../README.md#create-one-shared-environment).
+The examples need no separate Python version or package pins. A minimal
+environment needs NumPy, SciPy 1.12 or later and Matplotlib. Install FFmpeg
+for video output. Clone main for a new checkout, or skip the clone and
+use your existing checkout when reviewing changes.
 
 ```bash
-git clone --branch examples/erf-dd-fem https://github.com/llnl/bu-nm-rom.git
+git clone --branch main https://github.com/llnl/bu-nm-rom.git
 cd bu-nm-rom
-```
-
-Use the environment in the [main README](../README.md) or create an isolated
-environment for these examples. The following versions match the macOS
-Apple Silicon environment used to check this guide.
-
-```bash
-python3.13 -m venv .venv-erf
-source .venv-erf/bin/activate
-python -m pip install numpy==2.3.4 scipy==1.16.3 matplotlib==3.10.6
-```
-
-In each new shell, activate the environment and set the thread limits
-before launching Python. These limit BLAS threads. The native kernels can
-still use multiple CPU cores through macOS dispatch.
-
-```bash
-export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+conda activate bottom-up-rom
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
 python ddrom-erf/check.py
 ```
 
@@ -109,6 +101,38 @@ The check compares the full-grid solvers with archived ERF fields, checks
 conservation and compares the tracer ROM with an independent sparse
 projection. The vortex check uses 80 fixed modes for a sharp core. The
 adaptive sharp-core result in step 3 uses a different basis.
+
+#### Native kernels
+
+The vortex benchmarks and density-current `verify.py`, `benchmark.py`,
+`wall.py` and `verify_wall.py` compile C++17 code. The Python-only
+`check.py`, tracer fallback, vortex `run.py` and density-current `prepare.py`
+work without the native toolchain.
+
+- **macOS** uses Apple Clang, Accelerate and libdispatch by default.
+  Install the Command Line Tools with `xcode-select --install` if needed.
+- **Linux and LC** use an OpenMP compiler and LP64 CBLAS. Load the site
+  compiler and BLAS development modules first. The kernels call only
+  CBLAS matrix products. NumPy and SciPy handle the factorizations, so no separate
+  LAPACKE linkage is necessary.
+
+For example, on Linux with GCC and OpenBLAS development files available,
+set the following in your allocated job before running the examples.
+
+```bash
+export CXX=g++
+export OMP_NUM_THREADS=4  # stay within your CPU allocation
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export ERF_BLAS_LIBS="-lopenblas"
+python ddrom-erf/check_native.py
+```
+
+The build uses `CXXFLAGS` for include paths, `LDFLAGS` for library search
+paths and `ERF_OPENMP_FLAGS` for the OpenMP flag (default `-fopenmp`).
+For a standalone CBLAS installation, set `ERF_BLAS_LIBS="-lcblas -lblas"`.
+Use an executable temporary directory for shared libraries, setting
+`TMPDIR` to job-local scratch if needed. Published timings are from Apple
+Silicon. Remeasure on your target hardware.
 
 ### 2. Reproduce the tracer measurements and three videos
 
@@ -139,9 +163,11 @@ shown below. The JSON files contain the timing and error measurements.
 | 256², eight plumes, 800 steps | `ERF-DD-FEM-Long` | `ERF-DD-FEM-Long.json` | 3.83% | 4.76× |
 
 For a timing-only single-plume run, use `python ddrom-erf/tracer/benchmark.py`.
-The large cases automatically select a parallel C++ decoder on macOS with
-`clang++` and otherwise use NumPy. Check the `backend` field when comparing
+The large cases try a native decoder with dispatch or OpenMP and fall back
+to NumPy when compilation is unavailable. Check the `backend` field when comparing
 times across machines.
+
+Run `python ddrom-erf/tracer/validate_layouts.py` to check the frozen basis on [two additional layouts](tracer/results/README.md#additional-layouts).
 
 **Optional basis regeneration.** Run `python ddrom-erf/tracer/pod_study.py`
 before the three experiments to retrain and replace the tracked
@@ -157,14 +183,11 @@ The dry, gravity-free, vertically invariant solver advances density and
 staggered momenta. It derives pressure from the isentropic equation of state.
 Errors are relative to departures from the uniform background.
 
-The accelerated vortex experiments require macOS, Apple Clang, Accelerate
-and libdispatch. If `clang++ --version` fails on macOS, run
-`xcode-select --install` and finish installing the Command Line Tools.
-On other platforms, `python ddrom-erf/vortex/run.py` runs the portable
-fixed-rank comparison and renders a separate movie with FFmpeg.
+Use the [native kernels](#native-kernels) for the accelerated experiments.
+For a portable fixed-rank comparison and separate video, run
+`python ddrom-erf/vortex/run.py` with FFmpeg available.
 
 ```bash
-clang++ --version
 python ddrom-erf/vortex/validate_local.py
 python ddrom-erf/vortex/mixed_movie.py
 ```
@@ -210,7 +233,7 @@ mixed-core video in step 3 is a separate accuracy experiment.
 
 ### 5. Reproduce the density current and sample locations
 
-Use macOS with Apple Clang and Accelerate for the native benchmark. The
+Use the [native kernels](#native-kernels) for verification and timing. The
 training and FP64 reference in `prepare.py` only need NumPy and SciPy.
 Run from the repository root with the thread limits in step 1.
 

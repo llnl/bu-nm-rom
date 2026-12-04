@@ -1,12 +1,10 @@
 """Repeat large-grid comparisons with fused full-order RK and preallocated buffers."""
 
 import ctypes as ct
-import subprocess
-from tempfile import TemporaryDirectory
-from pathlib import Path
 from time import perf_counter
 import json
 import numpy as np
+from hyper import native_build
 from adaptive_train import train_smooth
 from adaptive import Adaptive
 from scale_adaptive import layout
@@ -26,23 +24,7 @@ from run import STEPS, errors
 
 
 def build_full():
-    with TemporaryDirectory() as tmp:
-        lib = Path(tmp) / "fused.dylib"
-        subprocess.run(
-            [
-                "clang++",
-                "-DPARALLEL",
-                "-std=c++17",
-                "-O3",
-                "-ffp-contract=fast",
-                "-dynamiclib",
-                str(ROOT / "sample.cpp"),
-                "-o",
-                str(lib),
-            ],
-            check=True,
-        )
-        f = ct.CDLL(str(lib)).full_step
+    f = native_build(ROOT / "sample.cpp", "-DPARALLEL").full_step
     a = np.ctypeslib.ndpointer(dtype=np.float64, flags=("C_CONTIGUOUS", "ALIGNED"))
     f.argtypes = [ct.c_int, a, a, a] + [ct.c_double] * 4 + [a, ct.c_double]
     f.restype = None

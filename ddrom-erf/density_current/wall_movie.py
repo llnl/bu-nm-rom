@@ -49,7 +49,7 @@ def text(x, y, s, size=14, color=navy, bold=False, **kw):
 text(
     0.035,
     0.941,
-    "Can DD-FEM predict a wall impact it never saw in training?",
+    "Can DD-LS-ROM predict a wall impact it never saw in training?",
     24,
     navy,
     True,
@@ -110,16 +110,16 @@ for j, x in enumerate([0.048, 0.315]):
 text(0.048, 0.608, "Full-grid reference   ·   25.6 km", 15, navy, True)
 full = panel(0.048, 0.377, 0.49, 0.212, 0, 25.6)[1]
 text(
-    0.048, 0.304, "DD-FEM   ·   same 48 modes per field, no retraining", 15, teal, True
+    0.048, 0.304, "DD-LS-ROM   ·   same 48 modes per field, no retraining", 15, teal, True
 )
 reduced = panel(0.048, 0.073, 0.49, 0.212, 0, 25.6)[1]
 text(0.61, 0.878, "Right wall   /   last 6.4 km", 16, navy, True)
-text(0.61, 0.839, "DD-FEM field with the reference −1 K contour", 13)
+text(0.61, 0.839, "DD-LS-ROM field with the reference −1 K contour", 13)
 ax, zoom = panel(0.61, 0.433, 0.225, 0.386, 19.2, 25.6)
 text(0.862, 0.75, "Wall rise", 14, navy, True)
 text(0.862, 0.697, "Reference", 12)
 fr = text(0.862, 0.654, "", 15, navy, True)
-text(0.862, 0.588, "DD-FEM", 12)
+text(0.862, 0.588, "DD-LS-ROM", 12)
 pr = text(0.862, 0.545, "", 15, teal, True)
 text(0.862, 0.483, "−1 K threshold", 11)
 text(0.61, 0.352, "Relative L² error in temperature anomaly", 14, navy, True)

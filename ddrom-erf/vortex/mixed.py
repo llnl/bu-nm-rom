@@ -1,34 +1,15 @@
 """Conservative, patch-local switching for mixtures of small and large cores."""
 
 import ctypes as ct
-from pathlib import Path
-from tempfile import TemporaryDirectory
-import subprocess
 import numpy as np
-from hyper import qdeim
+from hyper import native_build, qdeim
 from reduction import patches
 from multiscale import SMOOTH_LIMIT
 from vortex import ROOT, WIND, GAMMA, DT, DX, SOUND
 
 
 def build_mixed():
-    with TemporaryDirectory() as tmp:
-        path = Path(tmp) / "mixed.dylib"
-        subprocess.run(
-            [
-                "clang++",
-                "-DPARALLEL",
-                "-std=c++17",
-                "-O3",
-                "-ffp-contract=fast",
-                "-dynamiclib",
-                str(ROOT / "sample.cpp"),
-                "-o",
-                str(path),
-            ],
-            check=True,
-        )
-        f = ct.CDLL(str(path)).mixed
+    f = native_build(ROOT / "sample.cpp", "-DPARALLEL").mixed
     a = np.ctypeslib.ndpointer(dtype=np.float64, flags=("C_CONTIGUOUS", "ALIGNED"))
     i = np.ctypeslib.ndpointer(dtype=np.int32, flags=("C_CONTIGUOUS", "ALIGNED"))
     f.argtypes = [ct.c_int, i, i, a, i, a, a, a, a] + [ct.c_double] * 4

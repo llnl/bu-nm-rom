@@ -1,7 +1,6 @@
 // Fixed 8x8, rank 80, 48 QDEIM sites. Inputs and outputs are patch-major.
-#define ACCELERATE_NEW_LAPACK
-#include <Accelerate/Accelerate.h>
-#include <dispatch/dispatch.h>
+#include "../blas.hpp"
+#include "../parallel.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -119,7 +118,7 @@ extern "C" int stage(int b,const double* z,const double* decoder,const double* b
             }
         }
     };
-    dispatch_apply(nc,DISPATCH_APPLY_AUTO,^(size_t t){evaluate(t);});
+    parallel_for(nc,[&](int t){evaluate(t);});
 
     for(int t=0;t<nc;t++) if(active[t]) {
         if(t!=na) std::memcpy(samples+na*192,samples+t*192,192*sizeof(double));
@@ -127,7 +126,7 @@ extern "C" int stage(int b,const double* z,const double* decoder,const double* b
     }
     product(na,192,112,samples,lift,lifted);
     };
-    dispatch_apply(2,DISPATCH_APPLY_AUTO,^(size_t j) {
+    parallel_for(2,[&](int j) {
         if(j) apply_linear(); else apply_nonlinear();
     });
     double weight=alpha==0?1.:alpha;

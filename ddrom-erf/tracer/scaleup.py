@@ -14,8 +14,6 @@ from demo import (
     TracerROM,
     initial,
     integrate,
-    train,
-    read_gold,
     rel,
     transport,
     wide_modes,
@@ -35,17 +33,6 @@ PLUMES = [
     (13.1, 29.4, 2.6, 0.88),
 ]
 OUT = ROOT / "ERF-DD-FEM-Scaleup"
-
-
-def load_modes():
-    # Only the original four 32 x 32 trajectories enter training.
-    path = ROOT / "shared_pod.npy"
-    if not path.exists():
-        modes, _ = train()
-        small = TracerROM(modes, RANK).predict(initial(64, 2, 4, 4))
-        assert abs(rel(small[-1], read_gold()) - 0.009641610566478455) < 1e-10
-        np.save(path, modes[:, : RANK - 1])
-    return np.load(path, allow_pickle=False)
 
 
 def benchmark(full_run, reduced_run):

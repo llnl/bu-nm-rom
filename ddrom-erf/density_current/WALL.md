@@ -1,4 +1,4 @@
-# Density current hitting the right wall with a frozen DD-FEM basis
+# Density current hitting the right wall with a frozen DD-LS-ROM basis
 
 The two 600 s training runs stop 2.79 km and 0.99 km short of the right wall.
 The maximum absolute temperature anomaly in their last cell column is below
@@ -13,11 +13,11 @@ the original activity screening and 96 vertical streamfunction modes.
 
 ## Optimized wall-impact experiment
 
-[![The cold current stops short of the right wall during training. In the 25.6 km test, the current hits the wall and rises 5.125 km.](results/wall/optimized/Wall-impact.gif)](results/wall/optimized/Wall-impact.mp4)
+![The cold current stops short of the right wall during training. In the 25.6 km test, the current hits the wall and rises 5.125 km.](results/wall/optimized/Wall-impact.gif)
 
-[Watch the optimized 25.6 km test](results/wall/optimized/Wall-impact.mp4) · [Final frame](results/wall/optimized/Wall-impact.png) · [Seven-run measurements](results/wall/optimized/wall.json) · [12.8 km history](results/wall/optimized/history256.csv) · [25.6 km history](results/wall/optimized/history512.csv)
+[View the optimized animation](results/wall/optimized/Wall-impact.gif) · [Final frame](results/wall/optimized/Wall-impact.png) · [Seven-run measurements](results/wall/optimized/wall.json) · [12.8 km history](results/wall/optimized/history256.csv) · [25.6 km history](results/wall/optimized/history512.csv)
 
-The optimized DD-FEM run took **34% less time on the small domain and 36% less time on the large domain**. Both predictions retained the original impact times and final heights. The same 48 modes per field, residual samples, activation criteria and 5 s output cadence were used. Errors below compare all saved frames to the same independent FP64 reference. The near-wall region spans the final 800 m from impact onward.
+The optimized DD-LS-ROM run took **34% less time on the small domain and 36% less time on the large domain**. Both predictions retained the original impact times and final heights. The same 48 modes per field, residual samples, activation criteria and 5 s output cadence were used. Errors below compare all saved frames to the same independent FP64 reference. The near-wall region spans the final 800 m from impact onward.
 
 | Domain | Final relative L² error, original → optimized | Peak relative L² error, original → optimized | Peak near-wall error, original → optimized |
 |---|---:|---:|---:|
@@ -26,17 +26,17 @@ The optimized DD-FEM run took **34% less time on the small domain and 36% less t
 
 ### Runtimes from the same benchmark session
 
-| Domain | Original DD-FEM | Optimized DD-FEM | Original full grid | Optimized full grid | Optimized active full order |
+| Domain | Original DD-LS-ROM | Optimized DD-LS-ROM | Original full grid | Optimized full grid | Optimized active full order |
 |---|---:|---:|---:|---:|---:|
 | 12.8 km | 0.2765 s | 0.1821 s | 0.3658 s | 0.2420 s | 0.1307 s |
 | 25.6 km | 0.7593 s | 0.4832 s | 1.3017 s | 0.8781 s | 0.3979 s |
 
-| Domain | Speedup vs previous DD-FEM | vs original full grid | vs optimized full grid |
+| Domain | Speedup vs previous DD-LS-ROM | vs original full grid | vs optimized full grid |
 |---|---:|---:|---:|
 | 12.8 km | 1.52× | 2.01× | 1.33× |
 | 25.6 km | 1.57× | 2.69× | 1.82× |
 
-All five configurations ran in randomized order with one warm-up and seven measured trials each on Apple Silicon. The medians include initialization and all reconstructed temperature fields in memory. The original RK4 timings were measured again for this comparison. Both full-grid controls evaluate all cells and retain all 128 vertical modes. The active full-order control skips inactive patches, uses 96 vertical modes and avoids reduced projection. It remains faster than DD-FEM on both grids. The results measure the combined method and do not isolate savings from projection alone.
+All five configurations ran in randomized order with one warm-up and seven measured trials each on Apple Silicon. The medians include initialization and all reconstructed temperature fields in memory. The original RK4 timings were measured again for this comparison. Both full-grid controls evaluate all cells and retain all 128 vertical modes. The active full-order control skips inactive patches, uses 96 vertical modes and avoids reduced projection. It remains faster than DD-LS-ROM on both grids. The results measure the combined method and do not isolate savings from projection alone.
 
 ### Numerical changes and checks
 
@@ -44,7 +44,7 @@ The experimental `rk9` option denotes **nine stages**. It advances one 5 s step 
 
 The custom tableau in `single.cpp` was constructed by solving the explicit Runge–Kutta order conditions through order five for quadratic systems, with the degree-nine Taylor polynomial for linear evolution. The coefficient fit used algebraic conditions only. Several candidates were compared on these two runs, so these are benchmark results on the selected cases. The order conditions apply within a step with fixed active sets and sampling. They do not establish convergence order across switches or stability for different flow speeds and grid spacings. The original RK4 method remains the default.
 
-On macOS with Accelerate, follow the [setup instructions](../README.md#5-reproduce-the-density-current-and-sample-locations) and run `python prepare.py` once in this directory if the training files are missing. The default command recomputes the reference. Add `--reuse-reference` to the first line to reuse the original wall trajectories when inputs are unchanged.
+Follow the [setup instructions](../README.md#5-reproduce-the-density-current-and-sample-locations) and run `python prepare.py` once in this directory if the training files are missing. The default command recomputes the reference. Add `--reuse-reference` to the first line to reuse the original wall trajectories when inputs are unchanged.
 
 ```sh
 python wall.py --optimized
@@ -56,7 +56,7 @@ New runs write to `wall_output/optimized/`. The archived results stay in `result
 
 ## Original RK4 wall experiment
 
-[Watch the 25.6 km test](results/wall/Wall-impact.mp4) · [Final frame](results/wall/Wall-impact.png) · [Timings, basis hashes and diagnostics](results/wall/wall.json)
+[Final frame](results/wall/Wall-impact.png) · [Timings, basis hashes and diagnostics](results/wall/wall.json)
 
 | Domain width | End | First impact, both solvers | Global error at impact | Global peak after impact | Peak in last 800 m after impact | Final global error | Final height, both solvers |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -74,26 +74,26 @@ and [25.6 km](results/wall/history512.csv).
 
 ## What the timings show
 
-| Width | FP32 full grid | FP32 active full order | FP32 DD-FEM | Speedup over full grid | Peak DD-FEM difference from FP32 full grid |
+| Width | FP32 full grid | FP32 active full order | FP32 DD-LS-ROM | Speedup over full grid | Peak DD-LS-ROM difference from FP32 full grid |
 |---|---:|---:|---:|---:|---:|
 | 12.8 km | 0.356 s | 0.204 s | 0.260 s | 1.37× | 0.0612% |
 | 25.6 km | 1.271 s | 0.629 s | 0.742 s | 1.71× | 0.0484% |
 
 All three native solvers use RK4 with three steps per 5 s output interval.
 The full grid uses 128 vertical modes. The active full-order control uses
-96 and skips inactive patches. That control was faster than DD-FEM in both
+96 and skips inactive patches. That control was faster than DD-LS-ROM in both
 tests. The timings measure the combined algorithm. Each median uses seven
 trials after one warm-up, including initialization and temperature output
 in memory, excluding training, operator setup, compilation and plotting.
 
 On the larger domain the FP32 full grid itself reached 0.4122% peak error
-against the FP64 reference. Its much smaller direct difference from DD-FEM
+against the FP64 reference. Its much smaller direct difference from DD-LS-ROM
 shows why the total error cannot be attributed to basis reduction alone.
 These comparisons use the standalone ERF-inspired Boussinesq solver.
 
-## Reproduce on macOS with Accelerate
+## Reproduce on macOS or Linux
 
-Use Python with NumPy, SciPy, Matplotlib, clang++ and FFmpeg in this directory.
+Use the [native build environment](../README.md#native-kernels) and FFmpeg. Run these commands in this directory.
 If modes.npy, gram.npy and training0.npy through training1.npy are missing,
 run `python prepare.py` once to recreate the original training set. Skip that
 step to reuse the saved basis exactly.

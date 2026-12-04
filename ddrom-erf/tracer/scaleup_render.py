@@ -23,7 +23,7 @@ def present(full, rom, metrics, errors, out):
     text(
         0.052,
         0.949,
-        "DD-ROM    /    ERF     •     ISENTROPIC VORTEX",
+        "DD-ROM    /    ERF     •     SHEARED-WIND TRACER",
         size=13,
         color=TEAL,
         weight="bold",
@@ -41,7 +41,7 @@ def present(full, rom, metrics, errors, out):
     patches = metrics["grid"] // metrics["patch_cells"]
     images = []
     for i, title in enumerate(
-        ("Full-grid Python solver", "DD-FEM prediction", "Absolute tracer error")
+        ("Full-grid Python solver", "DD-LS-ROM prediction", "Absolute tracer error")
     ):
         x = 0.055 + i * 0.315
         ax = fig.add_axes([x, 0.32, 0.253, 0.253 * 16 / 9])
@@ -102,7 +102,7 @@ def present(full, rom, metrics, errors, out):
     text(
         0.055,
         0.088,
-        f"Full grid  {times['full']:.2f} ms      DD-FEM  {times['rom']:.2f} ms"
+        f"Full grid  {times['full']:.2f} ms      DD-LS-ROM  {times['rom']:.2f} ms"
         f"      •      Median of {metrics['trials']} runs with all {metrics['steps'] + 1} fields reconstructed. Timings exclude training and setup.",
         size=13,
     )
@@ -110,7 +110,7 @@ def present(full, rom, metrics, errors, out):
         0.055,
         0.04,
         "ERF-inspired tracer test. Full-grid Python/SciPy baseline. "
-        f"DD-FEM reconstruction uses {metrics['backend']}. All 32 bands are active.",
+        f"DD-LS-ROM reconstruction uses {metrics['backend']}. All 32 bands are active.",
         size=12,
         color="#456477",
     )

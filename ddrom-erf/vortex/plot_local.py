@@ -19,7 +19,7 @@ def label(x, y, s, size=14, color=ink, weight="normal"):
 
 
 label(0.06, 0.933, "DD-ROM    /    ERF     •     ISENTROPIC VORTEX", 12, teal, "bold")
-label(0.06, 0.849, "Adaptive DD-FEM with fewer flux evaluations", 25, ink, "bold")
+label(0.06, 0.849, "Adaptive DD-LS-ROM with fewer flux evaluations", 25, ink, "bold")
 label(
     0.06,
     0.788,

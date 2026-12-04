@@ -1,38 +1,21 @@
 """Dynamically select the conserved means or the full 64-mode smooth basis."""
 
 import ctypes as ct
-from pathlib import Path
-import subprocess
-from tempfile import TemporaryDirectory
 from functools import lru_cache
 import numpy as np
-from hyper import Accelerated
+from hyper import native_build, Accelerated
 from reduced import operators
 from vortex import ROOT, WIND, GAMMA
 
 
 @lru_cache(None)
 def compile_adaptive(k, blocked=False, local=False):
-    with TemporaryDirectory() as tmp:
-        path = Path(tmp) / "adaptive.dylib"
-        subprocess.run(
-            [
-                "clang++",
-                *(["-DBLOCKED"] if blocked else []),
-                "-std=c++17",
-                "-O3",
-                "-ffp-contract=fast",
-                f"-DNUM_SAMPLES={k}",
-                "-dynamiclib",
-                str(ROOT / ("local.cpp" if local else "adaptive.cpp")),
-                "-framework",
-                "Accelerate",
-                "-o",
-                str(path),
-            ],
-            check=True,
-        )
-        lib = ct.CDLL(str(path))
+    lib = native_build(
+        ROOT / ("local.cpp" if local else "adaptive.cpp"),
+        f"-DNUM_SAMPLES={k}",
+        *(["-DBLOCKED"] if blocked else []),
+        blas=True,
+    )
     a = np.ctypeslib.ndpointer(dtype=np.float64, flags=("C_CONTIGUOUS", "ALIGNED"))
     i = np.ctypeslib.ndpointer(dtype=np.int32, flags=("C_CONTIGUOUS", "ALIGNED"))
     lib.stage.argtypes = (

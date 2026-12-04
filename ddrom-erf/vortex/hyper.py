@@ -1,9 +1,11 @@
 """Patch-local QDEIM for the nonlinear part of conservative momentum fluxes."""
 
 import ctypes as ct
-import subprocess
-from tempfile import TemporaryDirectory
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from erf_native import APPLE, build as native_build
 import numpy as np
 from scipy.linalg import qr
 from reduction import TRAIN, Model
@@ -53,23 +55,9 @@ def qdeim(modes, k):
 
 
 def compile_kernel(parallel=True):
-    with TemporaryDirectory() as tmp:
-        lib = Path(tmp) / "flux.dylib"
-        subprocess.run(
-            [
-                "clang++",
-                *(["-DPARALLEL"] if parallel else []),
-                "-std=c++17",
-                "-O3",
-                "-ffp-contract=fast",
-                "-dynamiclib",
-                str(ROOT / "sample.cpp"),
-                "-o",
-                str(lib),
-            ],
-            check=True,
-        )
-        func = ct.CDLL(str(lib)).evaluate
+    func = native_build(
+        ROOT / "sample.cpp", *(["-DPARALLEL"] if parallel else [])
+    ).evaluate
     array = np.ctypeslib.ndpointer(dtype=np.float64, flags=("C_CONTIGUOUS", "ALIGNED"))
     func.argtypes = [
         ct.c_int,
@@ -129,10 +117,13 @@ class Sampled(Model):
 
 
 class Accelerated(Sampled):
-    """Use the system Accelerate BLAS for the same dense basis products on macOS."""
+    """Use Accelerate on macOS or NumPy matrix products on the OpenMP path."""
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.decoder = self.basis.T.copy()
+        if not APPLE:
+            return
         self.gemm = ct.CDLL(
             "/System/Library/Frameworks/Accelerate.framework/Accelerate"
         ).cblas_dgemm
@@ -148,7 +139,6 @@ class Accelerated(Sampled):
             ct.c_int,
         ]
         self.gemm.restype = None
-        self.decoder = self.basis.T.copy()
 
     def multiply(self, x, b):
         x = np.ascontiguousarray(x, dtype=np.float64)
@@ -156,6 +146,8 @@ class Accelerated(Sampled):
         if k != b.shape[0]:
             raise ValueError("Incompatible basis dimensions")
         n = b.shape[1]
+        if not APPLE:
+            return x @ b
         y = np.empty((m, n))
         self.gemm(101, 111, 111, m, n, k, 1.0, x, k, b, n, 0.0, y, n)
         return y

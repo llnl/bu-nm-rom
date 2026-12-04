@@ -69,7 +69,7 @@ txt(0.045, 0.825, "Training A", 14, ink, True)
 txt(0.142, 0.825, "−13 K, 3.7 km radius", 12, gray)
 txt(0.390, 0.825, "Training B", 14, ink, True)
 txt(0.487, 0.825, "−17 K, 4.3 km radius", 12, gray)
-txt(0.045, 0.432, "Hyper-reduced DD-FEM", 15, ink, True)
+txt(0.045, 0.432, "Hyper-reduced DD-LS-ROM", 15, ink, True)
 txt(0.269, 0.432, "25.6 km, 1,024 patches, −15 K, 4.0 km radius", 11.5, gray)
 pc = txt(0.701, 0.432, "", 14, teal, True, ha="right")
 ims = []

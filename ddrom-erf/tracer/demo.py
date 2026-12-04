@@ -1,4 +1,4 @@
-"""Standalone DD-FEM for the y-invariant ERF ScalarAdvectionShearedU regression."""
+"""Standalone DD-LS-ROM for the y-invariant ERF ScalarAdvectionShearedU regression."""
 
 from pathlib import Path
 import tempfile

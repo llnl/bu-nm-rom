@@ -1,12 +1,11 @@
 // 256 or 512 x 128 density-current benchmark. Coordinates in the field arrays
 // are (x,z), while patch entries use the same (x,z) ordering.
-#define ACCELERATE_NEW_LAPACK
-#include <Accelerate/Accelerate.h>
+#include "../blas.hpp"
 #include <vector>
 #include <type_traits>
 #include <cstring>
 // Unaligned four-cell loads, including halo neighbors on the end lanes.
-using F4 = float __attribute__((ext_vector_type(4)));
+using F4 = float __attribute__((vector_size(16)));
 static inline F4 load4(const float* p){F4 x;std::memcpy(&x,p,sizeof(x));return x;}
 static inline void store4(float* p,F4 x){std::memcpy(p,&x,sizeof(x));}
 #include <cmath>

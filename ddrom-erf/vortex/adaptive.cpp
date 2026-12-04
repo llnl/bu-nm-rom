@@ -1,7 +1,6 @@
 // Adaptive 8x8 patches. K is the number of QDEIM sites at compile time.
-#define ACCELERATE_NEW_LAPACK
-#include <Accelerate/Accelerate.h>
-#include <dispatch/dispatch.h>
+#include "../blas.hpp"
+#include "../parallel.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -10,7 +9,7 @@ constexpr int K=NUM_SAMPLES;
 // Each job owns disjoint rows. Keep packed products in a small cache working set.
 template<class F> static inline void chunks(int n,int width,const F& fn) {
     if(n<=width) { fn(0,n); return; }
-    dispatch_apply((n+width-1)/width,DISPATCH_APPLY_AUTO,^(size_t j) {
+    parallel_for((n+width-1)/width,[&](int j) {
         int start=int(j)*width;
         fn(start,std::min(n,start+width));
     });
@@ -52,7 +51,7 @@ extern "C" int stage(int b,const double* z,const double* decoder,const double* b
                 std::fill(out+i*64+3,out+(i+1)*64,0.);
             }
         };
-        if(p>=4096) dispatch_apply(p/128,DISPATCH_APPLY_AUTO,^(size_t t){quiet(128*t,128*t+128);});
+        if(p>=4096) parallel_for(p/128,[&](int t){quiet(128*t,128*t+128);});
         else quiet(0,p);
 #ifdef BLOCKED
         chunks(nh,192,[&](int start,int end) {
@@ -173,7 +172,7 @@ extern "C" int stage(int b,const double* z,const double* decoder,const double* b
             }
         }
     };
-    dispatch_apply(nc,DISPATCH_APPLY_AUTO,^(size_t t){evaluate(t);});
+    parallel_for(nc,[&](int t){evaluate(t);});
 
 #ifdef BLOCKED
     for(int t=0;t<nc;t++) if(active[t]) {
@@ -193,7 +192,7 @@ extern "C" int stage(int b,const double* z,const double* decoder,const double* b
     product(na,4*K,96,samples,lift,lifted);
 #endif
     };
-    dispatch_apply(2,DISPATCH_APPLY_AUTO,^(size_t j) {
+    parallel_for(2,[&](int j) {
         if(j) apply_linear(); else apply_nonlinear();
     });
     double weight=alpha==0?1.:alpha;
@@ -250,6 +249,6 @@ extern "C" void choose(int p,double* z,int* ranks,double cutoff) {
         if(ranks[i]==3) std::fill(z+64*i+3,z+64*(i+1),0.);
     }
     };
-    if(p>=4096) dispatch_apply(p/128,DISPATCH_APPLY_AUTO,^(size_t t){select(128*t,128*t+128);});
+    if(p>=4096) parallel_for(p/128,[&](int t){select(128*t,128*t+128);});
     else select(0,p);
 }

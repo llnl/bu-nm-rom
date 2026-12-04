@@ -1,9 +1,9 @@
-// Optional macOS dispatch for the periodic staggered-grid kernel. All fields use x-major storage.
+// Optional parallelism for the periodic staggered-grid kernel. All fields use x-major storage.
 #include <cmath>
-#include <dispatch/dispatch.h>
+#include "../parallel.hpp"
 
 #ifdef PARALLEL
-#define ROWS(fn) dispatch_apply(n/8,DISPATCH_APPLY_AUTO,^(size_t row){ fn(row); })
+#define ROWS(fn) parallel_for(n/8,[&](int row){ fn(row); })
 #else
 #define ROWS(fn) for(int row=0;row<n/8;row++) fn(row)
 #endif

@@ -1,11 +1,8 @@
 """Offline Galerkin stencil and conservative sampled-flux lifting for the vortex."""
 
 import ctypes as ct
-from pathlib import Path
-import subprocess
-from tempfile import TemporaryDirectory
 import numpy as np
-from hyper import Accelerated
+from hyper import native_build, Accelerated
 from vortex import DT, DX, SOUND, WIND, GAMMA, ROOT, average, divergence, flux
 
 SCALE = -DT * SOUND / DX
@@ -60,24 +57,7 @@ def operators(basis, ids, W):
 
 
 def build():
-    with TemporaryDirectory() as tmp:
-        lib = Path(tmp) / "stage.dylib"
-        subprocess.run(
-            [
-                "clang++",
-                "-std=c++17",
-                "-O3",
-                "-ffp-contract=fast",
-                "-dynamiclib",
-                str(ROOT / "stage.cpp"),
-                "-framework",
-                "Accelerate",
-                "-o",
-                str(lib),
-            ],
-            check=True,
-        )
-        f = ct.CDLL(str(lib)).stage
+    f = native_build(ROOT / "stage.cpp", blas=True).stage
     arr = np.ctypeslib.ndpointer(dtype=np.float64, flags=("C_CONTIGUOUS", "ALIGNED"))
     f.argtypes = [
         ct.c_int,

@@ -1,7 +1,7 @@
-"""Accelerate backend for the 256 or 512 x 128 density current."""
+"""Native backend for the 256 or 512 x 128 density current."""
 
 import os
-import subprocess
+import sys
 import ctypes as ct
 import time
 
@@ -13,24 +13,10 @@ import numpy as np
 from scipy.fft import dst
 from functools import lru_cache
 
-lib = here / "single.dylib"
-if not lib.exists() or lib.stat().st_mtime < (here / "single.cpp").stat().st_mtime:
-    subprocess.run(
-        [
-            "clang++",
-            "-std=c++17",
-            "-O3",
-            "-ffp-contract=fast",
-            "-dynamiclib",
-            str(here / "single.cpp"),
-            "-framework",
-            "Accelerate",
-            "-o",
-            str(lib),
-        ],
-        check=True,
-    )
-fn = ct.CDLL(str(lib)).solve_grid_v2
+sys.path.insert(0, str(here.parent))
+from erf_native import build
+
+fn = build(here / "single.cpp", blas=True).solve_grid_v2
 arr = np.ctypeslib.ndpointer(dtype=np.float32, flags="C_CONTIGUOUS")
 fn.argtypes = [
     arr,

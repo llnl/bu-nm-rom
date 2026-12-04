@@ -27,7 +27,7 @@ def present(full, rom, gold, dt, timing):
     label(
         0.053,
         0.951,
-        "DD-ROM    /    ERF     •     ISENTROPIC VORTEX",
+        "DD-ROM    /    ERF     •     SHEARED-WIND TRACER",
         color=TEAL,
         weight="bold",
         size=13,
@@ -35,7 +35,7 @@ def present(full, rom, gold, dt, timing):
     label(
         0.053,
         0.891,
-        "DD-FEM predicts tracer transport in sheared wind",
+        "DD-LS-ROM predicts tracer transport in sheared wind",
         size=30,
         weight="bold",
     )
@@ -85,7 +85,7 @@ def present(full, rom, gold, dt, timing):
         bar.ax.xaxis.set_major_formatter(
             FormatStrFormatter("%.4f" if i == 2 else "%.1f")
         )
-    titles[1].set_text("DD-FEM prediction")
+    titles[1].set_text("DD-LS-ROM prediction")
     titles[2].set_text("Absolute tracer error")
     still_labels = [
         label(
@@ -156,7 +156,7 @@ def present(full, rom, gold, dt, timing):
         label(
             0.054,
             0.087,
-            f"Full-grid Python solver   {times['full_online']:.3f} ms     →     DD-FEM   {times['optimized_online']:.3f} ms"
+            f"Full-grid Python solver   {times['full_online']:.3f} ms     →     DD-LS-ROM   {times['optimized_online']:.3f} ms"
             "        •        12 shared modes per patch        •        4,096 values → 768 coordinates",
             size=13,
             weight="bold",

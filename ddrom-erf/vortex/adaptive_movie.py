@@ -37,7 +37,7 @@ def render(full, rom, ranks, report, frames):
     text(
         0.048,
         0.877,
-        "Adaptive DD-FEM follows eight moving vortices",
+        "Adaptive DD-LS-ROM follows eight moving vortices",
         size=29,
         weight="bold",
     )
@@ -125,7 +125,7 @@ def render(full, rom, ranks, report, frames):
         text(
             0.055,
             0.087,
-            f"Final-output benchmark    •    Full grid {t['full']:.3f} s    •    DD-FEM with three stages {t['local_rk3']:.3f} s    •    Two stages after startup {t['local_history']:.3f} s",
+            f"Final-output benchmark    •    Full grid {t['full']:.3f} s    •    DD-LS-ROM with three stages {t['local_rk3']:.3f} s    •    Two stages after startup {t['local_history']:.3f} s",
             size=13,
         )
         text(

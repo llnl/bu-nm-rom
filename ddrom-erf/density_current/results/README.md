@@ -1,11 +1,11 @@
 # Density current with adaptive residual sampling
 
-[Watch the full-resolution video](Density-Current-Hyper-Grids.mp4) · [Recorded trials and sample indices](results.json) · [Reproduction commands](../../README.md#5-reproduce-the-density-current-and-sample-locations)
+[View the animation](Density-Current-Hyper-Grids.gif) · [Recorded trials and sample indices](results.json) · [Reproduction commands](../../README.md#5-reproduce-the-density-current-and-sample-locations)
 
-[![Two density currents on 12.8 km training domains and a DD-FEM prediction on a 25.6 km domain. Insets show the 64-cell and 16-point sampling patterns.](Density-Current-Hyper-Grids.gif)](Density-Current-Hyper-Grids.mp4)
+![Two density currents on 12.8 km training domains and a DD-LS-ROM prediction on a 25.6 km domain. Insets show the 64-cell and 16-point sampling patterns.](Density-Current-Hyper-Grids.gif)
 
 Two training simulations each cover 12.8 km × 6.4 km through 600 s.
-DD-FEM reuses the same 48 local modes per field across a 25.6 km × 6.4 km
+DD-LS-ROM reuses the same 48 local modes per field across a 25.6 km × 6.4 km
 domain through 900 s. The initial cold bubble has a different amplitude
 and radius in each run. All grids have 50 m cells and 8 × 8-cell patches.
 
@@ -32,14 +32,14 @@ The [wall-impact experiment](../WALL.md) continues the simulation until the curr
 | --- | ---: | ---: | ---: |
 | FP32 full grid | 0.563 s | 0.05671% | 0.06001% |
 | FP32 full order on active patches | 0.171 s | 0.05715% | 0.06045% |
-| DD-FEM on active patches, all cells | 0.214 s | 0.06224% | 0.06243% |
-| DD-FEM with adaptive sampling | 0.213 s | 0.06203% | 0.06223% |
-| DD-FEM with sampling and a smaller time step | 0.276 s | 0.03432% | 0.03607% |
+| DD-LS-ROM on active patches, all cells | 0.214 s | 0.06224% | 0.06243% |
+| DD-LS-ROM with adaptive sampling | 0.213 s | 0.06203% | 0.06223% |
+| DD-LS-ROM with sampling and a smaller time step | 0.276 s | 0.03432% | 0.03607% |
 
 The sampled model ran **2.64× faster than the FP32 full grid**. It evaluated
 15.7% fewer residual cells across active patches. Sampling alone changed
 the median by less than 1 ms, within the timing variation. The active
-full-order control ran faster than either DD-FEM variant. These timings
+full-order control ran faster than either DD-LS-ROM variant. These timings
 measure the combined algorithm, including activity screening and a smaller
 vertical spectral basis for the streamfunction.
 

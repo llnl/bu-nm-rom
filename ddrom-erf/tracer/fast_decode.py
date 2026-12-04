@@ -1,39 +1,28 @@
-"""Build the optional rank-12 macOS decoder in a private temporary directory."""
+"""Build the optional rank-12 native decoder in a private temporary directory."""
 
 import ctypes
 from pathlib import Path
 import shutil
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from erf_native import APPLE, CXX, build
 
 import numpy as np
 
 
 def make_decoder(model, parallel=True):
     if (
-        sys.platform != "darwin"
-        or not shutil.which("clang++")
+        not shutil.which(CXX[0])
         or model.basis.shape != (64, 12)
         or model.n != 8 * model.bands
     ):
         return model.reconstruct, "NumPy"
-    with TemporaryDirectory() as tmp:
-        library = Path(tmp) / "decoder.dylib"
-        subprocess.run(
-            [
-                "clang++",
-                "-std=c++17",
-                "-O3",
-                "-ffp-contract=fast",
-                "-dynamiclib",
-                str(Path(__file__).with_name("decode.cpp")),
-                "-o",
-                str(library),
-            ],
-            check=True,
-        )
-        native = ctypes.CDLL(str(library)).decode_frames
+    try:
+        native = build(Path(__file__).with_name("decode.cpp")).decode_frames
+    except (OSError, subprocess.CalledProcessError):
+        return model.reconstruct, "NumPy"
     array = np.ctypeslib.ndpointer(dtype=np.float64, flags=("C_CONTIGUOUS", "ALIGNED"))
     native.argtypes = [array, array, array, ctypes.c_int, ctypes.c_int, ctypes.c_int]
     native.restype = None
@@ -56,4 +45,5 @@ def make_decoder(model, parallel=True):
         )
         return fields
 
-    return reconstruct, "C++ with macOS dispatch" if parallel else "serial C++"
+    backend = "macOS dispatch" if APPLE else "OpenMP"
+    return reconstruct, f"C++ with {backend}" if parallel else "serial C++"
