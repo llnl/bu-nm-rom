@@ -5,6 +5,8 @@ POD basis. They reproduce restricted versions of two Energy Research and
 Forecasting (ERF) regression problems. You can run them without building ERF.
 Timing comparisons use the standalone full-grid solvers in this directory.
 
+[Reproduce the published results](#reproduce-the-published-results) · [Reference data](#reference-data-and-attribution)
+
 ## Videos and performance reports
 
 | Example | Watch | Read |
@@ -16,84 +18,201 @@ The reports link to the recorded JSON measurements. The tracer benchmark
 reconstructs every output. The vortex scaling benchmark returns only the
 final state. Speedups are specific to the implementations and hardware used.
 
-## Quick check
+## Reproduce the published results
 
-From the repository root, use the environment in the [main README](../README.md)
-or install NumPy, SciPy and Matplotlib in a Python 3.11 environment.
+The commands below use a Bash-compatible shell. Run them from the repository
+root after cloning. The checkout includes the ERF reference fields and the
+trained tracer basis. The vortex scripts train their own bases. No ERF build,
+external data download or GPU is required.
+
+### 1. Get the code and prepare Python
+
+For a fresh checkout, clone the branch containing the examples. If you
+already have it, start in the root of that checkout.
 
 ```bash
-python -m pip install numpy "scipy>=1.12" matplotlib
-python ddrom-erf/check.py
+git clone --branch examples/erf-dd-fem https://github.com/llnl/bu-nm-rom.git
+cd bu-nm-rom
 ```
 
-This checks both full-grid solutions against archived ERF data, checks
-conservation and compares the tracer ROM with an independent sparse projection.
-The fixed-rank smoke tests give approximately 1.90% relative tracer error and
-7.75% relative density-deficit error for the narrow vortex. The adaptive
-vortex example below includes a higher-rank basis for narrow cores.
+Use the environment in the [main README](../README.md) or create an isolated
+environment for these examples. The following versions match the macOS
+Apple Silicon environment used to check this guide.
 
-Run scripts from the indicated directory. FFmpeg with libx264 is needed for
-movies. Plots, movies and JSON reports are written beside the scripts and
-ignored by Git. Keep the checkout layout intact so the tracer can import
-the [existing POD trainer](../ddrom-ns/ddrom/train/train_pod.py).
+```bash
+python3.13 -m venv .venv-erf
+source .venv-erf/bin/activate
+python -m pip install numpy==2.3.4 scipy==1.16.3 matplotlib==3.10.6
+```
 
-## Sheared-wind tracer
-
-From `ddrom-erf/tracer`, run any of the following commands.
-
-| Command | Experiment |
-| --- | --- |
-| `python benchmark.py` | Compare all 81 states against the sparse projection and time the 64 × 64 case |
-| `python demo.py` | Run the single-plume regression, benchmark and render the comparison |
-| `python scaleup.py` | Transfer the same basis to eight plumes on a 256 × 256 grid |
-| `python long_run.py` | Continue to 800 steps and check mass and error at each step |
-| `python pod_study.py` | Compare training distributions and regenerate `wide_pod_12.npy` |
-
-The linear problem has prescribed horizontal wind, periodic horizontal
-boundaries and zero vertical transport. The included basis has 11 learned
-directions plus a constant added at runtime. Training uses four single-plume
-48 × 48 trajectories, combining trace-normalized covariances over 80 and
-800 steps with weights 0.95 and 0.05. The projected RK3 map is advanced in
-Fourier space across horizontal patches. A macOS C++ decoder is optional
-for the large cases. Other platforms use NumPy.
-
-## Advecting isentropic vortex
-
-From `ddrom-erf/vortex`, run `python run.py` for the portable NumPy solver,
-fixed-rank comparison and movie. The dry, gravity-free, vertically invariant
-model advances density and staggered momenta. Pressure follows the isentropic
-equation of state. Relative errors use departures from the uniform background.
-
-The accelerated experiments require macOS, clang++, Accelerate and libdispatch.
-Use the following thread settings to reproduce the benchmark configuration.
+In each new shell, activate the environment and set the thread limits
+before launching Python. These limit BLAS threads. The native kernels can
+still use multiple CPU cores through macOS dispatch.
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-python validate_local.py
-python mixed_movie.py
+python ddrom-erf/check.py
 ```
 
-The first command tests 96-step, shifted, 384-step and mixed-core cases, and
-writes `local_validation.json` and `mixed_frames.npz`. The second reads those
-frames and renders the moving rank map. The mixed solver selects three
-conserved means, 64 smooth modes or 160 sharp modes every four steps.
-It shares interface fluxes among patches and uses three-stage Runge–Kutta.
+The portable check runs without FFmpeg or a compiler. Expect both
+lines below, with small differences possible from floating-point arithmetic.
 
-For the larger smooth-vortex timing study, run `python bench_local.py` and
-then `python plot_local.py`. The study goes up to 2048 × 2048, requires
-several GB of available memory and saves only the final state. It rotates
-the order of four solvers over three timed trials after warmup. It includes
-initial basis screening and excludes compilation, training and assembly.
-The two layouts repeat a smooth cluster at constant or decreasing density.
-The mixed-core accuracy experiment uses a separate solver.
+```text
+Tracer passed. Final relative error 1.898%.
+Vortex passed. Fixed-rank density-deficit error 7.752%.
+```
 
-The local smooth solver fits 24 nonlinear flux modes at 28 sampled sites.
-It offers the original three-stage update and an experimental two-stage
-update that uses the previous state after RK3 startup. The latter uses 193
-stage evaluations over 96 steps. The fast settings can exceed 1% error over
-384 steps. The validation script also tests tighter thresholds and 32 sites.
-The training distribution and thresholds were explored on these examples.
-Accuracy and speed depend on the flow, hardware and output schedule.
+The check compares the full-grid solvers with archived ERF fields, checks
+conservation and compares the tracer ROM with an independent sparse
+projection. The vortex check uses 80 fixed modes for a sharp core. The
+adaptive sharp-core result in step 3 uses a different basis.
+
+### 2. Reproduce the tracer measurements and three videos
+
+The tracer moves horizontally in a prescribed sheared wind with periodic
+horizontal boundaries and zero vertical transport. The reduced solver
+advances a projected RK3 map in Fourier space across horizontal patches.
+
+Install FFmpeg with the libx264 encoder for video output. On macOS with
+Homebrew, use `brew install ffmpeg` if needed. Check that the encoder is
+available, then run the three experiments in order. If the first command
+prints no matching encoder, install an FFmpeg build with libx264 before
+running the movie scripts.
+
+```bash
+ffmpeg -hide_banner -encoders 2>/dev/null | grep ' libx264 '
+python ddrom-erf/tracer/demo.py
+python ddrom-erf/tracer/scaleup.py
+python ddrom-erf/tracer/long_run.py
+```
+
+Look in `ddrom-erf/tracer/`. Each run writes a PNG and MP4 with the stem
+shown below. The JSON files contain the timing and error measurements.
+
+| Experiment | Movie stem | JSON files | Final relative L² error | Published online speedup |
+| --- | --- | --- | ---: | ---: |
+| 64², single plume, 80 steps | `ERF-DD-FEM` | `benchmark.json`, `metrics.json` | 1.90% | 4.48× |
+| 256², eight plumes, 80 steps | `ERF-DD-FEM-Scaleup` | `ERF-DD-FEM-Scaleup.json` | 0.96% | 5.23× |
+| 256², eight plumes, 800 steps | `ERF-DD-FEM-Long` | `ERF-DD-FEM-Long.json` | 3.83% | 4.76× |
+
+For a timing-only single-plume run, use `python ddrom-erf/tracer/benchmark.py`.
+The large cases automatically select a parallel C++ decoder on macOS with
+`clang++` and otherwise use NumPy. Check the `backend` field when comparing
+times across machines.
+
+**Optional basis regeneration.** Run `python ddrom-erf/tracer/pod_study.py`
+before the three experiments to retrain and replace the tracked
+`ddrom-erf/tracer/wide_pod_12.npy`. The supplied file already contains the 11 learned
+directions. The solver adds a constant mode to conserve mass. Training uses
+four 48 × 48 single-plume trajectories and blends trace-normalized
+covariances over 80 and 800 steps with weights 0.95 and 0.05. Keep the
+repository layout intact for the [shared POD trainer](../ddrom-ns/ddrom/train/train_pod.py).
+
+### 3. Reproduce the vortex validation and mixed-core video
+
+The dry, gravity-free, vertically invariant solver advances density and
+staggered momenta. It derives pressure from the isentropic equation of state.
+Errors are relative to departures from the uniform background.
+
+The accelerated vortex experiments require macOS, Apple Clang, Accelerate
+and libdispatch. If `clang++ --version` fails on macOS, run
+`xcode-select --install` and finish installing the Command Line Tools.
+On other platforms, `python ddrom-erf/vortex/run.py` runs the portable
+fixed-rank comparison and renders a separate movie with FFmpeg.
+
+```bash
+clang++ --version
+python ddrom-erf/vortex/validate_local.py
+python ddrom-erf/vortex/mixed_movie.py
+```
+
+In `ddrom-erf/vortex/`, validation writes `local_validation.json` and
+`mixed_frames.npz`. The movie script reads those frames and produces
+`ERF-DD-FEM-Vortex-Mixed.mp4` and its PNG preview. This demonstration
+chooses 3, 64 or 160 modes per patch every four steps.
+
+| Validation case | Settings | Expected final density-deficit error |
+| --- | --- | ---: |
+| `archive` | Sharp vortex, 10 steps against ERF | 0.423% |
+| `mixed` | Four sharp and four smooth vortices, 96 steps | 0.544% |
+| `original` | Smooth vortices, 96 steps, `history=true` | 0.801% |
+| `long` | 384 steps, `history=true`, 28 samples | 1.25% |
+| `long` | 384 steps, `history=true`, 32 samples, `cutoff=0.0005`, `tol=0.008` | 0.741% |
+
+### 4. Reproduce the vortex scaling plot and smooth-core video
+
+The full sweep needs several GB of available memory. Let all seven cases
+finish before plotting. Run the benchmark without other heavy workloads.
+
+```bash
+python ddrom-erf/vortex/bench_local.py
+python ddrom-erf/vortex/plot_local.py
+python ddrom-erf/vortex/local_movie.py
+```
+
+The outputs in `ddrom-erf/vortex/` are `local_results.json`,
+`ERF-DD-FEM-Local.png`, `ERF-DD-FEM-Vortex-Local.mp4` and its PNG preview.
+For just the 256² smooth-core movie, run
+`python ddrom-erf/vortex/local_movie.py` alone. It uses
+local timing data when available and falls back to the published JSON
+when the local file is absent. Rendering alone does not measure speedup.
+
+All scaling cases use 96 steps and save only the final field. The smooth
+solver fits 24 nonlinear flux modes at 28 sites per active patch.
+`local_rk3` uses three stages. `local_history` uses three stages for startup
+and two thereafter. The published 2048² speedups for 64 and 512 vortices
+were 10.66× and 4.61× with three stages, and 13.33× and 6.23× with the
+history method. These measurements apply to the smooth layouts. The
+mixed-core video in step 3 is a separate accuracy experiment.
+
+### 5. Compare your run with the published measurements
+
+Fresh outputs live beside the scripts. Each `results/` subdirectory
+preserves the published files. After steps 2–4, run this from the repository
+root to print local and published values side by side.
+
+```bash
+python - <<'PY'
+import json
+from pathlib import Path
+
+root = Path("ddrom-erf")
+def measurements(subdir):
+    tracer = root / "tracer" / subdir
+    vortex = root / "vortex" / subdir
+    single = json.loads((tracer / "benchmark.json").read_text())
+    yield "Single plume", single["relative_final_error"], single["online_speedup_vs_full"]
+    for case in ("Scaleup", "Long"):
+        row = json.loads((tracer / f"ERF-DD-FEM-{case}.json").read_text())
+        yield case, row["final_error"], row["speedup"]
+    validation = json.loads((vortex / "local_validation.json").read_text())
+    mixed = next(row for row in validation if row["case"] == "mixed")
+    yield "Mixed vortices", mixed["errors"]["density"], None
+    rows = json.loads((vortex / "local_results.json").read_text())
+    assert len(rows) == 7, "Wait for the scaling sweep to finish"
+    for row in rows:
+        name = f"{row['grid']}², {row['vortices']} vortices"
+        yield name, row["final_errors"]["local_history"]["density"], row["speedup"]["local_history"]
+
+print("Case                      Error (local / published)    Speedup (local / published)")
+for local, published in zip(measurements(""), measurements("results"), strict=True):
+    name, error, speed = local
+    assert name == published[0]
+    ratio = "untimed" if speed is None else f"{speed:.2f}x / {published[2]:.2f}x"
+    print(f"{name:26} {error:.3%} / {published[1]:.3%}             {ratio}")
+PY
+```
+
+Compare errors and conservation first. For the tracer, inspect
+`relative_mass_drift` in `benchmark.json` and `mass_drift` in the two
+larger runs. For the vortex, inspect `relative_drift` in `local_results.json`.
+The published runs conserved mass to roundoff. JSON errors are fractions, so
+0.008 means 0.8%. Timing varies with hardware and system load. Tracer
+times are in milliseconds and include every reconstruction. Vortex times
+are in seconds and include initial basis screening. Both exclude training,
+assembly and rendering. See the [tracer report](tracer/results/README.md)
+and [vortex report](vortex/results/README.md) for trial counts, baselines
+and limitations.
 
 ## Reference data and attribution
 

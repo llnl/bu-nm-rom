@@ -90,6 +90,8 @@ explain how to point the simulation configurations to your generated model files
 The [ERF examples](ddrom-erf/README.md) demonstrate shared local POD bases
 for linear tracer transport and nonlinear compressible flow. They include
 portable regression checks and optional accelerated macOS benchmarks.
+Follow the [reproduction guide](ddrom-erf/README.md#reproduce-the-published-results)
+to regenerate the five videos, benchmark tables and scaling plot.
 
 ## Related paper
 
