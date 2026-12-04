@@ -989,14 +989,17 @@ class DDPartition:
         dx = jx - ix
         dy = jy - iy
 
-        if dx == self.nsub_x - 1:
-            dx = -1
-        if dx == -(self.nsub_x - 1):
-            dx = +1
-        if dy == self.nsub_y - 1:
-            dy = -1
-        if dy == -(self.nsub_y - 1):
-            dy = +1
+        # An axis with only one tile has no inter-tile offset.
+        if self.nsub_x > 1:
+            if dx == self.nsub_x - 1:
+                dx = -1
+            if dx == -(self.nsub_x - 1):
+                dx = +1
+        if self.nsub_y > 1:
+            if dy == self.nsub_y - 1:
+                dy = -1
+            if dy == -(self.nsub_y - 1):
+                dy = +1
 
         if dx == -1 and dy == 0:
             return 1
