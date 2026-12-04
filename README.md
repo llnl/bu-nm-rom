@@ -91,7 +91,7 @@ The [ERF examples](ddrom-erf/README.md) demonstrate shared local POD bases
 for tracer transport, isentropic vortices and a Boussinesq density current. They include
 portable regression checks and optional accelerated macOS benchmarks.
 Follow the [reproduction guide](ddrom-erf/README.md#reproduce-the-published-results)
-to regenerate the six videos, benchmark tables and scaling plot.
+to regenerate the videos, benchmark tables and scaling plot.
 
 [![Four sharp and four smooth vortices move across the grid. The rank map tracks patches with 3, 64 or 160 modes.](ddrom-erf/vortex/results/ERF-DD-FEM-Vortex-Mixed.gif)](ddrom-erf/vortex/results/ERF-DD-FEM-Vortex-Mixed.mp4)
 
@@ -104,7 +104,12 @@ The density current spreads across a domain twice the width of each training
 run. The solver evaluates all 64 cells near the front and samples 16 in
 quieter patches. [See the density-current results](ddrom-erf/density_current/results/README.md).
 
-[Watch all six animated examples](ddrom-erf/README.md#animated-previews).
+[![The cold current stops short of the right wall during training. In the 25.6 km test, the current hits the wall and rises 5.125 km.](ddrom-erf/density_current/results/wall/optimized/Wall-impact.gif)](ddrom-erf/density_current/results/wall/optimized/Wall-impact.mp4)
+
+The same 48 modes per field predict a wall impact absent from both training runs.
+[Compare accuracy and timings on two domain widths](ddrom-erf/density_current/WALL.md).
+
+[Watch all animated examples](ddrom-erf/README.md#animated-previews).
 
 ## Related paper
 

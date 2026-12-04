@@ -44,6 +44,10 @@ Select any animation to open the full-resolution MP4.
 
 [![Two 12.8 km training runs and a 25.6 km prediction. The patch insets show 64 and 16 residual evaluations.](./density_current/results/Density-Current-Hyper-Grids.gif)](./density_current/results/Density-Current-Hyper-Grids.mp4)
 
+### Density current hitting a wall without retraining
+
+[![The cold current stops short of the right wall during training. In the 25.6 km test, the current hits the wall and rises 5.125 km.](density_current/results/wall/optimized/Wall-impact.gif)](density_current/results/wall/optimized/Wall-impact.mp4)
+
 ## Videos and performance reports
 
 | Example | Watch | Read |
@@ -51,6 +55,7 @@ Select any animation to open the full-resolution MP4.
 | Sheared-wind tracer | [Single plume](tracer/results/ERF-DD-FEM.mp4) · [Eight plumes](tracer/results/ERF-DD-FEM-Scaleup.mp4) · [800 steps](tracer/results/ERF-DD-FEM-Long.mp4) | [Tracer performance](tracer/results/README.md) |
 | Advecting isentropic vortex | [Smooth vortices](vortex/results/ERF-DD-FEM-Vortex-Local.mp4) · [Mixed core sizes](vortex/results/ERF-DD-FEM-Vortex-Mixed.mp4) | [Vortex performance](vortex/results/README.md) |
 | Density current | [Training and prediction](density_current/results/Density-Current-Hyper-Grids.mp4) | [Density-current performance](density_current/results/README.md) |
+| Wall impact | [Original RK4](density_current/results/wall/Wall-impact.mp4) · [Optimized](density_current/results/wall/optimized/Wall-impact.mp4) | [Two-domain benchmark](density_current/WALL.md) |
 
 The reports link to the recorded JSON measurements. The tracer benchmark
 reconstructs every output. The vortex scaling benchmark returns only the
@@ -227,6 +232,18 @@ full-order solver on active patches was faster still. Compare your
 `sampled_dd` and `single_dense_full` median times in `results.json`.
 Divide the full-grid median by the sampled median for the speedup.
 
+#### Wall impact without retraining
+
+After `prepare.py`, reuse the same local bases for both wall tests. Neither training front reached the right wall. The tests run to 1,200 s on the 12.8 km domain and 2,100 s on the 25.6 km domain.
+
+```bash
+python ddrom-erf/density_current/wall.py --optimized
+python ddrom-erf/density_current/verify_wall.py
+python ddrom-erf/density_current/wall_movie.py --optimized
+```
+
+See the [wall-impact report](density_current/WALL.md) for the original RK4 commands, timing comparisons and error histories. Generated files go to `density_current/wall_output/` under `ddrom-erf/`.
+
 ### 6. Compare tracer and vortex runs with the published measurements
 
 Fresh outputs live beside the scripts. Each `results/` subdirectory
@@ -279,7 +296,7 @@ and limitations.
 ### Rebuild the animated previews
 
 From the repository root, run `bash ddrom-erf/preview.sh` with FFmpeg on
-your path. It converts the six published MP4s in the three `results/` folders
+your path. It converts the seven preview videos under `results/`
 into looping 896 × 504 GIFs at 8 frames per second. The script replaces
 the tracked GIFs and leaves the source videos unchanged.
 

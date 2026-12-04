@@ -22,6 +22,10 @@ plane at the left. It uses 75 m²/s viscosity and diffusivity. The initial
 bubble is centered 3 km above the ground with a 2 km vertical radius.
 All reference fields and timings come from this example's own solvers.
 
+## Wall impact without retraining
+
+The [wall-impact experiment](../WALL.md) continues the simulation until the current reaches the right wall. It includes the original and optimized solvers, two domain widths and a separate error measurement in the last 800 m.
+
 ## Performance through 900 s
 
 | Solver | Median time | Final relative L² error | Peak relative L² error |

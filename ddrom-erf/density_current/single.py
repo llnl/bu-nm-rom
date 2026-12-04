@@ -1,4 +1,4 @@
-"""Accelerate backend for the fixed 512 x 128 density current."""
+"""Accelerate backend for the 256 or 512 x 128 density current."""
 
 import os
 import subprocess
@@ -30,7 +30,7 @@ if not lib.exists() or lib.stat().st_mtime < (here / "single.cpp").stat().st_mti
         ],
         check=True,
     )
-fn = ct.CDLL(str(lib)).solve
+fn = ct.CDLL(str(lib)).solve_grid_v2
 arr = np.ctypeslib.ndpointer(dtype=np.float32, flags="C_CONTIGUOUS")
 fn.argtypes = [
     arr,
@@ -47,6 +47,9 @@ fn.argtypes = [
     ct.c_float,
     ct.c_int,
     ct.c_void_p,
+    ct.c_int,
+    ct.c_int,
+    ct.c_int,
 ]
 fn.restype = ct.c_int
 V = np.load(here / "modes.npy", allow_pickle=False)
@@ -69,20 +72,44 @@ def setup(rank, ns, dim):
     return v, sites, proj.astype(np.float32)
 
 
-def run(threshold=1e-4, ns=16, dim=10, nz=96, tol=1e-3, rank=48, steps=3, trace=False):
+def run(
+    threshold=1e-4,
+    ns=16,
+    dim=10,
+    nz=96,
+    tol=1e-3,
+    rank=48,
+    steps=3,
+    trace=False,
+    *,
+    nx=512,
+    end=900,
+    method="rk4",
+):
+    """Steps counts substeps per 5 s. Use method='rk9', steps=1 for wall runs."""
+    if method not in ("rk4", "rk9"):
+        raise ValueError("expected rk4 or rk9")
+    if (
+        nx not in (256, 512)
+        or not isinstance(end, int)
+        or not 5 <= end <= 3000
+        or end % 5
+    ):
+        raise ValueError("expected 256 or 512 columns and 5–3000 s in 5 s intervals")
+    intervals = end // 5
     if not (1 <= steps <= 100 and 0 <= rank <= 64 and 1 <= nz <= 128):
         raise ValueError("invalid rank or spectral size")
     v, sites, proj = setup(rank, ns, dim)
-    mask = np.zeros((180, 16, 64), np.uint8) if trace else None
+    mask = np.zeros((intervals, 16, nx // 8), np.uint8) if trace else None
     t = time.perf_counter()
-    q = d.start(512, 15.0, 4000.0).astype(np.float32)
+    q = d.start(nx, 15.0, 4000.0).astype(np.float32)
     sine = np.ascontiguousarray(
         dst(np.eye(128), axis=0, norm="ortho"), dtype=np.float32
     )
-    frames = np.empty((181, 128, 512), np.float32)
-    counts = np.empty((2, 180), np.float32)
-    if q.shape != (2, 128, 512):
-        raise ValueError("fixed grid required")
+    frames = np.empty((intervals + 1, 128, nx), np.float32)
+    counts = np.empty((2, intervals), np.float32)
+    if q.shape != (2, 128, nx):
+        raise ValueError("unexpected grid shape")
     rc = fn(
         q,
         v,
@@ -98,6 +125,9 @@ def run(threshold=1e-4, ns=16, dim=10, nz=96, tol=1e-3, rank=48, steps=3, trace=
         threshold,
         nz,
         mask.ctypes.data if trace else None,
+        nx,
+        intervals,
+        int(method == "rk9"),
     )
     sec = time.perf_counter() - t
     if rc or not np.isfinite(frames).all():
