@@ -1,0 +1,77 @@
+{
+  "training_grid": 48,
+  "basis_file": "wide_pod_12.npy",
+  "backend": "C++ with macOS dispatch",
+  "grid": 256,
+  "patch_cells": 8,
+  "local_rank": 12,
+  "plumes": [
+    [
+      5.0,
+      2.7,
+      2.7,
+      1.0
+    ],
+    [
+      20.3,
+      6.4,
+      2.5,
+      0.81
+    ],
+    [
+      28.5,
+      10.2,
+      2.9,
+      0.95
+    ],
+    [
+      10.3,
+      13.8,
+      3.0,
+      0.86
+    ],
+    [
+      19.7,
+      17.7,
+      2.6,
+      0.93
+    ],
+    [
+      4.2,
+      21.6,
+      2.3,
+      0.78
+    ],
+    [
+      25.2,
+      25.7,
+      2.8,
+      1.0
+    ],
+    [
+      13.1,
+      29.4,
+      2.6,
+      0.88
+    ]
+  ],
+  "domain_side_m": 32.0,
+  "active_bands": 32,
+  "steps": 80,
+  "dt": 0.015099074102855973,
+  "area_ratio_to_training": 28.444444444444443,
+  "full_dof": 65536,
+  "reduced_dof": 12288,
+  "final_error": 0.009599742330742305,
+  "space_time_error": 0.007478104661374253,
+  "highest_frame_error": 0.009599742330742305,
+  "max_absolute_error": 0.00836845492832505,
+  "full_fourier_check": 5.359156820531247e-15,
+  "mass_drift": 4.440892098500626e-16,
+  "median_online_ms": {
+    "full": 38.44125,
+    "rom": 7.355083
+  },
+  "trials": 31,
+  "speedup": 5.226487586883792
+}

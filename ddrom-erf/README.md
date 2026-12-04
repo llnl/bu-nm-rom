@@ -5,6 +5,17 @@ POD basis. They reproduce restricted versions of two Energy Research and
 Forecasting (ERF) regression problems. You can run them without building ERF.
 Timing comparisons use the standalone full-grid solvers in this directory.
 
+## Videos and performance reports
+
+| Example | Watch | Read |
+| --- | --- | --- |
+| Sheared-wind tracer | [Single plume](tracer/results/ERF-DD-FEM.mp4) · [Eight plumes](tracer/results/ERF-DD-FEM-Scaleup.mp4) · [800 steps](tracer/results/ERF-DD-FEM-Long.mp4) | [Tracer performance](tracer/results/README.md) |
+| Advecting isentropic vortex | [Smooth vortices](vortex/results/ERF-DD-FEM-Vortex-Local.mp4) · [Mixed core sizes](vortex/results/ERF-DD-FEM-Vortex-Mixed.mp4) | [Vortex performance](vortex/results/README.md) |
+
+The reports link to the recorded JSON measurements. The tracer benchmark
+reconstructs every output. The vortex scaling benchmark returns only the
+final state. Speedups are specific to the implementations and hardware used.
+
 ## Quick check
 
 From the repository root, use the environment in the [main README](../README.md)

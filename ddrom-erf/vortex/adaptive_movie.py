@@ -12,7 +12,8 @@ from vortex import ROOT, DT, DX
 
 
 def render(full, rom, ranks, report, frames):
-    stem = "ERF-DD-FEM-Vortex-Adaptive"
+    local = "local_history" in report["median_seconds"]
+    stem = "ERF-DD-FEM-Vortex-Local" if local else "ERF-DD-FEM-Vortex-Adaptive"
     teal, ink, muted = "#006b68", "#132f46", "#466377"
     plt.rcParams.update(
         {
@@ -108,10 +109,11 @@ def render(full, rom, ranks, report, frames):
                     )
                 )
                 text(x + offset + 0.024, 0.226, label, size=13)
+    speedup = report["speedup"]["local_history" if local else "full"]
     text(
         0.055,
         0.141,
-        f"{report['speedup']['full']:.2f}× faster than full grid",
+        f"{speedup:.2f}× faster than full grid",
         size=17,
         color=teal,
         weight="bold",
@@ -119,19 +121,34 @@ def render(full, rom, ranks, report, frames):
     error = text(0.37, 0.141, "", size=16, color=teal, weight="bold")
     rank = text(0.685, 0.141, "", size=16, color=teal, weight="bold")
     t = report["median_seconds"]
-    text(
-        0.055,
-        0.087,
-        f"Median of five runs    •    Full grid {t['full']:.3f} s    •    Fixed 80 modes {t['previous80']:.3f} s    •    Fixed 64 modes {t['smooth64']:.3f} s    •    Adaptive {t['adaptive']:.3f} s",
-        size=13,
-    )
-    text(
-        0.055,
-        0.041,
-        "Standalone ERF vortex extension. All runs store 97 states and exclude offline training and assembly. Error is relative to the full-grid density deficit.",
-        size=11.5,
-        color=muted,
-    )
+    if local:
+        text(
+            0.055,
+            0.087,
+            f"Final-output benchmark    •    Full grid {t['full']:.3f} s    •    DD-FEM with three stages {t['local_rk3']:.3f} s    •    Two stages after startup {t['local_history']:.3f} s",
+            size=13,
+        )
+        text(
+            0.055,
+            0.041,
+            "Standalone ERF extension. Times are medians of three runs excluding training and assembly. The animation uses a separate run with all 97 states.",
+            size=11.5,
+            color=muted,
+        )
+    else:
+        text(
+            0.055,
+            0.087,
+            f"Median of five runs    •    Full grid {t['full']:.3f} s    •    Fixed 80 modes {t['previous80']:.3f} s    •    Fixed 64 modes {t['smooth64']:.3f} s    •    Adaptive {t['adaptive']:.3f} s",
+            size=13,
+        )
+        text(
+            0.055,
+            0.041,
+            "Standalone ERF vortex extension. All runs store 97 states and exclude offline training and assembly. Error is relative to the full-grid density deficit.",
+            size=11.5,
+            color=muted,
+        )
 
     def draw(i):
         for im, a in zip(images, arrays):
