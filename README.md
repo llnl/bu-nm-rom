@@ -17,11 +17,16 @@ representation of solutions on a small domain and reuses it to simulate larger
 domains without retraining. This repository contains the paper's numerical experiments, 
 comparing reduced models with full simulations in accuracy and runtime.
 
+The standalone 1D diffusion tutorial introduces the local training and global
+assembly workflow with a linear POD basis and explicit shared endpoint
+coordinates. The paper develops a nonlinear shared decoder without interface
+bases.
+
 ## Requirements and environment
 
-The shared Python 3.11 environment below includes all packages needed for
-simulation, POD and autoencoder (AE) training, visualization, and notebook
-execution in both experiments.
+The shared Python 3.11 environment below supports simulation, POD and
+autoencoder (AE) training, visualization, and notebooks for the Burgers and
+Navier–Stokes experiments.
 
 | Purpose | Packages and tools |
 | --- | --- |
@@ -52,7 +57,7 @@ conda activate bottom-up-rom
 python -m pip install torch
 ```
 
-Keep this environment active when working in either experiment folder.
+Keep this environment active when working in either 2D experiment folder.
 
 The SciPy and scikit-sparse version constraints match the solver APIs used by
 this repository.
@@ -64,8 +69,10 @@ this repository.
 ├── README.md
 ├── ddrom-burgers/     # 2D viscous Burgers experiments
 │   └── README.md      # Data generation, training, simulation, and comparison
-└── ddrom-ns/          # 2D incompressible Navier–Stokes experiments
-    └── README.md      # Data generation, training, benchmarks, and comparison
+├── ddrom-ns/          # 2D incompressible Navier–Stokes experiments
+│   └── README.md      # Data generation, training, benchmarks, and comparison
+└── ddrom-diffusion/   # Standalone linear 1D diffusion tutorial
+    └── README.md      # Independent setup, verification, and visualization
 ```
 
 **Burgers:** Follow [ddrom-burgers/README.md](ddrom-burgers/README.md) for the
@@ -75,14 +82,18 @@ this repository.
 2D incompressible Navier–Stokes experiments, including POD or AE training
 and benchmark comparisons.
 
-Run each guide's commands **inside its own experiment folder**, not from this
-top-level directory. In those guides, “repository root” means `ddrom-burgers/`
-or `ddrom-ns/`, respectively. After preparing the shared environment above,
-continue with data generation in the relevant guide.
+Run the 2D guides' commands **inside their respective experiment folders**.
+In those guides, “repository root” means `ddrom-burgers/` or `ddrom-ns/`.
+After preparing the shared environment above, continue with data generation in
+the relevant guide.
 
 Datasets, trained models, and simulation results are generated locally using
 those instructions; they are not included in this distribution. The guides also
 explain how to point the simulation configurations to your generated model files.
+
+Follow the [diffusion guide](ddrom-diffusion/README.md) for a smaller Python
+environment and a worked example that generates its training data and results
+locally. [View the solution animations](ddrom-diffusion/README.md#solution-animations).
 
 ## Related paper
 
