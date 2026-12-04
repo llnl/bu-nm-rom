@@ -96,7 +96,15 @@ to regenerate the six videos, benchmark tables and scaling plot.
 [![Four sharp and four smooth vortices move across the grid. The rank map tracks patches with 3, 64 or 160 modes.](ddrom-erf/vortex/results/ERF-DD-FEM-Vortex-Mixed.gif)](ddrom-erf/vortex/results/ERF-DD-FEM-Vortex-Mixed.mp4)
 
 The right panel shows how each patch changes its local basis as vortices
-move. [Watch all six animated examples](ddrom-erf/README.md#animated-previews).
+move.
+
+[![Two density currents on 12.8 km training domains and a DD-FEM prediction on a 25.6 km domain. Insets show the 64-cell and 16-point sampling patterns.](ddrom-erf/density_current/results/Density-Current-Hyper-Grids.gif)](ddrom-erf/density_current/results/Density-Current-Hyper-Grids.mp4)
+
+The density current spreads across a domain twice the width of each training
+run. The solver evaluates all 64 cells near the front and samples 16 in
+quieter patches. [See the density-current results](ddrom-erf/density_current/results/README.md).
+
+[Watch all six animated examples](ddrom-erf/README.md#animated-previews).
 
 ## Related paper
 

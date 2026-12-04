@@ -2,6 +2,8 @@
 
 [Watch the full-resolution video](Density-Current-Hyper-Grids.mp4) · [Recorded trials and sample indices](results.json) · [Reproduction commands](../../README.md#5-reproduce-the-density-current-and-sample-locations)
 
+[![Two density currents on 12.8 km training domains and a DD-FEM prediction on a 25.6 km domain. Insets show the 64-cell and 16-point sampling patterns.](Density-Current-Hyper-Grids.gif)](Density-Current-Hyper-Grids.mp4)
+
 Two training simulations each cover 12.8 km × 6.4 km through 600 s.
 DD-FEM reuses the same 48 local modes per field across a 25.6 km × 6.4 km
 domain through 900 s. The initial cold bubble has a different amplitude
