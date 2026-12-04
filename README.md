@@ -95,6 +95,26 @@ Follow the [diffusion guide](ddrom-diffusion/README.md) for a smaller Python
 environment and a worked example that generates its training data and results
 locally.
 
+## Tests
+
+Run the unit and numerical regression suite from the repository root.
+
+```bash
+conda env create --file tests/environment.yml
+conda activate bu-nm-rom-tests
+python -m pytest
+```
+
+`python -m pytest -m regression` runs the small solver and workflow cases.
+`python -m pytest -m 'not regression'` runs the unit checks. GitHub Actions
+runs both on pull requests and on pushes to `main`.
+
+The suite checks Burgers residuals and Jacobians, the shared nonlinear decoder
+and its reduced assembly, periodic Navier–Stokes partitioning and time stepping,
+and convergence and reconstruction in the 1D diffusion example. The cases
+generate their own inputs. Comparisons use analytic or discrete references,
+finite differences, and numerical tolerances.
+
 ## Related paper
 
 [Compatible by Construction: Bottom-Up Nonlinear Model Reduction without Interface Bases](https://arxiv.org/abs/2611.17773)
