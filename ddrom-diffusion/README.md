@@ -82,3 +82,19 @@ summary for the speedup on your machine.
 and POD modes. The visualization command produces `overview.png`,
 `full_vs_reduced.gif`, and `interface_zoom.gif`. The frame cap applies only
 to the GIFs.
+
+## Solution animations
+
+Both animations show the rank-8 DD-FEM and full FEM temperatures through
+$t=2.4$. The lower panel shows the signed difference, DD-FEM minus full FEM,
+on its own vertical scale.
+
+### Full domain
+
+![Animated comparison of full FEM and DD-FEM temperatures and their signed difference across all 128 tiles](media/full_vs_reduced.gif)
+
+### Tile interfaces
+
+The close-up covers the first six tiles. Dashed lines mark the tile boundaries.
+
+![Animated close-up of both solutions and their signed difference across the first six tiles](media/interface_zoom.gif)

@@ -93,7 +93,7 @@ explain how to point the simulation configurations to your generated model files
 
 Follow the [diffusion guide](ddrom-diffusion/README.md) for a smaller Python
 environment and a worked example that generates its training data and results
-locally.
+locally. [View the solution animations](ddrom-diffusion/README.md#solution-animations).
 
 ## Related paper
 
