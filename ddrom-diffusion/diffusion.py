@@ -246,8 +246,15 @@ def sha256(path):
 def run(output, settings):
     if settings.tiles < 3 or not 1 <= settings.rank < settings.elements:
         raise ValueError("Use at least three tiles and a POD rank in [1, elements-1]")
+    if settings.save_every < 1:
+        raise ValueError("save_every must be positive")
     if settings.steps < settings.save_every or settings.steps % settings.save_every:
         raise ValueError("Steps must be a positive multiple of save_every")
+    if settings.repeats < 1:
+        raise ValueError("Repeats must be positive")
+    snapshot_count = settings.training_parents * (1 + settings.steps // settings.save_every)
+    if settings.rank > snapshot_count:
+        raise ValueError(f"POD rank {settings.rank} exceeds the {snapshot_count} available training snapshots")
     output.mkdir(parents=True, exist_ok=False)
     start = perf_counter()
     local_x = np.linspace(0, 1, settings.elements+1)
