@@ -43,6 +43,17 @@ def check_vortex():
     print(f"Vortex passed. Fixed-rank density-deficit error {error:.3%}.")
 
 
+def check_reduced_grid_limit():
+    from reduced import Reduced
+
+    # Reject unsupported grids before allocating arrays or loading Accelerate.
+    for n in (512, 1024, 2048):
+        with np.testing.assert_raises_regex(ValueError, "48x48 and 256x256"):
+            Reduced(None, n, None, None)
+    print("Fixed-rank vortex grid validation passed.")
+
+
 if __name__ == "__main__":
+    check_reduced_grid_limit()
     check_tracer()
     check_vortex()

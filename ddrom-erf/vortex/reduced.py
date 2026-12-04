@@ -102,6 +102,9 @@ def build():
 
 class Reduced(Accelerated):
     def __init__(self, basis, n, modes, stage, tol=0.005):
+        # The fixed-rank stage has workspace for at most 32 x 32 patches.
+        if n not in (48, 256):
+            raise ValueError("Reduced supports only 48x48 and 256x256 grids")
         super().__init__(basis, 80, n, modes, 48, None, tol)
         if self.basis.shape != (192, 80):
             raise ValueError("Expected 80 joint modes")
@@ -135,6 +138,8 @@ class Reduced(Accelerated):
             base,
             alpha,
         )
+        if counts < 0:
+            raise ValueError("Unsupported patch grid for the fixed-rank stage")
         self.active.append(counts % 2048)
         self.decoded.append(counts // 2048)
         return out

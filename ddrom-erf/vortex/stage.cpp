@@ -16,6 +16,9 @@ extern "C" int stage(int b,const double* z,const double* decoder,const double* b
                      const double* lift,const double* edges,double* scratch,double* out,
                      const int* ids,double ux,double uy,double gamma,double tol,
                      const double* base,double alpha) {
+    constexpr int max_side = 32;
+    constexpr int max_patches = max_side * max_side;
+    if (b != 6 && b != max_side) return -1;  // 48 or 256 cells per side
     const int p=b*b, pitch=b+2;
     auto patch=[=](int x,int y){return ((x+b)%b)*b+(y+b)%b;};
     // Extend only the coefficient lattice. Contiguous shifted products
@@ -43,14 +46,14 @@ extern "C" int stage(int b,const double* z,const double* decoder,const double* b
         else for(int j=0;j<80*b;j++) out[off+j]=base[off+j]+alpha*l[j];
     }
     };
-    int candidates[1024],nd=0,na=0;
+    int candidates[max_patches],nd=0,na=0;
     double* lifted=scratch+464*p;
     auto apply_nonlinear=[&]() {
 
     // Orthonormal modes bound each local perturbation by ||z||. Include
     // incoming density from left/bottom neighbors in the velocity bound.
-    double norms[1024];
-    int map[1024],nc=0;
+    double norms[max_patches];
+    int map[max_patches],nc=0;
     std::fill(map,map+p,-1);
     for(int i=0;i<p;i++) {
         double s=0;
@@ -77,7 +80,7 @@ extern "C" int stage(int b,const double* z,const double* decoder,const double* b
     }
     if(!nc) return;
     product(nd,80,192,packed,decoder,decoded);
-    int active[1024];
+    int active[max_patches];
     auto evaluate=[&](int t) {
         int i=candidates[t],x=i/b,y=i%b;
         // Local padded perturbations, including upwind and reverse-flow halos.
