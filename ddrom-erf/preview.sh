@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Rebuild the inline README previews from the five published MP4s.
+# Rebuild the inline README previews from the six published MP4s.
 set -euo pipefail
 cd "$(dirname "$0")"
-for video in tracer/results/*.mp4 vortex/results/*.mp4; do
+for video in tracer/results/*.mp4 vortex/results/*.mp4 density_current/results/*.mp4; do
     gif="${video%.mp4}.gif"
     echo "Rendering $gif"
     ffmpeg -nostdin -hide_banner -loglevel error -y -i "$video" \

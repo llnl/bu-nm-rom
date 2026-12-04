@@ -64,7 +64,7 @@ this repository.
 ├── README.md
 ├── ddrom-burgers/     # 2D viscous Burgers experiments
 │   └── README.md      # Data generation, training, simulation, and comparison
-├── ddrom-erf/         # Sheared-wind tracer and isentropic vortex examples
+├── ddrom-erf/         # Tracer, vortex and density-current examples
 └── ddrom-ns/          # 2D incompressible Navier–Stokes experiments
     └── README.md      # Data generation, training, benchmarks, and comparison
 ```
@@ -88,15 +88,15 @@ explain how to point the simulation configurations to your generated model files
 ### Additional ERF examples
 
 The [ERF examples](ddrom-erf/README.md) demonstrate shared local POD bases
-for linear tracer transport and nonlinear compressible flow. They include
+for tracer transport, isentropic vortices and a Boussinesq density current. They include
 portable regression checks and optional accelerated macOS benchmarks.
 Follow the [reproduction guide](ddrom-erf/README.md#reproduce-the-published-results)
-to regenerate the five videos, benchmark tables and scaling plot.
+to regenerate the six videos, benchmark tables and scaling plot.
 
 [![Four sharp and four smooth vortices move across the grid. The rank map tracks patches with 3, 64 or 160 modes.](ddrom-erf/vortex/results/ERF-DD-FEM-Vortex-Mixed.gif)](ddrom-erf/vortex/results/ERF-DD-FEM-Vortex-Mixed.mp4)
 
 The right panel shows how each patch changes its local basis as vortices
-move. [Watch all five animated examples](ddrom-erf/README.md#animated-previews).
+move. [Watch all six animated examples](ddrom-erf/README.md#animated-previews).
 
 ## Related paper
 

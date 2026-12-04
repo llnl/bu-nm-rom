@@ -1,8 +1,8 @@
-# Shared local POD for two ERF examples
+# Shared local POD for three ERF-inspired examples
 
 These standalone DD-LS-ROM examples use 8 × 8 patches and a shared local
-POD basis. They reproduce restricted versions of two Energy Research and
-Forecasting (ERF) regression problems. You can run them without building ERF.
+POD basis. The tracer and vortex cases use Energy Research and Forecasting (ERF)
+regression data. The density current uses a separate 2D Boussinesq reference. You can run them without building ERF.
 Timing comparisons use the standalone full-grid solvers in this directory.
 
 [Reproduce the published results](#reproduce-the-published-results) · [Reference data](#reference-data-and-attribution)
@@ -40,12 +40,17 @@ Select any animation to open the full-resolution MP4.
 
 </details>
 
+### Density current with adaptive residual sampling
+
+[![Two 12.8 km training runs and a 25.6 km prediction. The patch insets show 64 and 16 residual evaluations.](./density_current/results/Density-Current-Hyper-Grids.gif)](./density_current/results/Density-Current-Hyper-Grids.mp4)
+
 ## Videos and performance reports
 
 | Example | Watch | Read |
 | --- | --- | --- |
 | Sheared-wind tracer | [Single plume](tracer/results/ERF-DD-FEM.mp4) · [Eight plumes](tracer/results/ERF-DD-FEM-Scaleup.mp4) · [800 steps](tracer/results/ERF-DD-FEM-Long.mp4) | [Tracer performance](tracer/results/README.md) |
 | Advecting isentropic vortex | [Smooth vortices](vortex/results/ERF-DD-FEM-Vortex-Local.mp4) · [Mixed core sizes](vortex/results/ERF-DD-FEM-Vortex-Mixed.mp4) | [Vortex performance](vortex/results/README.md) |
+| Density current | [Training and prediction](density_current/results/Density-Current-Hyper-Grids.mp4) | [Density-current performance](density_current/results/README.md) |
 
 The reports link to the recorded JSON measurements. The tracer benchmark
 reconstructs every output. The vortex scaling benchmark returns only the
@@ -55,7 +60,7 @@ final state. Speedups are specific to the implementations and hardware used.
 
 The commands below use a Bash-compatible shell. Run them from the repository
 root after cloning. The checkout includes the ERF reference fields and the
-trained tracer basis. The vortex scripts train their own bases. No ERF build,
+trained tracer basis. The vortex and density-current scripts train their own bases. No ERF build,
 external data download or GPU is required.
 
 ### 1. Get the code and prepare Python
@@ -198,7 +203,31 @@ were 10.66× and 4.61× with three stages, and 13.33× and 6.23× with the
 history method. These measurements apply to the smooth layouts. The
 mixed-core video in step 3 is a separate accuracy experiment.
 
-### 5. Compare your run with the published measurements
+### 5. Reproduce the density current and sample locations
+
+Use macOS with Apple Clang and Accelerate for the native benchmark. The
+training and FP64 reference in `prepare.py` only need NumPy and SciPy.
+Run from the repository root with the thread limits in step 1.
+
+```bash
+python ddrom-erf/density_current/prepare.py
+python ddrom-erf/density_current/verify.py
+python ddrom-erf/density_current/benchmark.py
+python ddrom-erf/density_current/movie.py
+```
+
+Training and reference arrays take about 150 MiB. The benchmark also writes
+`prediction.npy`, `mask.npy` and `results.json` next to the scripts.
+The movie reads these local measurements and writes
+`Density-Current-Hyper-Grids.mp4` and three PNGs. Use `--still` to skip FFmpeg.
+
+The [published run](density_current/results/README.md) reached 0.0620%
+final relative error and ran 2.64× faster than the FP32 full grid. The
+full-order solver on active patches was faster still. Compare your
+`sampled_dd` and `single_dense_full` median times in `results.json`.
+Divide the full-grid median by the sampled median for the speedup.
+
+### 6. Compare tracer and vortex runs with the published measurements
 
 Fresh outputs live beside the scripts. Each `results/` subdirectory
 preserves the published files. After steps 2–4, run this from the repository
@@ -250,7 +279,7 @@ and limitations.
 ### Rebuild the animated previews
 
 From the repository root, run `bash ddrom-erf/preview.sh` with FFmpeg on
-your path. It converts the five published MP4s in the two `results/` folders
+your path. It converts the six published MP4s in the three `results/` folders
 into looping 896 × 504 GIFs at 8 frames per second. The script replaces
 the tracked GIFs and leaves the source videos unchanged.
 
