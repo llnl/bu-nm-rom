@@ -64,6 +64,7 @@ this repository.
 ├── README.md
 ├── ddrom-burgers/     # 2D viscous Burgers experiments
 │   └── README.md      # Data generation, training, simulation, and comparison
+├── ddrom-erf/         # Sheared-wind tracer and isentropic vortex examples
 └── ddrom-ns/          # 2D incompressible Navier–Stokes experiments
     └── README.md      # Data generation, training, benchmarks, and comparison
 ```
@@ -83,6 +84,12 @@ continue with data generation in the relevant guide.
 Datasets, trained models, and simulation results are generated locally using
 those instructions; they are not included in this distribution. The guides also
 explain how to point the simulation configurations to your generated model files.
+
+### Additional ERF examples
+
+The [ERF examples](ddrom-erf/README.md) demonstrate shared local POD bases
+for linear tracer transport and nonlinear compressible flow. They include
+portable regression checks and optional accelerated macOS benchmarks.
 
 ## Related paper
 

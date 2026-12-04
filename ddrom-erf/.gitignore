@@ -1,0 +1,7 @@
+__pycache__/
+*.json
+*.png
+*.mp4
+*.dylib
+shared_pod.npy
+mixed_frames.npz
