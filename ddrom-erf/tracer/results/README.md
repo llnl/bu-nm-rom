@@ -4,6 +4,22 @@ The eight-plume run took **7.36 ms** with DD-FEM and **38.44 ms** with the
 full-grid solver over 80 steps. The same 12 modes per patch were reused
 for 800 steps. The final relative error grew from 0.96% to 3.83%.
 
+[![Eight tracer plumes move in sheared wind. The panels compare the full grid, DD-FEM and absolute error.](ERF-DD-FEM-Scaleup.gif)](ERF-DD-FEM-Scaleup.mp4)
+
+<details>
+<summary>Single-plume animation</summary>
+
+[![A single plume crosses the periodic boundary in the reference and DD-FEM fields, alongside absolute error.](ERF-DD-FEM.gif)](ERF-DD-FEM.mp4)
+
+</details>
+
+<details>
+<summary>800-step animation</summary>
+
+[![Eight plumes stretch over 800 steps as the error grows near the lower boundary.](ERF-DD-FEM-Long.gif)](ERF-DD-FEM-Long.mp4)
+
+</details>
+
 ## Videos and measured results
 
 Each video compares the tracer fields and shows the absolute error. Times

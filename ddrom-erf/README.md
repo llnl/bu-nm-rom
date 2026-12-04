@@ -7,6 +7,39 @@ Timing comparisons use the standalone full-grid solvers in this directory.
 
 [Reproduce the published results](#reproduce-the-published-results) · [Reference data](#reference-data-and-attribution)
 
+## Animated previews
+
+Select any animation to open the full-resolution MP4.
+
+### Tracer transport in sheared wind
+
+[![Eight tracer plumes move in sheared wind. The panels compare the full grid, DD-FEM and absolute error.](./tracer/results/ERF-DD-FEM-Scaleup.gif)](./tracer/results/ERF-DD-FEM-Scaleup.mp4)
+
+<details>
+<summary>Single plume on the ERF regression grid</summary>
+
+[![A single plume crosses the periodic boundary in the reference and DD-FEM fields, alongside absolute error.](./tracer/results/ERF-DD-FEM.gif)](./tracer/results/ERF-DD-FEM.mp4)
+
+</details>
+
+<details>
+<summary>Eight plumes over 800 steps</summary>
+
+[![Eight plumes stretch over 800 steps as the error grows near the lower boundary.](./tracer/results/ERF-DD-FEM-Long.gif)](./tracer/results/ERF-DD-FEM-Long.mp4)
+
+</details>
+
+### Advecting isentropic vortices
+
+[![Four sharp and four smooth vortices move across the grid. The rank map tracks patches with 3, 64 or 160 modes.](./vortex/results/ERF-DD-FEM-Vortex-Mixed.gif)](./vortex/results/ERF-DD-FEM-Vortex-Mixed.mp4)
+
+<details>
+<summary>Eight smooth vortices with adaptive rank selection</summary>
+
+[![Eight moving vortices and the patches that switch between 3 and 64 modes.](./vortex/results/ERF-DD-FEM-Vortex-Local.gif)](./vortex/results/ERF-DD-FEM-Vortex-Local.mp4)
+
+</details>
+
 ## Videos and performance reports
 
 | Example | Watch | Read |
@@ -213,6 +246,13 @@ are in seconds and include initial basis screening. Both exclude training,
 assembly and rendering. See the [tracer report](tracer/results/README.md)
 and [vortex report](vortex/results/README.md) for trial counts, baselines
 and limitations.
+
+### Rebuild the animated previews
+
+From the repository root, run `bash ddrom-erf/preview.sh` with FFmpeg on
+your path. It converts the five published MP4s in the two `results/` folders
+into looping 896 × 504 GIFs at 8 frames per second. The script replaces
+the tracked GIFs and leaves the source videos unchanged.
 
 ## Reference data and attribution
 

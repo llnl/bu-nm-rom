@@ -7,6 +7,15 @@ advance just three conserved means.
 
 ## Videos
 
+[![Eight moving vortices and the patches that switch between 3 and 64 modes.](ERF-DD-FEM-Vortex-Local.gif)](ERF-DD-FEM-Vortex-Local.mp4)
+
+<details>
+<summary>Mixed-core animation and moving rank map</summary>
+
+[![Four sharp and four smooth vortices move across the grid. The rank map tracks patches with 3, 64 or 160 modes.](ERF-DD-FEM-Vortex-Mixed.gif)](ERF-DD-FEM-Vortex-Mixed.mp4)
+
+</details>
+
 - [Eight smooth vortices](ERF-DD-FEM-Vortex-Local.mp4) shows the first row
   of the table. The animation saves all 97 states in a separate run. The
   displayed benchmark returns only the final state.

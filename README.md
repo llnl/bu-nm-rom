@@ -93,6 +93,11 @@ portable regression checks and optional accelerated macOS benchmarks.
 Follow the [reproduction guide](ddrom-erf/README.md#reproduce-the-published-results)
 to regenerate the five videos, benchmark tables and scaling plot.
 
+[![Four sharp and four smooth vortices move across the grid. The rank map tracks patches with 3, 64 or 160 modes.](ddrom-erf/vortex/results/ERF-DD-FEM-Vortex-Mixed.gif)](ddrom-erf/vortex/results/ERF-DD-FEM-Vortex-Mixed.mp4)
+
+The right panel shows how each patch changes its local basis as vortices
+move. [Watch all five animated examples](ddrom-erf/README.md#animated-previews).
+
 ## Related paper
 
 [Compatible by Construction: Bottom-Up Nonlinear Model Reduction without Interface Bases](https://arxiv.org/abs/2611.17773)
