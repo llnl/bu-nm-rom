@@ -62,6 +62,8 @@ this repository.
 ```text
 <repository>/
 ├── README.md
+├── ddrom-biology/     # Standalone DD-FEM applications
+│   └── plant-tissue/  # Pressurized elastic sheet and hyper-reduction
 ├── ddrom-burgers/     # 2D viscous Burgers experiments
 │   └── README.md      # Data generation, training, simulation, and comparison
 └── ddrom-ns/          # 2D incompressible Navier–Stokes experiments
@@ -83,6 +85,13 @@ continue with data generation in the relevant guide.
 Datasets, trained models, and simulation results are generated locally using
 those instructions; they are not included in this distribution. The guides also
 explain how to point the simulation configurations to your generated model files.
+
+## Biology applications
+
+The [biology examples](ddrom-biology/README.md) have their own setup and
+include videos, measured timings and reproduction instructions. Start with
+[plant tissue mechanics](ddrom-biology/plant-tissue/README.md) to see a
+local POD basis transfer from 9 to 900 cells in a synthetic bending test.
 
 ## Related paper
 
