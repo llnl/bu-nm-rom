@@ -7,7 +7,7 @@ with two analytic endpoint lifts per tile and explicit shared endpoint
 coordinates. The accompanying paper develops a nonlinear shared decoder
 without interface bases.
 
-## Run the tutorial
+## Reproduce the rank-8 benchmark
 
 From the repository root, use Python 3.11 and the tutorial's local requirements.
 
@@ -16,15 +16,24 @@ cd ddrom-diffusion
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python verify.py
-.venv/bin/python diffusion.py --output runs/rank8
-.venv/bin/python visualize.py runs/rank8 --maximum-frames 24
+.venv/bin/python diffusion.py --output runs/rank8 \
+  --tiles 128 --elements 512 --rank 8 --repeats 5
 ```
 
-Choose a fresh output directory for each run. The scripts generate local
-snapshots, the POD basis, and both trajectories. Verification checks compare
-fine-grid time stepping with the discrete sine solution, compare the assembled
-reduced equations with a dense solve, and check fine-grid recovery at full
-local rank.
+Choose a fresh output directory for each run. The benchmark generates 1,464
+snapshots from 24 seeded local solves, trains the POD basis, and computes both
+global trajectories. The verification script checks the full FEM time step,
+compares the DD-FEM equations with a dense assembled solve, and checks that
+full local rank recovers the fine-grid trajectory.
+
+Read `runs/rank8/results.json` for `timing_median_seconds`, `online_speedup`,
+and `relative_errors`. The JSON also records the individual timed trials,
+offline and setup times, training seeds, library versions, and source and
+output hashes. To generate figures and GIFs from the saved trajectories, run
+
+```bash
+.venv/bin/python visualize.py runs/rank8 --maximum-frames 24
+```
 
 ## From local training to the assembled solution
 
@@ -43,23 +52,33 @@ local rank.
    coefficients, and reconstruct the reduced field on the fine grid at the
    saved times.
 
-## Read the results
+## Measured accuracy and speedup
 
-The default run uses diffusivity $0.03$, zero temperatures at the outer ends
-of $[0,128]$, and 512 fine elements per tile. Both models take 1,200 steps
-of size $0.002$ and save 61 fields. The full model has 65,535 free nodal values,
-and the reduced model has 1,151 free coordinates.
+The demonstration solves the heat equation on $[0,128]$ with 128 unit tiles,
+512 fine elements per tile, diffusivity $0.03$, and zero temperatures at the
+outer ends. Both models take 1,200 backward Euler steps of size $0.002$ to
+reach $t=2.4$ and save 61 fields, including the initial field. DD-FEM uses
+1,151 free coordinates in place of 65,535 free FEM nodal values.
 
-- `results.json` records relative errors, timing samples, and provenance.
-- `results.npz` stores the full and reduced trajectories, local snapshots,
-  and POD modes.
-- `overview.png`, `full_vs_reduced.gif`, and `interface_zoom.gif` show the
-  local basis, trajectories, and errors. The frame cap applies only to the GIFs.
+| Original tutorial measurement | Full FEM | DD-FEM | Speedup |
+| --- | ---: | ---: | ---: |
+| Online stepping | 245.25 ms | 33.85 ms | 7.24× |
+| Online stepping with 61 saved fields | 245.56 ms | 38.91 ms | 6.31× |
 
-For the default case, expect a peak relative P1 mass-norm error near
-$2.04\times10^{-7}$ over the saved times, measured against the discrete
-fine-grid solution. The timing summary reports median stepping time and median
-stepping time with saved-field reconstruction. Offline training, initial
-projection, operator setup, disk writes, and plotting are outside those
-timings. Accuracy depends on the input, discretization, and rank. Runtime
-depends on the machine and numerical libraries.
+The peak relative P1 $L^2$ error against full FEM was $2.04\times10^{-7}$
+over the 61 saved fields. The aggregate relative P1 $L^2$ error over the 60
+evolved fields was $1.81\times10^{-7}$.
+
+The table reports medians of five trials on Apple Silicon macOS with Python
+3.13.5, NumPy 2.3.5, SciPy 1.17.0, and one BLAS thread. Speedup is the ratio
+of the full FEM median to the DD-FEM median. The timers cover stepping and,
+in the second row, reconstructing the saved fields in memory. Offline
+training, operator setup, initial projection, disk writes, and plotting
+are outside these timers. A rerun of the same setup measured 5.93× and
+5.46×, respectively, with the same reported errors. Use your JSON timing
+summary for the speedup on your machine.
+
+`results.npz` stores the full and reduced trajectories, local snapshots,
+and POD modes. The visualization command produces `overview.png`,
+`full_vs_reduced.gif`, and `interface_zoom.gif`. The frame cap applies only
+to the GIFs.
