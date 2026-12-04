@@ -141,6 +141,14 @@ def verify():
     exact_sine = (1 + dt * eigenvalue)**-20 * sine
     np.testing.assert_allclose(u, exact_sine, atol=2e-13, rtol=2e-12)
 
+    two_element_h = 0.5
+    two_element_mass, two_element_stiffness = dense_assembly(2, two_element_h, diffusivity)
+    interior_mass = two_element_mass[1, 1]
+    expected_interior = interior_mass / (interior_mass + dt * two_element_stiffness[1, 1])
+    two_element_fem = FEM(2, two_element_h, diffusivity, dt)
+    actual_interior = two_element_fem.step(np.ones(1))[0]
+    np.testing.assert_allclose(actual_interior, expected_interior, atol=2e-14, rtol=0)
+
     x = np.linspace(0, 1, elements + 1)
     initial = np.sin(np.pi * x) + 0.35 * np.sin(5 * np.pi * x)
     initial[[0, -1]] = 0.0
@@ -158,6 +166,7 @@ def verify():
         "tiles": tiles,
         "steps": 20,
         "fom_discrete_sine_max_error": float(np.max(np.abs(u - exact_sine))),
+        "two_element_fom_step_error": float(abs(actual_interior - expected_interior)),
         "partial_rank": partial,
         "full_rank": full,
         "full_rank_fom_max_error": float(np.max(np.abs(recovered[1:-1] - expected))),

@@ -43,6 +43,17 @@ class TridiagonalFactor:
         return values
 
 
+class ScalarFactor:
+    """Factor a positive system with one interior degree of freedom."""
+    def __init__(self, diagonal):
+        if not diagonal > 0:
+            raise ValueError("Scalar system diagonal must be positive")
+        self.diagonal = diagonal
+
+    def solve(self, rhs):
+        return rhs / self.diagonal
+
+
 class FEM:
     """Uniform P1 FEM with its physical Dirichlet entries eliminated."""
     def __init__(self, elements, h, diffusivity, dt):
@@ -51,10 +62,14 @@ class FEM:
         self.stiffness_diagonal = 2*diffusivity/h
         self.stiffness_off = -diffusivity/h
         self.system_off = self.mass_off + dt*self.stiffness_off
-        self.factor = TridiagonalFactor(
-            np.full(elements-1, self.mass_diagonal + dt*self.stiffness_diagonal),
-            np.full(elements-2, self.system_off),
-        )
+        system_diagonal = self.mass_diagonal + dt*self.stiffness_diagonal
+        if elements == 2:
+            self.factor = ScalarFactor(system_diagonal)
+        else:
+            self.factor = TridiagonalFactor(
+                np.full(elements-1, system_diagonal),
+                np.full(elements-2, self.system_off),
+            )
 
     def mass(self, u):
         rhs = self.mass_diagonal * u
