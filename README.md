@@ -64,6 +64,7 @@ this repository.
 ├── README.md
 ├── ddrom-burgers/     # 2D viscous Burgers experiments
 │   └── README.md      # Data generation, training, simulation, and comparison
+├── ddrom-erf/         # Tracer, vortex and density-current examples
 └── ddrom-ns/          # 2D incompressible Navier–Stokes experiments
     └── README.md      # Data generation, training, benchmarks, and comparison
 ```
@@ -83,6 +84,32 @@ continue with data generation in the relevant guide.
 Datasets, trained models, and simulation results are generated locally using
 those instructions; they are not included in this distribution. The guides also
 explain how to point the simulation configurations to your generated model files.
+
+### Additional ERF examples
+
+The [ERF examples](ddrom-erf/README.md) demonstrate shared local POD bases
+for tracer transport, isentropic vortices and a Boussinesq density current. They include
+portable regression checks and native benchmarks for macOS and Linux.
+Follow the [reproduction guide](ddrom-erf/README.md#reproduce-the-published-results)
+to regenerate the videos, benchmark tables and scaling plot.
+
+![Four sharp and four smooth vortices move across the grid. The rank map tracks patches with 3, 64 or 160 modes.](ddrom-erf/vortex/results/ERF-DD-FEM-Vortex-Mixed.gif)
+
+The right panel shows how each patch changes its local basis as vortices
+move.
+
+![Two density currents on 12.8 km training domains and a DD-FEM prediction on a 25.6 km domain. Insets show the 64-cell and 16-point sampling patterns.](ddrom-erf/density_current/results/Density-Current-Hyper-Grids.gif)
+
+The density current spreads across a domain twice the width of each training
+run. The solver evaluates all 64 cells near the front and samples 16 in
+quieter patches. [See the density-current results](ddrom-erf/density_current/results/README.md).
+
+![The cold current stops short of the right wall during training. In the 25.6 km test, the current hits the wall and rises 5.125 km.](ddrom-erf/density_current/results/wall/optimized/Wall-impact.gif)
+
+The same 48 modes per field predict a wall impact absent from both training runs.
+[Compare accuracy and timings on two domain widths](ddrom-erf/density_current/WALL.md).
+
+[Watch all animated examples](ddrom-erf/README.md#animated-previews).
 
 ## Related paper
 
