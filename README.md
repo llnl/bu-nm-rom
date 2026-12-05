@@ -99,6 +99,11 @@ to 3,408 cells with spatially varying quadrature and a coupled interface solve.
 The [DNA-inspired elastic rod](ddrom-biology/elastic-rod/README.md) reuses
 12 local modes for a four-turn helix and a [16-turn rod with self-contact](ddrom-biology/elastic-rod/contact/README.md).
 
+The [adaptive supercoiling example](ddrom-biology/elastic-rod/supercoil/multi/README.md)
+switches between six and twelve modes as two contact regions form and merge.
+See the [performance report](ddrom-biology/elastic-rod/supercoil/multi/SPEED.md)
+and [reproduction steps](ddrom-biology/elastic-rod/supercoil/multi/README.md#reproduce-the-adaptive-benchmark).
+
 ## Related paper
 
 [Compatible by Construction: Bottom-Up Nonlinear Model Reduction without Interface Bases](https://arxiv.org/abs/2611.17773)

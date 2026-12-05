@@ -10,6 +10,8 @@ This benchmark uses dimensionless continuum mechanics. The centerline is a singl
 
 [Longer test with self-contact and release](contact/README.md) · [Self-contact video](contact/self-contact.mp4)
 
+[Adaptive supercoiling with multiple contacts](supercoil/multi/README.md) · [Performance report](supercoil/multi/SPEED.md) · [Video](supercoil/multi/adaptive.mp4)
+
 ## Results
 
 | Solver | Free unknowns | Points per evaluation | Median online | Speedup | Final displacement error |

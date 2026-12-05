@@ -42,7 +42,7 @@ sheet with no experimental calibration.
 
 ## DNA-inspired nonlinear elastic rods
 
-Both examples use the same 12 local POD modes trained on two-patch rods.
+The rod examples share a basis of 12 local POD modes trained on two-patch rods.
 Each patch evaluates eight of 64 integration points. These synthetic
 benchmarks measure continuum mechanics and have no molecular calibration.
 
@@ -66,3 +66,16 @@ The 128-patch rod uses the frozen basis and sampling rule from the four-turn
 example. Full FEM and DD-FEM detected the same 14 contact steps. The sampled
 solver achieved **3.80× online speedup** with **0.000325%** peak reaction
 error. The solver handles one active frictionless contact pair at a time.
+
+### Adaptive supercoiling with multiple contacts
+
+[Reproduce the example](elastic-rod/supercoil/multi/README.md#reproduce-the-adaptive-benchmark) · [Performance report](elastic-rod/supercoil/multi/SPEED.md) · [Video](elastic-rod/supercoil/multi/adaptive.mp4)
+
+![Six-mode outer patches in purple and twelve-mode patches in teal as the twisted rod coils](elastic-rod/supercoil/multi/adaptive.gif)
+
+As the rod twists, the solver switches from six to twelve modes near bends
+and contacts. Two regions carry compressive forces before they merge into
+a single band. Across 112 equilibria on Apple Silicon, the adaptive solver
+took **0.1694 s** versus **2.2934 s** for full FEM, a **13.54× online speedup**.
+The peak relative displacement error was **0.04558%**. The accelerated
+Newton loop uses Apple Accelerate. Linux runs the portable adaptive solver.
