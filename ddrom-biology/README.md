@@ -39,3 +39,30 @@ Across six pressure steps, the adaptive solver took **0.766 s** versus
 **6.169 s** for full FEM, an **8.05× online speedup** with **0.302%**
 final relative displacement error. The reference is a synthetic elastic
 sheet with no experimental calibration.
+
+## DNA-inspired nonlinear elastic rods
+
+Both examples use the same 12 local POD modes trained on two-patch rods.
+Each patch evaluates eight of 64 integration points. These synthetic
+benchmarks measure continuum mechanics and have no molecular calibration.
+
+### Four-turn helix under bending and twist
+
+[Run the four-turn example](elastic-rod/README.md) · [Video](elastic-rod/rod.mp4) · [Measurements](elastic-rod/benchmark.json)
+
+![Local modes and the full and hyper-reduced four-turn rods](elastic-rod/rod.gif)
+
+The 32-patch rod is 16 times the training length. Across 24 loading steps
+the sampled solver achieved **4.93× online speedup** and **0.000371%**
+final relative displacement error in the reported combined loading case.
+
+### Self-contact and release in a 16-turn helix
+
+[Run the self-contact example](elastic-rod/contact/README.md) · [Video](elastic-rod/contact/self-contact.mp4) · [Measurements](elastic-rod/contact/cycle.json)
+
+![Two turns touching and separating, with contact disabled and enforced](elastic-rod/contact/self-contact.gif)
+
+The 128-patch rod uses the frozen basis and sampling rule from the four-turn
+example. Full FEM and DD-FEM detected the same 14 contact steps. The sampled
+solver achieved **3.80× online speedup** with **0.000325%** peak reaction
+error. The solver handles one active frictionless contact pair at a time.
