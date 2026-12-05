@@ -192,9 +192,15 @@ extern "C" int stage(int b,const double* z,const double* decoder,const double* b
     product(na,4*K,96,samples,lift,lifted);
 #endif
     };
+    // Keep the inner OpenMP work-sharing loops outside a parallel region.
+#ifdef ERF_APPLE
     parallel_for(2,[&](int j) {
         if(j) apply_linear(); else apply_nonlinear();
     });
+#else
+    apply_nonlinear();
+    apply_linear();
+#endif
     double weight=alpha==0?1.:alpha;
 #ifdef BLOCKED
     // Unique owner for each destination. Read contributions from its two

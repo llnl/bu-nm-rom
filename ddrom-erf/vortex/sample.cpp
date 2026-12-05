@@ -8,20 +8,35 @@
 #define ROWS(fn) for(int row=0;row<n/8;row++) fn(row)
 #endif
 #include <algorithm>
-template<int n> int compute(int regular_k, const int* regular_ids, const double* regular_W,
+template<int n, bool screened=false> int compute(int regular_k, const int* regular_ids, const double* regular_W,
     const double* q, double* work, double* delta, double ux, double uy,
     double gamma, double scale, double regular_tol, const double* base=nullptr, double alpha=1.,
-    const int* sharp_mask=nullptr, const int* sharp_ids=nullptr,const double* sharp_W=nullptr) {
+    const int* sharp_mask=nullptr, const int* sharp_ids=nullptr,const double* sharp_W=nullptr,
+    const int* mask=nullptr) {
     const int N=n*n;
     const double wind[]={ux,uy};
     auto shift=[=](int i,int axis,int t) {
         int j=axis==0?i/n:i%n;
         return i+(t+(j+t<0?n:(j+t>=n?-n:0)))*(axis==0?n:1);
     };
+    // A growing mask leaves untouched cells at their initial values in all
+    // stage buffers. Inactive velocity work entries stay zero.
+    constexpr int b=n/8;
+    auto enabled=[&](int x,int y) {
+        return !screened || mask[((x+b)%b)*b+(y+b)%b];
+    };
     // Linearized face velocities. Keep all linear acoustic terms exact.
     auto linear=[&](int row) {
-    for(int a=0;a<2;a++) for(int i=row*8*n;i<(row+1)*8*n;i++)
-        work[a*N+i]=q[(a+1)*N+i]-wind[a]*.5*(q[i]+q[shift(i,a,-1)]);
+    if constexpr(!screened) {
+        for(int a=0;a<2;a++) for(int i=row*8*n;i<(row+1)*8*n;i++)
+            work[a*N+i]=q[(a+1)*N+i]-wind[a]*.5*(q[i]+q[shift(i,a,-1)]);
+    } else for(int a=0;a<2;a++) for(int col=0;col<b;col++) {
+        if(!enabled(row,col)) continue;
+        for(int r=0;r<8;r++) for(int c=0;c<8;c++) {
+            int i=(8*row+r)*n+8*col+c;
+            work[a*N+i]=q[(a+1)*N+i]-wind[a]*.5*(q[i]+q[shift(i,a,-1)]);
+        }
+    }
     };
     ROWS(linear);
     int counts[n/8]={};
@@ -29,6 +44,7 @@ template<int n> int compute(int regular_k, const int* regular_ids, const double*
     const int x=8*row;
     int active=0;
     for(int y=0;y<n;y+=8) {
+        if(!enabled(row,y/8)) continue;
         const bool sharp=sharp_mask && sharp_mask[row*(n/8)+y/8];
         const int k=sharp?60:regular_k;
         const int* ids=sharp?sharp_ids:regular_ids;
@@ -87,7 +103,22 @@ template<int n> int compute(int regular_k, const int* regular_ids, const double*
     // One face value enters both adjacent cells, including across patch seams.
     for(int a=0;a<3;a++) {
         const double* f=a==0?q+N:work+2*a*N;
-        for(int i=row*8*n;i<(row+1)*8*n;i++) {
+        if constexpr(screened) {
+            for(int col=0;col<b;col++) {
+                if(!enabled(row,col)) continue;
+                // On the moving outer boundary use the uniform wind flux.
+                // The perturbation flux then vanishes on both sides.
+                bool left=enabled(row-1,col), right=enabled(row+1,col);
+                bool down=enabled(row,col-1), up=enabled(row,col+1);
+                double fx=a==0?ux:0., fy=a==0?uy:0.;
+                for(int r=0;r<8;r++) for(int c=0;c<8;c++) {
+                    int i=(8*row+r)*n+8*col+c, j=a*N+i;
+                    double dx=(r==7 && !right?fx:f[shift(i,0,1)])-(r==0 && !left?fx:f[i]);
+                    double dy=(c==7 && !up?fy:f[N+shift(i,1,1)])-(c==0 && !down?fy:f[N+i]);
+                    delta[j]=base[j]+alpha*(scale*(dx+dy));
+                }
+            }
+        } else for(int i=row*8*n;i<(row+1)*8*n;i++) {
             double inc=scale*((f[shift(i,0,1)]-f[i])+(f[N+shift(i,1,1)]-f[N+i]));
             delta[a*N+i]=base ? base[a*N+i]+alpha*inc : inc;
         }

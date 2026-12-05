@@ -1,9 +1,42 @@
 # Advecting isentropic vortex performance
 
-On the 2048 × 2048 grid, the two-stage DD-LS-ROM solver took **0.506 s for
-64 vortices** and **1.214 s for 512 vortices**. The speedups were 13.33×
-and 6.23×, respectively. The sparse layout leaves more patches that can
-advance just three conserved means.
+Against a full-order solver that also screens patches, DD-LS-ROM was
+**1.18× faster for 64 vortices and 2.47× faster for 512 vortices** on
+2048² with RK3 on both sides. The active full-order solver was more
+accurate. The original 13.33× and 6.23× figures below compare a two-stage
+ROM with an unscreened three-stage solver.
+
+## Active full-order comparison
+
+[Paired measurements](active_results.json) are median seconds for 96 steps
+on Apple Silicon with Accelerate and dispatch. Each solver returned only
+the final state. Three trials rotated the order after a two-step warm-up.
+The timings include mask selection or initial basis screening and exclude
+training, compilation and operator setup. Both ratios divide active RK3
+time by the indicated ROM time within this run.
+
+| Vortices | Full RK3 | Active RK3 | ROM RK3 | RK3 ratio | ROM history | History ratio |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | 7.4462 | 0.7321 | 0.6199 | 1.18× | 0.4889 | 1.50× |
+| 512 | 8.0662 | 4.0935 | 1.6605 | 2.47× | 1.2208 | 3.35× |
+
+| Vortices | Active RK3 density error | ROM RK3 density error | ROM history density error | Active RK3 patches updated | ROM RK3 patches at rank 64 | Nonlinear patches per stage (both RK3 solvers) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | 0.207% | 0.813% | 0.800% | 8.19% | 4.04% | 2.20% |
+| 512 | 0.205% | 0.813% | 0.801% | 65.35% | 32.36% | 17.59% |
+
+Errors are final relative L² errors in density deficit against unscreened
+RK3. Relative drift in total mass and each momentum stayed below 10⁻¹¹.
+The control uses the same 8 × 8 patches, perturbation norm cutoff (0.0025)
+and nonlinear amplitude threshold (0.03). It retains all 192 unknowns
+per updated patch and evaluates nonlinear corrections at all 64 sites
+when triggered. It keeps a one-patch guard around every patch that has
+crossed the norm cutoff, freezes the exterior and imposes zero perturbation
+flux across the mask boundary. The ROM instead advances three means on
+quiet patches, switches rank each step and samples 28 sites when triggered.
+The two methods select their own patches. These ratios include differences
+in mask coverage and sampling, so they cannot isolate the local basis alone.
+The history column also changes the time integrator.
 
 ## Videos
 
@@ -17,7 +50,7 @@ advance just three conserved means.
 </details>
 
 - [Eight smooth vortices](ERF-DD-FEM-Vortex-Local.gif) shows the first row
-  of the table. The animation saves all 97 states in a separate run. The
+  of the smooth-vortex scaling table. The animation saves all 97 states in a separate run. The
   displayed benchmark returns only the final state.
 - [Four sharp and four smooth vortices](ERF-DD-FEM-Vortex-Mixed.gif) shows
   patches switching among 3, 64 and 160 modes. This separate accuracy test
@@ -70,12 +103,18 @@ Follow the [native build instructions](../../README.md) and run these commands f
 the vortex directory. The scaling study requires several GB of memory.
 
 ```bash
+python bench_active.py
 python bench_local.py
 python plot_local.py
 python local_movie.py
 python validate_local.py
 python mixed_movie.py
 ```
+
+Use `python bench_active.py --grid 256` for a smaller check. The default
+writes both 2048² layouts to `active_results.json` beside the script.
+It checks the all-active limit against full RK3 and verifies that uniform
+wind stays unchanged with no active patches.
 
 [Individual trials, medians and field errors](local_results.json) ·
 [Longer, shifted and mixed-core validation](local_validation.json)

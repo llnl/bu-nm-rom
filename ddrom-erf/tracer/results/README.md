@@ -1,8 +1,9 @@
 # Sheared-wind tracer performance
 
-The eight-plume run took **7.36 ms** with DD-LS-ROM and **38.44 ms** with the
-full-grid solver over 80 steps. The same 12 modes per patch were reused
-for 800 steps. The final relative error grew from 0.96% to 3.83%.
+With the single-threaded NumPy decoder, the eight-plume solver achieved
+**2.43× at 80 steps and 2.50× at 800 steps** against the serial SciPy
+reference. Parallel C++ decoding raised the reported ratios to 5.23× and
+4.76×. The same 12 modes per patch gave 0.96% and 3.83% final error.
 
 ![Eight tracer plumes move in sheared wind. The panels compare the full grid, DD-LS-ROM and absolute error.](ERF-DD-FEM-Scaleup.gif)
 
@@ -28,8 +29,16 @@ are median online wall times. Speedup is full-grid time divided by DD-LS-ROM tim
 | Video | Grid | Steps | Trials | Full grid | DD-LS-ROM | Speedup | Final relative L² error |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [Single plume](ERF-DD-FEM.gif) | 64 × 64 | 80 | 101 | 2.928 ms | 0.654 ms | 4.48× | 1.90% |
-| [Eight plumes](ERF-DD-FEM-Scaleup.gif) | 256 × 256 | 80 | 31 | 38.441 ms | 7.355 ms | 5.23× | 0.96% |
-| [Eight plumes, extended run](ERF-DD-FEM-Long.gif) | 256 × 256 | 800 | 11 | 409.592 ms | 86.092 ms | 4.76× | 3.83% |
+| Eight plumes, serial NumPy | 256 × 256 | 80 | 31 | 40.786 ms | 16.813 ms | 2.43× | 0.96% |
+| Eight plumes, serial NumPy | 256 × 256 | 800 | 11 | 409.592 ms | 163.744 ms | 2.50× | 3.83% |
+| [Eight plumes, parallel C++](ERF-DD-FEM-Scaleup.gif) | 256 × 256 | 80 | 31 | 38.441 ms | 7.355 ms | 5.23× | 0.96% |
+| [Eight plumes, parallel C++](ERF-DD-FEM-Long.gif) | 256 × 256 | 800 | 11 | 409.592 ms | 86.092 ms | 4.76× | 3.83% |
+
+The serial rows use the paired `full` and `previous` medians in
+[`ERF-DD-FEM-Long.json`](ERF-DD-FEM-Long.json) under `short_median_ms`
+and `median_online_ms`. Run `long_run.py` with BLAS threads limited to one.
+The 80-step parallel row comes from a separate scale-up run with its own
+reference time. Both decoders produced identical fields in the long run.
 
 The single-plume reference at step 80 is the archived ERF field. The
 standalone Python/SciPy solver supplies intermediate states and both
@@ -45,7 +54,7 @@ error of 2.2 × 10⁻¹⁵. These measurements do not time the ERF executable.
   I/O. Including operator setup reduces the single-plume speedup to 2.85×.
 - The standalone reference integrates the full sparse stencil. The reduced
   solver uses precomputed time maps and Fourier transforms for fixed wind.
-  The larger runs also use a parallel C++ decoder on macOS. The comparison
+  The parallel rows use macOS dispatch for decoding. The comparison
   measures the combined implementation changes.
 - Four single-plume trajectories on 48 × 48 grids supplied the basis.
   The eight-plume problem helped select the training distribution.

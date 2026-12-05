@@ -1,5 +1,10 @@
 # Density current with adaptive residual sampling
 
+**The sampled DD-LS-ROM took 0.213 s versus 0.171 s for matched active
+full order (0.80× speedup).** Both use the same patch screening and 96
+vertical modes. The active full-order solver was faster and slightly more
+accurate in this test.
+
 [View the animation](Density-Current-Hyper-Grids.gif) · [Recorded trials and sample indices](results.json) · [Reproduction commands](../../README.md#5-reproduce-the-density-current-and-sample-locations)
 
 ![Two density currents on 12.8 km training domains and a DD-LS-ROM prediction on a 25.6 km domain. Insets show the 64-cell and 16-point sampling patterns.](Density-Current-Hyper-Grids.gif)
@@ -36,12 +41,12 @@ The [wall-impact experiment](../WALL.md) continues the simulation until the curr
 | DD-LS-ROM with adaptive sampling | 0.213 s | 0.06203% | 0.06223% |
 | DD-LS-ROM with sampling and a smaller time step | 0.276 s | 0.03432% | 0.03607% |
 
-The sampled model ran **2.64× faster than the FP32 full grid**. It evaluated
-15.7% fewer residual cells across active patches. Sampling alone changed
-the median by less than 1 ms, within the timing variation. The active
-full-order control ran faster than either DD-LS-ROM variant. These timings
-measure the combined algorithm, including activity screening and a smaller
-vertical spectral basis for the streamfunction.
+The ratio is `matched_active_full` time divided by `sampled_dd` time.
+Against the unscreened FP32 grid with 128 vertical modes the ratio is 2.64×.
+That comparison includes screening and vertical truncation. There was no
+additional speedup from local projection here. Sampling reduced residual
+cell evaluations by 15.7% on active patches and changed the median by less
+than 1 ms, within timing variation.
 
 The Apple Silicon benchmark uses one warm-up and seven timed runs per
 configuration. Times include initialization and 181 reconstructed temperature

@@ -159,8 +159,11 @@ shown below. The JSON files contain the timing and error measurements.
 | Experiment | Movie stem | JSON files | Final relative L² error | Published online speedup |
 | --- | --- | --- | ---: | ---: |
 | 64², single plume, 80 steps | `ERF-DD-FEM` | `benchmark.json`, `metrics.json` | 1.90% | 4.48× |
-| 256², eight plumes, 80 steps | `ERF-DD-FEM-Scaleup` | `ERF-DD-FEM-Scaleup.json` | 0.96% | 5.23× |
-| 256², eight plumes, 800 steps | `ERF-DD-FEM-Long` | `ERF-DD-FEM-Long.json` | 3.83% | 4.76× |
+| 256², eight plumes, 80 steps | `ERF-DD-FEM-Scaleup` | `ERF-DD-FEM-Scaleup.json` | 0.96% | 2.43× serial / 5.23× parallel |
+| 256², eight plumes, 800 steps | `ERF-DD-FEM-Long` | `ERF-DD-FEM-Long.json` | 3.83% | 2.50× serial / 4.76× parallel |
+
+Both [serial decoder timings](tracer/results/README.md#videos-and-measured-results)
+come from the `previous` entries in `ERF-DD-FEM-Long.json`.
 
 For a timing-only single-plume run, use `python ddrom-erf/tracer/benchmark.py`.
 The large cases try a native decoder with dispatch or OpenMP and fall back
@@ -226,7 +229,11 @@ when the local file is absent. Rendering alone does not measure speedup.
 All scaling cases use 96 steps and save only the final field. The smooth
 solver fits 24 nonlinear flux modes at 28 sites per active patch.
 `local_rk3` uses three stages. `local_history` uses three stages for startup
-and two thereafter. The published 2048² speedups for 64 and 512 vortices
+and two thereafter. Run `python ddrom-erf/vortex/bench_active.py` for
+the [active full-order comparison](vortex/results/README.md#active-full-order-comparison).
+With RK3 for both methods, the ROM was 1.18× and 2.47× faster than active
+full order for 64 and 512 vortices on 2048². The active solver had lower
+density error. In the original sweep against unscreened full-grid RK3, speedups
 were 10.66× and 4.61× with three stages, and 13.33× and 6.23× with the
 history method. These measurements apply to the smooth layouts. The
 mixed-core video in step 3 is a separate accuracy experiment.
@@ -249,11 +256,12 @@ Training and reference arrays take about 150 MiB. The benchmark also writes
 The movie reads these local measurements and writes
 `Density-Current-Hyper-Grids.mp4` and three PNGs. Use `--still` to skip FFmpeg.
 
-The [published run](density_current/results/README.md) reached 0.0620%
-final relative error and ran 2.64× faster than the FP32 full grid. The
-full-order solver on active patches was faster still. Compare your
-`sampled_dd` and `single_dense_full` median times in `results.json`.
-Divide the full-grid median by the sampled median for the speedup.
+The [published run](density_current/results/README.md) achieved **0.80×
+against matched active full order** with 0.0620% final relative error.
+The active full-order solver was faster. Divide the `matched_active_full`
+median by the `sampled_dd` median in `results.json` to reproduce this ratio.
+Using `single_dense_full` instead gives 2.64× and also counts the benefits
+of patch screening and fewer vertical modes.
 
 #### Wall impact without retraining
 

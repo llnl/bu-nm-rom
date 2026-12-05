@@ -126,9 +126,15 @@ extern "C" int stage(int b,const double* z,const double* decoder,const double* b
     }
     product(na,192,112,samples,lift,lifted);
     };
+    // Keep the inner OpenMP work-sharing loops outside a parallel region.
+#ifdef ERF_APPLE
     parallel_for(2,[&](int j) {
         if(j) apply_linear(); else apply_nonlinear();
     });
+#else
+    apply_nonlinear();
+    apply_linear();
+#endif
     double weight=alpha==0?1.:alpha;
     for(int t=0;t<na;t++) {
         int i=candidates[t];

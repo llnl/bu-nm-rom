@@ -1,5 +1,9 @@
 # Density current hitting the right wall with a frozen DD-LS-ROM basis
 
+**Optimized DD-LS-ROM achieved 0.72× on 12.8 km and 0.82× on 25.6 km
+against optimized active full order.** With the same screening and 96
+vertical modes, full order was faster on both domains.
+
 The two 600 s training runs stop 2.79 km and 0.99 km short of the right wall.
 The maximum absolute temperature anomaly in their last cell column is below
 1.2 × 10⁻²¹ K. The wall is already impermeable and free-slip with zero normal
@@ -17,7 +21,7 @@ the original activity screening and 96 vertical streamfunction modes.
 
 [View the optimized animation](results/wall/optimized/Wall-impact.gif) · [Final frame](results/wall/optimized/Wall-impact.png) · [Seven-run measurements](results/wall/optimized/wall.json) · [12.8 km history](results/wall/optimized/history256.csv) · [25.6 km history](results/wall/optimized/history512.csv)
 
-The optimized DD-LS-ROM run took **34% less time on the small domain and 36% less time on the large domain**. Both predictions retained the original impact times and final heights. The same 48 modes per field, residual samples, activation criteria and 5 s output cadence were used. Errors below compare all saved frames to the same independent FP64 reference. The near-wall region spans the final 800 m from impact onward.
+Compared with the original DD-LS-ROM, the optimized version took 34% less time on the small domain and 36% less on the large domain. Both predictions retained the original impact times and final heights. The same 48 modes per field, residual samples, activation criteria and 5 s output cadence were used. Errors below compare all saved frames to the same independent FP64 reference. The near-wall region spans the final 800 m from impact onward.
 
 | Domain | Final relative L² error, original → optimized | Peak relative L² error, original → optimized | Peak near-wall error, original → optimized |
 |---|---:|---:|---:|
@@ -31,10 +35,10 @@ The optimized DD-LS-ROM run took **34% less time on the small domain and 36% les
 | 12.8 km | 0.2765 s | 0.1821 s | 0.3658 s | 0.2420 s | 0.1307 s |
 | 25.6 km | 0.7593 s | 0.4832 s | 1.3017 s | 0.8781 s | 0.3979 s |
 
-| Domain | Speedup vs previous DD-LS-ROM | vs original full grid | vs optimized full grid |
-|---|---:|---:|---:|
-| 12.8 km | 1.52× | 2.01× | 1.33× |
-| 25.6 km | 1.57× | 2.69× | 1.82× |
+| Domain | vs optimized active full order | vs previous DD-LS-ROM | vs original full grid | vs optimized full grid |
+|---|---:|---:|---:|---:|
+| 12.8 km | 0.72× | 1.52× | 2.01× | 1.33× |
+| 25.6 km | 0.82× | 1.57× | 2.69× | 1.82× |
 
 All five configurations ran in randomized order with one warm-up and seven measured trials each on Apple Silicon. The medians include initialization and all reconstructed temperature fields in memory. The original RK4 timings were measured again for this comparison. Both full-grid controls evaluate all cells and retain all 128 vertical modes. The active full-order control skips inactive patches, uses 96 vertical modes and avoids reduced projection. It remains faster than DD-LS-ROM on both grids. The results measure the combined method and do not isolate savings from projection alone.
 
