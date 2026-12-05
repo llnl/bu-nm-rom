@@ -63,7 +63,8 @@ this repository.
 <repository>/
 ├── README.md
 ├── ddrom-biology/     # Standalone DD-FEM applications
-│   └── plant-tissue/  # Pressurized elastic sheet and hyper-reduction
+│   ├── plant-tissue/  # Pressurized elastic sheet and hyper-reduction
+│   └── lobed-leaf/    # Adaptive sampling on a five-lobed sheet
 ├── ddrom-burgers/     # 2D viscous Burgers experiments
 │   └── README.md      # Data generation, training, simulation, and comparison
 └── ddrom-ns/          # 2D incompressible Navier–Stokes experiments
@@ -92,6 +93,8 @@ The [biology examples](ddrom-biology/README.md) have their own setup and
 include videos, measured timings and reproduction instructions. Start with
 [plant tissue mechanics](ddrom-biology/plant-tissue/README.md) to see a
 local POD basis transfer from 9 to 900 cells in a synthetic bending test.
+The [five-lobed leaf](ddrom-biology/lobed-leaf/README.md) extends this approach
+to 3,408 cells with spatially varying quadrature and a coupled interface solve.
 
 ## Related paper
 

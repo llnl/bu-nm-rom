@@ -24,3 +24,18 @@ This synthetic mechanics benchmark measures agreement with full FEM. It has
 no experimental calibration or biological validation. Its conforming interface
 bases are specific to this example and differ from the shared-decoder method
 in the repository's original paper.
+
+## Five-lobed leaf with adaptive sampling
+
+[Run the leaf example](lobed-leaf/README.md) · [Performance report](lobed-leaf/SPEED.md) · [Video](lobed-leaf/adaptive_density.mp4)
+
+The same nine-cell training problems supply local displacement data for a
+3,408-cell sheet with five tapered lobes. Each cell uses 100, 112 or 128
+sampled triangles, depending on its position and loading.
+
+![Six pressure steps and the sampled triangles in three leaf cells](lobed-leaf/adaptive_density.gif)
+
+Across six pressure steps, the adaptive solver took **0.766 s** versus
+**6.169 s** for full FEM, an **8.05× online speedup** with **0.302%**
+final relative displacement error. The reference is a synthetic elastic
+sheet with no experimental calibration.
