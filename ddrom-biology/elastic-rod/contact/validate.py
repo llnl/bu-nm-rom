@@ -56,14 +56,31 @@ def distance(x, cut=256, cap=np.inf):
     return float(best)
 
 
+def check_retrained(orig, frozen):
+    """Check the POD space and quadrature independently of SVD conventions."""
+    basis, reference = orig["basis"], frozen["basis"]
+    np.testing.assert_equal(basis.shape, reference.shape)
+    # Singular vectors can flip signs or rotate within a repeated singular space.
+    # Check orthonormality as well as containment to reject missing/scaled modes.
+    np.testing.assert_allclose(
+        basis.T @ basis, np.eye(basis.shape[1]), atol=1e-10, rtol=0
+    )
+    np.testing.assert_allclose(
+        reference @ (reference.T @ basis), basis, atol=1e-10, rtol=0, equal_nan=False
+    )
+    np.testing.assert_array_equal(orig["ids"], frozen["ids"])
+    weights = orig["weights"]
+    np.testing.assert_equal(weights.shape, frozen["weights"].shape)
+    np.testing.assert_allclose(weights, frozen["weights"], atol=1e-12, rtol=1e-12)
+
+
 def main():
     data = np.load("cycle.npz")
     stats = json.loads(Path("cycle.json").read_text())
     frozen = np.load("frozen.npz")
     if Path("../rod_fields.npz").exists():
-        orig = np.load("../rod_fields.npz")
-        for key in frozen.files:
-            np.testing.assert_array_equal(orig[key], frozen[key])
+        with np.load("../rod_fields.npz") as orig:
+            check_retrained(orig, frozen)
     assert (
         hashlib.sha256(frozen["basis"].tobytes()).hexdigest()
         == "fc685bdf9b232969b01f65d1c651f77dc699f6668911c9d0a5beb44c37f43dd2"

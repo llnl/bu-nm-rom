@@ -65,4 +65,4 @@ python refine.py
 python movie.py
 ```
 
-The scripts regenerate the field archive, JSON files and media. The frozen basis is included. The validator checks its hash and, when the original rod_fields.npz is present in the parent directory, compares the basis, sample indices and weights directly. The animation uses only solved equilibria, with a longer hold at peak load.
+The scripts regenerate the field archive, JSON files and media. The frozen basis is included. The validator checks the frozen basis hash. If the parent directory contains a regenerated `rod_fields.npz`, the validator also checks that the modes are orthonormal and span the same POD space (absolute tolerance 1e−10). This allows equivalent sign changes and rotations. Sample indices must match exactly, while weights may differ by roundoff (absolute and relative tolerances 1e−12). The animation uses only solved equilibria, with a longer hold at peak load.
