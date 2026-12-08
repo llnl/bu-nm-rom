@@ -4,6 +4,19 @@ These standalone examples explore how a data-driven finite element method
 (DD-FEM) can reuse local proper orthogonal decomposition (POD) bases across
 larger domains. Each example has its own reproduction instructions.
 
+## Traveling contraction in a myocardial sheet
+
+[Example and reproduction steps](cardiac-sheet/README.md) · [Video](cardiac-sheet/results/wave.mp4) · [Measurements](cardiac-sheet/results/coarse_steps.json)
+
+A prescribed activation wave travels through a synthetic sheet with rotating
+fiber directions. A POD basis trained on 3 × 3 patches transfers to 30 × 30.
+Hyper-reduced DD-FEM solves 21 equilibria and interpolates 20 frames with
+a cubic spline. Compared with 41 full FEM solves, it achieved a **13.42×
+online speedup** with **0.0808% displacement error** and **0.712% fiber strain
+error** across all 41 frames. These are numerical comparisons with a dimensionless mechanical model.
+
+![Traveling activation, deformed sheets, displacement error and boundary reaction](cardiac-sheet/results/wave.gif)
+
 ## Plant tissue mechanics
 
 [Run the example and inspect the benchmark](plant-tissue/README.md) ·
