@@ -1,0 +1,15 @@
+name: bu-nm-rom-tests
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy>=1.12
+  - numba
+  - scikit-sparse<0.5
+  - joblib
+  - threadpoolctl
+  - matplotlib-base
+  - cmasher
+  - pytest
