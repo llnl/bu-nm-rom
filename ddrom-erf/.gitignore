@@ -1,0 +1,11 @@
+__pycache__/
+*.json
+*.png
+*.mp4
+*.dylib
+shared_pod.npy
+mixed_frames.npz
+
+# Published benchmark snapshots stay separate from generated outputs.
+!*/results/*.json
+!*/results/*.png

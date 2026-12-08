@@ -1,0 +1,100 @@
+# Data-driven finite elements for 1D diffusion
+
+Learn a local basis for the heat equation on a unit interval, assemble copies
+of that basis on a long interval, and compare the resulting reduced solve with
+continuous piecewise-linear (P1) finite elements. This is a linear POD tutorial
+with two analytic endpoint lifts per tile and explicit shared endpoint
+coordinates. The accompanying paper develops a nonlinear shared decoder
+without interface bases.
+
+## Reproduce the rank-8 benchmark
+
+From the repository root, use Python 3.11 and the tutorial's local requirements.
+
+```bash
+cd ddrom-diffusion
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python verify.py
+.venv/bin/python diffusion.py --output runs/rank8 \
+  --tiles 128 --elements 512 --rank 8 --repeats 5
+```
+
+Choose a fresh output directory for each run. The benchmark generates 1,464
+snapshots from 24 seeded local solves, trains the POD basis, and computes both
+global trajectories. The verification script checks the full FEM time step,
+compares the DD-FEM equations with a dense assembled solve, and checks that
+full local rank recovers the fine-grid trajectory.
+
+Read `runs/rank8/results.json` for `timing_median_seconds`, `online_speedup`,
+and `relative_errors`. The JSON also records the individual timed trials,
+offline and setup times, training seeds, library versions, and source and
+output hashes. To generate figures and GIFs from the saved trajectories, run
+
+```bash
+.venv/bin/python visualize.py runs/rank8 --maximum-frames 24
+```
+
+## From local training to the assembled solution
+
+1. Solve independent heat problems on one unit tile with varied initial
+   profiles and prescribed endpoint histories.
+2. Subtract the linear interpolant of the two endpoint temperatures from each
+   snapshot. Apply proper orthogonal decomposition (POD) to the resulting
+   zero-endpoint fields and keep eight interior modes.
+3. Reuse the same local basis on all tiles. Adjacent tiles share one temperature
+   coordinate at each common endpoint. Initialize those temperatures from the
+   prescribed profile and fit the remaining interior coordinates by mass
+   projection.
+4. Advance both models with backward Euler. In the reduced model, eliminate
+   the local interior coefficients to obtain a tridiagonal system for the
+   shared endpoint temperatures. Solve that system, recover the interior
+   coefficients, and reconstruct the reduced field on the fine grid at the
+   saved times.
+
+## Measured accuracy and speedup
+
+The demonstration solves the heat equation on $[0,128]$ with 128 unit tiles,
+512 fine elements per tile, diffusivity $0.03$, and zero temperatures at the
+outer ends. Both models take 1,200 backward Euler steps of size $0.002$ to
+reach $t=2.4$ and save 61 fields, including the initial field. DD-FEM uses
+1,151 free coordinates in place of 65,535 free FEM nodal values.
+
+| Original tutorial measurement | Full FEM | DD-FEM | Speedup |
+| --- | ---: | ---: | ---: |
+| Online stepping | 245.25 ms | 33.85 ms | 7.24× |
+| Online stepping with 61 saved fields | 245.56 ms | 38.91 ms | 6.31× |
+
+The peak relative P1 $L^2$ error against full FEM was $2.04\times10^{-7}$
+over the 61 saved fields. The aggregate relative P1 $L^2$ error over the 60
+evolved fields was $1.81\times10^{-7}$.
+
+The table reports medians of five trials on Apple Silicon macOS with Python
+3.13.5, NumPy 2.3.5, SciPy 1.17.0, and one BLAS thread. Speedup is the ratio
+of the full FEM median to the DD-FEM median. The timers cover stepping and,
+in the second row, reconstructing the saved fields in memory. Offline
+training, operator setup, initial projection, disk writes, and plotting
+are outside these timers. A rerun of the same setup measured 5.93× and
+5.46×, respectively, with the same reported errors. Use your JSON timing
+summary for the speedup on your machine.
+
+`results.npz` stores the full and reduced trajectories, local snapshots,
+and POD modes. The visualization command produces `overview.png`,
+`full_vs_reduced.gif`, and `interface_zoom.gif`. The frame cap applies only
+to the GIFs.
+
+## Solution animations
+
+Both animations show the rank-8 DD-FEM and full FEM temperatures through
+$t=2.4$. The lower panel shows the signed difference, DD-FEM minus full FEM,
+on its own vertical scale.
+
+### Full domain
+
+![Animated comparison of full FEM and DD-FEM temperatures and their signed difference across all 128 tiles](media/full_vs_reduced.gif)
+
+### Tile interfaces
+
+The close-up covers the first six tiles. Dashed lines mark the tile boundaries.
+
+![Animated close-up of both solutions and their signed difference across the first six tiles](media/interface_zoom.gif)

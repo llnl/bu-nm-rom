@@ -1,0 +1,17 @@
+{
+  "training_grid": 48,
+  "basis_file": "wide_pod_12.npy",
+  "area_ratio": 1.7777777777777777,
+  "seconds": 1.2079259282284778,
+  "steps": 80,
+  "local_rank": 12,
+  "independent_cells": 4096,
+  "coordinates": 768,
+  "max_relative_mass_drift": 7.771561172376096e-16,
+  "full_vs_erf_final": 2.1730608539982327e-15,
+  "rom_vs_erf_final_by_rank": {
+    "12": 0.018981679876014068
+  },
+  "rom_vs_full_space_time": 0.015650114706652903,
+  "peak_absolute_error": 0.00922592533377986
+}
