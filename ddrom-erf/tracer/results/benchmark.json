@@ -1,0 +1,20 @@
+{
+  "basis_file": "wide_pod_12.npy",
+  "trials": 101,
+  "warmups": 10,
+  "median_ms": {
+    "full_online": 2.928208,
+    "original_online": 4.351458,
+    "optimized_online": 0.654041,
+    "full_with_setup": 3.379,
+    "original_with_setup": 7.261541,
+    "optimized_with_setup": 1.18675
+  },
+  "online_speedup_vs_full": 4.47710158843253,
+  "online_speedup_vs_original": 6.653188408677743,
+  "with_setup_speedup_vs_full": 2.847271961238677,
+  "max_change_from_original": 3.1086244689504383e-15,
+  "relative_final_error": 0.018981679876014068,
+  "relative_space_time_error": 0.015650114706652903,
+  "relative_mass_drift": 7.771561172376096e-16
+}

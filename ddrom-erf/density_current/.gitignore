@@ -1,0 +1,8 @@
+*.npy
+*.npz
+
+wall_output/
+
+# Keep published wall benchmarks separate from generated runs.
+!results/wall/**/*.json
+!results/wall/**/*.png
