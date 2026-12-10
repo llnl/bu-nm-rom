@@ -4,6 +4,17 @@ These standalone examples explore how a data-driven finite element method
 (DD-FEM) can reuse local proper orthogonal decomposition (POD) bases across
 larger domains. Each example has its own reproduction instructions.
 
+## Inflation of a lung tissue sheet
+
+[Example and measurements](lung-tissue/README.md) · [Local training](lung-tissue/README.md#local-training-and-assembly) · [Stiffening study](lung-tissue/README.md#stiffening-study) · [Video](lung-tissue/results/inflation.mp4)
+
+Thirty 3 × 3 training clusters supply 540 snapshots for a 256-cavity
+synthetic sheet. With a fourfold increase in wall stiffness in one region,
+hyper-reduced DD-FEM achieved a **20.31× online speedup** with **0.279%
+displacement error** and **3.85% wall-stress error** over a full pressure cycle.
+
+![Cyclic inflation and deflation of a sheet with a stiff region](lung-tissue/results/inflation.gif)
+
 ## Two-dimensional flow through three bifurcations
 
 [Local training animations](vascular-flow-2d/README.md#local-simulations-used-for-pod) · [Training video](vascular-flow-2d/results/training.mp4) · [Network video](vascular-flow-2d/results/wave.mp4) · [Reproduce](vascular-flow-2d/README.md#reproduce) · [Measurements](vascular-flow-2d/results/results.json)
