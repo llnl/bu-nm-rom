@@ -129,7 +129,10 @@ The same 48 modes per field predict a wall impact absent from both training runs
 ## Biology applications
 
 The [biology examples](ddrom-biology/README.md) have their own setup and
-include videos, measured timings and reproduction instructions. Start with
+include videos, measured timings and reproduction instructions. The
+[vascular network](ddrom-biology/vascular-network/README.md) reuses a basis
+trained on isolated vessels to simulate pulsatile flow through 31 bifurcations.
+Start with
 [plant tissue mechanics](ddrom-biology/plant-tissue/README.md) to see a
 local POD basis transfer from 9 to 900 cells in a synthetic bending test.
 The [five-lobed leaf](ddrom-biology/lobed-leaf/README.md) extends this approach
@@ -158,8 +161,9 @@ runs both on pull requests and on pushes to `main`.
 
 The suite checks Burgers residuals and Jacobians, the shared nonlinear decoder
 and its reduced assembly, periodic Navier–Stokes partitioning and time stepping,
-and convergence and reconstruction in the 1D diffusion example. The cases
-generate their own inputs. Comparisons use analytic or discrete references,
+and convergence and reconstruction in the 1D diffusion example. The vascular
+tests verify flow conservation, the archived trajectory and a retrained
+model with a different inlet pulse. Comparisons use analytic or discrete references,
 finite differences, and numerical tolerances.
 
 ## Related paper

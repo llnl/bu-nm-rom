@@ -4,6 +4,18 @@ These standalone examples explore how a data-driven finite element method
 (DD-FEM) can reuse local proper orthogonal decomposition (POD) bases across
 larger domains. Each example has its own reproduction instructions.
 
+## Pulsatile flow in a branching vascular network
+
+[Example and reproduction steps](vascular-network/README.md) · [Video](vascular-network/results/wave.mp4) · [Measurements](vascular-network/results/results.json)
+
+A single basis trained on isolated vessels predicts pressure and flow in a
+synthetic 63-vessel tree. Hyper-reduced DD-FEM evaluates nonlinear drag at
+8 of 257 nodes per vessel and conserves flow at all 31 forks. Over three
+cycles it achieved an **11.88× online speedup** with **0.0607% pressure
+error** relative to the same 1D full FEM discretization.
+
+![Pressure and velocity during one pulse](vascular-network/results/wave.gif)
+
 ## Traveling contraction in a myocardial sheet
 
 [Example and reproduction steps](cardiac-sheet/README.md) · [Video](cardiac-sheet/results/wave.mp4) · [Measurements](cardiac-sheet/results/coarse_steps.json)
