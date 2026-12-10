@@ -4,6 +4,18 @@ These standalone examples explore how a data-driven finite element method
 (DD-FEM) can reuse local proper orthogonal decomposition (POD) bases across
 larger domains. Each example has its own reproduction instructions.
 
+## Two-dimensional flow through three bifurcations
+
+[Local training animations](vascular-flow-2d/README.md#local-simulations-used-for-pod) · [Training video](vascular-flow-2d/results/training.mp4) · [Network video](vascular-flow-2d/results/wave.mp4) · [Reproduce](vascular-flow-2d/README.md#reproduce) · [Measurements](vascular-flow-2d/results/results.json)
+
+We used 34 local FEM simulations to collect 1,216 velocity snapshots.
+The training animations show how we extracted the bend and fork data
+from extended vessels. Three local bases serve ten network components. Hyper-reduced DD-FEM achieved a **37.47× online
+speedup** with **0.772% velocity error** and **0.110% pressure error**
+against 2D incompressible Navier–Stokes FEM on the same mesh.
+
+![Full and reduced speed, velocity error and vorticity](vascular-flow-2d/results/wave.gif)
+
 ## Pulsatile flow in a branching vascular network
 
 [Example and reproduction steps](vascular-network/README.md) · [Video](vascular-network/results/wave.mp4) · [Measurements](vascular-network/results/results.json)
