@@ -1,3 +1,5 @@
 linear/results/fields_*.npz
 linear/results/refinement/common_*.npz
 linear/results/refinement/transfer_*.npz
+nonlinear/**/fields_*.npz
+nonlinear/__pycache__/

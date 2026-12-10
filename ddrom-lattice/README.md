@@ -127,11 +127,19 @@ case labels, and full and reduced arrays ordered by load case, node and
 displacement component. Omit `--movie` and the preview command for the still image alone. The
 original [small example](linear/compression.py) also runs independently.
 
-## Next experiments
+## Nonlinear hyperelasticity
 
-- **Finite strain** — introduce compressible neo-Hookean mechanics and
-  incremental compression. Verify the full-order tangent and track stability,
-  reaction curves, local strains and sampled internal forces.
+The [finite-strain example](nonlinear/README.md) uses the same eight-cell
+training geometry for incremental neo-Hookean compression. The
+[matched benchmark](nonlinear/results/hyper/eqp/jacobian/global/matched/README.md)
+compares optimized full FEM and DD-FEM on 64, 216 and 1,000 cells.
+On 1,000 cells the speedup was 4.31× for the original load and 4.28×
+for the shifted load.
+
+![Original nonlinear compression example at true scale](nonlinear/results/compression.gif)
+
+## Next experiment
+
 - **Contact** — add platen contact and strut self-contact. A bending-dominated
   lattice with closing gaps would make first contact easier to study.
   Check penetration and reaction balance before assessing speedup.

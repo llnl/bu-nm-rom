@@ -1,0 +1,9 @@
+{
+  "cells_per_side": 10,
+  "linear_max_x_mm": 2.7105642147846587,
+  "nonlinear_max_x_mm": 6.5991483500878125,
+  "linear_force_N": 80700.7375541951,
+  "nonlinear_force_N": 82622.70430816579,
+  "relative_force_difference": 0.02326196860855756,
+  "relative_displacement_difference": 0.4086712026104003
+}

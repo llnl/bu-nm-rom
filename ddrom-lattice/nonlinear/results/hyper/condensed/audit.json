@@ -1,0 +1,227 @@
+{
+  "all_points_relative_difference": 1.6666559641290741e-13,
+  "tests": {
+    "4": [
+      {
+        "min_J_all_points": 0.9787832203712252,
+        "all_point_energy_error": 2.826280994505659e-05,
+        "all_point_projected_residual": 8.655053610403186e-05,
+        "same_basis_difference": 9.152987784403094e-05,
+        "vs_previous_displacement": 4.2143291537842756e-15,
+        "vs_previous_force_N": 2.220446049250313e-16,
+        "vs_previous_energy_J": 4.218847493575595e-15
+      },
+      {
+        "min_J_all_points": 0.9580569528787872,
+        "all_point_energy_error": 4.10369390857479e-05,
+        "all_point_projected_residual": 0.00017539128209827063,
+        "same_basis_difference": 0.00020868908267486288,
+        "vs_previous_displacement": 5.007737875387666e-15,
+        "vs_previous_force_N": 2.220446049250313e-16,
+        "vs_previous_energy_J": 4.884981308350689e-15
+      },
+      {
+        "min_J_all_points": 0.9379258661052109,
+        "all_point_energy_error": 6.211423898316859e-05,
+        "all_point_projected_residual": 0.00026781532572758214,
+        "same_basis_difference": 0.00035762830970438787,
+        "vs_previous_displacement": 1.724565578743061e-14,
+        "vs_previous_force_N": 0.0,
+        "vs_previous_energy_J": 4.218847493575595e-15
+      },
+      {
+        "min_J_all_points": 0.9185384706161621,
+        "all_point_energy_error": 9.205834791536915e-05,
+        "all_point_projected_residual": 0.0003663247790680336,
+        "same_basis_difference": 0.0005480983070726366,
+        "vs_previous_displacement": 5.4493508319392685e-15,
+        "vs_previous_force_N": 1.1102230246251565e-16,
+        "vs_previous_energy_J": 6.661338147750939e-16
+      },
+      {
+        "min_J_all_points": 0.9001067314517823,
+        "all_point_energy_error": 0.00013317014233216184,
+        "all_point_projected_residual": 0.0004755953597154945,
+        "same_basis_difference": 0.0007962075047982763,
+        "vs_previous_displacement": 1.1134320041192009e-14,
+        "vs_previous_force_N": 6.661338147750939e-16,
+        "vs_previous_energy_J": 1.9984014443252818e-15
+      },
+      {
+        "min_J_all_points": 0.8829319627310757,
+        "all_point_energy_error": 0.0001921208132056318,
+        "all_point_projected_residual": 0.0006041321600846435,
+        "same_basis_difference": 0.0011203278815142222,
+        "vs_previous_displacement": 2.023720768156865e-14,
+        "vs_previous_force_N": 4.440892098500626e-16,
+        "vs_previous_energy_J": 2.4424906541753444e-15
+      },
+      {
+        "min_J_all_points": 0.8674361437189188,
+        "all_point_energy_error": 0.00028618246641820555,
+        "all_point_projected_residual": 0.0007673784120872916,
+        "same_basis_difference": 0.0014777489134152292,
+        "vs_previous_displacement": 8.368405173305595e-15,
+        "vs_previous_force_N": 3.3306690738754696e-16,
+        "vs_previous_energy_J": 2.4424906541753444e-15
+      },
+      {
+        "min_J_all_points": 0.8541936377016781,
+        "all_point_energy_error": 0.00045793301005114806,
+        "all_point_projected_residual": 0.0009971371139901627,
+        "same_basis_difference": 0.0015495234212447974,
+        "vs_previous_displacement": 3.753190415233383e-14,
+        "vs_previous_force_N": 5.551115123125783e-16,
+        "vs_previous_energy_J": 1.1102230246251565e-15
+      }
+    ],
+    "6": [
+      {
+        "min_J_all_points": 0.9777767094316869,
+        "all_point_energy_error": 3.265243539907203e-05,
+        "all_point_projected_residual": 7.358455533561959e-05,
+        "same_basis_difference": 9.405858758753982e-05,
+        "vs_previous_displacement": 1.4081723243199524e-14,
+        "vs_previous_force_N": 0.0,
+        "vs_previous_energy_J": 1.509903313490213e-14
+      },
+      {
+        "min_J_all_points": 0.9563589438335218,
+        "all_point_energy_error": 5.0207012583181054e-05,
+        "all_point_projected_residual": 0.00014827847640498895,
+        "same_basis_difference": 0.00020789718102279494,
+        "vs_previous_displacement": 3.01170083705473e-14,
+        "vs_previous_force_N": 4.440892098500626e-16,
+        "vs_previous_energy_J": 8.881784197001252e-15
+      },
+      {
+        "min_J_all_points": 0.9358408673680637,
+        "all_point_energy_error": 7.873533764679586e-05,
+        "all_point_projected_residual": 0.0002250649589250478,
+        "same_basis_difference": 0.00034722402698539795,
+        "vs_previous_displacement": 1.2668149877390662e-14,
+        "vs_previous_force_N": 0.0,
+        "vs_previous_energy_J": 3.552713678800501e-15
+      },
+      {
+        "min_J_all_points": 0.9163472496469384,
+        "all_point_energy_error": 0.00011811544610407232,
+        "all_point_projected_residual": 0.0003057139991592354,
+        "same_basis_difference": 0.0005232556450326111,
+        "vs_previous_displacement": 1.3982466534309893e-14,
+        "vs_previous_force_N": 7.771561172376096e-16,
+        "vs_previous_energy_J": 5.551115123125783e-15
+      },
+      {
+        "min_J_all_points": 0.8965207517626511,
+        "all_point_energy_error": 0.00016923683377401133,
+        "all_point_projected_residual": 0.00039324913811730067,
+        "same_basis_difference": 0.0007558128464605294,
+        "vs_previous_displacement": 1.2322388273072672e-14,
+        "vs_previous_force_N": 4.440892098500626e-16,
+        "vs_previous_energy_J": 5.551115123125783e-15
+      },
+      {
+        "min_J_all_points": 0.8703626164737058,
+        "all_point_energy_error": 0.00023543845294748955,
+        "all_point_projected_residual": 0.0004928304496935225,
+        "same_basis_difference": 0.0010695125276830402,
+        "vs_previous_displacement": 9.724631444672632e-15,
+        "vs_previous_force_N": 0.0,
+        "vs_previous_energy_J": 3.219646771412954e-15
+      },
+      {
+        "min_J_all_points": 0.8408234165394127,
+        "all_point_energy_error": 0.0003261582497391391,
+        "all_point_projected_residual": 0.0006141966737775123,
+        "same_basis_difference": 0.0014413970650399555,
+        "vs_previous_displacement": 3.450827998443782e-14,
+        "vs_previous_force_N": 0.0,
+        "vs_previous_energy_J": 3.3306690738754696e-15
+      },
+      {
+        "min_J_all_points": 0.8060919794979234,
+        "all_point_energy_error": 0.0004696187460981882,
+        "all_point_projected_residual": 0.0007817835928375524,
+        "same_basis_difference": 0.001681472892142492,
+        "vs_previous_displacement": 2.5270325250257404e-14,
+        "vs_previous_force_N": 3.3306690738754696e-16,
+        "vs_previous_energy_J": 7.771561172376096e-15
+      }
+    ],
+    "10": [
+      {
+        "min_J_all_points": 0.9783573608194769,
+        "all_point_energy_error": 3.7870401015549504e-05,
+        "all_point_projected_residual": 5.883659354743633e-05,
+        "same_basis_difference": 0.00014112498367575927,
+        "vs_previous_displacement": 7.407680939328105e-14,
+        "vs_previous_force_N": 4.440892098500626e-16,
+        "vs_previous_energy_J": 1.509903313490213e-14
+      },
+      {
+        "min_J_all_points": 0.9560810705116095,
+        "all_point_energy_error": 6.353272049253178e-05,
+        "all_point_projected_residual": 0.00011789284971734292,
+        "same_basis_difference": 0.0003011911524778252,
+        "vs_previous_displacement": 5.875641523234193e-14,
+        "vs_previous_force_N": 0.0,
+        "vs_previous_energy_J": 1.9984014443252818e-15
+      },
+      {
+        "min_J_all_points": 0.932717615352436,
+        "all_point_energy_error": 0.00010458353986786406,
+        "all_point_projected_residual": 0.00017764898582460376,
+        "same_basis_difference": 0.0004808687801368073,
+        "vs_previous_displacement": 1.2581451531546837e-14,
+        "vs_previous_force_N": 3.3306690738754696e-16,
+        "vs_previous_energy_J": 3.3306690738754696e-15
+      },
+      {
+        "min_J_all_points": 0.908234301666953,
+        "all_point_energy_error": 0.0001596484283687971,
+        "all_point_projected_residual": 0.00023910453333407815,
+        "same_basis_difference": 0.0006833711938568172,
+        "vs_previous_displacement": 2.6154171215510464e-14,
+        "vs_previous_force_N": 4.440892098500626e-16,
+        "vs_previous_energy_J": 8.770761894538737e-15
+      },
+      {
+        "min_J_all_points": 0.8818801312866769,
+        "all_point_energy_error": 0.00022772526334979837,
+        "all_point_projected_residual": 0.00030412914270297784,
+        "same_basis_difference": 0.0009156897928445984,
+        "vs_previous_displacement": 3.1917803639440126e-14,
+        "vs_previous_force_N": 0.0,
+        "vs_previous_energy_J": 1.4432899320127035e-14
+      },
+      {
+        "min_J_all_points": 0.8518618828689182,
+        "all_point_energy_error": 0.00030942361172758837,
+        "all_point_projected_residual": 0.0003761844960926838,
+        "same_basis_difference": 0.0011817212471629287,
+        "vs_previous_displacement": 4.732822211657913e-14,
+        "vs_previous_force_N": 2.220446049250313e-16,
+        "vs_previous_energy_J": 3.9968028886505635e-15
+      },
+      {
+        "min_J_all_points": 0.8172954185911022,
+        "all_point_energy_error": 0.00041075139586710385,
+        "all_point_projected_residual": 0.00046244134299154805,
+        "same_basis_difference": 0.0014180678324179133,
+        "vs_previous_displacement": 2.596227342453842e-14,
+        "vs_previous_force_N": 1.1102230246251565e-15,
+        "vs_previous_energy_J": 5.10702591327572e-15
+      },
+      {
+        "min_J_all_points": 0.7743497820699269,
+        "all_point_energy_error": 0.0005605472189518235,
+        "all_point_projected_residual": 0.0005833964635192688,
+        "same_basis_difference": 0.0013263370156383334,
+        "vs_previous_displacement": 3.157477099729726e-14,
+        "vs_previous_force_N": 1.4432899320127035e-15,
+        "vs_previous_energy_J": 4.107825191113079e-15
+      }
+    ]
+  }
+}

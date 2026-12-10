@@ -1,0 +1,36 @@
+{
+  "rows": 59616,
+  "columns": 448,
+  "rules": {
+    "greedy": {
+      "samples": 207,
+      "max_force_component": 0.0141421406055426,
+      "relative_l2": 0.009097565678813988,
+      "volume_error": 2.7428405702245584e-05
+    },
+    "librom": {
+      "samples": 204,
+      "max_force_component": 0.009896349982076462,
+      "relative_l2": 0.008563239227767553,
+      "volume_error": 9.789664732018366e-05
+    },
+    "lp": {
+      "samples": 214,
+      "max_force_component": 0.00400000000000016,
+      "relative_l2": 0.011763873438869943,
+      "volume_error": 0.0039999999999998925
+    },
+    "hybrid": {
+      "samples": 204,
+      "max_force_component": 0.009678274298012888,
+      "relative_l2": 0.008603454774241303,
+      "volume_error": 1.0000000000398579e-05
+    }
+  },
+  "fit_s": {
+    "librom": 5.302,
+    "lp": 4.684420500001579,
+    "hybrid_refit": 0.034409457999572624
+  },
+  "librom_revision": "4de362064727a0c00167c2914af9e89f7f127888"
+}

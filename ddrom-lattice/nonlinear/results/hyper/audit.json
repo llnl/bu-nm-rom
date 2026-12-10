@@ -1,0 +1,155 @@
+{
+  "all_points_relative_difference": 1.6558684099917894e-13,
+  "tests": {
+    "4": [
+      {
+        "min_J_all_points": 0.9787832203712258,
+        "all_point_energy_error": 2.8262809921297816e-05,
+        "all_point_projected_residual": 8.655053610380854e-05,
+        "same_basis_difference": 9.152987784625772e-05
+      },
+      {
+        "min_J_all_points": 0.9580569528787874,
+        "all_point_energy_error": 4.103693908552586e-05,
+        "all_point_projected_residual": 0.00017539128209842134,
+        "same_basis_difference": 0.00020868908267507595
+      },
+      {
+        "min_J_all_points": 0.937925866105211,
+        "all_point_energy_error": 6.21142389807261e-05,
+        "all_point_projected_residual": 0.0002678153257274987,
+        "same_basis_difference": 0.0003576283096911747
+      },
+      {
+        "min_J_all_points": 0.918538470616163,
+        "all_point_energy_error": 9.205834791292666e-05,
+        "all_point_projected_residual": 0.0003663247790679709,
+        "same_basis_difference": 0.0005480983070701121
+      },
+      {
+        "min_J_all_points": 0.9001067314517825,
+        "all_point_energy_error": 0.00013317014233016344,
+        "all_point_projected_residual": 0.0004755953597155499,
+        "same_basis_difference": 0.000796207504805133
+      },
+      {
+        "min_J_all_points": 0.8829319627310759,
+        "all_point_energy_error": 0.0001921208132031893,
+        "all_point_projected_residual": 0.0006041321600847052,
+        "same_basis_difference": 0.001120327881503464
+      },
+      {
+        "min_J_all_points": 0.8674361437189188,
+        "all_point_energy_error": 0.00028618246641975986,
+        "all_point_projected_residual": 0.00076737841208718,
+        "same_basis_difference": 0.0014777489134206875
+      },
+      {
+        "min_J_all_points": 0.8541936377016781,
+        "all_point_energy_error": 0.0004579330100493717,
+        "all_point_projected_residual": 0.0009971371139901898,
+        "same_basis_difference": 0.0015495234212601434
+      }
+    ],
+    "6": [
+      {
+        "min_J_all_points": 0.9777767094316865,
+        "all_point_energy_error": 3.2652435403512925e-05,
+        "all_point_projected_residual": 7.358455533580937e-05,
+        "same_basis_difference": 9.405858757820071e-05
+      },
+      {
+        "min_J_all_points": 0.9563589438335218,
+        "all_point_energy_error": 5.020701257807403e-05,
+        "all_point_projected_residual": 0.00014827847640498082,
+        "same_basis_difference": 0.00020789718100180276
+      },
+      {
+        "min_J_all_points": 0.9358408673680647,
+        "all_point_energy_error": 7.873533764368723e-05,
+        "all_point_projected_residual": 0.00022506495892505714,
+        "same_basis_difference": 0.0003472240269753538
+      },
+      {
+        "min_J_all_points": 0.9163472496469377,
+        "all_point_energy_error": 0.00011811544610007552,
+        "all_point_projected_residual": 0.0003057139991592693,
+        "same_basis_difference": 0.0005232556450423576
+      },
+      {
+        "min_J_all_points": 0.8965207517626518,
+        "all_point_energy_error": 0.00016923683377512155,
+        "all_point_projected_residual": 0.00039324913811729134,
+        "same_basis_difference": 0.0007558128464526982
+      },
+      {
+        "min_J_all_points": 0.8703626164737055,
+        "all_point_energy_error": 0.00023543845294682342,
+        "all_point_projected_residual": 0.0004928304496934697,
+        "same_basis_difference": 0.001069512527689659
+      },
+      {
+        "min_J_all_points": 0.8408234165394157,
+        "all_point_energy_error": 0.0003261582497366966,
+        "all_point_projected_residual": 0.0006141966737775962,
+        "same_basis_difference": 0.0014413970650576302
+      },
+      {
+        "min_J_all_points": 0.806091979497923,
+        "all_point_energy_error": 0.00046961874609796617,
+        "all_point_projected_residual": 0.0007817835928374182,
+        "same_basis_difference": 0.0016814728921499959
+      }
+    ],
+    "10": [
+      {
+        "min_J_all_points": 0.9783573608194777,
+        "all_point_energy_error": 3.787040101910222e-05,
+        "all_point_projected_residual": 5.8836593547378026e-05,
+        "same_basis_difference": 0.00014112498373434703
+      },
+      {
+        "min_J_all_points": 0.9560810705116097,
+        "all_point_energy_error": 6.353272049941516e-05,
+        "all_point_projected_residual": 0.00011789284971733704,
+        "same_basis_difference": 0.0003011911524353465
+      },
+      {
+        "min_J_all_points": 0.9327176153524354,
+        "all_point_energy_error": 0.0001045835398680861,
+        "all_point_projected_residual": 0.00017764898582459237,
+        "same_basis_difference": 0.000480868780135701
+      },
+      {
+        "min_J_all_points": 0.9082343016669527,
+        "all_point_energy_error": 0.00015964842836901916,
+        "all_point_projected_residual": 0.00023910453333406622,
+        "same_basis_difference": 0.0006833711938390524
+      },
+      {
+        "min_J_all_points": 0.8818801312866777,
+        "all_point_energy_error": 0.00022772526334868815,
+        "all_point_projected_residual": 0.0003041291427029532,
+        "same_basis_difference": 0.0009156897928177728
+      },
+      {
+        "min_J_all_points": 0.8518618828689187,
+        "all_point_energy_error": 0.00030942361172692223,
+        "all_point_projected_residual": 0.00037618449609271444,
+        "same_basis_difference": 0.0011817212471925942
+      },
+      {
+        "min_J_all_points": 0.8172954185911027,
+        "all_point_energy_error": 0.0004107513958673259,
+        "all_point_projected_residual": 0.0004624413429915214,
+        "same_basis_difference": 0.0014180678324105683
+      },
+      {
+        "min_J_all_points": 0.7743497820699279,
+        "all_point_energy_error": 0.0005605472189500471,
+        "all_point_projected_residual": 0.0005833964635193076,
+        "same_basis_difference": 0.0013263370156112646
+      }
+    ]
+  }
+}

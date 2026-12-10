@@ -133,6 +133,14 @@ separates discretization error from reduction error.
 
 ![Off-center compression of a 1,000-cell lattice, with deformation magnified 100 times](ddrom-lattice/linear/results/compression.gif)
 
+The [nonlinear lattice example](ddrom-lattice/nonlinear/README.md) uses
+neo-Hookean elasticity and a shared 178-point quadrature rule. On a
+1,000-cell specimen, DD-FEM ran **4.31× faster** than optimized full FEM
+with **0.146%** final displacement error. See the
+[matched solver benchmark](ddrom-lattice/nonlinear/results/hyper/eqp/jacobian/global/matched/README.md)
+for timings, the shifted load test and reproduction commands.
+
+
 ## Tests
 
 Run the unit and numerical regression suite from the repository root.
