@@ -70,6 +70,7 @@ this repository.
 ├── ddrom-burgers/     # 2D viscous Burgers experiments
 │   └── README.md      # Data generation, training, simulation, and comparison
 ├── ddrom-erf/         # Tracer, vortex and density-current examples
+├── ddrom-lattice/     # 3D solid lattice compression with shared interface POD
 ├── ddrom-ns/          # 2D incompressible Navier–Stokes experiments
 │   └── README.md      # Data generation, training, benchmarks, and comparison
 └── ddrom-diffusion/   # Standalone linear 1D diffusion tutorial
@@ -121,6 +122,16 @@ The same 48 modes per field predict a wall impact absent from both training runs
 [Compare accuracy and timings on two domain widths](ddrom-erf/density_current/WALL.md).
 
 [Watch all animated examples](ddrom-erf/README.md#animated-previews).
+
+### 3D lattice compression
+
+The [linear lattice example](ddrom-lattice/README.md) trains a shared
+interface basis on eight cells and reuses it on specimens with up to
+1,000 cells. Compare full FEM, exact static condensation and DD-FEM
+for uniform and off-center loading. The [mesh refinement study](ddrom-lattice/linear/results/refinement/README.md)
+separates discretization error from reduction error.
+
+![Off-center compression of a 1,000-cell lattice, with deformation magnified 100 times](ddrom-lattice/linear/results/compression.gif)
 
 ## Tests
 
