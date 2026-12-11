@@ -4,6 +4,17 @@ These standalone examples explore how a data-driven finite element method
 (DD-FEM) can reuse local proper orthogonal decomposition (POD) bases across
 larger domains. Each example has its own reproduction instructions.
 
+## Pulsatile flow in compliant vessels
+
+[Example and measurements](vascular-fsi/README.md) · [Local training and assembly](vascular-fsi/README.md#local-training-and-assembly) · [Video](vascular-fsi/results/wave.mp4)
+
+A two-way fluid–structure model couples 2D flow to elastic walls at three
+bifurcations. Local stiffening reduced peak mean displacement in the inlet
+section by **66.1%**. Hyper-reduced DD-FEM achieved a **22.77× online
+speedup** with **0.505% velocity error** and **0.450% displacement error**.
+
+![Flow and wall motion in the locally stiffened network](vascular-fsi/results/wave.gif)
+
 ## Inflation of a lung tissue sheet
 
 [Example and measurements](lung-tissue/README.md) · [Local training](lung-tissue/README.md#local-training-and-assembly) · [Stiffening study](lung-tissue/README.md#stiffening-study) · [Video](lung-tissue/results/inflation.mp4)

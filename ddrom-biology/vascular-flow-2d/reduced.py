@@ -6,7 +6,6 @@ import numpy as np
 from scipy import sparse as sp
 from scipy.linalg import qr, svd
 from scipy.sparse.linalg import splu
-
 from vessels import Element, Full, assembly_maps, mesh
 
 
@@ -103,9 +102,24 @@ def training_runs(kind, n, dt, nu):
 
 
 class Local:
-    def __init__(self, e, snapshots, rank, samples):
-        nt = e.nt
-        t, i = e.free[:nt], e.free[nt:]
+    def __init__(self, e, snapshots, rank, samples, boundary=None):
+        """Optionally lift moving-wall data alongside the open-port velocities.
+
+        For a moving wall, boundary is a pair (extension, traces) mapping
+        trace coefficients to edge velocities and extracting them from snapshots.
+        """
+        i = e.free[e.nt :]
+        if boundary is None:
+            t = e.free[: e.nt]
+            extension = sp.csr_matrix(
+                (np.ones(e.nt), (t, np.arange(e.nt))), shape=(len(e.mass), e.nt)
+            )
+            traces = snapshots[t]
+            active = e.free
+        else:
+            extension, traces = boundary
+            active = np.arange(len(e.mass))
+        nt = extension.shape[1]
         A, D = e.A, e.D
         g = sp.csr_matrix(e.area[:, None])
         Ai = A[i][:, i]
@@ -124,14 +138,16 @@ class Local:
             y = factor.solve(rhs)
             return y[: len(i)], y[len(i) : -1]
 
-        lift, plift = response(-A[i][:, t].toarray(), -D[:, t].toarray())
-        fluctuations = snapshots[i] - lift @ snapshots[t]
+        lift, plift = response(
+            -(A[i] @ extension).toarray(), -(D @ extension).toarray()
+        )
+        fluctuations = snapshots[i] - lift @ traces
         # Map training geometries into the target discrete solenoidal space.
         modes = svd(response(Ai @ fluctuations)[0], full_matrices=False)[0][:, :rank]
         # Reproject after the SVD to remove amplified constraint roundoff in small modes.
         modes = np.linalg.qr(response(Ai @ modes)[0], mode="reduced")[0]
         B = np.zeros((len(e.mass), nt + rank))
-        B[t, :nt] = np.eye(nt)
+        B[:, :nt] = extension.toarray()
         B[i, :nt] = lift
         B[i, nt:] = modes
         self.B = B
@@ -142,13 +158,13 @@ class Local:
         self.pressure = np.pad(plift, ((0, 0), (0, rank)))
         self.history = response(e.mass[i, None] * B[i])[1]
         # Q-DEIM approximates the convective force, including internal pressure recovery.
-        forces = np.column_stack([e.convection(u)[e.free] for u in snapshots.T])
+        forces = np.column_stack([e.convection(u)[active] for u in snapshots.T])
         U = svd(forces, full_matrices=False)[0][:, :samples]
         piv = qr(U.T, pivoting=True, mode="economic")[2][:samples]
         interp = np.linalg.solve(U[piv].T, U.T).T
-        self.C = B[e.free].T @ interp
-        self.Cp = response(interp[nt:])[1]
-        ids = e.free[piv]
+        self.C = B[active].T @ interp
+        self.Cp = response(interp[nt:] if boundary is None else interp[i])[1]
+        ids = active[piv]
         self.eval = B.reshape(-1, 2, B.shape[1])[ids // 2].reshape(2 * samples, -1)
         # Each sampled edge sees at most two triangles. Cache their gradient sums.
         grad = e.grad.transpose(0, 2, 1) @ B.reshape(-1, 2 * B.shape[1])[e.grid.edges]
