@@ -1,0 +1,233 @@
+{
+  "n": 16,
+  "dt": 0.02,
+  "steps": 240,
+  "save": 4,
+  "nu": 0.025,
+  "ranks": {
+    "tube": [
+      18,
+      45,
+      82
+    ],
+    "fork": [
+      28,
+      76,
+      130
+    ],
+    "bend": [
+      18,
+      55,
+      100
+    ]
+  },
+  "training_seconds": 18.91293566697277,
+  "platform": "macOS-15.2-arm64-arm-64bit",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "cases": {
+    "single": {
+      "full": {
+        "setup_seconds": 0.09202808304689825,
+        "unknowns": 6174,
+        "seconds": [
+          0.22474683308973908,
+          0.21704712498467416
+        ],
+        "median": 0.22089697903720662,
+        "max_wall_slip": 4.5102810375396984e-17,
+        "max_cell_flux_residual": 7.216449660063518e-16,
+        "max_storage_residual": 1.6792123247455493e-15,
+        "max_wall_motion": 0.013201915672091714,
+        "max_storage_rate": 0.1195467492151505,
+        "peak_inlet_flow": 0.5805308436668133,
+        "peak_segment_displacement": 0.009473344968278515
+      },
+      "reduced": {
+        "setup_seconds": 0.00301670900080353,
+        "unknowns": 128,
+        "seconds": [
+          0.012208750005811453,
+          0.011923333047889173
+        ],
+        "median": 0.012066041526850313,
+        "max_wall_slip": 1.1275702593849246e-16,
+        "max_cell_flux_residual": 1.124100812432971e-15,
+        "max_storage_residual": 2.525757381022231e-15,
+        "max_wall_motion": 0.01320777136759734,
+        "max_storage_rate": 0.11956022538445325,
+        "peak_inlet_flow": 0.5797367461625544,
+        "peak_segment_displacement": 0.009469389524884285
+      },
+      "errors": {
+        "velocity": 0.0008791567732042002,
+        "pressure": 0.00044137853604920424,
+        "displacement": 0.0013896120123621533,
+        "hoop_stress": 0.0013896120123621522
+      },
+      "speedup": 18.307327929018737,
+      "velocity_change_from_rigid": 0.05370542544854297
+    },
+    "uniform": {
+      "full": {
+        "setup_seconds": 0.9446192500181496,
+        "unknowns": 63545,
+        "seconds": [
+          2.6502120420336723,
+          2.646646457957104
+        ],
+        "median": 2.648429249995388,
+        "max_wall_slip": 1.6653345369377348e-16,
+        "max_cell_flux_residual": 5.802107926056177e-16,
+        "max_storage_residual": 2.858824288409778e-15,
+        "max_wall_motion": 0.03346844351262377,
+        "max_storage_rate": 0.39188928618120167,
+        "peak_inlet_flow": 0.5900462704794036,
+        "peak_segment_displacement": 0.03273727655571355,
+        "last_cycle_peak_times": [
+          3.7600000000000002,
+          4.5,
+          3.56
+        ]
+      },
+      "reduced": {
+        "setup_seconds": 0.04609170800540596,
+        "unknowns": 1231,
+        "seconds": [
+          0.11887441703584045,
+          0.1180088750552386
+        ],
+        "median": 0.11844164604553953,
+        "max_wall_slip": 3.2959746043559335e-16,
+        "max_cell_flux_residual": 1.3079815008865125e-15,
+        "max_storage_residual": 1.1851630787873546e-14,
+        "max_wall_motion": 0.033478214353930516,
+        "max_storage_rate": 0.3918572970342305,
+        "peak_inlet_flow": 0.5908531405633485,
+        "peak_segment_displacement": 0.03274388773647908,
+        "last_cycle_peak_times": [
+          3.7600000000000002,
+          4.5,
+          3.56
+        ]
+      },
+      "errors": {
+        "velocity": 0.0051672475470399114,
+        "pressure": 0.0014836689550220454,
+        "displacement": 0.0040966860892098465,
+        "hoop_stress": 0.0040966860892098465
+      },
+      "speedup": 22.360625155252364
+    },
+    "localized": {
+      "full": {
+        "setup_seconds": 0.9422917080810294,
+        "unknowns": 63545,
+        "seconds": [
+          2.7326784590259194,
+          2.666239833110012,
+          2.677406916045584,
+          2.6613674169639125,
+          2.689589750021696,
+          2.713684541056864
+        ],
+        "median": 2.68349833303364,
+        "max_wall_slip": 1.6479873021779667e-16,
+        "max_cell_flux_residual": 6.904199434387692e-16,
+        "max_storage_residual": 3.6637359812630166e-15,
+        "max_wall_motion": 0.03245085934326344,
+        "max_storage_rate": 0.3285243062699586,
+        "peak_inlet_flow": 0.5627024559261806,
+        "peak_segment_displacement": 0.011096162685267315,
+        "last_cycle_peak_times": [
+          3.68,
+          4.42,
+          3.46
+        ]
+      },
+      "reduced": {
+        "setup_seconds": 0.04642812500242144,
+        "unknowns": 1231,
+        "seconds": [
+          0.11758787499275059,
+          0.11696437490172684,
+          0.11925995803903788,
+          0.11844808305613697,
+          0.11727308295667171,
+          0.11808179202489555
+        ],
+        "median": 0.11783483350882307,
+        "max_wall_slip": 2.489328188026718e-16,
+        "max_cell_flux_residual": 1.216474837528736e-15,
+        "max_storage_residual": 7.965850201685498e-15,
+        "max_wall_motion": 0.03244553919420623,
+        "max_storage_rate": 0.32844151611698474,
+        "peak_inlet_flow": 0.5630709576726327,
+        "peak_segment_displacement": 0.011098961343712948,
+        "last_cycle_peak_times": [
+          3.68,
+          4.42,
+          3.46
+        ]
+      },
+      "errors": {
+        "velocity": 0.0050514180148429795,
+        "pressure": 0.001359003283356563,
+        "displacement": 0.004503940834878084,
+        "hoop_stress": 0.0040326290766280045
+      },
+      "speedup": 22.77338757246777
+    },
+    "heterogeneous": {
+      "full": {
+        "setup_seconds": 0.9496610420756042,
+        "unknowns": 63545,
+        "seconds": [
+          2.667901375098154,
+          2.7054254160029814
+        ],
+        "median": 2.6866633955505677,
+        "max_wall_slip": 1.734723475976807e-16,
+        "max_cell_flux_residual": 6.780058285638102e-16,
+        "max_storage_residual": 4.187622471008012e-15,
+        "max_wall_motion": 0.03931909356932559,
+        "max_storage_rate": 0.4092199171936069,
+        "peak_inlet_flow": 0.6398970409033198,
+        "peak_segment_displacement": 0.038468987820469716,
+        "last_cycle_peak_times": [
+          3.8000000000000003,
+          4.54,
+          3.54
+        ]
+      },
+      "reduced": {
+        "setup_seconds": 0.049184792093001306,
+        "unknowns": 1231,
+        "seconds": [
+          0.11683691700454801,
+          0.1165672909701243
+        ],
+        "median": 0.11670210398733616,
+        "max_wall_slip": 3.8163916471489756e-16,
+        "max_cell_flux_residual": 1.3058130965415415e-15,
+        "max_storage_residual": 1.0880185641326534e-14,
+        "max_wall_motion": 0.03934399803967641,
+        "max_storage_rate": 0.40916310991652993,
+        "peak_inlet_flow": 0.6398586997974549,
+        "peak_segment_displacement": 0.038473619281289194,
+        "last_cycle_peak_times": [
+          3.8000000000000003,
+          4.54,
+          3.54
+        ]
+      },
+      "errors": {
+        "velocity": 0.005352926647879854,
+        "pressure": 0.0016524114228903593,
+        "displacement": 0.003850836086571394,
+        "hoop_stress": 0.004426401506279722
+      },
+      "speedup": 23.021550629816485
+    }
+  }
+}

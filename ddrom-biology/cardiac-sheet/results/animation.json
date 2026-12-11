@@ -1,0 +1,20 @@
+{
+  "frames": 41,
+  "full_solves": 41,
+  "hyper_reduced_solves": 21,
+  "interpolation": "cubic spline",
+  "interpolated_frames": 20,
+  "median_seconds": {
+    "full": 10.077767541981302,
+    "fine": 1.3822526250733063,
+    "coarse": 0.7507977910572663
+  },
+  "speedup": 13.422745327726505,
+  "relative_errors": {
+    "displacement": 0.0008076493719636983,
+    "fiber_strain": 0.007121708170904162,
+    "reaction": 0.00024125301616459088
+  },
+  "min_det": 0.8493444506522156,
+  "max_nodal_error_over_peak": 0.003945569769088416
+}

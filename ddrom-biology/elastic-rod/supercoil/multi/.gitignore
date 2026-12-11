@@ -1,0 +1,4 @@
+!frozen.npz
+!start.npz
+*.log
+__pycache__/
