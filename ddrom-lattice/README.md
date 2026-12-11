@@ -5,6 +5,10 @@ retraining. On the larger specimen, the eccentric compression solve took
 0.239 s with DD-FEM and 2.934 s with full FEM. Relative nodal displacement
 error was 0.0141% and relative force error was 0.00184%.
 
+For [nonlinear strut-to-strut self-contact](contact/self_contact/README.md),
+see the connected solid-plate lattice, its compression and unloading movie,
+and the matched FEM timing and accuracy checks.
+
 ![Lattice compression comparison](linear/results/compression.gif)
 
 [Still image](linear/results/compression.png) · [Compression movie](linear/results/compression.mp4) · [Measurements](linear/results/benchmark.json) · [Frozen interface basis](linear/results/basis.npz)

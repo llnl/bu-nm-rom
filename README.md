@@ -140,6 +140,11 @@ with **0.146%** final displacement error. See the
 [matched solver benchmark](ddrom-lattice/nonlinear/results/hyper/eqp/jacobian/global/matched/README.md)
 for timings, the shifted load test and reproduction commands.
 
+The [connected-lattice self-contact example](ddrom-lattice/contact/self_contact/README.md)
+compresses and unloads 1,000 bowed struts joined by solid plates. With the
+same reflection symmetry in both solvers, DD-FEM ran **25.25× faster** than
+full FEM with **0.00732%** global displacement error at peak compression.
+
 
 ## Tests
 

@@ -1,3 +1,4 @@
 numpy
 scipy>=1.12
 matplotlib
+Pillow>=9.1
