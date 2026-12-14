@@ -27,6 +27,19 @@ WELD = "#22ab9d"
 SLATE = "#6886a6"
 GOLD = "#efa540"
 HEIGHT = 1.14
+# Bottom to top. X filaments run along the section, Y filaments cross it.
+LAYER_COLORS = np.array(
+    ["#194577", "#ef902f", "#2388ae", "#bd4326", "#86d3e6", "#ffcf69"]
+)
+
+
+def section_layers(x, q):
+    # The two coordinates in a y=0 section are (x, z). Track material
+    # identity from the undeformed mesh even when neighboring plies buckle.
+    ply = np.floor(x[q, 1].mean(axis=1) / (HEIGHT / 6)).astype(int)
+    if not np.array_equal(np.unique(ply), np.arange(6)):
+        raise ValueError("The center section must intersect all six layers")
+    return ply
 
 
 def rgb(color):
@@ -121,21 +134,20 @@ class Views:
         q, c = self.mesh(n)
         draw(a, x, q, c, center, [0.47, -1, 0.425], scale)
 
-    def section(self, a, n, j, center, scale, s, normal=1, fem=False):
-        t = f"section{n}_{normal}"
+    def section(self, a, n, j, center, scale, s, *, fem=False):
+        # The x=0 plane falls between layer 4 filaments. Use y=0 for
+        # training, testing and the final comparison at every load.
+        t = f"section{n}_1"
         x = self.data[t + "_x"]
         q = self.data[t + "_q"]
         p = x + self.data[t + ("_fem" if fem else "")][j] / 40000
-        ply = np.floor(x[q, 1].mean(1) / 0.19).astype(int)
-        colors = np.array(
-            ["#357792", "#f0ac53", "#357792", "#cc6324", "#357792", "#f0ac53"]
-        )
+        ply = section_layers(x, q)
         mid = np.array(center) + [0, scale * HEIGHT * (1 - s) / 2]
         for sign in [-1, 1]:
             polys = p[q] * [sign * scale, -scale] + mid
             a.add_collection(
                 PolyCollection(
-                    polys, facecolors=colors[ply], edgecolors=INK, linewidth=0.10
+                    polys, facecolors=LAYER_COLORS[ply], edgecolors=INK, linewidth=0.07
                 )
             )
         half = (2.6 if n == 8 else 2.02) * scale
@@ -158,7 +170,7 @@ class Views:
         line(a, 58, 598, 1542, 598)
         label(a, 58, 660, "6 × 6 center section", 19, INK, True)
         label(a, 58, 708, "Six alternating layers", 16, SUB)
-        label(a, 58, 749, "Blue along X   /   Orange along Y", 14, SUB)
+        label(a, 58, 749, "Blue along X   /   Warm colors along Y", 14, SUB)
         self.section(a, 6, j, (1020, 705), 160, s)
         label(
             a,
@@ -332,7 +344,7 @@ class Views:
                 True,
                 "center",
             )
-            self.section(a, 8, j, (c, 730), 124, s, 1, fem)
+            self.section(a, 8, j, (c, 730), 124, s, fem=fem)
         label(
             a,
             58,
@@ -372,15 +384,55 @@ class Views:
             )
         a.legend(loc="upper left", frameon=False, fontsize=12, labelcolor=INK)
 
+    def layers(self):
+        """Compare the same material section at one physical scale."""
+        fig, a = page(
+            5,
+            "8 × 8 cross-sections",
+            "Track all six layers through compression",
+            "Center section at y = 0 mm   /   True scale",
+        )
+        x, scale = 975, 207
+        label(a, 58, 287, "Before loading", 20, INK, True)
+        label(a, 58, 334, "0% compression", 16, SUB)
+        for i, color in enumerate(LAYER_COLORS):
+            cx = 344
+            cy = 310 + (2.5 - i) * scale * HEIGHT / 6
+            a.scatter(cx, cy, marker="s", s=196, color=color)
+            label(a, cx + 20, cy, f"Layer {i + 1}  ·  {'XY'[i % 2]}", 15, INK, True)
+        self.section(a, 8, 0, (x, 310), scale, 0.0, fem=True)
+        for y, fem in [(549, True), (725, False)]:
+            line(a, 58, y - 88, 1542, y - 88)
+            label(
+                a,
+                58,
+                y - 23,
+                "Full FEM" if fem else "DD-FEM",
+                20,
+                INK if fem else GREEN,
+                True,
+            )
+            label(a, 58, y + 24, "50% compression", 16, SUB)
+            self.section(a, 8, -1, (x, y), scale, 0.50, fem=fem)
+        label(
+            a,
+            58,
+            859,
+            "Layers are numbered from bottom to top before loading. The red cross-sections belong to the staggered fourth layer.",
+            16,
+            SUB,
+        )
+        return fig
+
     def summary(self):
         d = self.d
         r = d["samples"][-1]
         m = d["measurements"]
         fig, a = page(
-            5,
+            6,
             "8 × 8 results",
             "Compare the load response through 50% compression",
-            "Full FEM reference on the same mesh",
+            "Center section at y = 0 mm   /   True scale",
         )
         for x, val, name in [
             (278, f"{m['speedup']:.2f}×", "Online speed-up"),
@@ -403,7 +455,7 @@ class Views:
                 True,
                 "center",
             )
-            self.section(a, 8, -1, (c, 481), 133, 0.5, 0, fem)
+            self.section(a, 8, -1, (c, 481), 133, 0.5, fem=fem)
             label(
                 a,
                 c,
@@ -427,23 +479,18 @@ class Views:
         label(
             a,
             800,
-            735,
+            721,
             "Both models first detect contact between layers 3 and 5.",
             18,
             INK,
             True,
             "center",
         )
-        label(
-            a,
-            800,
-            782,
-            "This cut at x = 0 mm passes between the staggered filaments of layer 4.",
-            15,
-            SUB,
-            False,
-            "center",
-        )
+        label(a, 222, 779, "Layers from bottom to top", 15, SUB)
+        for i, color in enumerate(LAYER_COLORS):
+            x = 565 + i * 147
+            a.scatter(x, 779, marker="s", s=200, color=color)
+            label(a, x + 22, 779, f"{i + 1}  ·  {'XY'[i % 2]}", 15, INK, True)
         label(
             a,
             58,
@@ -476,6 +523,7 @@ def movie(v, out):
         frame(v.assembly(), 16)
         for k, s in enumerate(v.d["levels"]):
             frame(v.test(k), 5 if s in (0, 0.275, 0.5) else 2)
+        frame(v.layers(), 16)
         frame(v.summary(), 20)
         cmd = [
             "ffmpeg",
@@ -538,6 +586,7 @@ def main():
         ("components", v.modes()),
         ("assembly", v.assembly()),
         ("transfer", v.test(v.d["levels"].index(0.325))),
+        ("layers", v.layers()),
         ("results", v.summary()),
     ]:
         fig.savefig(out / (name + ".png"), dpi=120)

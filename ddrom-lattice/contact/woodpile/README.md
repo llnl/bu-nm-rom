@@ -6,7 +6,7 @@ detect contact between layers 3 and 5**, one fine compression step apart.
 Across the full loading path, the reduced solve was **4.94× faster online**
 with **1.24% relative error in the load curve**.
 
-[Watch the 31-second MP4](results/woodpile.mp4) · [Compare the loads](results/loads.csv) · [Reproduce the example](#reproduce-the-example)
+[Watch the 35-second MP4](results/woodpile.mp4) · [Compare the loads](results/loads.csv) · [Reproduce the example](#reproduce-the-example)
 
 ![Three small compression simulations, local POD and quadrature, transfer to 8 × 8 and side-by-side contact sections](results/woodpile.gif)
 
@@ -98,7 +98,16 @@ is an interval for near-contact. Welds and platen reactions are excluded.
 Both solvers also use a [corner Jacobian barrier](corner_guard.py) above
 35% compression to limit element distortion.
 
-## 5. Compare against full FEM
+## 5. Follow all six layers
+
+![Unloaded and compressed woodpile sections with all six layers labeled by original height and direction](results/layers.png)
+
+Every cross-section uses the **y = 0 mm** plane. This cuts along the
+X filaments and across the Y filaments. The colors track the original
+layers through buckling. Layer 4 appears in red. The perpendicular
+x = 0 plane passes through gaps between its staggered filaments.
+
+## 6. Compare against full FEM
 
 ![Measured online time, relative errors, final cross-sections and first contact intervals for the two solvers](results/results.png)
 
@@ -111,9 +120,9 @@ Both solvers also use a [corner Jacobian barrier](corner_guard.py) above
 | Surface intersections at saved equilibria | 0 | 0 |
 
 The onset searches advance by 0.125 percentage points. At 50% both methods
-also detect contact between layers 1 and 3. The final section at x = 0
-passes between the staggered filaments in layer 4. The earlier y = 0 view
-cuts through all six layers.
+also detect contact between layers 1 and 3. The onset search checks
+the full contact surface of the modeled quarter. A single section shows
+only part of that surface.
 
 The **1.24%** load error is the Euclidean norm of the difference between
 the two reaction vectors divided by the norm of the full FEM vector at
@@ -162,7 +171,7 @@ python walkthrough.py --stills-only
 python walkthrough.py
 ```
 
-These commands redraw the five figures or regenerate all figures, MP4 and
+These commands redraw the six figures or regenerate all figures, MP4 and
 GIF in `results/`. They read [display geometry](results/views.npz) and
 [measurements](results/summary.json). The movie steps through 14 saved
 training levels and 20 test levels at true deformation scale. Frame holds

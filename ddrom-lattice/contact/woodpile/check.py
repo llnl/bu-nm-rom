@@ -58,6 +58,28 @@ def check_assembly(cfg, basis, rules):
     )
 
 
+def check_sections():
+    """The selected material section must retain all six plies of each model."""
+    from walkthrough import section_layers
+
+    with np.load(HERE / "results" / "views.npz") as data:
+        for n in (6, 8):
+            t = f"section{n}_1"
+            x, q = data[t + "_x"], data[t + "_q"]
+            layer = section_layers(x, q)
+            np.testing.assert_array_equal(np.bincount(layer), [96 * n, 16 * n] * 3)
+            for suffix in ("", "_fem") if n == 8 else ("",):
+                p = x + data[t + suffix] / 40000
+                # Every layer retains visible cross-sectional area in every frame.
+                quads = p[:, q]
+                u = quads[:, :, 2] - quads[:, :, 0]
+                v = quads[:, :, 3] - quads[:, :, 1]
+                area = np.abs(u[:, :, 0] * v[:, :, 1] - u[:, :, 1] * v[:, :, 0]) / 2
+                for i in range(6):
+                    assert (area[:, layer == i].sum(axis=1) > 0).all()
+    print("All six layers present in all training and comparison sections")
+
+
 def check_measurements():
     out = HERE / "results"
     data = json.loads((out / "summary.json").read_text())
@@ -84,4 +106,5 @@ def check_measurements():
 
 if __name__ == "__main__":
     check_assembly(*check_inputs())
+    check_sections()
     check_measurements()
