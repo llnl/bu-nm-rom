@@ -145,6 +145,14 @@ compresses and unloads 1,000 bowed struts joined by solid plates. With the
 same reflection symmetry in both solvers, DD-FEM ran **25.25× faster** than
 full FEM with **0.00732%** global displacement error at peak compression.
 
+The [8 × 8 woodpile walkthrough](ddrom-lattice/contact/woodpile/README.md)
+shows how 2 × 2, 4 × 4 and 6 × 6 compression simulations supply local
+3D weld and filament bases for a larger test. Through 50% compression,
+adaptive DD-FEM ran **4.94× faster online** with **1.24% relative load-curve
+error**. The walkthrough includes the trained model, a separate full FEM
+reference solve and [the full-size movie](ddrom-lattice/contact/woodpile/results/woodpile.mp4).
+
+![Training on three small woodpiles, reusing 3D modes and comparing the 8 × 8 compression test with full FEM](ddrom-lattice/contact/woodpile/results/woodpile.gif)
 
 ## Tests
 

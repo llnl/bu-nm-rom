@@ -17,6 +17,14 @@ The movie shows a quasistatic ramp obtained by scaling the computed linear
 solutions. The deformation scale is 100×. All timing and error values refer
 to the final load. The apparent bending in the view is exaggerated.
 
+## Woodpile compression and self-contact
+
+The [8 × 8 woodpile example](contact/woodpile/README.md) follows three small
+FEM simulations from training through component assembly and adaptive DD-FEM.
+Both solvers first detect contact between layers 3 and 5. The onset estimates
+differ by one fine load step. See the [animated walkthrough](contact/woodpile/results/woodpile.mp4)
+and [load measurements](contact/woodpile/results/loads.csv).
+
 ## Refined meshes
 
 The [mesh refinement study](linear/results/refinement/README.md) covers

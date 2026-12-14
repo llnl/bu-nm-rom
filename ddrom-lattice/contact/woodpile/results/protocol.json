@@ -1,0 +1,386 @@
+{
+  "grid": "uniform2",
+  "subdivisions": [
+    2,
+    4,
+    8
+  ],
+  "max_newton": 1600,
+  "max_platen_iterations": 160,
+  "pitches": 8,
+  "requested_strains": [
+    0.0,
+    0.025,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.225,
+    0.25,
+    0.2625,
+    0.275,
+    0.3,
+    0.325,
+    0.3375,
+    0.35,
+    0.375,
+    0.4,
+    0.425,
+    0.45,
+    0.475,
+    0.5
+  ],
+  "ranks": {
+    "weld": 72,
+    "straight": 46,
+    "short": 22,
+    "face": 22,
+    "weld_1165_3_19981_ply1": 184,
+    "weld_663_3_9990_ply1": 138,
+    "weld_681_3_19981_ply1": 124,
+    "straight_765_ply2": 130,
+    "straight_459_ply2": 82,
+    "weld_1165_3_19981_ply3": 116,
+    "straight_765_ply1": 78,
+    "straight_765_ply4": 74
+  },
+  "augmented": {
+    "weld": 72,
+    "straight": 46,
+    "short": 22,
+    "face": 22,
+    "weld_1165_3_19981_ply1": 200,
+    "weld_663_3_9990_ply1": 154,
+    "weld_681_3_19981_ply1": 140,
+    "straight_765_ply2": 140,
+    "straight_459_ply2": 92,
+    "weld_1165_3_19981_ply3": 132,
+    "straight_765_ply1": 88,
+    "straight_765_ply4": 84,
+    "weld_387_3_9990_ply1": 80,
+    "straight_459_ply1": 56,
+    "straight_135_ply3": 28,
+    "weld_681_3_19981_ply3": 88,
+    "weld_261_2_9990_ply5": 80,
+    "straight_135_ply5": 28,
+    "straight_459_ply6": 56,
+    "straight_225_ply3": 28,
+    "weld_453_2_9990_ply5": 88,
+    "straight_225_ply5": 28,
+    "weld_453_2_19981_ply5": 88,
+    "straight_765_ply6": 56,
+    "weld_785_2_19981_ply5": 88,
+    "face_27_ply1": 25,
+    "face_27_ply2": 25,
+    "face_27_ply3": 25,
+    "face_45_ply4": 25,
+    "face_27_ply5": 25,
+    "face_27_ply6": 25,
+    "face_45_ply1": 25,
+    "face_45_ply3": 25,
+    "face_45_ply5": 25,
+    "face_45_ply2": 25,
+    "face_45_ply6": 25
+  },
+  "strict": false,
+  "direct": true,
+  "guard": true,
+  "guard_after": 0.35,
+  "guard_limit": 0.01,
+  "condense": true,
+  "full_rule": false,
+  "predict": true,
+  "row_predict": true,
+  "skin": false,
+  "padding": 7.0,
+  "late_padding": 4.0,
+  "training_sizes": [
+    2,
+    4,
+    6
+  ],
+  "guarded_sizes": [
+    4,
+    6
+  ],
+  "four_stop": 0.5,
+  "lift4_stop": null,
+  "lift6_stop": null,
+  "six_stop": 0.45,
+  "counts": {
+    "weld_387_3_9990_ply1": {
+      "instances": 4,
+      "free": 3318,
+      "retained": 384,
+      "explicit": 48,
+      "minimum": 96,
+      "maximum": 96
+    },
+    "straight_459_ply1": {
+      "instances": 8,
+      "free": 9180,
+      "retained": 824,
+      "explicit": 360,
+      "minimum": 103,
+      "maximum": 103
+    },
+    "straight_459_ply2": {
+      "instances": 8,
+      "free": 9180,
+      "retained": 752,
+      "explicit": 0,
+      "minimum": 94,
+      "maximum": 94
+    },
+    "straight_135_ply3": {
+      "instances": 16,
+      "free": 3672,
+      "retained": 544,
+      "explicit": 0,
+      "minimum": 34,
+      "maximum": 34
+    },
+    "weld_681_3_19981_ply3": {
+      "instances": 8,
+      "free": 12028,
+      "retained": 672,
+      "explicit": 0,
+      "minimum": 84,
+      "maximum": 84
+    },
+    "straight_765_ply4": {
+      "instances": 16,
+      "free": 32400,
+      "retained": 1376,
+      "explicit": 0,
+      "minimum": 86,
+      "maximum": 86
+    },
+    "weld_261_2_9990_ply5": {
+      "instances": 4,
+      "free": 2244,
+      "retained": 384,
+      "explicit": 48,
+      "minimum": 96,
+      "maximum": 96
+    },
+    "straight_135_ply5": {
+      "instances": 16,
+      "free": 3672,
+      "retained": 544,
+      "explicit": 0,
+      "minimum": 34,
+      "maximum": 34
+    },
+    "straight_459_ply6": {
+      "instances": 8,
+      "free": 9180,
+      "retained": 824,
+      "explicit": 360,
+      "minimum": 103,
+      "maximum": 103
+    },
+    "weld_663_3_9990_ply1": {
+      "instances": 6,
+      "free": 8913,
+      "retained": 1020,
+      "explicit": 120,
+      "minimum": 170,
+      "maximum": 170
+    },
+    "straight_765_ply1": {
+      "instances": 12,
+      "free": 24300,
+      "retained": 1980,
+      "explicit": 900,
+      "minimum": 165,
+      "maximum": 165
+    },
+    "straight_225_ply3": {
+      "instances": 24,
+      "free": 9720,
+      "retained": 816,
+      "explicit": 0,
+      "minimum": 34,
+      "maximum": 34
+    },
+    "weld_1165_3_19981_ply3": {
+      "instances": 12,
+      "free": 32220,
+      "retained": 1536,
+      "explicit": 0,
+      "minimum": 128,
+      "maximum": 128
+    },
+    "weld_453_2_9990_ply5": {
+      "instances": 6,
+      "free": 6063,
+      "retained": 630,
+      "explicit": 126,
+      "minimum": 105,
+      "maximum": 105
+    },
+    "straight_225_ply5": {
+      "instances": 24,
+      "free": 9720,
+      "retained": 816,
+      "explicit": 0,
+      "minimum": 34,
+      "maximum": 34
+    },
+    "weld_681_3_19981_ply1": {
+      "instances": 6,
+      "free": 9021,
+      "retained": 942,
+      "explicit": 126,
+      "minimum": 157,
+      "maximum": 157
+    },
+    "straight_765_ply2": {
+      "instances": 12,
+      "free": 24300,
+      "retained": 1704,
+      "explicit": 0,
+      "minimum": 142,
+      "maximum": 142
+    },
+    "weld_453_2_19981_ply5": {
+      "instances": 6,
+      "free": 6063,
+      "retained": 624,
+      "explicit": 120,
+      "minimum": 104,
+      "maximum": 104
+    },
+    "straight_765_ply6": {
+      "instances": 12,
+      "free": 24300,
+      "retained": 1596,
+      "explicit": 900,
+      "minimum": 133,
+      "maximum": 133
+    },
+    "weld_1165_3_19981_ply1": {
+      "instances": 9,
+      "free": 24165,
+      "retained": 2079,
+      "explicit": 315,
+      "minimum": 231,
+      "maximum": 231
+    },
+    "weld_785_2_19981_ply5": {
+      "instances": 9,
+      "free": 16335,
+      "retained": 1071,
+      "explicit": 315,
+      "minimum": 119,
+      "maximum": 119
+    },
+    "face_27_ply1": {
+      "instances": 16,
+      "free": 1224,
+      "retained": 544,
+      "explicit": 48,
+      "minimum": 34,
+      "maximum": 34
+    },
+    "face_27_ply2": {
+      "instances": 16,
+      "free": 1224,
+      "retained": 496,
+      "explicit": 0,
+      "minimum": 31,
+      "maximum": 31
+    },
+    "face_27_ply3": {
+      "instances": 32,
+      "free": 2448,
+      "retained": 992,
+      "explicit": 0,
+      "minimum": 31,
+      "maximum": 31
+    },
+    "face_45_ply4": {
+      "instances": 32,
+      "free": 4320,
+      "retained": 992,
+      "explicit": 0,
+      "minimum": 31,
+      "maximum": 31
+    },
+    "face_27_ply5": {
+      "instances": 32,
+      "free": 2448,
+      "retained": 992,
+      "explicit": 0,
+      "minimum": 31,
+      "maximum": 31
+    },
+    "face_27_ply6": {
+      "instances": 16,
+      "free": 1224,
+      "retained": 544,
+      "explicit": 48,
+      "minimum": 34,
+      "maximum": 34
+    },
+    "face_45_ply1": {
+      "instances": 24,
+      "free": 3240,
+      "retained": 864,
+      "explicit": 120,
+      "minimum": 36,
+      "maximum": 36
+    },
+    "face_45_ply3": {
+      "instances": 48,
+      "free": 6480,
+      "retained": 1488,
+      "explicit": 0,
+      "minimum": 31,
+      "maximum": 31
+    },
+    "face_45_ply5": {
+      "instances": 48,
+      "free": 6480,
+      "retained": 1488,
+      "explicit": 0,
+      "minimum": 31,
+      "maximum": 31
+    },
+    "face_45_ply2": {
+      "instances": 24,
+      "free": 3240,
+      "retained": 744,
+      "explicit": 0,
+      "minimum": 31,
+      "maximum": 31
+    },
+    "face_45_ply6": {
+      "instances": 24,
+      "free": 3240,
+      "retained": 864,
+      "explicit": 120,
+      "minimum": 36,
+      "maximum": 36
+    }
+  },
+  "retained": 440104,
+  "total": 589824,
+  "trial_nonzeros": 26104500,
+  "basis_sha256": "a305866c6bd3a44370b1b1b56ae13826503584e0b55b39bd6eb99b9bb58d2521",
+  "rule_sha256": "3f77144e3924968dd935bf79c7fd1a5b88790ec5ccc10ea7e13ea0643723b11d",
+  "setup_s": 1.8249220839934424,
+  "roll_relax": true,
+  "contact_basis_sha256": "f6cd0d9c68be9bea0b2c500287d372c6836a17ad585bff1bf3670a012f67375d",
+  "sweeps": 64,
+  "mode_budget": 570,
+  "per_block": 4,
+  "probe_tol": 0.0015,
+  "late_coupon": true,
+  "shared_prefix": {
+    "source": "matched",
+    "through": 0.325,
+    "online_s": 503.6293373759836
+  }
+}

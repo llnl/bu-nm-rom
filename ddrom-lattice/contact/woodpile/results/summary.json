@@ -1,0 +1,299 @@
+{
+  "training": [
+    0,
+    0.1,
+    0.2,
+    0.25,
+    0.275,
+    0.3,
+    0.325,
+    0.35,
+    0.375,
+    0.4,
+    0.425,
+    0.45,
+    0.475,
+    0.5
+  ],
+  "levels": [
+    0.0,
+    0.025,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.225,
+    0.25,
+    0.2625,
+    0.275,
+    0.3,
+    0.325,
+    0.3375,
+    0.35,
+    0.375,
+    0.4,
+    0.425,
+    0.45,
+    0.475,
+    0.5
+  ],
+  "components": {
+    "weld": {
+      "template": "weld_1165_3_19981_ply1",
+      "local_dofs": 3495,
+      "rank": 184,
+      "snapshots": 380,
+      "retained": 5132,
+      "total": 6144,
+      "instances": 9,
+      "count6": 4,
+      "count8": 9
+    },
+    "straight": {
+      "template": "straight_765_ply2",
+      "local_dofs": 2295,
+      "rank": 130,
+      "snapshots": 608,
+      "retained": 2764,
+      "total": 4096,
+      "instances": 12
+    }
+  },
+  "measurements": {
+    "through": 0.5,
+    "curve_error": 0.012424951263430425,
+    "final_field_error": 0.020052972073368053,
+    "max_force_error": 0.01738839036877926,
+    "speedup": 4.942888715925012,
+    "peak_reassembled_residual": 1.2087739626581e-08,
+    "peak_rebuild_error": 1.8816802235384953e-11,
+    "onset": [
+      0.2675,
+      0.26875000000000004
+    ],
+    "first_pairs": [
+      [
+        3,
+        5
+      ]
+    ],
+    "final_modes": 38918
+  },
+  "fem_onset": [
+    0.26625,
+    0.2675
+  ],
+  "retained": 440104,
+  "total": 589824,
+  "types": 32,
+  "samples": [
+    {
+      "strain": 0.0,
+      "fem_N": 0.0,
+      "ddfem_N": 0.0,
+      "fem_s": 0.3617937919916585,
+      "ddfem_s": 0.20082816699869,
+      "force_relative_error": null,
+      "displacement_relative_error": null
+    },
+    {
+      "strain": 0.025,
+      "fem_N": 36.028196158852666,
+      "ddfem_N": 36.093213213561626,
+      "fem_s": 40.3951020000095,
+      "ddfem_s": 8.602274250995833,
+      "force_relative_error": 0.0018046158742528462,
+      "displacement_relative_error": 0.001860736294393904
+    },
+    {
+      "strain": 0.05,
+      "fem_N": 71.75372873813757,
+      "ddfem_N": 71.83947330045015,
+      "fem_s": 45.3353242080193,
+      "ddfem_s": 10.100816958991345,
+      "force_relative_error": 0.0011949840631348962,
+      "displacement_relative_error": 0.0013727693066064317
+    },
+    {
+      "strain": 0.1,
+      "fem_N": 138.5243787666468,
+      "ddfem_N": 138.6390548026739,
+      "fem_s": 123.93658500001766,
+      "ddfem_s": 27.696339333982905,
+      "force_relative_error": 0.0008278401032952853,
+      "displacement_relative_error": 0.0019433634972048008
+    },
+    {
+      "strain": 0.15,
+      "fem_N": 215.40723241136206,
+      "ddfem_N": 215.50460082472966,
+      "fem_s": 265.4438527500024,
+      "ddfem_s": 60.93641304198536,
+      "force_relative_error": 0.00045202016792855737,
+      "displacement_relative_error": 0.0013853483542099806
+    },
+    {
+      "strain": 0.2,
+      "fem_N": 302.40332753722396,
+      "ddfem_N": 302.41565655675373,
+      "fem_s": 383.89825766699505,
+      "ddfem_s": 99.01823074999265,
+      "force_relative_error": 4.077011860337265e-05,
+      "displacement_relative_error": 0.0018077467432440967
+    },
+    {
+      "strain": 0.225,
+      "fem_N": 348.63379199405745,
+      "ddfem_N": 349.0248618679992,
+      "fem_s": 490.1937888340035,
+      "ddfem_s": 119.25687670899788,
+      "force_relative_error": 0.0011217210807505928,
+      "displacement_relative_error": 0.0037801010044422197
+    },
+    {
+      "strain": 0.25,
+      "fem_N": 370.69684996442476,
+      "ddfem_N": 371.32477696706803,
+      "fem_s": 819.0378487500129,
+      "ddfem_s": 176.98737104199245,
+      "force_relative_error": 0.0016939097343382503,
+      "displacement_relative_error": 0.006709715553970292
+    },
+    {
+      "strain": 0.2625,
+      "fem_N": 390.94811183893796,
+      "ddfem_N": 392.42421871481525,
+      "fem_s": 937.8136567090114,
+      "ddfem_s": 196.1835751249746,
+      "force_relative_error": 0.003775710461764392,
+      "displacement_relative_error": 0.01075074211635485
+    },
+    {
+      "strain": 0.275,
+      "fem_N": 373.3946043915992,
+      "ddfem_N": 373.80351734110917,
+      "fem_s": 1377.0450733340112,
+      "ddfem_s": 272.2506514589768,
+      "force_relative_error": 0.0010951228129720825,
+      "displacement_relative_error": 0.006146585083498276
+    },
+    {
+      "strain": 0.3,
+      "fem_N": 422.19662717098316,
+      "ddfem_N": 425.0486702959222,
+      "fem_s": 1670.506096666999,
+      "ddfem_s": 318.48372883399134,
+      "force_relative_error": 0.0067552484823238945,
+      "displacement_relative_error": 0.010927826978775191
+    },
+    {
+      "strain": 0.325,
+      "fem_N": 395.1714229807202,
+      "ddfem_N": 399.08266411250895,
+      "fem_s": 2741.3595261670125,
+      "ddfem_s": 503.6293373759836,
+      "force_relative_error": 0.009897580908778458,
+      "displacement_relative_error": 0.02074585432171421
+    },
+    {
+      "strain": 0.3375,
+      "fem_N": 414.3294223052152,
+      "ddfem_N": 416.73315117048304,
+      "fem_s": 2932.7955910419987,
+      "ddfem_s": 558.297560751962,
+      "force_relative_error": 0.005801492087851745,
+      "displacement_relative_error": 0.011314532695803957
+    },
+    {
+      "strain": 0.35,
+      "fem_N": 434.8705277485543,
+      "ddfem_N": 437.3982215921757,
+      "fem_s": 3151.1643813749833,
+      "ddfem_s": 601.5441265019763,
+      "force_relative_error": 0.0058125204683516785,
+      "displacement_relative_error": 0.009366644920670525
+    },
+    {
+      "strain": 0.375,
+      "fem_N": 491.3363520878455,
+      "ddfem_N": 495.02631338494757,
+      "fem_s": 3445.4110756249866,
+      "ddfem_s": 695.4785625439836,
+      "force_relative_error": 0.0075100514778159155,
+      "displacement_relative_error": 0.008123513552569111
+    },
+    {
+      "strain": 0.4,
+      "fem_N": 568.617958808506,
+      "ddfem_N": 575.4323183256993,
+      "fem_s": 3826.358783167001,
+      "ddfem_s": 768.5851594609849,
+      "force_relative_error": 0.011984073685383123,
+      "displacement_relative_error": 0.010794615416024902
+    },
+    {
+      "strain": 0.425,
+      "fem_N": 662.9059121564751,
+      "ddfem_N": 671.754278355241,
+      "fem_s": 4214.646604751004,
+      "ddfem_s": 873.9884389189829,
+      "force_relative_error": 0.01334784625767127,
+      "displacement_relative_error": 0.012902057758062668
+    },
+    {
+      "strain": 0.45,
+      "fem_N": 768.8895422540654,
+      "ddfem_N": 778.6401455027203,
+      "fem_s": 4671.571190293005,
+      "ddfem_s": 969.2851878359797,
+      "force_relative_error": 0.012681409634041962,
+      "displacement_relative_error": 0.013698703450756468
+    },
+    {
+      "strain": 0.475,
+      "fem_N": 900.3870509613598,
+      "ddfem_N": 912.7173404522182,
+      "fem_s": 5247.794415960001,
+      "ddfem_s": 1045.065484419989,
+      "force_relative_error": 0.013694432275201063,
+      "displacement_relative_error": 0.015798037426273
+    },
+    {
+      "strain": 0.5,
+      "fem_N": 1056.355821741377,
+      "ddfem_N": 1074.7241491381487,
+      "fem_s": 5683.541616169008,
+      "ddfem_s": 1149.842115169973,
+      "force_relative_error": 0.01738839036877926,
+      "displacement_relative_error": 0.020052972073368053
+    }
+  ],
+  "correction_at": 0.325,
+  "counts": {
+    "weld": 70,
+    "straight": 156,
+    "face": 312
+  },
+  "coordinates": [
+    31126,
+    31126,
+    31126,
+    31126,
+    31126,
+    31126,
+    31126,
+    31126,
+    31126,
+    31126,
+    31126,
+    31126,
+    34928,
+    35498,
+    36068,
+    36638,
+    37208,
+    37778,
+    38348,
+    38918
+  ]
+}

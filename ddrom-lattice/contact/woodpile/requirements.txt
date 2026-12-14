@@ -1,0 +1,3 @@
+-r ../../requirements.txt
+ipctk==1.6.1
+numba

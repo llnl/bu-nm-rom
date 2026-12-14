@@ -26,6 +26,7 @@ double integrate(int ne, const int32_t *conn, const double *grad, const double *
             *minJ=fmin(J,*minJ);
             double L=log(J), alpha=lam*L-mu, V[24];
             We+=w*(0.5*mu*(I-3)-mu*L+0.5*lam*L*L);
+            if (!f && !K) continue;  // Energy-only line search.
             for(int a=0;a<8;a++) for(int i=0;i<3;i++) {
                 double v=0,h=0;
                 for(int j=0;j<3;j++) {
