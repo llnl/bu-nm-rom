@@ -104,7 +104,67 @@ def check_measurements():
     print(f"Archived 8 × 8   load error {error:.3%}   online speed-up {speed:.3f}×")
 
 
+def check_validation():
+    """Recompute the four recorded comparisons without running the solvers."""
+    base = HERE / "results/validation"
+    summary = json.loads((base / "comparison.json").read_text())
+    assert set(summary) == {"archive", "serial", "quick", "fresh"}
+    levels = json.loads((HERE / "schedule.json").read_text())["requested_strains"]
+    with (base / "measurements.csv").open() as stream:
+        records = list(csv.DictReader(stream))
+    assert len(records) == 4 * len(levels)
+    for case, result in summary.items():
+        rows = [r for r in records if r["case"] == case]
+        assert [float(r["strain"]) for r in rows] == levels
+        for method, field in (("fem", "full"), ("dd", "dd")):
+            path = base / case / f"{method}_history.json"
+            assert (
+                sha256(path.read_bytes()).hexdigest()
+                == result[f"{field}_history_sha256"]
+            )
+            states = {
+                round(step["strain"], 8): step
+                for step in json.loads(path.read_text())["states"]
+            }
+            np.testing.assert_allclose(
+                [[states[s]["load_N"], states[s]["online_s"]] for s in levels],
+                [
+                    [float(r[f"{field}_N"]), float(r[f"{field}_cumulative_seconds"])]
+                    for r in rows
+                ],
+                rtol=1e-7,
+                atol=1e-10,
+            )
+            onset_name = "fem" if method == "fem" else "ddfem"
+            onset = json.loads((base / case / f"onset_{onset_name}.json").read_text())
+            assert onset["states"][-1]["pairs"] == [[3, 5]]
+            np.testing.assert_allclose(onset["bracket"], result[f"{field}_onset"])
+            assert result[f"{field}_intersections"] == 0
+            assert result[f"{field}_min_J_bound"] > 0
+        F, G = np.array([[float(r["full_N"]), float(r["dd_N"])] for r in rows]).T
+        error = np.linalg.norm(G - F) / np.linalg.norm(F)
+        speed = float(rows[-1]["full_cumulative_seconds"]) / float(
+            rows[-1]["dd_cumulative_seconds"]
+        )
+        np.testing.assert_allclose(
+            [speed, error, float(rows[-1]["displacement_error"])],
+            [
+                result["speedup"],
+                result["relative_load_curve_error"],
+                result["final_displacement_error"],
+            ],
+            rtol=1e-10,
+        )
+        assert max(float(r["full_reassembled_residual"]) for r in rows) < 2.05e-7
+        with (base / case / "checks.csv").open() as stream:
+            checks = list(csv.DictReader(stream))
+        assert sum(int(r["added"]) > 0 for r in checks) == result["updates"] == 8
+        assert max(float(r["equilibrium_residual"]) for r in checks) < 2.05e-7
+        print(f"{case:>8}   load error {error:.3%}   online speed-up {speed:.3f}×")
+
+
 if __name__ == "__main__":
     check_assembly(*check_inputs())
     check_sections()
     check_measurements()
+    check_validation()

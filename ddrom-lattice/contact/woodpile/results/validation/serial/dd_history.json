@@ -1,0 +1,636 @@
+{
+  "grid": "uniform2",
+  "pitches": 8,
+  "quarter_elements": 73728,
+  "quarter_free_dofs": 315562,
+  "coordinates": 38918,
+  "model_setup_s": 6.600724374991842,
+  "phase_totals_s": {
+    "tangent": 160.12160520680482,
+    "projection_and_factorization": 341.3826739518554,
+    "ccd_and_search": 147.54837886453606,
+    "factorizations": 1105,
+    "material_updates": 502,
+    "contact_tangents": 1240,
+    "condensations": 0,
+    "eliminated_coordinates": 234,
+    "interior_blocks": 2,
+    "saved_searches": 2237,
+    "certified_steps": 386,
+    "recycled_solves": 41,
+    "inexact_solves": 1105,
+    "strict_solves": 0,
+    "streamed_tangents": 502,
+    "streamed_forces": 1240,
+    "direct": {
+      "plans": 39,
+      "material_s": 97.98657232522964,
+      "trace_s": 23.4898274570005,
+      "linear_s": 291.85671056900173,
+      "float_factors": 1271,
+      "double_factors": 137,
+      "lagged_attempts": 371,
+      "graph_corrections": 70,
+      "expansions": 30,
+      "preconditioner_applications": 1614,
+      "accepted_inexact_max": 0.000981711094162537,
+      "accepted_strict_max": 0.0,
+      "portable_solves": 0
+    },
+    "interior_orderings": 0,
+    "row_predictions": [
+      [
+        0.275,
+        1.62,
+        0.4109952340231495,
+        26
+      ]
+    ],
+    "coupon_predictor_fraction": 0.08001708984375,
+    "prefix_online_s": 442.4749779160484,
+    "enriched_after": 0.325,
+    "initial_coordinates": 31126,
+    "inexact_after": 0.325,
+    "local_eliminations": [
+      2154,
+      1920,
+      1807,
+      1807,
+      1807,
+      1704,
+      1704,
+      1704,
+      1710,
+      1710,
+      1710,
+      1710,
+      1675,
+      1675,
+      1675,
+      1549,
+      1423,
+      1423,
+      1423,
+      1423,
+      580,
+      580,
+      580,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      234,
+      234,
+      234,
+      234,
+      234,
+      234,
+      234,
+      234,
+      234,
+      234
+    ],
+    "local_ccd": 342,
+    "corrections": [
+      {
+        "residual_N": 5.435644740658676,
+        "reduced_N": 0.11517652604600016,
+        "contact_N": 9.643328507764238,
+        "response_steps": 64,
+        "snapshots": 8,
+        "strain": 0.3375,
+        "provisional_load_N": 418.1456155236241,
+        "modes": 570,
+        "blocks": 317,
+        "families": {
+          "weld": 198,
+          "straight": 185,
+          "face": 187
+        },
+        "coordinates": 34928,
+        "build_s": 6.07490524998866,
+        "index": 12
+      },
+      {
+        "residual_N": 4.685830717491028,
+        "reduced_N": 0.10492503470839414,
+        "contact_N": 9.850919406777557,
+        "response_steps": 64,
+        "snapshots": 8,
+        "strain": 0.35,
+        "provisional_load_N": 438.92125905998114,
+        "modes": 570,
+        "blocks": 299,
+        "families": {
+          "weld": 206,
+          "straight": 199,
+          "face": 165
+        },
+        "coordinates": 35498,
+        "build_s": 5.717245124978945,
+        "index": 13
+      },
+      {
+        "residual_N": 4.822637530669602,
+        "reduced_N": 0.04205302134659747,
+        "contact_N": 10.841076539669658,
+        "response_steps": 64,
+        "snapshots": 8,
+        "strain": 0.375,
+        "provisional_load_N": 497.6759972164224,
+        "modes": 570,
+        "blocks": 300,
+        "families": {
+          "weld": 206,
+          "straight": 220,
+          "face": 144
+        },
+        "coordinates": 36068,
+        "build_s": 5.762559124967083,
+        "index": 14
+      },
+      {
+        "residual_N": 5.210853138572626,
+        "reduced_N": 0.06218984597096168,
+        "contact_N": 12.16818108646264,
+        "response_steps": 64,
+        "snapshots": 8,
+        "strain": 0.4,
+        "provisional_load_N": 578.5733495726752,
+        "modes": 570,
+        "blocks": 304,
+        "families": {
+          "weld": 219,
+          "straight": 225,
+          "face": 126
+        },
+        "coordinates": 36638,
+        "build_s": 5.826740625023376,
+        "index": 15
+      },
+      {
+        "residual_N": 5.576277974209421,
+        "reduced_N": 0.1952782047516861,
+        "contact_N": 13.844196321571298,
+        "response_steps": 64,
+        "snapshots": 8,
+        "strain": 0.425,
+        "provisional_load_N": 676.6919570172724,
+        "modes": 570,
+        "blocks": 285,
+        "families": {
+          "weld": 220,
+          "straight": 242,
+          "face": 108
+        },
+        "coordinates": 37208,
+        "build_s": 5.574103709019255,
+        "index": 16
+      },
+      {
+        "residual_N": 6.280639302023149,
+        "reduced_N": 0.1119141189634991,
+        "contact_N": 15.637580888722944,
+        "response_steps": 64,
+        "snapshots": 8,
+        "strain": 0.45,
+        "provisional_load_N": 783.9272335919568,
+        "modes": 570,
+        "blocks": 283,
+        "families": {
+          "weld": 216,
+          "straight": 247,
+          "face": 107
+        },
+        "coordinates": 37778,
+        "build_s": 5.621111084008589,
+        "index": 17
+      },
+      {
+        "residual_N": 7.4033632148034165,
+        "reduced_N": 0.34349475714946237,
+        "contact_N": 17.817642909291155,
+        "response_steps": 64,
+        "snapshots": 8,
+        "strain": 0.475,
+        "provisional_load_N": 919.0940304322659,
+        "modes": 570,
+        "blocks": 268,
+        "families": {
+          "weld": 216,
+          "straight": 253,
+          "face": 101
+        },
+        "coordinates": 38348,
+        "build_s": 8.004504166019615,
+        "index": 18
+      },
+      {
+        "residual_N": 8.490988625249168,
+        "reduced_N": 0.19951132375501204,
+        "contact_N": 20.354345763941122,
+        "response_steps": 64,
+        "snapshots": 8,
+        "strain": 0.5,
+        "provisional_load_N": 1086.5703357838897,
+        "modes": 570,
+        "blocks": 273,
+        "families": {
+          "straight": 263,
+          "weld": 218,
+          "face": 89
+        },
+        "coordinates": 38918,
+        "build_s": 8.362744708021637,
+        "index": 19
+      }
+    ]
+  },
+  "states": [
+    {
+      "strain": 0.0,
+      "travel_mm": 0.0,
+      "load_N": 0.0,
+      "pressure_MPa": 0.0,
+      "support_N": 0.0,
+      "parallel_stencils_in_quarter": 0,
+      "minimum_parallel_gap_mm": null,
+      "pairs": [],
+      "min_J_bound": 0.7556452025326487,
+      "residual": 1.0484354228575352e-15,
+      "plane_error_mm": 0.0,
+      "online_s": 0.17652129102498293,
+      "newton_evaluations": 1
+    },
+    {
+      "strain": 0.025,
+      "travel_mm": 0.028500000000000004,
+      "load_N": 36.08973032591223,
+      "pressure_MPa": 1.9338204264141925,
+      "support_N": 36.08973032644783,
+      "parallel_stencils_in_quarter": 0,
+      "minimum_parallel_gap_mm": null,
+      "pairs": [],
+      "min_J_bound": 0.6775430482443865,
+      "residual": 1.863583436279237e-08,
+      "plane_error_mm": 2.9981506166620875e-10,
+      "online_s": 9.305126000021119,
+      "newton_evaluations": 38
+    },
+    {
+      "strain": 0.05,
+      "travel_mm": 0.05700000000000001,
+      "load_N": 71.8351682482421,
+      "pressure_MPa": 3.8491924001329996,
+      "support_N": 71.83516824826103,
+      "parallel_stencils_in_quarter": 0,
+      "minimum_parallel_gap_mm": null,
+      "pairs": [],
+      "min_J_bound": 0.6055727401628106,
+      "residual": 4.741924600917665e-10,
+      "plane_error_mm": 3.316886765247773e-10,
+      "online_s": 10.594509457994718,
+      "newton_evaluations": 9
+    },
+    {
+      "strain": 0.1,
+      "travel_mm": 0.11400000000000002,
+      "load_N": 138.63115121875325,
+      "pressure_MPa": 7.428366727685251,
+      "support_N": 138.6311512195152,
+      "parallel_stencils_in_quarter": 0,
+      "minimum_parallel_gap_mm": null,
+      "pairs": [],
+      "min_J_bound": 0.4914583091707293,
+      "residual": 7.187737050978292e-11,
+      "plane_error_mm": 1.5823079069221535e-08,
+      "online_s": 22.87247970799217,
+      "newton_evaluations": 51
+    },
+    {
+      "strain": 0.15,
+      "travel_mm": 0.171,
+      "load_N": 215.48193162804097,
+      "pressure_MPa": 11.546314066145884,
+      "support_N": 215.4819316281977,
+      "parallel_stencils_in_quarter": 0,
+      "minimum_parallel_gap_mm": null,
+      "pairs": [],
+      "min_J_bound": 0.4341030682408536,
+      "residual": 1.4015859591989032e-10,
+      "plane_error_mm": 1.2716033559456719e-08,
+      "online_s": 58.49421741598053,
+      "newton_evaluations": 131
+    },
+    {
+      "strain": 0.2,
+      "travel_mm": 0.22800000000000004,
+      "load_N": 302.42843044087306,
+      "pressure_MPa": 16.205227111243627,
+      "support_N": 302.4284304408858,
+      "parallel_stencils_in_quarter": 0,
+      "minimum_parallel_gap_mm": null,
+      "pairs": [],
+      "min_J_bound": 0.39494105982189354,
+      "residual": 3.938000619755963e-12,
+      "plane_error_mm": 1.6944568970167495e-08,
+      "online_s": 91.25405629101442,
+      "newton_evaluations": 116
+    },
+    {
+      "strain": 0.225,
+      "travel_mm": 0.25650000000000006,
+      "load_N": 349.02234865592516,
+      "pressure_MPa": 18.701900540976784,
+      "support_N": 349.0223486561615,
+      "parallel_stencils_in_quarter": 0,
+      "minimum_parallel_gap_mm": null,
+      "pairs": [],
+      "min_J_bound": 0.37272352862108965,
+      "residual": 5.5319804664442416e-11,
+      "plane_error_mm": 1.8314102678829158e-08,
+      "online_s": 112.9514405829832,
+      "newton_evaluations": 92
+    },
+    {
+      "strain": 0.25,
+      "travel_mm": 0.28500000000000003,
+      "load_N": 371.37453417074084,
+      "pressure_MPa": 19.899612813504202,
+      "support_N": 371.37453417051694,
+      "parallel_stencils_in_quarter": 0,
+      "minimum_parallel_gap_mm": null,
+      "pairs": [],
+      "min_J_bound": 0.24841082911545947,
+      "residual": 1.8653409939519498e-12,
+      "plane_error_mm": 1.8091718012591684e-08,
+      "online_s": 172.82532870798605,
+      "newton_evaluations": 224
+    },
+    {
+      "strain": 0.2625,
+      "travel_mm": 0.29925000000000007,
+      "load_N": 392.6106715413091,
+      "pressure_MPa": 21.0375231235698,
+      "support_N": 392.6106715410574,
+      "parallel_stencils_in_quarter": 0,
+      "minimum_parallel_gap_mm": null,
+      "pairs": [],
+      "min_J_bound": 0.21369409765171296,
+      "residual": 2.0416398433885046e-12,
+      "plane_error_mm": 1.6706482197648143e-08,
+      "online_s": 192.83681145799346,
+      "newton_evaluations": 73
+    },
+    {
+      "strain": 0.275,
+      "travel_mm": 0.31350000000000006,
+      "load_N": 373.8396697879232,
+      "pressure_MPa": 20.03170384237414,
+      "support_N": 373.8396697886802,
+      "parallel_stencils_in_quarter": 7,
+      "minimum_parallel_gap_mm": 0.0014837611808240874,
+      "pairs": [
+        [
+          3,
+          5
+        ]
+      ],
+      "min_J_bound": 0.22442310475883936,
+      "residual": 1.2633745617596947e-11,
+      "plane_error_mm": 1.6775309218119983e-08,
+      "online_s": 244.14923287503188,
+      "newton_evaluations": 159
+    },
+    {
+      "strain": 0.3,
+      "travel_mm": 0.342,
+      "load_N": 425.1866827162232,
+      "pressure_MPa": 22.78306556049721,
+      "support_N": 425.18668275146194,
+      "parallel_stencils_in_quarter": 165,
+      "minimum_parallel_gap_mm": 0.0014687176212219463,
+      "pairs": [
+        [
+          3,
+          5
+        ]
+      ],
+      "min_J_bound": 0.21843595293678963,
+      "residual": 3.861515024890218e-11,
+      "plane_error_mm": 1.588375350691784e-08,
+      "online_s": 284.9966309580486,
+      "newton_evaluations": 157
+    },
+    {
+      "strain": 0.325,
+      "travel_mm": 0.37050000000000005,
+      "load_N": 399.12419422710957,
+      "pressure_MPa": 21.38654161453562,
+      "support_N": 399.124194237457,
+      "parallel_stencils_in_quarter": 163,
+      "minimum_parallel_gap_mm": 0.001473796589995582,
+      "pairs": [
+        [
+          3,
+          5
+        ]
+      ],
+      "min_J_bound": 0.13318804044093435,
+      "residual": 6.111611441329884e-11,
+      "plane_error_mm": 1.9641407802278854e-08,
+      "online_s": 442.4749779160484,
+      "newton_evaluations": 464
+    },
+    {
+      "strain": 0.3375,
+      "travel_mm": 0.3847500000000001,
+      "load_N": 416.60898676441957,
+      "pressure_MPa": 22.323441077483043,
+      "support_N": 416.608986752066,
+      "parallel_stencils_in_quarter": 177,
+      "minimum_parallel_gap_mm": 0.0014705967935760434,
+      "pairs": [
+        [
+          3,
+          5
+        ]
+      ],
+      "min_J_bound": 0.08518401108975786,
+      "residual": 2.6061248484691703e-11,
+      "plane_error_mm": 1.8511739335869137e-08,
+      "online_s": 489.60119041707367,
+      "newton_evaluations": 123
+    },
+    {
+      "strain": 0.35,
+      "travel_mm": 0.399,
+      "load_N": 437.1498654709071,
+      "pressure_MPa": 23.42409687236942,
+      "support_N": 437.14986547006924,
+      "parallel_stencils_in_quarter": 236,
+      "minimum_parallel_gap_mm": 0.0014730500391284733,
+      "pairs": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "min_J_bound": 0.050317615220418874,
+      "residual": 6.77379005502798e-11,
+      "plane_error_mm": 1.9383481771051425e-08,
+      "online_s": 527.7160338331014,
+      "newton_evaluations": 100
+    },
+    {
+      "strain": 0.375,
+      "travel_mm": 0.42750000000000005,
+      "load_N": 494.6885413594515,
+      "pressure_MPa": 26.50723065412013,
+      "support_N": 494.68854135961476,
+      "parallel_stencils_in_quarter": 392,
+      "minimum_parallel_gap_mm": 0.0014683829529090232,
+      "pairs": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "min_J_bound": 0.002798731516976798,
+      "residual": 4.546196196449935e-11,
+      "plane_error_mm": 1.0662858457299862e-08,
+      "online_s": 602.1451161670848,
+      "newton_evaluations": 169
+    },
+    {
+      "strain": 0.4,
+      "travel_mm": 0.45600000000000007,
+      "load_N": 575.0604847403018,
+      "pressure_MPa": 30.813854849338874,
+      "support_N": 575.0604847460536,
+      "parallel_stencils_in_quarter": 548,
+      "minimum_parallel_gap_mm": 0.0014680243755504972,
+      "pairs": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "min_J_bound": 0.0007205361945601398,
+      "residual": 2.933114505717931e-11,
+      "plane_error_mm": 1.6388597465222254e-08,
+      "online_s": 682.6833153330954,
+      "newton_evaluations": 171
+    },
+    {
+      "strain": 0.425,
+      "travel_mm": 0.48450000000000004,
+      "load_N": 671.7244349061069,
+      "pressure_MPa": 35.99346466189273,
+      "support_N": 671.7244348538877,
+      "parallel_stencils_in_quarter": 730,
+      "minimum_parallel_gap_mm": 0.001456601976987356,
+      "pairs": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "min_J_bound": 0.00037330088907767077,
+      "residual": 1.2890496602822516e-10,
+      "plane_error_mm": 1.9443542553787552e-08,
+      "online_s": 771.284481541079,
+      "newton_evaluations": 170
+    },
+    {
+      "strain": 0.45,
+      "travel_mm": 0.5130000000000001,
+      "load_N": 778.8130020175465,
+      "pressure_MPa": 41.731663774088354,
+      "support_N": 778.8130019901396,
+      "parallel_stencils_in_quarter": 878,
+      "minimum_parallel_gap_mm": 0.0014524103713664774,
+      "pairs": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "min_J_bound": 0.00019033115741104664,
+      "residual": 3.4101566158439713e-10,
+      "plane_error_mm": 1.188599918489075e-08,
+      "online_s": 894.0348937910749,
+      "newton_evaluations": 207
+    },
+    {
+      "strain": 0.475,
+      "travel_mm": 0.5415,
+      "load_N": 912.0968016425834,
+      "pressure_MPa": 48.873499745080125,
+      "support_N": 912.0968016452862,
+      "parallel_stencils_in_quarter": 1142,
+      "minimum_parallel_gap_mm": 0.0014474077063349135,
+      "pairs": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "min_J_bound": 0.00014371233848454602,
+      "residual": 4.0648499238456765e-10,
+      "plane_error_mm": 1.2517788708366062e-08,
+      "online_s": 1015.1079312490765,
+      "newton_evaluations": 147
+    },
+    {
+      "strain": 0.5,
+      "travel_mm": 0.5700000000000001,
+      "load_N": 1074.9905050812636,
+      "pressure_MPa": 57.60194321637429,
+      "support_N": 1074.9905050851257,
+      "parallel_stencils_in_quarter": 1366,
+      "minimum_parallel_gap_mm": 0.0014356610593621178,
+      "pairs": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "min_J_bound": 8.923476584887651e-05,
+      "residual": 2.6347945983768353e-11,
+      "plane_error_mm": 1.3349909053217424e-08,
+      "online_s": 1156.72608958208,
+      "newton_evaluations": 153
+    }
+  ]
+}

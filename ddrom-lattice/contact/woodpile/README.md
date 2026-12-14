@@ -3,12 +3,17 @@
 Can a weld that learns how to bend on a small specimen predict when filaments
 will touch in a larger one? In this test, **full FEM and adaptive DD-FEM first
 detect contact between layers 3 and 5**, one fine compression step apart.
-Across the full loading path, the reduced solve was **4.94× faster online**
-with **1.24% relative error in the load curve**.
+Across three new comparisons, DD-FEM ran **about 4× faster online**
+with **about 1.25% load-curve error**. The sequential rerun shown below
+measured **4.15× speed-up** and **1.24% load-curve error**.
 
-[Watch the 35-second MP4](results/woodpile.mp4) · [Compare the loads](results/loads.csv) · [Reproduce the example](#reproduce-the-example)
+[Validation report](results/validation/README.md) · [Watch the 35-second MP4](results/validation/serial/woodpile.mp4) · [Compare all runs](results/validation/comparison.csv) · [Reproduce the example](#reproduce-the-example)
 
-![Three small compression simulations, local POD and quadrature, transfer to 8 × 8 and side-by-side contact sections](results/woodpile.gif)
+![Sequential rerun showing three training specimens, component transfer and the 8 × 8 comparison with full FEM](results/validation/serial/woodpile.gif)
+
+The detailed training figures below illustrate the original benchmark.
+The [rerun](results/validation/README.md) used the same retained ranks and
+needed two fewer intermediate steps on the 6 × 6 specimen.
 
 ## 1. Compress three small specimens with full FEM
 
@@ -109,34 +114,40 @@ x = 0 plane passes through gaps between its staggered filaments.
 
 ## 6. Compare against full FEM
 
-![Measured online time, relative errors, final cross-sections and first contact intervals for the two solvers](results/results.png)
+![Sequential run with online times, final sections and first-contact intervals](results/validation/serial/results.png)
 
-| Recorded result | Full FEM | Adaptive DD-FEM |
+| Measurement | [Original benchmark](results/loads.csv) | [Sequential rerun](results/validation/serial/loads.csv) |
 | --- | ---: | ---: |
-| First detected pair, counting from the bottom | 3 and 5 | 3 and 5 |
-| First-contact compression interval | (26.625%, 26.750%] | (26.750%, 26.875%] |
-| Platen reaction at 50% | 1,056.36 N | 1,074.72 N |
-| Cumulative online time | 5,683.54 s | 1,149.84 s |
-| Surface intersections at saved equilibria | 0 | 0 |
+| Full FEM online time | 5,683.54 s | 4,796.57 s |
+| DD-FEM online time | 1,149.84 s | 1,156.73 s |
+| Online speed-up | 4.94× | 4.15× |
+| Relative load-curve error | 1.24% | 1.24% |
+| Relative displacement error at 50% | 2.01% | 1.98% |
+| Full FEM reaction at 50% | 1,056.36 N | 1,056.36 N |
+| DD-FEM reaction at 50% | 1,074.72 N | 1,074.99 N |
+
+Both runs first detected contact between layers 3 and 5. Full FEM placed
+onset in (26.625%, 26.750%] compression and DD-FEM in (26.750%, 26.875%].
+Neither solver showed surface intersections at the saved equilibria.
 
 The onset searches advance by 0.125 percentage points. At 50% both methods
 also detect contact between layers 1 and 3. The onset search checks
 the full contact surface of the modeled quarter. A single section shows
 only part of that surface.
 
-The **1.24%** load error is the Euclidean norm of the difference between
-the two reaction vectors divided by the norm of the full FEM vector at
-20 common compression levels, including zero. The final force is **1.74%
-higher** with DD-FEM. The relative Euclidean error in the final nodal
-displacement field is **2.01%**.
+The load-curve error divides the Euclidean norm of the difference between
+the two reaction vectors by the norm of the full FEM vector at 20 common
+compression levels, including zero. The displacement error counts each
+physical node once after reflection.
 
-The **4.94×** speed-up is the ratio of the two measured online times for
-one loading path. It excludes offline training, model setup, checkpoint
-I/O, verification and the separate fine onset searches. Timing and the
-selected equilibrium branch can vary with hardware, solver libraries and
-roundoff during buckling. These are numerical comparisons on one mesh.
+Online speed-up divides full FEM time by DD-FEM time. Both runs include
+adaptive basis updates and exclude offline training, model setup, checkpoint
+I/O, verification and the separate contact-onset searches. Full FEM took
+15.6% less time in the rerun while DD-FEM took 0.6% more. The
+[validation report](results/validation/README.md) compares those timings,
+the two additional runs and the contact checks.
 
-[Full FEM onset](results/onset_fem.json) · [DD-FEM onset](results/onset_ddfem.json) · [Per-step checks](results/checks.csv) · [Solver settings](results/protocol.json) · [Verification report](results/audit.json)
+[Original movie](results/woodpile.mp4) · [Original audit](results/audit.json) · [Sequential audit](results/validation/serial/audit.json) · [All 80 matched observations](results/validation/measurements.csv)
 
 ## Reproduce the example
 
@@ -164,7 +175,7 @@ with `-lblas`. The SciPy fallback uses a different sparse solver and has
 not been benchmarked here. Allow several hours for the full workflow.
 Use FFmpeg with libx264 on your PATH to encode the movie and GIF.
 
-### Regenerate the visuals without a solve
+### Regenerate the original visuals without a solve
 
 ```bash
 python walkthrough.py --stills-only
@@ -223,3 +234,8 @@ reconstructs the online basis additions and checks contact geometry and
 reactions. A small projected residual measures equilibrium in the current
 trial space. The separate nodal imbalance in [the checks](results/checks.csv)
 measures the remaining full-coordinate residual.
+
+To check full FEM equilibrium at every load level on the new fields, run
+`python validate_fields.py fresh` after verification. The
+[validation instructions](results/validation/README.md#reproduce-the-clean-run)
+describe the additional output and the sequential rerun.

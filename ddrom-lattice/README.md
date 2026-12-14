@@ -22,8 +22,10 @@ to the final load. The apparent bending in the view is exaggerated.
 The [8 × 8 woodpile example](contact/woodpile/README.md) follows three small
 FEM simulations from training through component assembly and adaptive DD-FEM.
 Both solvers first detect contact between layers 3 and 5. The onset estimates
-differ by one fine load step. See the [animated walkthrough](contact/woodpile/results/woodpile.mp4)
-and [load measurements](contact/woodpile/results/loads.csv).
+differ by one fine load step. The [sequential validation run](contact/woodpile/results/validation/README.md)
+measured **4.15× online speed-up** and **1.24% load-curve error**.
+See the [animated walkthrough](contact/woodpile/results/validation/serial/woodpile.mp4)
+and [load measurements](contact/woodpile/results/validation/serial/loads.csv).
 
 ## Refined meshes
 
