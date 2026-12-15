@@ -1,0 +1,117 @@
+# Four interacting shocks with local DD-FEM
+
+Four constant gas states meet at the center of the unit square. Each initial interface produces a shock. The curved fronts and their intersection test how well a reduced element trained on small patches transfers to a larger mesh. We use Configuration 3, ideal-gas Euler with γ = 1.4, transmissive boundaries, and a final time of 0.25. [Kurganov and Tadmor, Configuration 3](https://doi.org/10.1002/num.10025)
+
+| Quadrant | Density | x velocity | y velocity | Pressure |
+|---|---:|---:|---:|---:|
+| Northeast | 1.5 | 0 | 0 | 1.5 |
+| Northwest | 0.5323 | 1.206 | 0 | 0.3 |
+| Southwest | 0.138 | 1.206 | 1.206 | 0.029 |
+| Southeast | 0.5323 | 0 | 1.206 | 0.3 |
+
+![Density-gradient fields with tile edges, shock cross-section and evolving density error](results/global-comparison.gif)
+
+## Reducing ringing at the shock interaction
+
+The default is the revised **64-case rational autoencoder** with directionally limited slopes on 2 × 2 fine-cell subcells. It gave **2.74× online speedup** and **0.58% final density error** against 128² full DG in a four-run benchmark. Central excess density variation fell from 9.99% to 0.42%. Run `python refine_shocks.py` in the example environment to use the included 64-case weights and reproduce the benchmark. [64-case measurements](results/selected.json)
+
+![Evolution of the central interaction, upper shock and excess density variation](results/ringing-comparison.gif)
+
+The training-set comparison below used eight warmed runs in rotating order. All timings include 25 field outputs. Full DG takes 288 steps and all reduced models take 72. [Training-set comparison measurements](results/refinement.json)
+
+| Rational DD-FEM variant | Coordinates | Online time | Speedup | Density error vs. 128² DG | Pressure error vs. 128² DG | Central excess variation |
+|---|---:|---:|---:|---:|---:|---:|
+| Original decoder, 64 training cases | 4,096 | 116 ms | 1.52× | 1.33% | 1.70% | 9.99% |
+| Original decoder, 192 cases drawn as before | 4,096 | 115 ms | 1.53× | 1.27% | 1.57% | 9.48% |
+| Original decoder, 192 cases with targeted coverage | 4,096 | 116 ms | 1.53× | 1.22% | 1.52% | 6.60% |
+| Limited slopes, targeted data, 4 × 4 fine cells per subcell | 4,096 | 29 ms | 6.08× | 1.23% | 1.58% | 3.23% |
+| Limited slopes, original data, 2 × 2 fine cells per subcell | 16,384 | 63 ms | 2.80× | 0.58% | 0.61% | 0.42% |
+| Limited slopes, targeted data, 2 × 2 fine cells per subcell | 16,384 | 63 ms | 2.80× | 0.59% | 0.61% | 0.41% |
+| Classical limited slopes, 2 × 2 fine cells per subcell | 16,384 | 46 ms | 3.85× | 0.29% | 0.32% | 0.32% |
+| 128² full DG | 65,536 | 176 ms | 1.00× | — | — | 0.23% |
+
+**What more training buys.** The original decoder reached its validation stopping criterion from all three initializations. Adding 128 independent local simulations from the same distribution improved normalized local test RMSE from 0.3318 to 0.3267. A second 192-case corpus used the same first 64 cases and 128 additional cases with a mix of grid-aligned, nearly aligned and random shocks, including perpendicular intersections. These additional local trajectories ran twice as long in CFL steps while retaining 13 output times. This corpus gave a local test RMSE of 0.3310 and a larger improvement in the global interaction. Local snapshot loss and global ringing rank the datasets differently. Both new fits used exactly the original case-disjoint validation and test sets, learning schedule, three restarts and train-derived field scaling. Both reached the validation plateau. [Original training](results/training.json) · [More cases from the original distribution](results/abundant-training.json) · [Targeted training](results/enriched-training.json)
+
+**How the new reconstruction works.** Offline, project the rational decoder's 16 outputs onto two dimensionless linear slopes. This folds the projection into its output weights. Online, reuse those slopes on subcells covering 2 × 2 fine cells. Inside a 16 × 16 tile this gives 64 means per field. For each subcell, take the larger of the relative density and pressure ranges over its 3 × 3 neighborhood, dividing each range by the sum of its extremes. At values of 0.05 or above, the decoder supplies directional slopes. Elsewhere a centered difference supplies them. In each direction, minmod bounds the candidate slope by twice the adjacent one-sided differences and sets it to zero at a directional extremum. A common scale at the four corners maintains positive density and at least 95% of the minimum neighboring mean pressure. The reconstructed plane preserves each subcell mean. A compiled loop bypasses neural evaluation in smooth regions and for components with zero limited slopes in both directions. Flux assembly and time integration use the original conservative equations. The maximum conservation residual in the revised run is below 5 × 10⁻¹⁴.
+
+**What counts as ringing.** In the central 60% of the domain along each axis, compute density total variation along every row and column. Sum the positive per-line excess above restricted 256² DG and divide by that reference's total variation. This is a diagnostic for localized excess variation, so pair it with shock width and refined-grid error. On the original upper cut, the revised model reduces normalized excess variation from 0.118 to 0.052 (128² DG gives 0.053). Its 10–90% shock width is 4.71 fine cells, between the original decoder's 4.24 and full DG's 5.69.
+
+**Checks against finer meshes and rotated shocks.** Against 256² DG, original and revised 64-case density errors are 1.59% and 1.17%. Against 512² DG they are 2.34% and 2.12%. The classical control is closest to 128² DG, while its density errors against 256² and 512² DG are 1.98% and 2.91%. It spreads the front across 6.10 cells. Two additional tests rotated the quadrant states and both velocity components by +17° and −26° and shifted the intersection. The revised decoder reduced density error against 256² DG from 1.75% to 1.28% and from 1.90% to 1.46% respectively. The standard configuration informed reconstruction development. The two rotated cases were separate transfer checks. [Final comparison image](results/ringing-comparison.png)
+
+## From local simulations to a global solve
+
+1. **Generate local data.** Solve 64 independent 64 × 64 problems at the global fine-cell spacing. Half have one oblique shock and half have two intersecting fronts. Randomize orientation, intersection or front position, pressure ratios (2–7 per front), upstream state and bulk velocity. Retain the central four 16 × 16 tiles at 13 times, producing 3,328 training tiles. The surrounding cells provide initial and boundary context and a one-subcell input halo. Separate seeds generate 12 whole validation problems and 12 whole test problems. The global four-quadrant trajectory is reserved for the online benchmark.
+2. **Train a reusable element.** Both models encode each conserved field by averaging 4 × 4 fine-cell blocks, giving 16 coordinates per field per tile. For POD we center each tile, balance the snapshot energy across fields, and include transposes by symmetry. Pivoted QR selects 15 observable modes from the 32 leading spatial fluctuation modes. The subcell averages determine their coefficients and the constant coefficient. This is a POD trial space with subcell-average test equations. For the sparse autoencoder, a hidden block reads eight neighboring mean differences, normalized by the local jump. It adds a learned zero-mean profile to the central subcell. Only that subcell's 16 fine outputs connect to the hidden block. The weights are shared across subcells and conserved fields, and transposed weights preserve x–y symmetry.
+3. **Assemble globally.** Place 8 × 8 tiles on a 128 × 128 mesh. Each Runge–Kutta stage decodes the fine traces and integrates one Rusanov flux per fine face along each subcell boundary. Neighboring subcells use the same flux with opposite signs, including across tile boundaries. Interior fine faces cancel exactly in the subcell test equations. Both decoders currently reconstruct all fine cells for the common limiter. It bounds conservative components by neighboring subcell means, then contracts toward the mean if pressure falls below 95% of the smallest neighboring mean pressure. These operations preserve all four subcell means.
+4. **Advance and verify.** The full-order DG(0) solver advances 65,536 conservative unknowns with SSP-RK2. Each DD-FEM model advances 4,096. Evaluate both the matched-step run (288 steps) and a run with four times the time step (72 steps). The 256 × 256 DG reference takes 576 steps, and its conservative variables are volume-averaged onto the comparison mesh before measuring error.
+
+![Two actual training patches and the central tiles reconstructed by POD, tanh and rational autoencoders](results/local-training.gif)
+
+## How the autoencoders were trained
+
+Both decoders have one hidden layer, 16 hidden channels per subcell and field, and eight independent channels plus their transposes. Tanh has 200 trainable parameter entries. The rational variant has 232, including four activation parameters per independent channel. Its activation is φ(s) = (a s + c s² + d s³)/(1 + b s²), with b = 0.02 + softplus(r). The denominator is at least one for real inputs. All hidden weights, biases, output weights and rational coefficients are fitted. The encoder is fixed conservative averaging. [Boullé, Nakatsukasa and Townsend, *Rational neural networks*](https://arxiv.org/abs/2004.01902)
+
+Training minimizes reconstruction error in the four conserved fields. The optimizer samples active stencils according to squared jump size after scaling each field, which gives stronger fronts more weight. Every 250 Adam updates we evaluate all active rows from the 12 validation simulations. After eight checks without a 0.2% relative improvement, the learning rate falls by a factor of 0.3. After two reductions, a further plateau stops the run and restores its lowest-validation-error weights. We repeat this independently for three initializations of each activation and select by validation error. The training curve uses a fixed monitor subset. The test and global runs have no role in checkpoint selection.
+
+![Training and validation loss by initialization and activation](results/training-convergence.png)
+
+Local scores divide the field-scaled reconstruction RMSE by the RMSE from piecewise-constant subcell reconstruction. A score of 1 means they tie. “Strong jumps” is the upper quartile of normalized stencil jumps in the separate test set.
+
+| Activation | Selected update | Validation | Local test | Strong jumps on local test |
+|---|---:|---:|---:|---:|
+| Tanh | 17,000 | 0.3376 | 0.3414 | 0.3506 |
+| Rational | 10,000 | 0.3278 | 0.3318 | 0.3431 |
+
+The rational activation reduced the independent local-test error by 2.8% relative to tanh. The per-start histories, learning rates and stopping reasons are in the [training report](results/training.json). Both sets of trained weights and the POD decoder are in the [weight archive](results/weights.npz).
+
+## Global accuracy and speed
+
+Errors are final relative spatial L¹ errors against the 128 × 128 full DG trajectory. The two velocity components have equal errors to the precision shown because Configuration 3 is symmetric under exchanging x and y. Times are end-to-end online medians over five warmed runs on macOS arm64 with one BLAS thread. They include encoding, SSP-RK2 stages, 25 full-field outputs and boundary accounting. Local data generation (0.79 s), fitting POD (0.054 s), the six autoencoder fits with validation (14.54 s), file I/O and rendering are outside the online times.
+
+| Method | Steps | Online seconds | Speedup | Density | Each velocity | Pressure |
+|---|---:|---:|---:|---:|---:|---:|
+| Full DG | 288 | 0.172 | 1.00× | — | — | — |
+| POD | 288 | 0.281 | 0.61× | 2.36% | 7.50% | 2.34% |
+| Tanh AE | 288 | 0.529 | 0.33× | 1.29% | 2.11% | 1.49% |
+| Rational AE | 288 | 0.457 | 0.38× | 1.33% | 2.09% | 1.70% |
+| POD | 72 | 0.071 | 2.42× | 2.37% | 7.49% | 2.35% |
+| Tanh AE | 72 | 0.134 | 1.29× | 1.29% | 2.11% | 1.49% |
+| Rational AE | 72 | 0.116 | 1.48× | 1.33% | 2.09% | 1.70% |
+
+The larger time step accounts for the online speedups on this mesh. Among the accelerated runs, POD is fastest, tanh has the lowest density and pressure errors, and rational has the lowest velocity error against the matched-grid DG. All saved densities and pressures are positive. After accounting for boundary fluxes the maximum absolute conservation residual across mass, both momenta, total energy and all saved times is below 1.4 × 10⁻¹⁴ for every reduced run.
+
+### Shock width, ringing and mesh refinement
+
+The upper cut at y = 0.91797 crosses the left-moving shock. Width is the distance between the 10% and 90% density levels in units of the 128-grid cell spacing. To quantify wiggles we sum the absolute density differences along the cut, subtract the absolute endpoint difference and divide by the nominal shock jump. It measures excess variation across the indicated interval, which can also contain physical gradients.
+
+| Method | Density error vs. 256² DG | Pressure error vs. 256² DG | Shock midpoint x | Width (cells) | Excess variation / jump |
+|---|---:|---:|---:|---:|---:|
+| 256² DG, restricted | — | — | 0.33148 | 3.13 | 0.044 |
+| 128² full DG | 1.70% | 1.78% | 0.32895 | 5.69 | 0.053 |
+| POD, 72 steps | 3.79% | 3.74% | 0.32398 | 7.36 | 0.061 |
+| Tanh AE, 72 steps | 1.42% | 1.75% | 0.32912 | 4.17 | 0.103 |
+| Rational AE, 72 steps | 1.59% | 2.06% | 0.32972 | 4.24 | 0.118 |
+
+Both autoencoders give a sharper front and a midpoint closer to the refined DG result than POD. The rational profile has the largest excess variation on this cut. Its local reconstruction advantage therefore does not establish a reduction in global ringing. DG(0) itself diffuses the shock, as the change in width with refinement shows. [Final comparison frame](results/global-comparison.png)
+
+As an independent verification, a Sod discontinuity with its normal at 30° to the x-axis was evolved to t = 0.06. We compare the central square with the exact Sod solution rotated into the wave-normal direction. Full DG density error falls from 6.01% on 64² to 4.73% on 128². For POD, tanh and rational the corresponding 128² errors are 5.57%, 5.02% and 4.98%. The full report includes the corresponding coarse-grid errors, tangential velocity checks, wall-clock samples, independent mesh comparisons, individual conservation balances and pressure minima. [Benchmark measurements](results/benchmark.json)
+
+## Reproduce
+
+From this directory with Python 3.11 or later, run
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt pytest
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python benchmark_quadrants.py
+python animate.py
+python refine_shocks.py
+python animate_refinement.py
+python -m pytest -q ../../tests/test_four_quadrant.py
+```
+
+To repeat the optional 192-case training comparisons, run `python refine_shocks.py --compare-training`. The default run reads only the 64-case weight archive.
+
+The benchmark writes weights and JSON reports to `results/` and compressed trajectories to `runs/`. The renderer uses those trajectories for both GIFs and the training history for the convergence figure.

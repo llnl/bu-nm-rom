@@ -69,7 +69,7 @@ this repository.
 ├── README.md
 ├── ddrom-burgers/     # 2D viscous Burgers experiments
 │   └── README.md      # Data generation, training, simulation, and comparison
-├── ddrom-hydrodynamics/ # 1D Sod shock tube with conservative local POD elements
+├── ddrom-hydrodynamics/ # 1D and 2D Euler shocks with conservative local elements
 ├── ddrom-erf/         # Tracer, vortex and density-current examples
 ├── ddrom-ns/          # 2D incompressible Navier–Stokes experiments
 │   └── README.md      # Data generation, training, benchmarks, and comparison
@@ -100,6 +100,8 @@ locally. [View the solution animations](ddrom-diffusion/README.md#solution-anima
 ### Hydrodynamics
 
 The [Sod shock tube](ddrom-hydrodynamics/shock-tube/README.md) compares local DD-FEM with full discontinuous Galerkin and the exact Riemann solution. [Watch the density, velocity and pressure evolve](ddrom-hydrodynamics/shock-tube/results/sod.gif).
+
+The [2D four-quadrant Riemann problem](ddrom-hydrodynamics/four-quadrant/README.md) compares full DG, POD and shallow sparse autoencoders with tanh and rational activations. The default uses the revised 64-case rational decoder. [Watch the global shock interaction](ddrom-hydrodynamics/four-quadrant/results/ringing-comparison.gif).
 
 ### Additional ERF examples
 
