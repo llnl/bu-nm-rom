@@ -69,6 +69,7 @@ this repository.
 ├── README.md
 ├── ddrom-burgers/     # 2D viscous Burgers experiments
 │   └── README.md      # Data generation, training, simulation, and comparison
+├── ddrom-hydrodynamics/ # 1D Sod shock tube with conservative local POD elements
 ├── ddrom-erf/         # Tracer, vortex and density-current examples
 ├── ddrom-ns/          # 2D incompressible Navier–Stokes experiments
 │   └── README.md      # Data generation, training, benchmarks, and comparison
@@ -95,6 +96,10 @@ explain how to point the simulation configurations to your generated model files
 Follow the [diffusion guide](ddrom-diffusion/README.md) for a smaller Python
 environment and a worked example that generates its training data and results
 locally. [View the solution animations](ddrom-diffusion/README.md#solution-animations).
+
+### Hydrodynamics
+
+The [Sod shock tube](ddrom-hydrodynamics/shock-tube/README.md) compares local DD-FEM with full discontinuous Galerkin and the exact Riemann solution. [Watch the density, velocity and pressure evolve](ddrom-hydrodynamics/shock-tube/results/sod.gif).
 
 ### Additional ERF examples
 
