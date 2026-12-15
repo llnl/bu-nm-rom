@@ -56,6 +56,12 @@ For each conserved quantity we subtract the time-integrated net boundary flux fr
 
 Timings are the median of five runs after warm-up on macOS arm64 with single-threaded BLAS. They include the time integration, reconstruction and checks at the same 41 output times. Offline training and preparation of the reduced operators took 0.379 s. File I/O and drawing are outside the timed runs. The [benchmark JSON](results/benchmark.json) includes every timing, field error, positivity diagnostic and face index.
 
+## Nonlinear manifold at the shock
+
+A local autoencoder with a conservative averaging encoder and a learned front profile reduces ringing while keeping the same 30 coordinates per section. At 720 steps its final shock was 9.0 fine cells wide, compared with 14.8 for hyper-reduced POD and 7.7 for full DG. [See the moving-front comparison and fixed-decoder controls](AUTOENCODER.md).
+
+The [one-hidden-layer masked decoder](AUTOENCODER.md#shallow-masked-decoder) uses a sparse output layer to evaluate just the hidden units needed at flux faces.
+
 ## Reproduce
 
 From this directory, with Python 3.11 or later, run
