@@ -96,19 +96,41 @@ class Gate:
     bias: np.ndarray
     output: np.ndarray
     offset: float
+    activation: str = "tanh"
 
     def __call__(self, x):
-        return expit(np.tanh(x @ self.hidden + self.bias) @ self.output + self.offset)
+        layer, _ = hidden_layer(
+            x @ self.hidden + self.bias, self.activation, gradient=False
+        )
+        return expit(layer @ self.output + self.offset)
 
     @classmethod
-    def unpack(cls, v):
+    def unpack(cls, v, activation="tanh"):
         width = (len(v) - 1) // 6
         return cls(
             v[: 4 * width].reshape(4, width),
             v[4 * width : 5 * width],
             v[5 * width : -1],
             v[-1],
+            activation,
         )
+
+
+def hidden_layer(x, activation, *, gradient=True):
+    """Hidden activation and optional derivative for fitting the shallow gate."""
+    if activation == "tanh":
+        y = np.tanh(x)
+        return y, 1 - y * y if gradient else None
+    if activation == "rational":
+        square = x * x
+        denom = 27 + 9 * square
+        return x * (27 + square) / denom, 9 * (
+            (square - 9) / denom
+        ) ** 2 if gradient else None
+    if activation == "silu":
+        s = expit(x)
+        return x * s, s * (1 + x * (1 - s)) if gradient else None
+    raise ValueError(f"Unknown gate activation {activation}")
 
 
 class PooledEuler:
@@ -208,6 +230,12 @@ class FrontAutoencoder(PooledEuler):
 
 
 def collect(width, rank, cases, seed):
+    return collect_rows(
+        width, rank, (q for _, _, q, _ in local_runs(width, cases, seed))
+    )
+
+
+def collect_rows(width, rank, snapshots, *, submeans=1, steepness=10.0):
     edges = group_edges(width, rank)
     sizes = np.tile(np.diff(edges), 4)
     starts = np.r_[0, np.cumsum(sizes[:-1])]
@@ -215,14 +243,14 @@ def collect(width, rank, cases, seed):
         (
             s,
             np.flatnonzero((sizes == s) & (starts >= width) & (starts < 3 * width)),
-            sigmoid_table(s),
+            sigmoid_table(s, steepness),
         )
         for s in np.unique(sizes)
     ]
     # Fixed nondimensional scales for density, momentum, and total energy.
     scales = np.array([1.0, 1.0, 2.5])
     xx, hh, bb = [], [], []
-    for _, _, q, _ in local_runs(width, cases, seed):
+    for q in snapshots:
         z = pool(q, edges)
         frac, slope, span, left, right = stencil(z)
         x = features(frac, span, left, right, scales)
@@ -230,10 +258,21 @@ def collect(width, rank, cases, seed):
             bins = np.arange(size)
             lin, d = profiles(z[ids], frac[ids], slope[ids], span[ids], table, bins)
             target = q[starts[ids, None] + bins].transpose(0, 2, 1)
+            residual = target - lin
+            if submeans > 1:
+                # The encoder supplies each subgroup's exact mean. Train the
+                # shared element shape on within-subgroup fluctuations only.
+                if size % submeans:
+                    raise ValueError("Subgroup count must divide each element")
+                for values in (d, residual):
+                    grouped = values.reshape(*values.shape[:-1], submeans, -1)
+                    values -= np.repeat(
+                        grouped.mean(axis=-1), size // submeans, axis=-1
+                    )
             # Squared reconstruction loss in one blend weight has just two variable terms.
             d = d / scales[:, None]
             h = (d * d).mean(axis=-1)
-            b = (d * ((target - lin) / scales[:, None])).mean(axis=-1)
+            b = (d * (residual / scales[:, None])).mean(axis=-1)
             keep = h > 1e-12
             xx.append(x[ids][keep])
             hh.append(h[keep])
@@ -242,29 +281,54 @@ def collect(width, rank, cases, seed):
 
 
 def fit(width, rank, cases, seed):
-    x, h, b, scales = collect(width, rank, cases, seed)
+    return fit_rows(*collect(width, rank, cases, seed))
+
+
+def fit_rows(
+    x,
+    h,
+    b,
+    scales,
+    *,
+    maxiter=180,
+    diagnostics=None,
+    hidden=8,
+    activation="tanh",
+    regularization=1e-5,
+):
     norm = h.sum()
     h, b = h / norm, b / norm
-    hidden = 8
     v = np.random.default_rng(714).normal(0, 0.25, 6 * hidden + 1)
 
     def loss(v):
         gate = Gate.unpack(v)
-        layer = np.tanh(x @ gate.hidden + gate.bias)
+        layer, derivative = hidden_layer(x @ gate.hidden + gate.bias, activation)
         a = expit(layer @ gate.output + gate.offset)
         value = h @ (a * a) - 2 * (b @ a)
         y = 2 * (h * a - b) * a * (1 - a)
-        dy = y[:, None] * gate.output * (1 - layer**2)
+        dy = y[:, None] * gate.output * derivative
         grad = np.r_[(x.T @ dy).ravel(), dy.sum(axis=0), layer.T @ y, y.sum()]
-        return value + 1e-5 * (v @ v), grad + 2e-5 * v
+        return value + regularization * (v @ v), grad + 2 * regularization * v
 
     optimization = minimize(
-        loss, v, jac=True, method="L-BFGS-B", options={"maxiter": 180, "ftol": 1e-10}
+        loss,
+        v,
+        jac=True,
+        method="L-BFGS-B",
+        options={"maxiter": maxiter, "ftol": 1e-10},
     )
+    if diagnostics is not None:
+        diagnostics.update(
+            iterations=int(optimization.nit),
+            converged=bool(optimization.success),
+            stopping_reason=str(optimization.message),
+            gradient_inf_norm=float(np.max(abs(optimization.jac))),
+            objective=float(optimization.fun),
+        )
     if not np.isfinite(optimization.fun):
         raise FloatingPointError("Nonfinite decoder training loss")
     return (
         scales,
-        Gate.unpack(optimization.x),
+        Gate.unpack(optimization.x, activation),
         float(np.clip(b.sum() / h.sum(), 0.0, 1.0)),
     )

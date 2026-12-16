@@ -1,8 +1,8 @@
 # Hydrodynamics with DD-FEM
 
-The [1D Sod shock tube](shock-tube/README.md) demonstrates local POD training and conservative assembly for compressible gas dynamics. A basis trained on short tubes is reused across a longer tube. The example compares the reduced prediction with full discontinuous Galerkin and the exact Riemann solution.
+The [1D Sod shock tube](shock-tube/README.md) compares full DG, POD DD-FEM and autoencoder DD-FEM against the exact Riemann solution. The animation uses 3,072 unknowns and 1,440 steps for both reduced models. The autoencoder gives 88% less density ringing at the contact and 81% less at the shock in this comparison. The Pareto study measures the fastest runs at a 0.30% mean error target, where full DG, POD and autoencoder reach 9.98×, 10.62× and 19.68× speedup over fine DG, respectively.
 
-[Watch the waves evolve](shock-tube/results/sod.gif) · [Watch local training and global assembly](shock-tube/results/local-to-global.gif) · [View all 16 training runs](shock-tube/results/training-cases.png) · [Inspect the measurements](shock-tube/results/benchmark.json)
+[Watch the waves evolve](shock-tube/results/sod.gif) · [Read the Pareto fronts](shock-tube/README.md#speed-versus-accuracy) · [See how the local elements are trained](shock-tube/README.md#from-local-training-to-the-global-solve) · [Explore element size and latent dimension](shock-tube/STUDIES.md)
 
 The [2D four-quadrant Riemann problem](four-quadrant/README.md) tests whether elements trained on small, rotated shocks and local shock interactions transfer to a held-out four-shock configuration. It compares full DG, POD and shallow sparse autoencoders under identical time steps and a coarser reduced time step.
 

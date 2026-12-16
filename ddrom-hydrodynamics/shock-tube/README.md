@@ -1,79 +1,67 @@
-# Sod shock tube with local DD-FEM
+# 1D Sod shock tube with POD and autoencoder DD-FEM
 
-A diaphragm at the midpoint of a unit tube initially separates two ideal-gas states. Removing it creates a left-going rarefaction, a contact discontinuity, and a right-going shock. The pressure and velocity are continuous across the contact while the density jumps. The animation tracks all three fields and follows the contact in a moving close-up. See the [Clawpack Riemann book](https://www.clawpack.org/riemann_book/html/Euler.html) for the exact wave construction.
+The animation compares a linear POD basis and a shallow nonlinear autoencoder at the same reduced dimension. Both use the same 16 local training tubes, 4,096-cell mesh, 128 elements of 32 cells, eight coordinates per conserved field and 1,440 time steps. The green autoencoder curve stays closer to a single downward density jump. The orange POD curve exhibits repeated rises and falls around the fronts.
 
-![Evolution of density, velocity and pressure, with an enlarged view of the contact](results/sod.gif)
+![Density, velocity and pressure evolve on the Sod tube for full DG, POD DD-FEM, autoencoder DD-FEM and the exact solution. Moving density close-ups follow the contact and shock.](results/sod.gif)
 
-| Initial state | Density | Velocity | Pressure |
+Removing a diaphragm at the center of the tube sends a rarefaction to the left and a contact and shock to the right. Density jumps across both right-going waves. Pressure and velocity stay continuous across the contact. The initial states are (density, velocity, pressure) = (1, 0, 1) on the left and (0.125, 0, 0.1) on the right, with heat-capacity ratio 1.4.
+
+### Ringing in the animated runs
+
+The close-ups follow the exact contact and shock in windows extending 0.035 tube lengths on each side. To measure ringing, sum the absolute density changes across a window, subtract the magnitude of its end-to-end change, and divide by the exact density jump. A monotone transition scores zero. The autoencoder had lower ringing at **both waves in all 21 saved frames** from time 0.10 through 0.20.
+
+| Animated model | Mean contact ringing | Mean shock ringing | Final shock width, fine cells (90%–10%) | Final mean relative L1 error |
+|---|---:|---:|---:|---:|
+| POD DD-FEM | 1.451 | 0.323 | 15.10 | 3.026% |
+| Autoencoder DD-FEM | 0.169 | 0.060 | 7.77 | 0.361% |
+
+At this setting the autoencoder reduces ringing by **88% at the contact** and **81% at the shock**. Its shock also spans fewer fine cells. A small contact overshoot remains visible at time 0.2, where the autoencoder density reaches 0.4359 and the exact plateau is 0.4263. The POD basis was fitted on the same training snapshots as the selected 12-unit rational decoder. The full DG(0) reference uses 2,160 steps. [Inspect the final frame](results/sod-final.png) · [Per-frame measurements and model settings](results/sod-ringing.json).
+
+## Speed versus accuracy
+
+![Measured Pareto fronts for full DG, POD DD-FEM and autoencoder DD-FEM. Open symbols identify the fastest configurations under 0.30% error.](results/sod-method-fronts.png)
+
+**How to read the fronts.** Farther right means faster. Lower means more accurate. Each marker is a measured solver configuration. It appears on its method’s front if no other tested configuration of that method is at least as fast and as accurate with a strict improvement in either quantity. To choose a solver for a given error budget, follow the horizontal error line and take the rightmost qualifying marker on each curve. The open symbols identify the fastest runs below 0.30% mean error, listed here.
+
+| Fastest run at or below 0.30% | Native discretization | Evolving unknowns | Time steps | Mean error | Median runtime | Speedup |
+|---|---|---:|---:|---:|---:|---:|
+| Full DG(1) | 512 linear elements | 3,072 | 480 | 0.2978% | 17.54 ms | 9.98× |
+| POD DD-FEM | 512 learned elements, 8 native cells each | 3,072 | 440 | 0.2996% | 16.50 ms | 10.62× |
+| Autoencoder DD-FEM | 512 learned elements, 4 native cells each | 1,536 | 400 | **0.2796%** | **8.90 ms** | **19.68×** |
+
+The POD element is slightly faster than linear DG at this target. The autoencoder advances half as many unknowns and takes fewer steps, finishing **1.85× faster than POD**. Most of its improvement over the earlier autoencoder came from the mesh and step-count search. The default rational gate on the new grid already reached 19.03× at 0.2814% error. Switching off the learned gate at the same setting raised error to 0.3438%, above the target.
+
+The contact profile depends on the choice of operating point. In these fastest qualifying runs, the 400-step autoencoder reaches a density of 0.4771 near the contact at time 0.2, while the 440-step POD reaches 0.4274. The exact plateau is 0.4263.
+
+| Allowed mean error | Fastest full DG | Fastest POD DD-FEM | Fastest autoencoder DD-FEM |
 |---|---:|---:|---:|
-| Left of x = 0.5 | 1 | 0 | 1 |
-| Right of x = 0.5 | 0.125 | 0 | 0.1 |
+| 0.15% | 2.36× | 2.82× | 6.47× |
+| 0.25% | 5.25× | 4.63× | 14.11× |
+| 0.50% | 13.68× | 13.20× | 29.50× |
+| 1.00% | 25.99× | 28.60× | 40.97× |
 
-All quantities are dimensionless. The ratio of specific heats is 1.4. The calculation stops at time 0.2, before the waves reach the ends. The reference solver advances the three conservative variables (density, momentum and total energy) using piecewise-constant discontinuous Galerkin elements, a local Lax–Friedrichs (Rusanov) flux, transmissive boundaries and second-order SSP Runge–Kutta stepping. For DG of degree zero the update is equivalent to a first-order finite-volume spatial discretization.
+**Measurement.** Error is the average of the three final relative spatial L1 errors in density, velocity and pressure against the exact Riemann solution at time 0.2. All methods return 41 outputs on the same 4,096 cell centers. Speedup divides the fine DG(0) median (4,096 cells, 2,160 steps, 175.13 ms) by each solver’s median over seven interleaved single-thread runs on Apple silicon. The piecewise-constant DG(0) reference has 0.4262% mean error. The coarser DG(1) run in the table resolves a slope within each element and meets the tighter target. Timings include reconstruction and checks and exclude offline training and plotting.
 
-## From a short training tube to the global solve
+Of 812 configurations, 774 passed the rollout checks. The final study remeasured DG(0) and DG(1), the previously identified POD front, and multiple autoencoder designs. The autoencoder curve pools the earlier, default and locally tuned learned decoders. Gate-off controls have their own results in the benchmark data. [All settings, per-field errors and individual timings](results/ae-tuning-pareto.json).
 
-![Animation of the retained local training sections, POD reconstruction, larger Sod tube and shared interface flux](results/local-to-global.gif)
+## From local training to the global solve
 
-In the upper panels, the darker of the two green sections supplies the density profile on the right. The dashed curve is its projection onto the trained basis. When the local run finishes, the lower plots advance the separate global Sod problem. The green ruler spans four of its 32 sections, the length of one training tube at the same cell spacing. The right panel enlarges the boundary between sections 23 and 24. The signed readouts give the contribution of that one face to each section’s mass balance.
+1. **Generate local data.** Solve independent 512-cell shock tubes with varying gas states and diaphragm locations. Keep the central 256 cells at 17 times per tube. For the animation, four tubes each supply examples of general Riemann problems, moving contacts, isolated shocks and a broader range of initial states. At the 0.30% speed target, the POD model used the 16 original Riemann problems and the autoencoder used 64 tubes across the four families. [View the original training tubes](results/training-cases.png).
+2. **Train one reusable element.** In the animation, POD retains a constant and seven trained spatial modes per field. The autoencoder stores eight subgroup means per field and fits a shared front profile, shifting it within each subgroup to preserve its mean. At the 0.30% speed target, the POD element uses a constant and one odd mode on an eight-cell block. The four-cell autoencoder uses one mean per field and a 16-unit SiLU gate.
+3. **Assemble and advance.** Tile the global tube with copies of the trained element. Neighboring elements reconstruct their traces and share a single numerical flux with opposite signs in their balances. POD advances the projected equations with a limited two-stage Runge–Kutta update. The autoencoder uses a half-step face prediction and advances the means from the boundary fluxes. [Element implementations](continuous_elements.py).
 
-[View the frame at shock crossing](results/local-to-global.png) · [Inspect all 16 training runs on a common density scale](results/training-cases.png) · [See the local modes and sampled faces](results/local-training.png)
+**Why one latent mean?** The tuning study screened 238 fits and tested one, two, four and eight means per field. Increasing the dimension improved accuracy on held-out local tubes, but the global Sod error could rise and subgroup flux evaluations added cost. The fastest autoencoder at the 0.30% target used just one mean per field. [Latent-dimension results and gate comparisons](STUDIES.md#what-latent-dimension-changes) · [Local training and global assembly animation for the original POD example](results/local-to-global.gif).
 
-1. **Generate local data.** Run 16 independent 512-cell tubes, each four sections long. Vary density, velocity, pressure and diaphragm position. Reverse the high-pressure side in half of the runs. Save the two central sections every four steps, including the initial condition. This yields 4,128 snapshots of 128 cells each. All global Sod fields are reserved for evaluation.
-2. **Train one local element.** Remove each section mean and pool the three conserved fields with equal aggregate energy. Retain a constant mode and nine spatial POD modes. Each field has its own ten coefficients. Separately fit 12 POD modes to the interior face fluxes after subtracting a linear interpolation between the two end fluxes.
-3. **Assemble the sections.** Place 32 copies of the local element along the unit tube. At each shared face, compute one Rusanov flux from the adjacent reconstructed traces. It enters the two section balances with opposite signs. The constant mode lets the reduced weak equations enforce a balance for each conserved variable in every section.
-4. **Advance the reduced system.** At each Runge–Kutta stage, evaluate 17 of 127 interior faces per section. Pivoted QR chooses 12 faces and five more improve the least-squares reconstruction. Apply the precomputed flux-to-mode map, update the 960 coefficients, and reconstruct the fields at 41 common output times. The full calculation advances 12,288 cell values. Both solvers start from the same piecewise-constant state, with the diaphragm on a section boundary.
+## Reproduce the figures
 
-### Which initial states were used for local training?
-
-Each training run draws the two gas states independently within the ranges below. The diaphragm starts on a randomly selected cell face in the middle half of the 512-cell tube. Odd-numbered runs put the higher-pressure state on the left and even-numbered runs put it on the right. Run 01, shown in the animation, starts with the diaphragm after cell 174.
-
-| Training state | Density range | Velocity range | Pressure range |
-|---|---:|---:|---:|
-| Higher-pressure gas | 0.78–1.25 | −0.16–0.18 | 0.70–1.35 |
-| Lower-pressure gas | 0.11–0.32 | −0.14–0.17 | 0.09–0.30 |
-
-## Accuracy and timing
-
-Final errors below are relative spatial L1 errors against the analytic solution sampled at the 4,096 cell centers. The two reduced rows use the same trained bases and face samples.
-
-| Method | Steps | Online median | Speedup | Density error | Velocity error | Pressure error |
-|---|---:|---:|---:|---:|---:|---:|
-| Full DG | 2,160 | 0.360 s | 1.00× | 0.470% | 0.593% | 0.285% |
-| Hyper-reduced DD-FEM | 2,160 | 0.272 s | 1.32× | 0.599% | 1.099% | 0.442% |
-| Hyper-reduced DD-FEM, 3× time step | 720 | 0.094 s | 3.81× | 0.603% | 1.117% | 0.447% |
-
-Relative to **full DG** at the final time, the 720-step errors are 0.150% in density, 0.538% in velocity and 0.167% in pressure. The shock is the sharper of the two right-going features. The table locates each front by a linearly interpolated midpoint of its density jump.
-
-| Front at t = 0.2 | Exact | Full DG | DD-FEM, 720 steps |
-|---|---:|---:|---:|
-| Contact | 0.685491 | 0.684529 | 0.684096 |
-| Shock | 0.850431 | 0.850659 | 0.850571 |
-
-The reduced shock-position error is 0.57 fine cells. The contact is spread over several cells by numerical diffusion and its midpoint is 5.71 cells left of the exact position. The analytic rarefaction occupies x = 0.26336 to 0.48595. Within that interval the reduced density error is 0.769%. The reduced solution also shows oscillations near discontinuities. Over the 41 outputs its minimum pressure is 0.0716, compared with the initial minimum of 0.1. The time-step comparison applies to this tube and these trained modes.
-
-For each conserved quantity we subtract the time-integrated net boundary flux from the change in its domain integral. All three maximum absolute residuals were below 5 × 10⁻¹⁵ at saved times for the 720-step run. The pressure difference at the ends provides a net momentum input.
-
-Timings are the median of five runs after warm-up on macOS arm64 with single-threaded BLAS. They include the time integration, reconstruction and checks at the same 41 output times. Offline training and preparation of the reduced operators took 0.379 s. File I/O and drawing are outside the timed runs. The [benchmark JSON](results/benchmark.json) includes every timing, field error, positivity diagnostic and face index.
-
-## Nonlinear manifold at the shock
-
-A local autoencoder with a conservative averaging encoder and a learned front profile reduces ringing while keeping the same 30 coordinates per section. At 720 steps its final shock was 9.0 fine cells wide, compared with 14.8 for hyper-reduced POD and 7.7 for full DG. [See the moving-front comparison and fixed-decoder controls](AUTOENCODER.md).
-
-The [one-hidden-layer masked decoder](AUTOENCODER.md#shallow-masked-decoder) uses a sparse output layer to evaluate just the hidden units needed at flux faces.
-
-## Reproduce
-
-From this directory, with Python 3.11 or later, run
+From this directory, using Python 3.11, create the environment and render the figures from the saved benchmark and trained weights.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
-python benchmark.py
 python visualize.py
-python training_workflow.py
 ```
 
-The benchmark writes the trajectories to `runs/fields.npz` and the measurements to `results/benchmark.json`. The renderers write the animations and figures to `results/`. The local-to-global renderer replays the local training runs with the benchmark seed and reads the stored basis and global fields. The [solver](shock_tube.py) contains the exact solution, full solver, training procedure and reduced assembly. To run the [focused tests](../../tests/test_shock_tube.py), install pytest and run `python -m pytest -q ../../tests/test_shock_tube.py` from this directory.
+The renderer regenerates the local POD basis from the decoder's training corpus, advances both reduced models and the fine DG reference, and writes the animation, final frame and ringing measurements. It renders the Pareto figure from the saved timing sweep. To repeat the local model search and timing sweep, run `python tune_autoencoder.py`, then `python benchmark_tuned_autoencoder.py`, then `python visualize.py`. [Full study and reproduction details](STUDIES.md) · [Tuned decoder weights](results/ae-tuning-weights.npz).

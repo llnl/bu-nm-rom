@@ -1,5 +1,6 @@
-"""Render the shock-tube comparison and display the local training data."""
+"""Render the current Sod comparison or the original POD training demonstration."""
 
+import argparse
 import json
 
 import matplotlib
@@ -160,7 +161,7 @@ def comparison(data, m, folder):
             va="bottom",
             fontsize=10,
             weight="bold",
-            bbox=dict(facecolor="white", alpha=0.83, edgecolor="none", pad=1),
+            bbox={"facecolor": "white", "alpha": 0.83, "edgecolor": "none", "pad": 1},
         )
         for label, c in [("Rarefaction", GREEN), ("Contact", INK), ("Shock", RED)]
     ]
@@ -192,10 +193,10 @@ def comparison(data, m, folder):
         fig.canvas.draw()
         image = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[:, :, :3].copy())
         if i == len(time) - 1:
-            image.save(folder / "sod-final.png")
+            image.save(folder / "original-pod-final.png")
         images.append(image.convert("P", palette=Image.Palette.ADAPTIVE, colors=240))
     images[0].save(
-        folder / "sod.gif",
+        folder / "original-pod.gif",
         save_all=True,
         append_images=images[1:],
         duration=140,
@@ -206,8 +207,17 @@ def comparison(data, m, folder):
 
 
 if __name__ == "__main__":
-    folder = ROOT / "results"
-    measurements = json.loads((folder / "benchmark.json").read_text())
-    with np.load(ROOT / "runs/fields.npz") as data:
-        training_plot(data, measurements, folder)
-        comparison(data, measurements, folder)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--original", action="store_true", help="render the original POD-only benchmark"
+    )
+    if parser.parse_args().original:
+        folder = ROOT / "results"
+        measurements = json.loads((folder / "benchmark.json").read_text())
+        with np.load(ROOT / "runs/fields.npz") as data:
+            training_plot(data, measurements, folder)
+            comparison(data, measurements, folder)
+    else:
+        from visualize_pareto import render_results
+
+        render_results()

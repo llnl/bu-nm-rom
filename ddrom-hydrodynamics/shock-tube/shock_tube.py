@@ -108,11 +108,33 @@ class FullDG:
         return -self.cells * np.diff(flux, axis=0), flux[0] - flux[-1]
 
 
-def local_runs(width, cases, seed):
-    """Yield sampled times, states and fluxes from independent four-tile tubes."""
-    rng = np.random.default_rng(seed)
-    n = 4 * width
-    for k in range(cases):
+def initial_tube(width, case, rng, family="riemann"):
+    """Random primitive states on an independent padded local tube."""
+    if family == "contact":
+        velocity = rng.uniform(0.18, 1.15)
+        pressure = rng.uniform(0.18, 1.4)
+        left = (rng.uniform(0.48, 1.4), velocity, pressure)
+        right = (rng.uniform(0.10, 0.43), velocity, pressure)
+    elif family == "shock":
+        # Rankine-Hugoniot conditions for a right-going compressive Euler shock.
+        rho, u, p = (
+            rng.uniform(0.12, 0.65),
+            rng.uniform(-0.3, 0.3),
+            rng.uniform(0.09, 0.5),
+        )
+        ratio = rng.uniform(1.4, 5.8)
+        b = (GAMMA - 1) / (GAMMA + 1)
+        post = rho * (ratio + b) / (b * ratio + 1)
+        jump = np.sqrt((ratio - 1) * p * (1 / rho - 1 / post))
+        left, right = (post, u + jump, p * ratio), (rho, u, p)
+    elif family == "broad":
+        left = (rng.uniform(0.6, 1.45), rng.uniform(-0.45, 0.6), rng.uniform(0.6, 1.6))
+        right = (
+            rng.uniform(0.12, 0.48),
+            rng.uniform(-0.45, 0.45),
+            rng.uniform(0.09, 0.55),
+        )
+    elif family == "riemann":
         left = (
             rng.uniform(0.78, 1.25),
             rng.uniform(-0.16, 0.18),
@@ -123,17 +145,34 @@ def local_runs(width, cases, seed):
             rng.uniform(-0.14, 0.17),
             rng.uniform(0.09, 0.30),
         )
-        if k % 2:
-            left, right = right, left
-        cut = rng.integers(width, 3 * width)
-        q = np.where((np.arange(n) < cut)[:, None], conserved(left), conserved(right))
-        # Time in units of one cell width. Each tube has its own initial jump.
+    else:
+        raise ValueError(f"Unknown local tube family {family}")
+    if case % 2:
+        left, right = right, left
+        if family != "riemann":
+            left = (left[0], -left[1], left[2])
+            right = (right[0], -right[1], right[2])
+    cut = rng.integers(width, 3 * width)
+    return np.where(
+        (np.arange(4 * width) < cut)[:, None], conserved(left), conserved(right)
+    )
+
+
+def local_runs(width, cases, seed, family="riemann"):
+    """Yield sampled times, states and fluxes from independent four-tile tubes."""
+    rng = np.random.default_rng(seed)
+    for k in range(cases):
+        q = initial_tube(width, k, rng, family)
+        dt = 0.22
+        if family != "riemann":
+            dt = min(dt, 0.65 / physical_flux(q)[1].max())
+        # Time in units of one fine-cell width.
         for step in range(4 * width + 1):
             f = faces(q)
             if step % 4 == 0:
                 yield k, step, q, f
-            stage = q - 0.22 * np.diff(f, axis=0)
-            q = 0.5 * (q + stage - 0.22 * np.diff(faces(stage), axis=0))
+            stage = q - dt * np.diff(f, axis=0)
+            q = 0.5 * (q + stage - dt * np.diff(faces(stage), axis=0))
 
 
 def training_samples(width, cases=16, seed=73):
