@@ -35,6 +35,60 @@ output hashes. To generate figures and GIFs from the saved trajectories, run
 .venv/bin/python visualize.py runs/rank8 --maximum-frames 24
 ```
 
+## Reproduce the video's four-solver timing comparison
+
+After installing the requirements above, run this command from `ddrom-diffusion`.
+Use a fresh output directory for each run.
+
+```bash
+VECLIB_MAXIMUM_THREADS=1 .venv/bin/python benchmark_solvers.py \
+  --output runs/solver-comparison --trials 12
+```
+
+The script regenerates the local solutions and rank-8 POD basis, then compares
+full FEM, basic condensed DD-FEM, modal DD-FEM, and prepacked dense DD-FEM.
+Every method uses the same initial field, fine grid on $[0,128]$, 1,200 time
+steps, and 61 saved full-grid fields. All three DD-FEM methods use the same
+local trial space and trace-preserving mass projection.
+
+The benchmark runs two full warmup passes per method, then interleaves 12
+trials while rotating and reversing the solver order. It requests one BLAS
+thread and records detected thread pools. Each timed trial includes initial
+projection for DD-FEM, time stepping, and reconstruction into an in-memory
+output array. Local training, POD, solver setup, warmups, numerical checks,
+and file writes run outside the timer. The five-trial baseline benchmark
+below starts after initial projection.
+
+| Method | Median shown in the video | Speedup vs. full FEM |
+| --- | ---: | ---: |
+| Full P1 FEM | 222.54 ms | 1.00× |
+| Basic condensed DD-FEM | 38.22 ms | 5.82× |
+| Modal DD-FEM | 21.34 ms | 10.43× |
+| Prepacked dense DD-FEM | 14.14 ms | 15.73× |
+
+The video measurements used Apple Silicon macOS, Python 3.13.5, NumPy 2.3.5,
+and SciPy 1.17.0. Compare the medians and speedups from your own build and machine. Open
+`runs/solver-comparison/results.json` for the raw trials, medians, speedups,
+P1 $L^2$ errors, setup times, and input and source hashes. The benchmark
+checks agreement between the three DD-FEM trajectories to an absolute nodal
+tolerance of $2\times 10^{-10}$. Their peak relative P1 $L^2$ error against
+full FEM is about $2.04\times 10^{-7}$ on this problem.
+
+### How the two optimized updates work
+
+Both solvers use the same shared-trace assembly as the basic method. Write
+$A=M+\Delta t K$ for the reduced tile operator and use $b$ for its two trace
+coordinates and $z$ for the interior coordinates.
+
+- **Modal DD-FEM.** Solve $K_{zz}R=M_{zz}R\Lambda$ once with mass-orthonormal
+  eigenvectors. In the rotated coordinates, $A_{zz}$ is diagonal with entries
+  $1+\Delta t\lambda_k$. Each time step applies the precomputed reciprocals.
+- **Prepacked dense DD-FEM.** At setup, use the factorization of $A_{zz}$ to
+  solve $A_{zz}X=M_{z,:}$. Stack $M_{b,:}-A_{bz}X$ over $X$ to form the
+  matrix $B$ from the video. One multiply by $B$ gives the condensed trace
+  right-hand side and the particular interior solution for each tile. The
+  shared-trace solve then provides the temperatures used in interior recovery.
+
 ## From local training to the assembled solution
 
 1. Solve independent heat problems on one unit tile with varied initial
