@@ -3,7 +3,7 @@
 import numpy as np
 
 import rod
-from benchmark import FORCE, MOMENT, PATCHES, STEPS
+from benchmark import FORCE, MOMENT
 from rod import DS, N, Rod, centerline, fields, material, reference, run, strains
 
 
@@ -60,10 +60,11 @@ def check():
     print(
         "Material derivatives, projection, shared interfaces, weights and transfer passed."
     )
+    patches = (len(d["rest"]) - 1) // N
     try:
         rod.N = 2 * N
         rod.DS = DS / 2
-        fine, _, _ = run(Rod(reference(PATCHES)), FORCE, MOMENT, STEPS)
+        fine, _, _ = run(Rod(reference(patches)), FORCE, MOMENT, len(d["full"]))
     finally:
         rod.N = N
         rod.DS = DS

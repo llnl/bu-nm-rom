@@ -28,12 +28,10 @@ DT = 0.02
 
 
 @pytest.mark.parametrize("kind", ["tube", "fork", "bend"])
-def test_wall_virtual_work_and_pressure_storage(kind):
+def test_pressure_storage_and_wall_operators(kind):
     w = elements(4, DT, 0.025, [kind])[kind]
     rng = np.random.default_rng(10)
     v = rng.standard_normal(w.length)
-    traction = rng.standard_normal(len(w.element.mass))
-    assert_allclose(traction @ (w.W @ v), (w.W.T @ traction) @ v, atol=1e-13)
     rim = (w.W @ v).reshape(-1, 2)[w.ids]
     assert_allclose(w.flux @ v, np.sum(w.h[:, None] * w.normals * rim), atol=1e-13)
     m, c, k, _ = w.operators(Material())
@@ -41,6 +39,29 @@ def test_wall_virtual_work_and_pressure_storage(kind):
         assert v @ op @ v > 0
     Q = wall_basis(w, DT, 5)
     assert_allclose(Q.T @ Q, np.eye(5), atol=1e-12)
+
+
+def test_tube_wall_traction_transfer():
+    n = 4
+    wall = elements(n, DT, 0.025, ["tube"])["tube"]
+    grid = wall.element.grid
+    x, y = grid.mid.T
+    sides = np.isclose(abs(y), 0.5)
+    traction = np.zeros_like(grid.mid)
+    # Integrate the vertical traction 1 + x on each horizontal edge.
+    traction[sides, 1] = (1 + x[sides]) / n
+    # Adjacent half-edges share their loads. The outward direction reverses
+    # on the bottom wall and the two supported endpoints do no work.
+    node_x, node_y = wall.xy.T
+    assert np.all((node_x > 0) & (node_x < 3))
+    expected = np.sign(node_y) * (1 + node_x) / n
+    assert_allclose(wall.W.T @ traction.ravel(), expected, atol=1e-13)
+
+
+def test_coupled_rejects_mismatched_time_step():
+    walls = elements(3, DT, 0.025, ["tube"])
+    with pytest.raises(ValueError, match="time step"):
+        Coupled(walls, single(), [Material()], DT / 2)
 
 
 def test_common_pressure_expands_tube_and_changes_flow():
@@ -90,6 +111,9 @@ def test_untruncated_fsi_matches_monolithic_network():
 def test_truncated_moving_wall_model_on_held_out_pulse():
     walls = elements(6, DT, 0.025, ["tube"])
     models = {"tube": train(walls, "tube", 6, DT, 0.025, (10, 24, 44))}
+    other = elements(6, DT / 2, 0.025, ["tube"])
+    with pytest.raises(ValueError, match="time step"):
+        Coupled(other, single(), [Material()], DT / 2, models)
     load = pressure(np.arange(1, 81) * DT, single())
     mats = [Material(1.15, contrast=1.25)]
     ref = Coupled(walls, single(), mats, DT).run(load)

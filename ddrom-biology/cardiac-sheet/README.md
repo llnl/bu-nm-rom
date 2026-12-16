@@ -7,7 +7,7 @@ the training area. No full-sheet solutions enter the fit.
 
 [MP4](results/wave.mp4) · [Still frame](results/preview.png) · [Animation metrics](results/animation.json) · [Timing study](results/coarse_steps.json) · [Frozen local map and quadrature](results/fit.npz)
 
-![Activation and fiber directions, full FEM and hyper-reduced DD-FEM fiber strains, error and right-edge reaction](results/wave.gif)
+[![Activation and fiber directions, full FEM and hyper-reduced DD-FEM fiber strains, error and right-edge reaction](results/preview.png)](results/wave.mp4)
 
 Full FEM solves all 41 load positions. Hyper-reduced DD-FEM solves every
 other position, including both endpoints. A cubic spline through these 21

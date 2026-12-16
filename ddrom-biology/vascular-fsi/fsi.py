@@ -133,6 +133,10 @@ class Coupled:
         self.parts = [walls[k] for k, _, _ in tiles]
         elements = {k: w.element for k, w in walls.items()}
         self.models = None if models is None else [models[k] for k, _, _ in tiles]
+        if any(w.element.dt != dt for w in self.parts) or (
+            self.models is not None and any(m.fluid.dt != dt for m in self.models)
+        ):
+            raise ValueError("Coupled time step must match the assembled fluid operators")
         widths = {
             k: w.length + w.interior.shape[1]
             if models is None

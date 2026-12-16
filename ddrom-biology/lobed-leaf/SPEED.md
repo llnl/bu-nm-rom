@@ -40,11 +40,7 @@ Use Python 3.11 or later in this directory. Install the dependencies in a virtua
 ```bash
 python -m pip install -r requirements.txt
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-if [ "$(uname)" = Darwin ]; then
-  clang++ -std=c++17 -O3 -ffast-math -dynamiclib material.cpp -framework Accelerate -o material.dylib
-  clang++ -std=c++17 -O3 -Wno-deprecated-declarations -dynamiclib sparse.cpp -framework Accelerate -o sparse.dylib
-  clang++ -std=c++17 -O3 -Wno-deprecated-declarations -dynamiclib packed.cpp -framework Accelerate -o packed.dylib
-fi
+./build.sh
 python optimized.py
 python speed_benchmark.py
 python check_packed.py

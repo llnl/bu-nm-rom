@@ -1,7 +1,8 @@
-"""Optional Apple Accelerate BLAS for dense cell products. Else use NumPy."""
+"""Dense cell products and optional native material kernels."""
 
 import sys, ctypes as ct
 import numpy as np
+from scipy.linalg.blas import dgemm as scipy_dgemm
 
 dgemm = None
 if sys.platform == "darwin":
@@ -13,10 +14,10 @@ if sys.platform == "darwin":
 
 
 def product(a, b, trans=False):
-    if dgemm is None:
-        return a @ (b.T if trans else b)
     if (
-        a.dtype != np.float64
+        a.size == 0
+        or b.size == 0
+        or a.dtype != np.float64
         or b.dtype != np.float64
         or not a.flags.c_contiguous
         or not b.flags.c_contiguous
@@ -26,6 +27,9 @@ def product(a, b, trans=False):
     kb, n = b.T.shape if trans else b.shape
     if k != kb:
         raise ValueError("Incompatible dimensions")
+    if dgemm is None:
+        # Column-major BLAS sees the transposes of the row-major operands.
+        return scipy_dgemm(1.0, b.T, a.T, trans_a=trans).T
     out = np.empty((m, n))
     dgemm(
         101,
@@ -49,8 +53,9 @@ def product(a, b, trans=False):
 from pathlib import Path
 
 native = None
-path = Path(__file__).resolve().with_name("material.dylib")
-if sys.platform == "darwin" and path.is_file():
+suffix = ".dylib" if sys.platform == "darwin" else ".so"
+path = Path(__file__).resolve().with_name("material" + suffix)
+if path.is_file():
     native = ct.CDLL(str(path)).material
     native.argtypes = [ct.c_int, ct.c_int, ct.c_double] + [ct.c_void_p] * 4
     native.restype = ct.c_double

@@ -2,7 +2,7 @@
 
 A clamped helical rod bows sideways and compresses near its midpoint. Two turns touch, slide slightly, and separate when the drive is released. The same displacement basis and integration rule from the four-turn experiment are reused without fitting any new modes.
 
-![Loading, contact and separation with local cross sections](self-contact.gif)
+[![Loading, contact and separation with local cross sections](self-contact.png)](self-contact.mp4)
 
 [MP4](self-contact.mp4) · [Peak frame](self-contact.png) · [Timing and errors](cycle.json) · [Independent distances](separations.json) · [Mesh refinement](refinement.json)
 

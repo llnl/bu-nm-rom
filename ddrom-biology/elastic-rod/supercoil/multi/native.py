@@ -4,6 +4,8 @@ import ctypes as ct
 from functools import lru_cache
 from pathlib import Path
 import os
+import shlex
+import shutil
 import sys
 import subprocess
 import tempfile
@@ -14,6 +16,16 @@ from rod import DS, N
 
 @lru_cache(None)
 def library():
+    flags = []
+    if sys.platform == "darwin":
+        flags = ["-framework", "Accelerate"]
+    elif shutil.which("pkg-config"):
+        config = subprocess.run(
+            ["pkg-config", "--cflags", "--libs", "openblas", "lapacke"],
+            capture_output=True, text=True,
+        )
+        if config.returncode == 0:
+            flags = ["-DUSE_OPENBLAS", *shlex.split(config.stdout)]
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "kernels.so"
         subprocess.run(
@@ -23,8 +35,8 @@ def library():
                 "-O3",
                 "-fPIC",
                 "-shared",
-                *(["-framework", "Accelerate"] if sys.platform == "darwin" else []),
                 str(Path(__file__).with_name("kernels.cpp")),
+                *flags,
                 "-o",
                 str(path),
             ],

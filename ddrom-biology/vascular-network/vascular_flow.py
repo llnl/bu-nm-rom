@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 import numpy as np
 from scipy import sparse as sp
+from scipy.linalg import orth
 from scipy.optimize import nnls
 from scipy.sparse.linalg import splu
 
@@ -99,7 +100,7 @@ def operators(n, basis=None, rule=None):
         )
     # Derivatives of the flow basis span the compatible cell pressure space.
     grad = D @ basis
-    P = np.linalg.qr(grad[:, 1:], mode="reduced")[0]
+    P = orth(grad)
     ids, w = rule if rule is not None else (np.arange(n + 1), h)
     ids, w = np.asarray(ids), np.asarray(w)
     if (
@@ -273,7 +274,7 @@ def errors(net, reference, result):
     w = net.length[:, None] / P.shape[-1]
     nodal = np.ones(Q.shape[-1])
     nodal[[0, -1]] /= 2
-    ends = net.terminal > 0
+    ends = slice(len(net.area) // 2, None)  # Leaves in breadth-first order.
     return {
         "pressure": relative(p, P, w),
         "flow": relative(q, Q, w * nodal),

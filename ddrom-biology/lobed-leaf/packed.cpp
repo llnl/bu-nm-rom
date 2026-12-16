@@ -1,6 +1,10 @@
 // Group cells by equal quadrature support. Each tile projects only its active rows.
-#include <Accelerate/Accelerate.h>
+#include "../vector_math.hpp"
+#ifdef __APPLE__
 #include <dispatch/dispatch.h>
+#else
+#include <cblas.h>
+#endif
 #include <vector>
 #include <atomic>
 #include <algorithm>
@@ -9,7 +13,7 @@ extern "C" int sampled(int tiles,int n,int t,double lam,const int *tile,const in
  const int *ids,const double *L,const double *wt,const double *q,const double *p,
  const double *H,const double *g,double *F,double *J,double *a,double *f){
     std::atomic<int> bad{0};auto err=&bad;
-    dispatch_apply(tiles,DISPATCH_APPLY_AUTO,^(size_t z){
+    auto process_tile = [&](size_t z){
         const int *r=tile+4*z;
         int start=r[0],c=r[1],off=r[2],k=r[3],u=c*k;
         const double *op=L+size_t(off)*4*n;
@@ -23,10 +27,9 @@ extern "C" int sampled(int tiles,int n,int t,double lam,const int *tile,const in
                 det[i*k+j]=v[j]*v[3*k+j]-v[k+j]*v[2*k+j];
             }
         }
-        double minimum;
-        vDSP_minvD(det.data(),1,&minimum,u);
+        double minimum=vector_min(det.data(),u);
         if(!(minimum>0)){err->store(1);return;}
-        vvlog(logj.data(),det.data(),&u);
+        vector_log(logj.data(),det.data(),u);
         for(int i=0;i<c;i++){
             int row=perm[start+i];
             double *v=D.data()+i*4*k;
@@ -46,6 +49,11 @@ extern "C" int sampled(int tiles,int n,int t,double lam,const int *tile,const in
         for(int i=0;i<c;i++)for(int j=0;j<n;j++)R[i*n+j]=-p[perm[start+i]]*(g[j]+R[i*n+j]);
         cblas_dgemm(CblasRowMajor,CblasNoTrans,CblasNoTrans,c,n,4*k,1.,D.data(),4*k,op,n,1.,R.data(),n);
         for(int i=0;i<c;i++)std::copy_n(R.data()+i*n,n,f+perm[start+i]*n);
-    });
+    };
+#ifdef __APPLE__
+    dispatch_apply(tiles, DISPATCH_APPLY_AUTO, ^(size_t z){ process_tile(z); });
+#else
+    for (int z=0; z<tiles; ++z) process_tile(z);
+#endif
     return bad.load();
 }

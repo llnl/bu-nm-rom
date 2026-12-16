@@ -8,11 +8,12 @@ its baseline value reduced peak mean displacement in that section by
 **66.1%**. Hyper-reduced DD-FEM reproduced the coupled solution **22.77×
 faster online** with a **0.450%** space–time displacement error.
 
-![Two-way flow and wall response during the last two pulses](results/wave.gif)
+[![Two-way flow and wall response during the last two pulses](results/preview.png)](results/wave.mp4)
 
 The speed maps share a color scale. The third panel shows the reduced
 thin-wall hoop stress estimate. The fourth shows the magnitude of the
-velocity vector difference at triangle centroids on the reference mesh.
+velocity difference evaluated at corresponding reference triangle centroids
+and displayed on the deformed full FEM mesh.
 The trace below compares mean outward motion over the same inlet section.
 The animation magnifies wall displacements 2.5× and extends them into the
 mesh harmonically for display. All quantities are dimensionless.
@@ -26,8 +27,6 @@ displacement by 10×. The trace and numerical readouts use the actual
 displacements divided by the reference radius. Over all 240 steps, peak mean
 motion in the shaded region reached 6.55% of the radius for the uniform wall
 and 2.22% for the stiffened wall.
-
-![Wall motion along the inlet over two pulses](results/wall-motion.gif)
 
 ## Two-way coupling
 

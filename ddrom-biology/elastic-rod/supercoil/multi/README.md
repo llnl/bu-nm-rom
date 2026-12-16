@@ -2,11 +2,15 @@
 
 The outer arms of a twisting rod start nearly straight. As the coil grows, more patches need the full basis. The adaptive solver uses six of the original 12 POD modes on the straighter ends and all 12 in the coiled region. No retraining is required.
 
-![Purple patches use six modes and teal patches use twelve](adaptive.gif)
+[![Purple patches use six modes and teal patches use twelve](adaptive.png)](adaptive.mp4)
 
 [Performance report](SPEED.md) · [Reproduction instructions](#reproduce-the-adaptive-benchmark) · [Video](adaptive.mp4) · [Two contact regions](adaptive-two-regions.png) · [Final state](adaptive.png) · [Accuracy and ranks](rank_metrics.json) · [Five-run timings](rank_times.json)
 
 ## Adaptive results
+
+Adaptive DD-FEM achieved a **7.76× online speedup** over full FEM with the
+standard Newton loop. At fixed rank, the speedup was 7.03×. The last two
+rows include an additional optimization specific to the reduced solver.
 
 | Solver | Median time for 112 equilibria | Speedup over full FEM |
 |---|---:|---:|
@@ -16,9 +20,9 @@ The outer arms of a twisting rod start nearly straight. As the coil grows, more 
 | Compiled Newton loop, fixed 12 modes | 0.1774 s | 12.92× |
 | Compiled Newton loop, adaptive 6 or 12 modes | 0.1694 s | 13.54× |
 
-The new adaptive solver took **42.7% less online time** than the previous adaptive implementation. Its speedup was **1.74× over the previous adaptive solver** and **13.54× over the full FEM implementation**. These are ratios of median times from five runs on Apple Silicon, reversing the order each round. The adaptive time ranged from 0.161 to 0.172 seconds. These numbers include prediction, rank selection, Newton iteration, retries, contact search, linear solves and reconstruction. They exclude compilation, model setup, preparation of the starting states, validation, file output and rendering.
+Compiling the adaptive Newton loop reduced its median time by 42.7%, a further 1.74× speedup. These are ratios of median times from five runs on Apple Silicon, reversing the order each round. The adaptive time ranged from 0.161 to 0.172 seconds. These numbers include prediction, rank selection, Newton iteration, retries, contact search, linear solves and reconstruction. They exclude compilation, model setup, preparation of the starting states, validation, file output and rendering.
 
-The new C++ loop reuses memory and trigonometric evaluations across the geometry and contact calculations. It calls Apple Accelerate for matrix operations and the dense contact solve. Full FEM retains its earlier banded implementation. The fixed 12-mode control uses the new compiled loop and the same outer-arm elimination as adaptive DD-FEM. That control took 0.1774 seconds, so most of the improvement came from compiling the loop. Rank selection saved a further 4.5% in the median, with overlap between individual timings.
+The new C++ loop reuses memory and trigonometric evaluations across the geometry and contact calculations. The reported run used Apple Accelerate for matrix operations and the dense contact solve. Full FEM retains its earlier banded implementation. The fixed 12-mode control uses the new compiled loop and the same outer-arm elimination as adaptive DD-FEM. That control took 0.1774 seconds, so most of the improvement came from compiling the loop. Rank selection saved a further 4.5% in the median, with overlap between individual timings.
 
 The compiled loop retried four trial increments through the original implementation near the onset of contact. Two had no active pairs and two exceeded the Newton step bound. No pivot fallback was needed. All 112 stored states matched the earlier adaptive solver in selected ranks, Newton iteration counts and contact identities. The maximum absolute differences were 2.49 × 10⁻¹⁴ in centerline coordinates and 1.15 × 10⁻¹⁰ in total normal force. The earlier fixed-rank study below has its own timing and media files.
 
@@ -40,7 +44,7 @@ A separate whole-rod calculation recomputes the retained equations, reaction for
 
 ## Reproduce the adaptive benchmark
 
-Use Python 3.11 or newer, a C++17 compiler and FFmpeg. From the repository root, run `cd ddrom-biology/elastic-rod/supercoil/multi` before the commands below. The accelerated loop requires macOS with a recent Apple Accelerate SDK supporting the new LAPACK interface. On Linux the code uses the previous adaptive path automatically. Check the compiled_loop field in rank_metrics.json before interpreting the comparison. The included restart states are sufficient. Run the optional seeds.py script to recreate them.
+Use Python 3.11 or newer, a C++17 compiler and FFmpeg. From the repository root, run `cd ddrom-biology/elastic-rod/supercoil/multi` before the commands below. The compiled loop uses a recent Accelerate SDK on macOS. On Linux it uses CBLAS and LAPACKE when pkg-config can find the openblas and lapacke packages (on Debian or Ubuntu, install pkg-config, libopenblas-dev and liblapacke-dev). With those libraries absent, the standard adaptive loop runs. Check the compiled_loop field in rank_metrics.json before interpreting the comparison. The included restart states are sufficient. Run the optional seeds.py script to recreate them.
 
 ```bash
 python3 -m venv .venv
@@ -60,7 +64,7 @@ The first command after environment setup times five configurations and writes f
 
 A tensioned rod develops two separate regions of compressive force as it twists. Both full FEM and DD-FEM resolve two regions from 1.44 through 1.69 imposed turns. At 1.70 turns they join into a growing band. These are observations at increments of 0.01 turn.
 
-![Normal forces and extension during twisting](multicontact.gif)
+[![Normal forces and extension during twisting](multicontact.png)](multicontact.mp4)
 
 [Video](multicontact.mp4) · [Two regions at 1.60 turns](two-regions.png) · [Final state](multicontact.png) · [All measurements](metrics.json) · [Timings](timing.json) · [Solver comparison](comparison.json) · [Contact refinement](refinement.json)
 

@@ -10,9 +10,10 @@ from kernel import material
 from local import Local
 from tissue import area
 
-path = Path(__file__).resolve().with_name("packed.dylib")
+suffix = ".dylib" if sys.platform == "darwin" else ".so"
+path = Path(__file__).resolve().with_name("packed" + suffix)
 native = None
-if sys.platform == "darwin" and path.exists():
+if path.is_file():
     native = ct.CDLL(str(path)).sampled
     native.argtypes = [ct.c_int] * 3 + [ct.c_double] + [ct.c_void_p] * 13
     native.restype = ct.c_int

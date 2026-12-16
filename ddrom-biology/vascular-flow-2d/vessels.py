@@ -79,6 +79,9 @@ class Element:
     """Crouzeix–Raviart velocity basis 1 - 2 lambda_i, with diagonal mass."""
 
     def __init__(self, grid, dt, nu):
+        if not np.isfinite(dt) or dt <= 0:
+            raise ValueError("Time step must be finite and positive")
+        self.dt = dt
         self.grid = grid
         xyz = grid.xy[grid.tri]
         u, v = (xyz[:, 1:] - xyz[:, :1]).transpose(1, 0, 2)

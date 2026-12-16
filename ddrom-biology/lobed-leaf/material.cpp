@@ -1,10 +1,9 @@
 // F has four component planes per cell. Compute P, J and the cofactor multiplier.
-#include <Accelerate/Accelerate.h>
+#include "../vector_math.hpp"
 #include <cmath>
 #include <algorithm>
 extern "C" double material(int cells, int points, double lambda, double *F,
                             double *P, double *J, double *a) {
-    double minimum=1e100;
     for (int c=0;c<cells;++c) {
         double *f=F+4*c*points;
         double *det=J+c*points;
@@ -15,9 +14,9 @@ extern "C" double material(int cells, int points, double lambda, double *F,
         }
     }
     int n=cells*points;
-    vDSP_minvD(J,1,&minimum,n);
+    double minimum=vector_min(J,n);
     if (!(minimum>0)) return minimum;
-    vvlog(a,J,&n);
+    vector_log(a,J,n);
     for (int c=0;c<cells;++c){
         const double *f=F+4*c*points;
         double *p=P+4*c*points;

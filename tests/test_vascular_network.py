@@ -33,6 +33,23 @@ def test_tree_connectivity_and_outlets():
     assert balance(q) == 0.5
 
 
+def test_zero_resistance_leaf_counts_towards_outlet_error():
+    net = tree(2)
+    net.terminal[1] = 0
+    q = np.ones((1, 3, 5))
+    p = np.ones((1, 3, 4))
+    result = q.copy()
+    result[0, 1, -1] = 2
+    assert_allclose(errors(net, (q, p), (result, p))["outlet_flow"], 1 / np.sqrt(2))
+
+
+def test_independent_endpoint_gradients():
+    x = np.linspace(0, 1, 5)
+    basis = np.column_stack([(1 - x) ** 2, x])
+    _, grad, pressure, *_ = operators(4, basis)
+    assert_allclose(pressure @ grad.toarray(), np.diff(basis, axis=0), atol=1e-14)
+
+
 def test_mass_and_discrete_gradient():
     mass, grad, *_ = operators(N)
     x = np.linspace(0, 1, N + 1)

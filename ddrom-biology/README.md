@@ -13,7 +13,7 @@ bifurcations. Local stiffening reduced peak mean displacement in the inlet
 section by **66.1%**. Hyper-reduced DD-FEM achieved a **22.77× online
 speedup** with **0.505% velocity error** and **0.450% displacement error**.
 
-![Flow and wall motion in the locally stiffened network](vascular-fsi/results/wave.gif)
+[![Flow and wall motion in the locally stiffened network](vascular-fsi/results/preview.png)](vascular-fsi/results/wave.mp4)
 
 ## Inflation of a lung tissue sheet
 
@@ -24,7 +24,7 @@ synthetic sheet. With a fourfold increase in wall stiffness in one region,
 hyper-reduced DD-FEM achieved a **20.31× online speedup** with **0.279%
 displacement error** and **3.85% wall-stress error** over a full pressure cycle.
 
-![Cyclic inflation and deflation of a sheet with a stiff region](lung-tissue/results/inflation.gif)
+[![Cyclic inflation and deflation of a sheet with a stiff region](lung-tissue/results/preview.png)](lung-tissue/results/inflation.mp4)
 
 ## Two-dimensional flow through three bifurcations
 
@@ -36,7 +36,7 @@ from extended vessels. Three local bases serve ten network components. Hyper-red
 speedup** with **0.772% velocity error** and **0.110% pressure error**
 against 2D incompressible Navier–Stokes FEM on the same mesh.
 
-![Full and reduced speed, velocity error and vorticity](vascular-flow-2d/results/wave.gif)
+[![Full and reduced speed, velocity error and vorticity](vascular-flow-2d/results/preview.png)](vascular-flow-2d/results/wave.mp4)
 
 ## Pulsatile flow in a branching vascular network
 
@@ -48,7 +48,7 @@ synthetic 63-vessel tree. Hyper-reduced DD-FEM evaluates nonlinear drag at
 cycles it achieved an **11.88× online speedup** with **0.0607% pressure
 error** relative to the same 1D full FEM discretization.
 
-![Pressure and velocity during one pulse](vascular-network/results/wave.gif)
+[![Pressure and velocity during one pulse](vascular-network/results/preview.png)](vascular-network/results/wave.mp4)
 
 ## Traveling contraction in a myocardial sheet
 
@@ -61,7 +61,7 @@ a cubic spline. Compared with 41 full FEM solves, it achieved a **13.42×
 online speedup** with **0.0808% displacement error** and **0.712% fiber strain
 error** across all 41 frames. These are numerical comparisons with a dimensionless mechanical model.
 
-![Traveling activation, deformed sheets, displacement error and boundary reaction](cardiac-sheet/results/wave.gif)
+[![Traveling activation, deformed sheets, displacement error and boundary reaction](cardiac-sheet/results/preview.png)](cardiac-sheet/results/wave.mp4)
 
 ## Plant tissue mechanics
 
@@ -72,7 +72,7 @@ Can a basis trained on nine cells predict how 900 cells bend? A pressure
 gradient bends a clamped sheet of elastic chambers. The reduced model uses
 the same local basis and 96 sampled triangles in every cell.
 
-![A 3 × 3 training patch and the full and reduced 30 × 30 simulations](plant-tissue/preview.gif)
+[![A 3 × 3 training patch and the full and reduced 30 × 30 simulations](plant-tissue/comparison.png)](plant-tissue/Plant-Tissue-DD-FEM.mp4)
 
 On the reported Apple Silicon run, hyper-reduced DD-FEM took **0.374 s**
 versus **3.998 s** for optimized full FEM across five load steps. This gives
@@ -92,8 +92,6 @@ The same nine-cell training problems supply local displacement data for a
 3,408-cell sheet with five tapered lobes. Each cell uses 100, 112 or 128
 sampled triangles, depending on its position and loading.
 
-![Six pressure steps and the sampled triangles in three leaf cells](lobed-leaf/adaptive_density.gif)
-
 Across six pressure steps, the adaptive solver took **0.766 s** versus
 **6.169 s** for full FEM, an **8.05× online speedup** with **0.302%**
 final relative displacement error. The reference is a synthetic elastic
@@ -109,7 +107,7 @@ benchmarks measure continuum mechanics and have no molecular calibration.
 
 [Run the four-turn example](elastic-rod/README.md) · [Video](elastic-rod/rod.mp4) · [Measurements](elastic-rod/benchmark.json)
 
-![Local modes and the full and hyper-reduced four-turn rods](elastic-rod/rod.gif)
+[![Local modes and the full and hyper-reduced four-turn rods](elastic-rod/rod.png)](elastic-rod/rod.mp4)
 
 The 32-patch rod is 16 times the training length. Across 24 loading steps
 the sampled solver achieved **4.93× online speedup** and **0.000371%**
@@ -119,7 +117,7 @@ final relative displacement error in the reported combined loading case.
 
 [Run the self-contact example](elastic-rod/contact/README.md) · [Video](elastic-rod/contact/self-contact.mp4) · [Measurements](elastic-rod/contact/cycle.json)
 
-![Two turns touching and separating, with contact disabled and enforced](elastic-rod/contact/self-contact.gif)
+[![Two turns touching and separating, with contact disabled and enforced](elastic-rod/contact/self-contact.png)](elastic-rod/contact/self-contact.mp4)
 
 The 128-patch rod uses the frozen basis and sampling rule from the four-turn
 example. Full FEM and DD-FEM detected the same 14 contact steps. The sampled
@@ -130,11 +128,12 @@ error. The solver handles one active frictionless contact pair at a time.
 
 [Reproduce the example](elastic-rod/supercoil/multi/README.md#reproduce-the-adaptive-benchmark) · [Performance report](elastic-rod/supercoil/multi/SPEED.md) · [Video](elastic-rod/supercoil/multi/adaptive.mp4)
 
-![Six-mode outer patches in purple and twelve-mode patches in teal as the twisted rod coils](elastic-rod/supercoil/multi/adaptive.gif)
+[![Six-mode outer patches in purple and twelve-mode patches in teal as the twisted rod coils](elastic-rod/supercoil/multi/adaptive.png)](elastic-rod/supercoil/multi/adaptive.mp4)
 
 As the rod twists, the solver switches from six to twelve modes near bends
 and contacts. Two regions carry compressive forces before they merge into
 a single band. Across 112 equilibria on Apple Silicon, the adaptive solver
-took **0.1694 s** versus **2.2934 s** for full FEM, a **13.54× online speedup**.
-The peak relative displacement error was **0.04558%**. The accelerated
-Newton loop uses Apple Accelerate. Linux runs the portable adaptive solver.
+took **0.2955 s** versus **2.2934 s** for full FEM, a **7.76× online speedup**.
+The peak relative displacement error was **0.04558%**. Compiling the DD-FEM
+Newton loop reduced its time to 0.1694 s (13.54× against the same full FEM
+implementation).

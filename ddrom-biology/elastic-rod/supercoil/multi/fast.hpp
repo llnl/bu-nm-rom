@@ -1,8 +1,13 @@
 // A complete adaptive Newton solve. Caller owns the scratch buffers and can
 // retry with the portable implementation on unsupported or singular states.
+#if defined(__APPLE__) || defined(USE_OPENBLAS)
 #ifdef __APPLE__
 #define ACCELERATE_NEW_LAPACK
 #include <Accelerate/Accelerate.h>
+#else
+#include <cblas.h>
+#include <lapacke.h>
+#endif
 namespace {
 constexpr int cap=900;
 constexpr int work_size=nd*(width+3*cap+2)+cap*(cap+1)+3*(segments+1)+4*segments;
@@ -62,8 +67,13 @@ extern "C" int newton(double* q,int* state,double* scalars,double* x,int* pairs,
         cblas_dgemm(CblasRowMajor,CblasTrans,CblasTrans,nr,rows,nd-offset,
                     1.,rhs+offset*nr,nr,U+offset,nd,0.,P,rows);
         for(int j=0;j<rows;++j) P[rows+j*(rows+1)]+=1.;
+#ifdef __APPLE__
         __LAPACK_int n=rows,one=1,info=0,piv[cap];
         dgesv_(&n,&one,P+rows,&n,piv,P,&n,&info);
+#else
+        lapack_int piv[cap];
+        int info=LAPACKE_dgesv(LAPACK_COL_MAJOR,rows,1,P+rows,rows,piv,P,rows);
+#endif
         if(info!=0) return -8;
         for(int i=cut;i<nd;++i) z[i]=rhs[i*nr];
         cblas_dgemv(CblasRowMajor,CblasNoTrans,nd-cut,rows,-1.,rhs+cut*nr+1,nr,

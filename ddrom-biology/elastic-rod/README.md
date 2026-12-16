@@ -2,7 +2,7 @@
 
 Can a basis learned from a quarter-turn of a rod predict how four turns bend and twist? In this synthetic test, **12 shared modes** transfer from two patches to 32. The sampled model solves all 24 load increments in **27.6 ms** versus **136.1 ms** for the full model.
 
-![Full and reduced helical rods under combined end loading, alongside local POD modes and the sampled points](rod.gif)
+[![Full and reduced helical rods under combined end loading, alongside local POD modes and the sampled points](rod.png)](rod.mp4)
 
 [Video](rod.mp4) · [Final frame](rod.png) · [Measurements](benchmark.json)
 

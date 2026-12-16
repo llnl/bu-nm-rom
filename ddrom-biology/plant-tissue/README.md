@@ -2,13 +2,13 @@
 
 Can a basis learned on nine cells predict how a 900-cell sheet bends? This example tests transfer to a larger domain under a spatial pressure pattern withheld from training.
 
-![Training, full FEM and DD-FEM](preview.gif)
+[![Training, full FEM and DD-FEM](comparison.png)](Plant-Tissue-DD-FEM.mp4)
 
 [Full-resolution movie](Plant-Tissue-DD-FEM.mp4) · [Final frame](comparison.png) · [Original results](results.json) · [Hyper-reduction results](hyper_results.json)
 
 ## Optimized interface benchmark
 
-**10.69× online speedup over optimized full FEM** on the same five pressure levels. Both solvers ran five times in alternating order. The comparison uses the ratio of median whole-trajectory times. [All timings, errors and convergence histories](interface_results.json) are available for inspection.
+**10.69× online speedup over optimized full FEM** on Apple Silicon over five pressure levels. Both solvers ran five times in alternating order. The comparison uses the ratio of median whole-trajectory times. [All timings, errors and convergence histories](interface_results.json) are available for inspection.
 
 | Solver | Median | Range | One-time ordering and setup |
 | --- | ---: | ---: | ---: |
@@ -16,6 +16,10 @@ Can a basis learned on nine cells predict how a 900-cell sheet bends? This examp
 | Hyper-reduced DD-FEM | 0.374 s | 0.354–0.384 s | 0.067 s |
 
 DD-FEM retained **0.718% final relative displacement error** and **0.574% chamber area change error** against the original full FEM solution. The maximum relative L² difference from the previous hyper-reduced solver was 1.79e-09 over all load steps. The minimum deformation determinant across the entire reconstructed mesh was 0.882. The previous hyper-reduced solve took 2.745 s, giving a 7.34× improvement with the new implementation.
+
+On one Linux workstation core, the original NumPy path took 7.27 s for
+full FEM and 0.911 s for DD-FEM (7.99×). The Linux measurement predates
+the portable native material kernel. [Reviewer's measurements](https://github.com/llnl/bu-nm-rom/pull/4#discussion_r4924012624)
 
 ### How the interface solve changed
 
@@ -87,9 +91,11 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-# Optional on macOS, used for the reported interface benchmark
+# Optional native material kernel
 if [ "$(uname)" = Darwin ]; then
   clang++ -std=c++17 -O3 -ffast-math -dynamiclib material.cpp -framework Accelerate -o material.dylib
+elif [ "$(uname)" = Linux ]; then
+  c++ -std=c++17 -O3 -fPIC -shared material.cpp -o material.so
 fi
 python check.py
 python tissue.py
@@ -98,7 +104,7 @@ python benchmark_interface.py
 python render.py
 ```
 
-The check covers geometric area, continuity, clamping, finite-difference tangents, Galerkin projection, and equivalence of condensed and uncondensed Newton updates. The solver writes results.json and fields.npz in the working directory. The hyper-reduction benchmark reads those files, regenerates the same small training set, and writes hyper_results.json and hyper_fields.npz. The interface benchmark uses both pairs and writes interface_results.json and interface_fields.npz. The renderer uses the new solution fields. The NumPy fallback works without compiling the optional kernels. The checks also cover sampled tangents, recovery of full quadrature, and modified Newton agreement. The supplied animation labels describe the default experiment. For a quick solver-only run, use a separate output directory and run `python ../tissue.py --n 8 --steps 3` from there.
+The check covers geometric area, continuity, clamping, finite-difference tangents, Galerkin projection, and equivalence of condensed and uncondensed Newton updates. The solver writes results.json and fields.npz in the working directory. The hyper-reduction benchmark reads those files, regenerates the same small training set, and writes hyper_results.json and hyper_fields.npz. The interface benchmark uses both pairs and writes interface_results.json and interface_fields.npz. The renderer uses the new solution fields. Dense products use Accelerate on macOS and SciPy's BLAS elsewhere. Without the optional native build, NumPy evaluates the material law. The checks also cover sampled tangents, recovery of full quadrature, and modified Newton agreement. The supplied animation labels describe the default experiment. For a quick solver-only run, use a separate output directory and run `python ../tissue.py --n 8 --steps 3` from there.
 
 ## Timing and error definitions
 

@@ -6,8 +6,6 @@ basis to 3,408 pressurized cells. The cells share interface displacements,
 and the stem is clamped. Each cell has its own coefficients and quadrature
 weights. The model has no experimental calibration.
 
-![Six pressure steps, with three cells enlarged to show sampled triangle centers](adaptive_density.gif)
-
 [Video](adaptive_density.mp4) · [Performance report](SPEED.md) · [Raw timings](results/speed_full.json)
 
 Full FEM took **6.169 s** and adaptive DD-FEM took **0.766 s** for six
@@ -39,9 +37,11 @@ candidate profiles on this benchmark. Transfer to other leaves remains untested.
 
 ## Reproduce
 
-Run from this directory with Python 3.11 or newer. The optional macOS build
-uses Apple Accelerate and requires Xcode Command Line Tools. On other systems
-the scripts use NumPy and SciPy and can take substantially longer.
+Run from this directory with Python 3.11 or newer. For the optional native
+kernels, use Xcode Command Line Tools on macOS or a C++17 compiler,
+pkg-config and OpenBLAS development files on Linux. On Linux the packed
+force kernel uses CBLAS and SciPy factors the sparse interface matrix.
+Omit the build step to run with NumPy and SciPy.
 
 ```bash
 python3 -m venv .venv

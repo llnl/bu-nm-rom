@@ -7,7 +7,7 @@ At peak pressure, the 38 cavities in the fourfold-stiffer region gained
 
 [Cycle video](results/inflation.mp4) · [Peak inflation](results/preview.png) · [Local training](#local-training-and-assembly) · [Measurements](results/results.json) · [Frozen basis](results/basis.npz)
 
-![Training cluster, full and reduced stress, displacement error and regional expansion](results/inflation.gif)
+[![Training cluster, full and reduced stress, displacement error and regional expansion](results/preview.png)](results/inflation.mp4)
 
 The left panel is a fixed training snapshot at true scale. The two middle
 panels magnify the test sheet displacement by 2×. Pink marks cavities in

@@ -12,18 +12,14 @@ from packed import Packed
 from tissue import Model, lam
 
 
-def check():
-    mask, p, _ = geometry()
-    w = np.load("density_rules.npz")["adaptive"]
-    T = np.load("rotation_basis.npz")["T"]
-    M = Model(len(mask), T, 6, mask)
+def check_trajectory(M, w, p, U):
+    T = M.T
     plan = Packed(M, w)
     base = Local(M, w)
     L = np.ascontiguousarray(M.G.transpose(1, 0, 2).reshape(-1, T.shape[1]))
     Lw = np.ascontiguousarray(
         (M.G * M.weights[:, None, None]).transpose(1, 0, 2).reshape(L.shape)
     )
-    U = np.load("speed_fields.npz")["U"]
     rec = []
     inv = np.linalg.pinv(T).T
     for i, v in enumerate(U):
@@ -50,6 +46,16 @@ def check():
                 numpy_force_diff=vals[1],
             )
         )
+    return rec
+
+
+def check():
+    mask, p, _ = geometry()
+    w = np.load("density_rules.npz")["adaptive"]
+    T = np.load("rotation_basis.npz")["T"]
+    M = Model(len(mask), T, 6, mask)
+    with np.load("speed_fields.npz") as fields:
+        rec = check_trajectory(M, w, p, fields["U"])
     print(rec[-1], flush=True)
     Path("packed_checks.json").write_text(json.dumps(rec, indent=2) + "\n")
 

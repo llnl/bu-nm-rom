@@ -67,10 +67,7 @@ this repository.
 ```text
 <repository>/
 ├── README.md
-├── ddrom-biology/     # Standalone DD-FEM applications
-│   ├── plant-tissue/  # Pressurized elastic sheet and hyper-reduction
-│   ├── lobed-leaf/    # Adaptive sampling on a five-lobed sheet
-│   └── elastic-rod/   # DNA-inspired bending, twisting and self-contact
+├── ddrom-biology/     # Vascular, lung, cardiac, plant-tissue, leaf and rod examples
 ├── ddrom-burgers/     # 2D viscous Burgers experiments
 │   └── README.md      # Data generation, training, simulation, and comparison
 ├── ddrom-erf/         # Tracer, vortex and density-current examples
@@ -132,6 +129,13 @@ The [biology examples](ddrom-biology/README.md) have their own setup and
 include videos, measured timings and reproduction instructions. The
 [vascular network](ddrom-biology/vascular-network/README.md) reuses a basis
 trained on isolated vessels to simulate pulsatile flow through 31 bifurcations.
+Two 2D examples compare full and reduced flow through three bifurcations with
+[rigid walls](ddrom-biology/vascular-flow-2d/README.md) and
+[compliant walls](ddrom-biology/vascular-fsi/README.md). The
+[lung sheet](ddrom-biology/lung-tissue/README.md) models cyclic inflation
+with local stiffening. The [cardiac sheet](ddrom-biology/cardiac-sheet/README.md)
+models a traveling contraction across rotating fibers.
+
 Start with
 [plant tissue mechanics](ddrom-biology/plant-tissue/README.md) to see a
 local POD basis transfer from 9 to 900 cells in a synthetic bending test.
@@ -147,7 +151,8 @@ and [reproduction steps](ddrom-biology/elastic-rod/supercoil/multi/README.md#rep
 
 ## Tests
 
-Run the unit and numerical regression suite from the repository root.
+Run the unit and numerical regression suite from the repository root. The
+rod contact checks compile C++17 kernels with `c++` (or `CXX`).
 
 ```bash
 conda env create --file tests/environment.yml
@@ -163,8 +168,10 @@ The suite checks Burgers residuals and Jacobians, the shared nonlinear decoder
 and its reduced assembly, periodic Navier–Stokes partitioning and time stepping,
 and convergence and reconstruction in the 1D diffusion example. The vascular
 tests verify flow conservation, the archived trajectory and a retrained
-model with a different inlet pulse. Comparisons use analytic or discrete references,
-finite differences, and numerical tolerances.
+model with a different inlet pulse. Other biology tests cover 2D vessel flow
+and wall coupling, lung inflation, cardiac and plant sheet equilibrium,
+leaf force assembly, rod mesh refinement and contact updates. Comparisons use
+analytic or discrete references, finite differences, and numerical tolerances.
 
 ## Related paper
 

@@ -7,7 +7,7 @@ model serves several positions and rotations.
 
 [Local training](#local-simulations-used-for-pod) · [Network video](results/wave.mp4) · [Still frame](results/preview.png) · [Measurements](results/results.json)
 
-![Full and reduced speed, velocity error and vorticity](results/wave.gif)
+[![Full and reduced speed, velocity error and vorticity](results/preview.png)](results/wave.mp4)
 
 Both speed panels share a scale. The third panel shows the magnitude of the
 velocity difference at triangle centroids. The fourth shows signed vorticity
@@ -33,7 +33,7 @@ benchmark to explore how many modes to retain.
 
 ### 1. Simulate each shape independently
 
-![Velocity fields and inlet flow histories in three isolated training simulations](results/training-isolated.gif)
+[![Velocity fields and inlet flow histories in three isolated training simulations](results/training-isolated.png)](results/training.mp4)
 
 [Still image of the isolated components](results/training-isolated.png)
 
@@ -50,7 +50,7 @@ have independent loads and share the same speed scale.
 
 ### 2. Let the flow develop before extracting snapshots
 
-![Full extended domains alongside the central bend and fork retained for POD](results/training-extended.gif)
+[![Full extended domains alongside the central bend and fork retained for POD](results/training-extended.png)](results/training.mp4)
 
 [Still image of the extended domains](results/training-extended.png)
 

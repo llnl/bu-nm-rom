@@ -6,7 +6,7 @@ resistive outlets. The inlet pressure drives three cycles from rest.
 
 [Video](results/wave.mp4) · [Still frame](results/preview.png) · [Measurements](results/results.json) · [Local basis and quadrature](results/basis.npz)
 
-![Reduced pressure and velocity maps with full FEM and reduced traces](results/wave.gif)
+[![Reduced pressure and velocity maps with full FEM and reduced traces](results/preview.png)](results/wave.mp4)
 
 The animation shows the last cycle. Follow the pressure pulse from the root
 toward the tips. The right panels show the last pressure cell of the uppermost

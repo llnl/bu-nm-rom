@@ -108,6 +108,7 @@ class Local:
         For a moving wall, boundary is a pair (extension, traces) mapping
         trace coefficients to edge velocities and extracting them from snapshots.
         """
+        self.dt = e.dt
         i = e.free[e.nt :]
         if boundary is None:
             t = e.free[: e.nt]

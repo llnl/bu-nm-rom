@@ -281,6 +281,8 @@ def areas(U):
 
 
 def run(n, k, r, steps):
+    if n < 2:
+        raise ValueError("The pressure gradient requires at least two rows (n >= 2)")
     start = perf_counter()
     samples = training()
     T = train_basis(samples, k, r)
