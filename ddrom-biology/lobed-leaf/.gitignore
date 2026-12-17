@@ -1,0 +1,5 @@
+!density_rules.npz
+!rotation_basis.npz
+!frozen.npz
+/*.json
+/adaptive_density.png
