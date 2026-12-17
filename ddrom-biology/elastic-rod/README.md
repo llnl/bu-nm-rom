@@ -12,6 +12,16 @@ This benchmark uses dimensionless continuum mechanics. The centerline is a singl
 
 [Adaptive supercoiling with multiple contacts](supercoil/multi/README.md) · [Performance report](supercoil/multi/SPEED.md) · [Video](supercoil/multi/adaptive.mp4)
 
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["32 randomized end loads on two helical patches<br/>Remove endpoint lifts from angle snapshots<br/>Fit 12 interior POD modes"]
+    B["Join 32 patches into a four-turn helix<br/>Each common endpoint has one azimuth,<br/>elevation and spin shared by both patches"]
+    C["Solve angular equilibrium by Newton iteration<br/>Recover the fine angles and integrate the<br/>centerline under combined bending and twist"]
+    A --> B --> C
+```
+
 ## Results
 
 | Solver | Free unknowns | Points per evaluation | Median online | Speedup | Final displacement error |

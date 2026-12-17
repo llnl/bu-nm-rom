@@ -6,6 +6,20 @@ A clamped helical rod bows sideways and compresses near its midpoint. Two turns 
 
 [MP4](self-contact.mp4) · [Peak frame](self-contact.png) · [Timing and errors](cycle.json) · [Independent distances](separations.json) · [Mesh refinement](refinement.json)
 
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["Train on two patches under randomized end loads<br/>Freeze the 12 angle modes and eight<br/>elastic sample sites in frozen.npz"]
+    B["Copy the model to 128 patches over 16 turns<br/>Share the three endpoint angles<br/>Reconstruct candidate contact segments"]
+    C["Solve angular equilibrium with a normal<br/>contact multiplier as the drive rises and falls<br/>Measure minimum separation and reaction"]
+    A --> B --> C
+```
+
+![Two-patch training geometry, three angle modes and their original four-turn application](../rod.png)
+
+The contact solve reads the same [frozen angle basis and sample sites](frozen.npz).
+
 ## What changed
 
 The original two-patch training domain represents one quarter turn. The test has 128 patches spanning 16 turns, four times the previous test length and 64 times the training length. Every patch has its own coefficients for the same 12 POD modes and uses the same eight sampled midpoints out of 64. The frozen archive contains the original basis, indices and weights. The basis SHA-256 is recorded in cycle.json.

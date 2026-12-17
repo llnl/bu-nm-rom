@@ -20,6 +20,20 @@ linear scale near zero and a logarithmic scale above 0.003% of the maximum
 full FEM displacement. The dark vertical line in the plot tracks the current
 step. The dimensionless reaction curves nearly coincide.
 
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["64 activated 3 × 3 sheets<br/>Vary fiber direction and pulse loading<br/>Fit edge and interior POD from patch<br/>displacements and quadrature from stresses"]
+    B["30 × 30 patches<br/>Four edge modes and both corner<br/>displacements are shared on each boundary<br/>Eight interior modes belong to each patch"]
+    C["Apply the traveling contraction wave<br/>Eliminate interior corrections and solve<br/>global equilibrium for sheet displacement,<br/>fiber strain and boundary reaction"]
+    A --> B --> C
+```
+
+![One of the seeded training problems, showing displacement magnitude on its nine patches](results/training-patch.png)
+
+Patch boundaries are drawn on the undeformed mesh. Color shows the displacement magnitude returned by the first seeded full-order solve in [snapshots](train.py).
+
 ## Measured performance
 
 | Method | Free DOFs | Global linear solve | Triangles per force evaluation | Median online | Speedup | Displacement error | Fiber strain error | Reaction error |

@@ -6,7 +6,7 @@ from matplotlib.animation import FFMpegWriter
 from render import INK, TEAL
 
 
-def present(full, rom, metrics, errors, out):
+def present(full, rom, metrics, errors, out, *, serial_times=None):
     plt.rcParams.update(
         {
             "font.family": "DejaVu Sans",
@@ -16,6 +16,10 @@ def present(full, rom, metrics, errors, out):
             "ytick.color": INK,
         }
     )
+    times = metrics["median_online_ms"]
+    if serial_times is None:
+        serial_times = times
+    serial_ratio = serial_times["full"] / serial_times["previous"]
     stride = metrics.get("frame_stride", 1)
     extended = stride > 1
     fig = plt.figure(figsize=(16, 9), dpi=120, facecolor="white")
@@ -84,7 +88,7 @@ def present(full, rom, metrics, errors, out):
     text(
         0.055,
         0.145,
-        f"{metrics['speedup']:.2f}× online speedup",
+        f"{serial_ratio:.2f}× with serial decoding",
         size=18,
         weight="bold",
         color=TEAL,
@@ -98,19 +102,18 @@ def present(full, rom, metrics, errors, out):
         color=TEAL,
     )
     score = text(0.685, 0.145, "", size=18, weight="bold", color=TEAL)
-    times = metrics["median_online_ms"]
     text(
         0.055,
         0.088,
-        f"Full grid  {times['full']:.2f} ms      DD-LS-ROM  {times['rom']:.2f} ms"
-        f"      •      Median of {metrics['trials']} runs with all {metrics['steps'] + 1} fields reconstructed. Timings exclude training and setup.",
+        f"Serial medians: full grid {serial_times['full']:.2f} ms, DD-LS-ROM {serial_times['previous']:.2f} ms. "
+        f"All {metrics['steps'] + 1} fields reconstructed. Training and setup excluded.",
         size=13,
     )
     text(
         0.055,
         0.04,
-        "ERF-inspired tracer test. Full-grid Python/SciPy baseline. "
-        f"DD-LS-ROM reconstruction uses {metrics['backend']}. All 32 bands are active.",
+        f"{metrics['backend']} decoder: {metrics['speedup']:.2f}× vs full grid "
+        f"({times['full']:.2f} ms / {times['rom']:.2f} ms). Medians of {metrics['trials']} trials.",
         size=12,
         color="#456477",
     )

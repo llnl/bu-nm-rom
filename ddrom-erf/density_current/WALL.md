@@ -1,5 +1,7 @@
 # Density current hitting the right wall with a frozen DD-LS-ROM basis
 
+[See how the two training runs, patch coupling and temperature reconstruction produce the wall-impact prediction.](results/README.md#from-local-training-to-the-global-solve)
+
 **Optimized DD-LS-ROM achieved 0.72× on 12.8 km and 0.82× on 25.6 km
 against optimized active full order.** With the same screening and 96
 vertical modes, full order was faster on both domains.

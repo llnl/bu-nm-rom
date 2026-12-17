@@ -6,6 +6,16 @@ Can a basis learned on nine cells predict how a 900-cell sheet bends? This examp
 
 [Full-resolution movie](Plant-Tissue-DD-FEM.mp4) · [Final frame](comparison.png) · [Original results](results.json) · [Hyper-reduction results](hyper_results.json)
 
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["3 × 3 pressure-loaded cells<br/>28 equilibria give 252 cell snapshots<br/>Fit five modes per edge and 24 inside"]
+    B["30 × 30 cells<br/>Adjacent cells share corner displacements<br/>and coefficients on their common edge"]
+    C["Condense local interior corrections<br/>Solve for coupled boundary updates<br/>Recover the bent sheet displacement"]
+    A --> B --> C
+```
+
 ## Optimized interface benchmark
 
 **10.69× online speedup over optimized full FEM** on Apple Silicon over five pressure levels. Both solvers ran five times in alternating order. The comparison uses the ratio of median whole-trajectory times. [All timings, errors and convergence histories](interface_results.json) are available for inspection.

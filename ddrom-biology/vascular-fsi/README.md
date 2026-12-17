@@ -97,6 +97,16 @@ average cells near the midpoint of the inlet, upper bend and upper-left
 terminal tube. Pressure maxima shift between cycles, so these traces do
 not establish a single pulse wave speed.
 
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["Pressure-load walls and pulse local vessels<br/>Train wall and interior velocity POD modes<br/>for tubes, bends and bifurcations"]
+    B["Rotate and join ten components<br/>Matching ports share velocity coordinates<br/>Mean pressure balances port flux<br/>against the moving wall’s storage"]
+    C["Solve 1,231 coupled unknowns per step<br/>Recover wall motion, pressure and velocity<br/>Measure hoop stress and inlet expansion"]
+    A --> B --> C
+```
+
 ## Measurements
 
 | Case | FEM (s) | DD-FEM (s) | Speedup | Velocity | Pressure | Displacement | Hoop stress |
