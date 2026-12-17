@@ -27,6 +27,16 @@ plane at the left. It uses 75 m²/s viscosity and diffusivity. The initial
 bubble is centered 3 km above the ground with a 2 km vertical radius.
 All reference fields and timings come from this example's own solvers.
 
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["Release two cold bubbles on 12.8 km domains<br/>Collect temperature anomaly and vorticity<br/>on 8 × 8 patches, fit 48 modes per field"]
+    B["Tile the 25.6 km domain with 1,024 patches<br/>Neighbor stencils exchange field values<br/>A domain-wide streamfunction solve<br/>couples vorticity to velocity"]
+    C["Advance both fields in patch coordinates<br/>Reconstruct the temperature anomaly<br/>Track the current front and wall rise"]
+    A --> B --> C
+```
+
 ## Wall impact without retraining
 
 The [wall-impact experiment](../WALL.md) continues the simulation until the current reaches the right wall. It includes the original and optimized solvers, two domain widths and a separate error measurement in the last 800 m.

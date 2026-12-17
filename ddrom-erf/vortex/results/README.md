@@ -6,6 +6,20 @@ Against a full-order solver that also screens patches, DD-LS-ROM was
 accurate. The original 13.33× and 6.23× figures below compare a two-stage
 ROM with an unscreened three-stage solver.
 
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["Periodic local vortex simulations<br/>Vary core size, position and circulation<br/>Fit POD to 8 × 8 patches of density<br/>and the two staggered momenta"]
+    B["Place the bases on a 256 × 256 grid<br/>In the mixed-core case, select 3, 64 or<br/>160 modes per patch. Neighbor values<br/>enter the interpatch flux stencil"]
+    C["Advance the coupled patch coordinates<br/>Reconstruct density and momenta<br/>Compare density deficit and the rank map"]
+    A --> B --> C
+```
+
+![A density-deficit snapshot and one retained patch from the smooth-vortex training set](training-patch.png)
+
+Step 24 of the first [smooth-vortex training case](../adaptive_train.py) shows the density deficit. The crop follows the 8 × 8 patch grid used for POD.
+
 ## Active full-order comparison
 
 [Paired measurements](active_results.json) are median seconds for 96 steps

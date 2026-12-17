@@ -136,6 +136,8 @@ python -m pytest
 `python -m pytest -m 'not regression'` runs the unit checks. GitHub Actions
 runs both on pull requests and on pushes to `main`.
 
+The ERF tests check tracer and vortex trajectories against independent references, compile the native kernels, and compare a short density-current solve with a separately computed reference. On Linux, install a C++17 compiler with OpenMP and OpenBLAS development headers and libraries before running pytest.
+
 The suite checks Burgers residuals and Jacobians, the shared nonlinear decoder
 and its reduced assembly, periodic Navier–Stokes partitioning and time stepping,
 and convergence and reconstruction in the 1D diffusion example. The cases
