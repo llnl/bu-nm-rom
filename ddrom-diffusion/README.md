@@ -28,6 +28,14 @@ local rank.
 
 ## From local training to the assembled solution
 
+```mermaid
+flowchart LR
+    A["Train on one unit tile<br/>Vary initial and endpoint temperatures in 24 solves<br/>Fit 8 POD modes to 1,464 zero-endpoint snapshots"]
+    B["Assemble 128 tiles<br/>Copy the basis onto each tile<br/>Share one temperature at each internal endpoint"]
+    C["Solve each time step<br/>Find 127 endpoint temperatures, recover tile interiors, and reconstruct the field on 65,537 nodes"]
+    A --> B --> C
+```
+
 1. Solve independent heat problems on one unit tile with varied initial
    profiles and prescribed endpoint histories.
 2. Subtract the linear interpolant of the two endpoint temperatures from each
