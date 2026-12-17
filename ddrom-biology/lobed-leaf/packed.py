@@ -10,8 +10,8 @@ from kernel import material
 from local import Local
 from tissue import area
 
-suffix = ".dylib" if sys.platform == "darwin" else ".so"
-path = Path(__file__).resolve().with_name("packed" + suffix)
+library_name = "packed.dylib" if sys.platform == "darwin" else "libpacked.so"
+path = Path(__file__).resolve().with_name(library_name)
 native = None
 if path.is_file():
     native = ct.CDLL(str(path)).sampled

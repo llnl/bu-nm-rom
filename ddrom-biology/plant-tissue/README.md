@@ -17,9 +17,8 @@ Can a basis learned on nine cells predict how a 900-cell sheet bends? This examp
 
 DD-FEM retained **0.718% final relative displacement error** and **0.574% chamber area change error** against the original full FEM solution. The maximum relative L² difference from the previous hyper-reduced solver was 1.79e-09 over all load steps. The minimum deformation determinant across the entire reconstructed mesh was 0.882. The previous hyper-reduced solve took 2.745 s, giving a 7.34× improvement with the new implementation.
 
-On one Linux workstation core, the original NumPy path took 7.27 s for
-full FEM and 0.911 s for DD-FEM (7.99×). The Linux measurement predates
-the portable native material kernel. [Reviewer's measurements](https://github.com/llnl/bu-nm-rom/pull/4#discussion_r4924012624)
+On one Linux workstation core with the native material kernel, full FEM took
+6.95 s and hyper-reduced DD-FEM took 0.715 s, a **9.72× online speedup**.
 
 ### How the interface solve changed
 

@@ -10,5 +10,7 @@ elif [ "$(uname)" = Linux ]; then
   cxx=${CXX:-c++}
   "$cxx" -std=c++17 -O3 -fPIC -shared material.cpp -o material.so
   blas_flags=$(pkg-config --cflags --libs openblas)
-  "$cxx" -std=c++17 -O3 -fPIC -shared packed.cpp -o packed.so $blas_flags
+  "$cxx" -std=c++17 -O3 -fPIC -shared packed.cpp -o libpacked.so $blas_flags
+  # Older builds left a shared library that shadows the Python module.
+  rm -f packed.so
 fi
