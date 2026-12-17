@@ -1,0 +1,454 @@
+{
+  "completed_utc": "2026-12-17T07:28:14.667600+00:00",
+  "settings": {
+    "tiles": 128,
+    "elements_per_tile": 512,
+    "local_interior_rank": 8,
+    "diffusivity": 0.03,
+    "dt": 0.002,
+    "steps": 1200,
+    "saved_steps": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140,
+      160,
+      180,
+      200,
+      220,
+      240,
+      260,
+      280,
+      300,
+      320,
+      340,
+      360,
+      380,
+      400,
+      420,
+      440,
+      460,
+      480,
+      500,
+      520,
+      540,
+      560,
+      580,
+      600,
+      620,
+      640,
+      660,
+      680,
+      700,
+      720,
+      740,
+      760,
+      780,
+      800,
+      820,
+      840,
+      860,
+      880,
+      900,
+      920,
+      940,
+      960,
+      980,
+      1000,
+      1020,
+      1040,
+      1060,
+      1080,
+      1100,
+      1120,
+      1140,
+      1160,
+      1180,
+      1200
+    ],
+    "fom_free_coordinates": 65535,
+    "reduced_free_coordinates": 1151,
+    "saved_fields": 61,
+    "nodal_values_per_field": 65537,
+    "initial_sine_modes": [
+      35,
+      79,
+      145,
+      218
+    ],
+    "initial_sine_amplitudes": [
+      0.45,
+      -0.22,
+      0.62,
+      0.35
+    ],
+    "pod_training_seeds": [
+      1400,
+      1401,
+      1402,
+      1403,
+      1404,
+      1405,
+      1406,
+      1407,
+      1408,
+      1409,
+      1410,
+      1411,
+      1412,
+      1413,
+      1414,
+      1415,
+      1416,
+      1417,
+      1418,
+      1419,
+      1420,
+      1421,
+      1422,
+      1423
+    ],
+    "training_snapshots": 1464,
+    "blas_threads": 1,
+    "warm_passes_per_method": 2,
+    "timed_trials_per_method": 12
+  },
+  "method_names": {
+    "fom": "Full P1 FEM with a factored tridiagonal solve",
+    "dense": "Basic DD-FEM with dense interior Cholesky solves",
+    "modal": "Modal DD-FEM with diagonal interior updates",
+    "prepacked_dense": "Prepacked DD-FEM with a dense condensed RHS map"
+  },
+  "scope": {
+    "included": "Initialization from the same fine nodal field, including trace-preserving mass projection for DD-FEM, all backward Euler steps, and full-grid fields materialized in memory at each saved time.",
+    "excluded": "Input and training data generation, POD, solver setup, warmup, accuracy verification, and file I/O.",
+    "speedup_definition": "Ratio of per-method median warm times.",
+    "aggregate_error": "Relative P1 L\u00b2 error pooled over the saved fields after t=0."
+  },
+  "offline_seconds": {
+    "local_training": 0.20136266690678895,
+    "pod": 0.10592495813034475,
+    "global_initial_field_and_transform": 0.0017478747759014368
+  },
+  "trial_orders": [
+    [
+      "fom",
+      "dense",
+      "modal",
+      "prepacked_dense"
+    ],
+    [
+      "dense",
+      "modal",
+      "prepacked_dense",
+      "fom"
+    ],
+    [
+      "modal",
+      "prepacked_dense",
+      "fom",
+      "dense"
+    ],
+    [
+      "prepacked_dense",
+      "fom",
+      "dense",
+      "modal"
+    ],
+    [
+      "prepacked_dense",
+      "modal",
+      "dense",
+      "fom"
+    ],
+    [
+      "fom",
+      "prepacked_dense",
+      "modal",
+      "dense"
+    ],
+    [
+      "dense",
+      "fom",
+      "prepacked_dense",
+      "modal"
+    ],
+    [
+      "modal",
+      "dense",
+      "fom",
+      "prepacked_dense"
+    ],
+    [
+      "fom",
+      "dense",
+      "modal",
+      "prepacked_dense"
+    ],
+    [
+      "dense",
+      "modal",
+      "prepacked_dense",
+      "fom"
+    ],
+    [
+      "modal",
+      "prepacked_dense",
+      "fom",
+      "dense"
+    ],
+    [
+      "prepacked_dense",
+      "fom",
+      "dense",
+      "modal"
+    ]
+  ],
+  "trial_seconds": {
+    "fom": [
+      0.4322952078655362,
+      0.4167649589944631,
+      0.3885813751257956,
+      0.3895232919603586,
+      0.41708366689272225,
+      0.3987183750141412,
+      0.4091978329233825,
+      0.3881859581451863,
+      0.36996916704811156,
+      0.3897378749679774,
+      0.37731737503781915,
+      0.36862245900556445
+    ],
+    "dense": [
+      0.03647062508389354,
+      0.036695166025310755,
+      0.03307987516745925,
+      0.034237624844536185,
+      0.034255458042025566,
+      0.033604250056669116,
+      0.03350179106928408,
+      0.03396245907060802,
+      0.0340768750756979,
+      0.0344435831066221,
+      0.03294729208573699,
+      0.03312983294017613
+    ],
+    "modal": [
+      0.02297016605734825,
+      0.022319208830595016,
+      0.021890833973884583,
+      0.020998792024329305,
+      0.021381541853770614,
+      0.020950374891981483,
+      0.021441292017698288,
+      0.021198000060394406,
+      0.020848624873906374,
+      0.021758917020633817,
+      0.02317154104821384,
+      0.021688499953597784
+    ],
+    "prepacked_dense": [
+      0.01755783287808299,
+      0.01691108290106058,
+      0.015123374992981553,
+      0.014200874837115407,
+      0.015234875027090311,
+      0.014714458957314491,
+      0.01560525014065206,
+      0.014755500014871359,
+      0.015397541923448443,
+      0.015897416044026613,
+      0.016896000131964684,
+      0.014654999831691384
+    ]
+  },
+  "median_seconds": {
+    "fom": 0.389630583464168,
+    "dense": 0.03401966707315296,
+    "modal": 0.021564895985648036,
+    "prepacked_dense": 0.015316208475269377
+  },
+  "one_time_solver_setup_seconds": {
+    "fom": 0.0005042918492108583,
+    "dense": 0.0009985410142689943,
+    "prepacked_dense": 0.00012466683983802795,
+    "modal": 0.0006433750968426466
+  },
+  "ratios_of_medians": {
+    "fom_over_dense": 11.453098074897088,
+    "fom_over_modal": 18.067816497861926,
+    "fom_over_prepacked_dense": 25.439101595756732,
+    "dense_over_modal": 1.5775483960504089,
+    "dense_over_prepacked_dense": 2.221154610691249,
+    "prepacked_dense_over_modal": 0.7102379944453564
+  },
+  "paired_trial_speedups": {
+    "fom_over_dense": [
+      11.853243723438402,
+      11.35748939538784,
+      11.746760625869713,
+      11.377053569839578,
+      12.175685007073389,
+      11.865117487870002,
+      12.214207654663369,
+      11.42985427934258,
+      10.856898299103635,
+      11.315253519400734,
+      11.452151334803059,
+      11.126601805424158
+    ],
+    "fom_over_modal": [
+      18.81985558076726,
+      18.672927080782745,
+      17.750871236306804,
+      18.549795221984912,
+      19.50671610799527,
+      19.03156277965919,
+      19.08456974447334,
+      18.31238593448536,
+      17.745494932433452,
+      17.91163937977207,
+      16.283654775171044,
+      16.996217340720964
+    ],
+    "fom_over_prepacked_dense": [
+      24.621216688146045,
+      24.644486780224206,
+      25.694091120938825,
+      27.429527858544358,
+      27.376901100342042,
+      27.097046257072204,
+      26.221805433122285,
+      26.307882332279647,
+      24.02780709333201,
+      24.515800170834666,
+      22.331757344390144,
+      25.153358119351164
+    ],
+    "dense_over_modal": [
+      1.5877388519020494,
+      1.6441069351441022,
+      1.5111290509499553,
+      1.6304568760368836,
+      1.6021042016661045,
+      1.6039927796008442,
+      1.5624893799137989,
+      1.6021539283822477,
+      1.6344902976477684,
+      1.5829640360298958,
+      1.4218860980019585,
+      1.5275299357289303
+    ],
+    "dense_over_prepacked_dense": [
+      2.077171216808819,
+      2.169888601457297,
+      2.1873341884870894,
+      2.4109518066487516,
+      2.248489599101619,
+      2.2837570959389297,
+      2.146828199953751,
+      2.3016813416271145,
+      2.2131373465399222,
+      2.1666151915024034,
+      1.9500054349198117,
+      2.2606505165925
+    ],
+    "prepacked_dense_over_modal": [
+      0.7643755310365363,
+      0.7576918621720581,
+      0.6908542183008423,
+      0.6762710360035092,
+      0.7125246219979059,
+      0.7023482411737788,
+      0.7278129567831555,
+      0.6960798175692061,
+      0.7385399284880236,
+      0.730616143668879,
+      0.7291703256511332,
+      0.6757037076351768
+    ]
+  },
+  "comparison": {
+    "modal_vs_dense": {
+      "maximum_nodal_absolute_difference": 9.675038548095927e-13,
+      "initial_maximum_nodal_absolute_difference": 2.3037127760972e-15,
+      "final_maximum_nodal_absolute_difference": 9.675038548095927e-13,
+      "peak_relative_l2": 7.568166869709179e-13,
+      "aggregate_evolved_relative_l2": 4.56951039515284e-13
+    },
+    "prepacked_dense_vs_dense": {
+      "maximum_nodal_absolute_difference": 2.365330153963896e-13,
+      "initial_maximum_nodal_absolute_difference": 0.0,
+      "final_maximum_nodal_absolute_difference": 2.0583534876550402e-13,
+      "peak_relative_l2": 1.6761699612372891e-13,
+      "aggregate_evolved_relative_l2": 1.0508416869497334e-13
+    },
+    "modal_vs_prepacked_dense": {
+      "maximum_nodal_absolute_difference": 1.1733392035750967e-12,
+      "initial_maximum_nodal_absolute_difference": 2.3037127760972e-15,
+      "final_maximum_nodal_absolute_difference": 1.1733392035750967e-12,
+      "peak_relative_l2": 8.354514734268241e-13,
+      "aggregate_evolved_relative_l2": 5.127511313370387e-13
+    },
+    "dense_vs_fom": {
+      "maximum_nodal_absolute_difference": 5.435157029443083e-07,
+      "initial_maximum_nodal_absolute_difference": 5.435157029443083e-07,
+      "final_maximum_nodal_absolute_difference": 1.9188845734596782e-07,
+      "peak_relative_l2": 2.0374274213022654e-07,
+      "aggregate_evolved_relative_l2": 1.807624813221909e-07
+    },
+    "modal_vs_fom": {
+      "maximum_nodal_absolute_difference": 5.435157029443083e-07,
+      "initial_maximum_nodal_absolute_difference": 5.435157029443083e-07,
+      "final_maximum_nodal_absolute_difference": 1.918883170137775e-07,
+      "peak_relative_l2": 2.0374274007186506e-07,
+      "aggregate_evolved_relative_l2": 1.8076247752733124e-07
+    },
+    "prepacked_dense_vs_fom": {
+      "maximum_nodal_absolute_difference": 5.435157029443083e-07,
+      "initial_maximum_nodal_absolute_difference": 5.435157029443083e-07,
+      "final_maximum_nodal_absolute_difference": 1.9188856520413466e-07,
+      "peak_relative_l2": 2.0374274308109263e-07,
+      "aggregate_evolved_relative_l2": 1.807624835583917e-07
+    }
+  },
+  "agreement_absolute_tolerance": 2e-10,
+  "platform": "macOS-15.2-arm64-arm-64bit",
+  "python": "3.11.18 (main, Oct 26 2026, 11:32:31) [Clang 21.1.8 ]",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libopenblas",
+      "filepath": "libopenblas.0.dylib",
+      "version": "0.3.34",
+      "threading_layer": "openmp",
+      "architecture": "VORTEX"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libomp",
+      "filepath": "libomp.dylib",
+      "version": null
+    }
+  ],
+  "hashes_sha256": {
+    "files": {
+      "benchmark_solvers.py": "ab81207224265cdf02c589c8b400076e25ea6ea0e80b628f7cf2d4b122eb28ed",
+      "diffusion.py": "03b84cab62ea966048af96818614eb8d85a14f6ac60f1361646e8eaa12ae58db",
+      "optimized_solvers.py": "407bc3caf971c104dbe5bf0232791ea993d5b9e8b7ddbe3013656b986936747b"
+    },
+    "initial_float64_little_endian": "e92cbe9274599bee64bc5e7f82cb1065e2c9c29fd761941a2508487165c93494",
+    "basis_float64_little_endian": "d2ff01e6d2ab4ce3f53446a4dc91204eda312ae28b499dc313a6764d66b90260",
+    "training_snapshots_float64_little_endian": "88d012490e1ff0b7b0fd20215b250b1eaefa24a449e527f3438f83e9c8e23b9a"
+  }
+}
