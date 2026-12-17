@@ -1,49 +1,34 @@
 """Two fast tile updates for the conforming 1D diffusion example."""
 
 import numpy as np
-from scipy.linalg import cho_factor, cho_solve, eigh
+from scipy.linalg import cho_solve, eigh
 
-from diffusion import Reduced, TridiagonalFactor, local_matrix_action
+from diffusion import Reduced, local_matrix_action
 
 
-class ModalReduced:
+class ModalReduced(Reduced):
     """Diagonalize the tile interior while keeping the endpoint lifts fixed."""
 
     def __init__(self, transform, tiles, h, diffusivity, dt):
         if tiles < 3 or transform.shape[1] < 3:
             raise ValueError("Use at least three tiles and one interior mode")
-        self.tiles = tiles
-        self.elements = len(transform) - 1
-        mass_action = local_matrix_action(2 * h / 3, h / 6, transform)
-        stiffness_action = local_matrix_action(2 * diffusivity / h, -diffusivity / h, transform)
-        mass = transform.T @ mass_action
-        stiffness = transform.T @ stiffness_action
+        interior = transform[:, 2:]
+        mass_zz = interior.T @ local_matrix_action(2 * h / 3, h / 6, interior)
+        stiffness_zz = interior.T @ local_matrix_action(
+            2 * diffusivity / h, -diffusivity / h, interior
+        )
+        self.eigenvalues, rotation = eigh(stiffness_zz, mass_zz)
+        # Rotating only the interior leaves the trace Schur complement invariant.
+        modal_transform = np.column_stack((transform[:, :2], interior @ rotation))
+        super().__init__(modal_transform, tiles, h, diffusivity, dt)
 
-        # Q^T M_zz Q = I and Q^T K_zz Q = diag(eigenvalues).
-        self.eigenvalues, rotation = eigh(stiffness[2:, 2:], mass[2:, 2:])
-        interior = transform[:, 2:] @ rotation
-        interior_mass_action = mass_action[:, 2:] @ rotation
-        self.transform = np.column_stack((transform[:, :2], interior))
-        self.mass_action = np.column_stack((mass_action[:, :2], interior_mass_action))
-        self.projection_factor = cho_factor(interior.T @ interior_mass_action)
-
-        mass_bz = mass[:2, 2:] @ rotation
-        system_bz = (mass[:2, 2:] + dt * stiffness[:2, 2:]) @ rotation
-        system_bb = mass[:2, :2] + dt * stiffness[:2, :2]
+        mass_bz = self.local_mass[:2, 2:]
         self.inverse_diagonal = 1 / (1 + dt * self.eigenvalues)
         self.particular_from_boundary = np.ascontiguousarray(mass_bz * self.inverse_diagonal)
-        self.interior_from_boundary = np.ascontiguousarray(system_bz * self.inverse_diagonal)
-        self.ports_from_interior = np.ascontiguousarray((mass_bz - self.interior_from_boundary).T)
-        self.ports_from_boundary = mass[:2, :2] - self.particular_from_boundary @ system_bz.T
-
-        schur = system_bb - self.interior_from_boundary @ system_bz.T
-        self.interface_factor = TridiagonalFactor(
-            np.full(tiles - 1, schur[0, 0] + schur[1, 1]),
-            np.full(tiles - 2, schur[0, 1]),
+        self.ports_from_interior = np.ascontiguousarray(mass_bz.T - self.interior_from_boundary)
+        self.ports_from_boundary = (
+            self.local_mass[:2, :2] - self.particular_from_boundary @ self.boundary_from_interior.T
         )
-
-    project = Reduced.project
-    reconstruct = Reduced.reconstruct
 
     def step(self, state):
         """Advance one backward Euler step using diagonal interior solves."""
@@ -55,7 +40,7 @@ class ModalReduced:
         endpoints = np.zeros(self.tiles + 1)
         endpoints[1:-1] = self.interface_factor.solve(interface_rhs)
         boundary = np.column_stack((endpoints[:-1], endpoints[1:]))
-        return np.column_stack((boundary, particular - boundary @ self.interior_from_boundary))
+        return np.column_stack((boundary, particular - boundary @ self.interior_from_boundary.T))
 
 
 class PrepackedReduced(Reduced):
