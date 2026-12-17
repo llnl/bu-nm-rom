@@ -52,6 +52,16 @@ Of 812 configurations, 774 passed the rollout checks. The final study remeasured
 
 **Why one latent mean?** The tuning study screened 238 fits and tested one, two, four and eight means per field. Increasing the dimension improved accuracy on held-out local tubes, but the global Sod error could rise and subgroup flux evaluations added cost. The fastest autoencoder at the 0.30% target used just one mean per field. [Latent-dimension results and gate comparisons](STUDIES.md#what-latent-dimension-changes) · [Local training and global assembly animation for the original POD example](results/local-to-global.gif).
 
+## Tuned autoencoder at the 0.30% error target
+
+```mermaid
+flowchart LR
+    A["64 local shock tubes with varied gas states<br/>Train a 16-unit SiLU gate on local fields<br/>One mean per conserved field represents<br/>a four-cell element at the 0.30% target"]
+    B["Place 512 learned elements along the tube<br/>Decode the left and right face traces<br/>One numerical flux enters the two<br/>neighbor balances with opposite signs"]
+    C["Advance 1,536 means over 400 steps<br/>Decode density, momentum and energy<br/>Compare density, velocity and pressure<br/>on the common 4,096-point output grid"]
+    A --> B --> C
+```
+
 ## Reproduce the figures
 
 From this directory, using Python 3.11, create the environment and render the figures from the saved benchmark and trained weights.

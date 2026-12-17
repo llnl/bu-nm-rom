@@ -21,6 +21,20 @@ reference. Parallel C++ decoding raised the reported ratios to 5.23× and
 
 </details>
 
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["Single plumes in sheared wind<br/>Four 48 × 48 training grids<br/>Extract 8 × 8 tracer snapshots<br/>Keep the constant and 11 POD modes"]
+    B["Eight plumes on 256 × 256 cells<br/>Reuse wide_pod_12.npy on 32 × 32 patches<br/>The projected advection stencil couples<br/>horizontal neighbors periodically"]
+    C["Advance patch coefficients with the<br/>RK3 time map in Fourier space<br/>Decode each patch to recover concentration"]
+    A --> B --> C
+```
+
+![An 8 × 8 training patch cropped from a single-plume trajectory](training-patch.png)
+
+Step 40 of the first [wide-distribution training case](../pod_study.py) shows the tracer concentration. The box identifies the same cells enlarged on the right.
+
 ## Videos and measured results
 
 Each video compares the tracer fields and shows the absolute error. Times

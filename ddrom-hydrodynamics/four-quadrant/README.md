@@ -47,6 +47,16 @@ The training-set comparison below used eight warmed runs in rotating order. All 
 
 ![Two actual training patches and the central tiles reconstructed by POD, tanh and rational autoencoders](results/local-training.gif)
 
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["64 local oblique and intersecting shock cases<br/>Retain four central 16 × 16 tiles per snapshot<br/>Fit POD or a decoder from subcell means"]
+    B["Place 8 × 8 tiles on 128 × 128 cells<br/>Decode both traces at one tile face<br/>Use the same Rusanov flux with opposite signs"]
+    C["Advance 4,096 conserved subcell means<br/>by a two-stage Runge–Kutta update<br/>Decode density and measure shock profiles"]
+    A --> B --> C
+```
+
 ## How the autoencoders were trained
 
 Both decoders have one hidden layer, 16 hidden channels per subcell and field, and eight independent channels plus their transposes. Tanh has 200 trainable parameter entries. The rational variant has 232, including four activation parameters per independent channel. Its activation is φ(s) = (a s + c s² + d s³)/(1 + b s²), with b = 0.02 + softplus(r). The denominator is at least one for real inputs. All hidden weights, biases, output weights and rational coefficients are fitted. The encoder is fixed conservative averaging. [Boullé, Nakatsukasa and Townsend, *Rational neural networks*](https://arxiv.org/abs/2004.01902)

@@ -10,6 +10,20 @@ The steps below start with the source files and configurations in the repository
 They generate the datasets, trained models, and simulation outputs as you go.
 Run all commands from the repository root, where `run_fom.py` is located.
 
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["3 × 3 periodic tiles<br/>Vary initial velocity profiles<br/>Fit shared u and v POD bases or decoders<br/>from 50 × 50 cell snapshots"]
+    B["15 × 15 tiles<br/>Give each tile its own coordinates<br/>Decode neighboring face values for<br/>convective and diffusive fluxes"]
+    C["At each time step, minimize the<br/>coupled velocity residual by Gauss–Newton<br/>Decode and join the 225 velocity tiles"]
+    A --> B --> C
+```
+
+![Local training velocity, one retained spatial mode and reconstructed velocity in a larger periodic Burgers solve](media/pod-transfer.png)
+
+The [small POD illustration](plot_pod_transfer.py) uses the same finite-volume and DD-ROM solvers with a coarser tile mesh. The 15 × 15 benchmark configuration uses 50 × 50 cells per tile.
+
 ## 1. Prepare the environment
 
 Use Python 3.10 or newer. Create an environment, or install these dependencies
@@ -66,7 +80,7 @@ for the full workflow in steps 3–7.
 
 ## 3. Train POD
 
-Train rank-16 bases for both velocity components using the training split:
+Train rank-49 bases for both velocity components using the training split:
 
 ```bash
 python basis/train/train_pod.py \
