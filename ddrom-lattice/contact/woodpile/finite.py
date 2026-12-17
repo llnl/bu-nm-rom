@@ -192,7 +192,8 @@ class Specimen(Woodpile):
         long_snap = (GRID != "original" and self.n == 8) or (
             getattr(self, "long_snap", False)
         )
-        for it in range(1600 if long_snap else 350):
+        max_newton = getattr(self, "max_newton", 1600 if long_snap else 350)
+        for it in range(max_newton):
             self.steps += 1
             timer = perf_counter()
             if modal:
@@ -465,6 +466,8 @@ def advance(
                 newton_evaluations=m.steps - steps,
             )
         )
+        if hasattr(m, "max_newton"):
+            rows[-1]["max_newton"] = m.max_newton
         steps = m.steps
         np.save(dest / f"u{len(rows) - 1:03d}.npy", u.reshape(-1, 3))
         np.save(dest / "dual.npy", m.dual)

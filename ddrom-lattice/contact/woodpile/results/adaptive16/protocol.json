@@ -1,0 +1,376 @@
+{
+  "model": "contact",
+  "grid": "uniform2",
+  "pitches": 16,
+  "training_sizes": [
+    2,
+    4,
+    6
+  ],
+  "hashes": {
+    "basis": "a305866c6bd3a44370b1b1b56ae13826503584e0b55b39bd6eb99b9bb58d2521",
+    "contact_basis": "f6cd0d9c68be9bea0b2c500287d372c6836a17ad585bff1bf3670a012f67375d",
+    "rule": "3f77144e3924968dd935bf79c7fd1a5b88790ec5ccc10ea7e13ea0643723b11d"
+  },
+  "requested_strains": [
+    0.0,
+    0.025,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.225,
+    0.25,
+    0.2625,
+    0.275,
+    0.3,
+    0.325,
+    0.3375,
+    0.35,
+    0.375,
+    0.4,
+    0.425,
+    0.45,
+    0.475,
+    0.5
+  ],
+  "ranks": {
+    "weld": 72,
+    "straight": 46,
+    "short": 22,
+    "face": 22,
+    "weld_1165_3_19981_ply1": 200,
+    "weld_663_3_9990_ply1": 154,
+    "weld_681_3_19981_ply1": 140,
+    "straight_765_ply2": 140,
+    "straight_459_ply2": 92,
+    "weld_1165_3_19981_ply3": 132,
+    "straight_765_ply1": 88,
+    "straight_765_ply4": 84,
+    "weld_387_3_9990_ply1": 80,
+    "straight_459_ply1": 56,
+    "straight_135_ply3": 28,
+    "weld_681_3_19981_ply3": 88,
+    "weld_261_2_9990_ply5": 80,
+    "straight_135_ply5": 28,
+    "straight_459_ply6": 56,
+    "straight_225_ply3": 28,
+    "weld_453_2_9990_ply5": 88,
+    "straight_225_ply5": 28,
+    "weld_453_2_19981_ply5": 88,
+    "straight_765_ply6": 56,
+    "weld_785_2_19981_ply5": 88,
+    "face_27_ply1": 25,
+    "face_27_ply2": 25,
+    "face_27_ply3": 25,
+    "face_45_ply4": 25,
+    "face_27_ply5": 25,
+    "face_27_ply6": 25,
+    "face_45_ply1": 25,
+    "face_45_ply3": 25,
+    "face_45_ply5": 25,
+    "face_45_ply2": 25,
+    "face_45_ply6": 25
+  },
+  "templates": 32,
+  "components": {
+    "weld_387_3_9990_ply1": {
+      "instances": 4,
+      "free": 3318,
+      "retained": 416,
+      "explicit": 48,
+      "minimum": 104,
+      "maximum": 104
+    },
+    "straight_459_ply1": {
+      "instances": 16,
+      "free": 18360,
+      "retained": 1808,
+      "explicit": 720,
+      "minimum": 113,
+      "maximum": 113
+    },
+    "straight_459_ply2": {
+      "instances": 16,
+      "free": 18360,
+      "retained": 1664,
+      "explicit": 0,
+      "minimum": 104,
+      "maximum": 104
+    },
+    "straight_135_ply3": {
+      "instances": 32,
+      "free": 7344,
+      "retained": 1280,
+      "explicit": 0,
+      "minimum": 40,
+      "maximum": 40
+    },
+    "weld_681_3_19981_ply3": {
+      "instances": 16,
+      "free": 24056,
+      "retained": 1600,
+      "explicit": 0,
+      "minimum": 100,
+      "maximum": 100
+    },
+    "straight_765_ply4": {
+      "instances": 64,
+      "free": 129600,
+      "retained": 6144,
+      "explicit": 0,
+      "minimum": 96,
+      "maximum": 96
+    },
+    "weld_261_2_9990_ply5": {
+      "instances": 4,
+      "free": 2244,
+      "retained": 416,
+      "explicit": 48,
+      "minimum": 104,
+      "maximum": 104
+    },
+    "straight_135_ply5": {
+      "instances": 32,
+      "free": 7344,
+      "retained": 1280,
+      "explicit": 0,
+      "minimum": 40,
+      "maximum": 40
+    },
+    "straight_459_ply6": {
+      "instances": 16,
+      "free": 18360,
+      "retained": 1808,
+      "explicit": 720,
+      "minimum": 113,
+      "maximum": 113
+    },
+    "weld_663_3_9990_ply1": {
+      "instances": 14,
+      "free": 20797,
+      "retained": 2604,
+      "explicit": 280,
+      "minimum": 186,
+      "maximum": 186
+    },
+    "straight_765_ply1": {
+      "instances": 56,
+      "free": 113400,
+      "retained": 9800,
+      "explicit": 4200,
+      "minimum": 175,
+      "maximum": 175
+    },
+    "straight_225_ply3": {
+      "instances": 112,
+      "free": 45360,
+      "retained": 4480,
+      "explicit": 0,
+      "minimum": 40,
+      "maximum": 40
+    },
+    "weld_1165_3_19981_ply3": {
+      "instances": 56,
+      "free": 150360,
+      "retained": 8064,
+      "explicit": 0,
+      "minimum": 144,
+      "maximum": 144
+    },
+    "weld_453_2_9990_ply5": {
+      "instances": 14,
+      "free": 14147,
+      "retained": 1694,
+      "explicit": 294,
+      "minimum": 121,
+      "maximum": 121
+    },
+    "straight_225_ply5": {
+      "instances": 112,
+      "free": 45360,
+      "retained": 4480,
+      "explicit": 0,
+      "minimum": 40,
+      "maximum": 40
+    },
+    "weld_681_3_19981_ply1": {
+      "instances": 14,
+      "free": 21049,
+      "retained": 2422,
+      "explicit": 294,
+      "minimum": 173,
+      "maximum": 173
+    },
+    "straight_765_ply2": {
+      "instances": 56,
+      "free": 113400,
+      "retained": 8512,
+      "explicit": 0,
+      "minimum": 152,
+      "maximum": 152
+    },
+    "weld_453_2_19981_ply5": {
+      "instances": 14,
+      "free": 14147,
+      "retained": 1680,
+      "explicit": 280,
+      "minimum": 120,
+      "maximum": 120
+    },
+    "straight_765_ply6": {
+      "instances": 56,
+      "free": 113400,
+      "retained": 8008,
+      "explicit": 4200,
+      "minimum": 143,
+      "maximum": 143
+    },
+    "weld_1165_3_19981_ply1": {
+      "instances": 49,
+      "free": 131565,
+      "retained": 12103,
+      "explicit": 1715,
+      "minimum": 247,
+      "maximum": 247
+    },
+    "weld_785_2_19981_ply5": {
+      "instances": 49,
+      "free": 88935,
+      "retained": 6615,
+      "explicit": 1715,
+      "minimum": 135,
+      "maximum": 135
+    },
+    "face_27_ply1": {
+      "instances": 32,
+      "free": 2448,
+      "retained": 1184,
+      "explicit": 96,
+      "minimum": 37,
+      "maximum": 37
+    },
+    "face_27_ply2": {
+      "instances": 32,
+      "free": 2448,
+      "retained": 1088,
+      "explicit": 0,
+      "minimum": 34,
+      "maximum": 34
+    },
+    "face_27_ply3": {
+      "instances": 64,
+      "free": 4896,
+      "retained": 2176,
+      "explicit": 0,
+      "minimum": 34,
+      "maximum": 34
+    },
+    "face_45_ply4": {
+      "instances": 128,
+      "free": 17280,
+      "retained": 4352,
+      "explicit": 0,
+      "minimum": 34,
+      "maximum": 34
+    },
+    "face_27_ply5": {
+      "instances": 64,
+      "free": 4896,
+      "retained": 2176,
+      "explicit": 0,
+      "minimum": 34,
+      "maximum": 34
+    },
+    "face_27_ply6": {
+      "instances": 32,
+      "free": 2448,
+      "retained": 1184,
+      "explicit": 96,
+      "minimum": 37,
+      "maximum": 37
+    },
+    "face_45_ply1": {
+      "instances": 112,
+      "free": 15120,
+      "retained": 4368,
+      "explicit": 560,
+      "minimum": 39,
+      "maximum": 39
+    },
+    "face_45_ply3": {
+      "instances": 224,
+      "free": 30240,
+      "retained": 7616,
+      "explicit": 0,
+      "minimum": 34,
+      "maximum": 34
+    },
+    "face_45_ply5": {
+      "instances": 224,
+      "free": 30240,
+      "retained": 7616,
+      "explicit": 0,
+      "minimum": 34,
+      "maximum": 34
+    },
+    "face_45_ply2": {
+      "instances": 112,
+      "free": 15120,
+      "retained": 3808,
+      "explicit": 0,
+      "minimum": 34,
+      "maximum": 34
+    },
+    "face_45_ply6": {
+      "instances": 112,
+      "free": 15120,
+      "retained": 4368,
+      "explicit": 560,
+      "minimum": 39,
+      "maximum": 39
+    }
+  },
+  "instances": {
+    "weld": 234,
+    "straight": 568,
+    "face": 1136
+  },
+  "coordinates": 126814,
+  "free": 1241162,
+  "trial_nonzeros": 118266085,
+  "retained": 1760456,
+  "total": 2359296,
+  "guard_after": 0.35,
+  "guard_limit": 0.01,
+  "transfer_s": 4.715896665933542,
+  "ipc_threads": 1,
+  "strict": false,
+  "condense": true,
+  "late_padding": 4.0,
+  "max_platen_iterations": 160,
+  "probe_tol": 0.0015,
+  "mode_budget": 2400,
+  "per_block": 4,
+  "sweeps": 64,
+  "roll": 0.02,
+  "roll_distance": 0.32,
+  "dense_from": 0.4,
+  "dense_budget": 3600,
+  "dense_sweeps": 128,
+  "dense_rank": 6,
+  "substeps": 1,
+  "late_from": 0.475,
+  "late_budget": 3800,
+  "late_roll": 0.035,
+  "late_trigger": 0.5,
+  "late_distance": 0.28,
+  "passes": 3,
+  "repeat_from": 0.5,
+  "predict_first": true,
+  "extra_levels": [
+    0.4625
+  ],
+  "prefix_length": 10,
+  "prefix_source": "f72f9a2b6f81245e37c2e65cfa75dfc8672c036299d6f9dd0c0c6f018603905f"
+}

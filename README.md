@@ -154,6 +154,12 @@ measured **4.15×** and **1.24%**. [Watch the full-size movie](ddrom-lattice/con
 
 ![Training on three small woodpiles and comparing six-layer compression with full FEM](ddrom-lattice/contact/woodpile/results/validation/serial/woodpile.gif)
 
+The [16 × 16 woodpile benchmark](ddrom-lattice/contact/woodpile/ADAPTIVE16.md)
+uses the same local training data on 1,179,648 bricks. Adaptive DD-FEM
+reached **7.03× speed-up and 1.70% load-curve error** in the original run.
+A fresh run measured **4.34× and 2.95%** against the same full FEM reference.
+[Watch all six layers during compression](ddrom-lattice/contact/woodpile/results/adaptive16/compression.gif).
+
 ## Tests
 
 Run the unit and numerical regression suite from the repository root.

@@ -149,6 +149,8 @@ def extend(blocks, additions, x):
 
 
 class Enrichment:
+    coordinate_limit = MAX_COORDINATES
+
     def __init__(self, root, mask, cfg):
         self.root = root
         self.mask = mask
@@ -161,15 +163,18 @@ class Enrichment:
         m.trial = T
         return m
 
+    def probe(self, m, start, d):
+        return m.solve(start, d, m.T, tolerance=self.cfg["probe_tol"])[:2]
+
     def __call__(self, m, start, s, d):
-        budget = min(self.cfg["mode_budget"], MAX_COORDINATES - m.T.shape[1])
+        budget = min(self.cfg["mode_budget"], self.coordinate_limit - m.T.shape[1])
         if budget <= 0:
             return None, start
         if self.cfg.get("probe_tol"):
             # Stop the inexpensive guess once the contacts have settled.
             # Pass current tractions to the expansion. The final equilibrium
             # still has the original 2e-7 residual and 2e-8 platen tolerances.
-            u, info, *_ = m.solve(start, d, m.T, tolerance=self.cfg["probe_tol"])
+            u, info = self.probe(m, start, d)
             z = (m.x + u.reshape(-1, 3))[m.nodes, 2]
             m.dual = np.maximum(
                 0.0, m.dual + m.ktool * np.stack((z - (m.height - d), -z))

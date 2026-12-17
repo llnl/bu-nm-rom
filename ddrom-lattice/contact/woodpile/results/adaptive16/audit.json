@@ -1,0 +1,839 @@
+{
+  "states": {
+    "fem": [
+      {
+        "strain": 0.0,
+        "residual": 6.096404918714441e-15,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.7556452025326298,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.025,
+        "residual": 1.5991133168388532e-10,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.6764410425766001,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.05,
+        "residual": 5.159024299467393e-11,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.6006210976628497,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.1,
+        "residual": 1.5877238505282973e-09,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.485217290896794,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.15,
+        "residual": 8.56508045175028e-08,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.43430847139355855,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.2,
+        "residual": 1.5711012013886191e-07,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.3968855134077922,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.225,
+        "residual": 9.217885102485908e-08,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.2429974870585527,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.25,
+        "residual": 4.490548799510714e-08,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.2423411063862094,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.2625,
+        "residual": 6.915349162451921e-08,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.24028273386380178,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.275,
+        "residual": 8.168429723235249e-09,
+        "parallel_pairs": [
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014893014031943151,
+        "min_J_bound": 0.2252653298284448,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.3,
+        "residual": 1.7236704434864736e-08,
+        "parallel_pairs": [
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014775313503538306,
+        "min_J_bound": 0.18765672816755907,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.325,
+        "residual": 7.715249339044986e-08,
+        "parallel_pairs": [
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014767683919393731,
+        "min_J_bound": 0.17187460142973243,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.33125000000000004,
+        "residual": 8.006739215892048e-08,
+        "parallel_pairs": [
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014753978793244319,
+        "min_J_bound": 0.16544745762291854,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.3375,
+        "residual": 1.3920143173019876e-07,
+        "parallel_pairs": [
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.001470555414175083,
+        "min_J_bound": 0.09869686869518049,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.35,
+        "residual": 1.2305312885321277e-07,
+        "parallel_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014721201446196265,
+        "min_J_bound": 0.07024075409822315,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.375,
+        "residual": 8.062890413753743e-08,
+        "parallel_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014690658293552846,
+        "min_J_bound": 0.011424429656261162,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.4,
+        "residual": 1.0656428873482641e-07,
+        "parallel_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014709158549643052,
+        "min_J_bound": 0.001162070328822876,
+        "guard_energy": 5.694423507387998e-07,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.425,
+        "residual": 2.8692472868589338e-08,
+        "parallel_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014593006236079714,
+        "min_J_bound": 0.00046925367614662023,
+        "guard_energy": 1.7505245843297898e-06,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.45,
+        "residual": 1.619365263987733e-07,
+        "parallel_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014520382703397362,
+        "min_J_bound": 0.0002876521170982472,
+        "guard_energy": 2.332426185876743e-06,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.475,
+        "residual": 4.6169271307368145e-08,
+        "parallel_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014465030392665735,
+        "min_J_bound": 0.00013554662506558255,
+        "guard_energy": 2.9349416107841323e-06,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.5,
+        "residual": 1.9514652570691664e-10,
+        "parallel_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014327824447383985,
+        "min_J_bound": 0.00012147867519236556,
+        "guard_energy": 2.8077929064070285e-06,
+        "surface_intersections": 0
+      }
+    ],
+    "ddfem": [
+      {
+        "strain": 0.0,
+        "residual": 1.9127026711707327e-15,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.7556452025326298,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.025,
+        "residual": 2.1900118050173575e-08,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.6774956744383814,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.05,
+        "residual": 4.822408669254568e-11,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.6053651389606106,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.1,
+        "residual": 1.0968847607312156e-11,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.4910386366980743,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.15,
+        "residual": 3.5479035185729036e-11,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.4331013760222089,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.2,
+        "residual": 1.1609129542208722e-11,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.3935886300560905,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.225,
+        "residual": 2.0832092955744868e-12,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.3699166306266695,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.25,
+        "residual": 5.769111949121851e-13,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.2339447364749596,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.2625,
+        "residual": 5.751437143714295e-13,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.2329682132190382,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.275,
+        "residual": 3.694060321989934e-11,
+        "parallel_pairs": [
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014887160045620007,
+        "min_J_bound": 0.2240916655462635,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.3,
+        "residual": 4.4469612469199996e-11,
+        "parallel_pairs": [
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014736486045413976,
+        "min_J_bound": 0.20405452426368303,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.325,
+        "residual": 4.959390488925984e-11,
+        "parallel_pairs": [
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014676679868919104,
+        "min_J_bound": 0.18081512445788764,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.3375,
+        "residual": 1.617793585461029e-11,
+        "parallel_pairs": [
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.001469987481303054,
+        "min_J_bound": 0.09088744147697535,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.35,
+        "residual": 1.4315849291228724e-10,
+        "parallel_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014721381106237187,
+        "min_J_bound": 0.06522767155415851,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.375,
+        "residual": 1.276589632488563e-09,
+        "parallel_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014687484956071497,
+        "min_J_bound": 0.028496055353853234,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.4,
+        "residual": 1.7858518491367213e-10,
+        "parallel_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014677540993734489,
+        "min_J_bound": 0.0010309434030897503,
+        "guard_energy": 6.168397983328102e-07,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.425,
+        "residual": 6.318352947232633e-13,
+        "parallel_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014571535893348098,
+        "min_J_bound": 0.0004702263963806873,
+        "guard_energy": 1.4952205499011855e-06,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.45,
+        "residual": 3.117287974556468e-11,
+        "parallel_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.001450450868794922,
+        "min_J_bound": 0.0002609911561422056,
+        "guard_energy": 2.3224290476446234e-06,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.4625,
+        "residual": 2.8356126559903996e-11,
+        "parallel_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014480693444815147,
+        "min_J_bound": 0.00022312889731846038,
+        "guard_energy": 2.542814133517024e-06,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.475,
+        "residual": 3.735961812679414e-11,
+        "parallel_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.001446682062498664,
+        "min_J_bound": 0.00013135096041280933,
+        "guard_energy": 2.945048116234306e-06,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.5,
+        "residual": 4.1893417424958207e-10,
+        "parallel_pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014360671198670096,
+        "min_J_bound": 0.00011165549699405682,
+        "guard_energy": 3.752277891954219e-06,
+        "surface_intersections": 0
+      }
+    ],
+    "fem_onset": [
+      {
+        "strain": 0.26375000000000004,
+        "residual": 4.677007416669401e-09,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.2390088887045222,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.265,
+        "residual": 2.0829497420811205e-09,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.23781413274487287,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.26625,
+        "residual": 5.500398463585528e-10,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.23648421390202887,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.2675,
+        "residual": 2.0883287077805493e-09,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.23514151704997177,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.26875000000000004,
+        "residual": 7.2831539006898984e-09,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.2338428417629514,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.27,
+        "residual": 2.4761477362357114e-09,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.23235114560641634,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.27125,
+        "residual": 2.413790751874213e-09,
+        "parallel_pairs": [
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014958844384031843,
+        "min_J_bound": 0.23073413643329943,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      }
+    ],
+    "ddfem_onset": [
+      {
+        "strain": 0.26375000000000004,
+        "residual": 2.7891207390698305e-11,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.23181264266406154,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.265,
+        "residual": 9.160957180844828e-13,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.2306071316643092,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.26625,
+        "residual": 5.216441567465568e-11,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.22950056480210865,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.2675,
+        "residual": 4.4092039441624873e-10,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.2285479597647131,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.26875000000000004,
+        "residual": 1.4561816503726266e-11,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.2280525025038253,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.27,
+        "residual": 6.291601324363811e-12,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.22762618063813045,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.27125,
+        "residual": 8.854851967958503e-12,
+        "parallel_pairs": [],
+        "minimum_parallel_gap_mm": null,
+        "min_J_bound": 0.22687720574581635,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      },
+      {
+        "strain": 0.2725,
+        "residual": 7.1560361958045356e-12,
+        "parallel_pairs": [
+          [
+            3,
+            5
+          ]
+        ],
+        "minimum_parallel_gap_mm": 0.0014955203661246202,
+        "min_J_bound": 0.22595791224919456,
+        "guard_energy": 0.0,
+        "surface_intersections": 0
+      }
+    ]
+  },
+  "updates": [
+    {
+      "strain": 0.3,
+      "pass_index": 0,
+      "projected_probe": 0.0013192292620094466,
+      "subspace_error": 1.6813607000981294e-13,
+      "coordinates": 129214,
+      "modes": 2400,
+      "blocks": 1191
+    },
+    {
+      "strain": 0.325,
+      "pass_index": 0,
+      "projected_probe": 0.0011773588293159081,
+      "subspace_error": 1.5033713481023098e-13,
+      "coordinates": 131614,
+      "modes": 2400,
+      "blocks": 1253
+    },
+    {
+      "strain": 0.3375,
+      "pass_index": 0,
+      "projected_probe": 0.0014069417003080326,
+      "subspace_error": 3.495899727131594e-13,
+      "coordinates": 134014,
+      "modes": 2400,
+      "blocks": 1262
+    },
+    {
+      "strain": 0.35,
+      "pass_index": 0,
+      "projected_probe": 0.0011591188687870746,
+      "subspace_error": 1.503850828664031e-13,
+      "coordinates": 136414,
+      "modes": 2400,
+      "blocks": 1211
+    },
+    {
+      "strain": 0.375,
+      "pass_index": 0,
+      "projected_probe": 0.0003239903200984919,
+      "subspace_error": 1.5586737307779694e-13,
+      "coordinates": 138814,
+      "modes": 2400,
+      "blocks": 1227
+    },
+    {
+      "strain": 0.4,
+      "pass_index": 0,
+      "projected_probe": 0.0004940516032045228,
+      "subspace_error": 5.947409205523743e-13,
+      "coordinates": 141214,
+      "modes": 2400,
+      "blocks": 1217
+    },
+    {
+      "strain": 0.425,
+      "pass_index": 0,
+      "projected_probe": 0.0009659020461550282,
+      "subspace_error": 7.356206872928035e-13,
+      "coordinates": 144814,
+      "modes": 3600,
+      "blocks": 1207
+    },
+    {
+      "strain": 0.45,
+      "pass_index": 0,
+      "projected_probe": 0.0008770604346351487,
+      "subspace_error": 2.033964273666697e-12,
+      "coordinates": 148414,
+      "modes": 3600,
+      "blocks": 1163
+    },
+    {
+      "strain": 0.4625,
+      "pass_index": 0,
+      "projected_probe": 0.00048511082065813506,
+      "subspace_error": 3.8716020530658635e-12,
+      "coordinates": 152014,
+      "modes": 3600,
+      "blocks": 1150
+    },
+    {
+      "strain": 0.475,
+      "pass_index": 0,
+      "projected_probe": 0.0005952129619651113,
+      "subspace_error": 1.7172383987931962e-13,
+      "coordinates": 155614,
+      "modes": 3600,
+      "blocks": 1146
+    },
+    {
+      "strain": 0.5,
+      "pass_index": 0,
+      "projected_probe": 0.0007865328269512832,
+      "subspace_error": 3.906026274020948e-13,
+      "coordinates": 159414,
+      "modes": 3800,
+      "blocks": 1113
+    },
+    {
+      "strain": 0.5,
+      "pass_index": 1,
+      "projected_probe": 0.0013393560768137616,
+      "subspace_error": 3.8993986368970567e-13,
+      "coordinates": 163214,
+      "modes": 3800,
+      "blocks": 1126
+    },
+    {
+      "strain": 0.5,
+      "pass_index": 2,
+      "projected_probe": 0.0003741640451059388,
+      "subspace_error": 2.561043967480898e-13,
+      "coordinates": 167014,
+      "modes": 3800,
+      "blocks": 1091
+    }
+  ],
+  "kernel": {
+    "force": 3.1687734337720296e-14,
+    "tangent": 5.0442133066606055e-14,
+    "original_projection": 5.044170821434408e-14
+  }
+}

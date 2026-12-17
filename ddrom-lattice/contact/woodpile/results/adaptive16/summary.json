@@ -1,0 +1,261 @@
+{
+  "pitches": 16,
+  "work": {
+    "fem": {
+      "evaluations": 16090,
+      "seconds_per_evaluation": 7.067941130684284,
+      "extra_steps": 1
+    },
+    "ddfem": {
+      "evaluations": 4575,
+      "seconds_per_evaluation": 3.535352387167838,
+      "extra_steps": 1
+    }
+  },
+  "training_sizes": [
+    2,
+    4,
+    6
+  ],
+  "through": 0.5,
+  "prescribed_count": 20,
+  "endpoint": {
+    "strain": 0.5,
+    "fem_N": 4345.170269481961,
+    "ddfem_N": 4429.6003691820115,
+    "fem_s": 113723.17279271013,
+    "ddfem_s": 16174.237171292858,
+    "force_relative_error": 0.01943079199750586,
+    "displacement_relative_error": 0.019343546375971864,
+    "fem_interval_s": 27953.912823375023,
+    "fem_evaluations": 3566,
+    "fem_extra_steps": 0,
+    "fem_pairs": "1-3 3-5",
+    "fem_gap_um": 1.4327824447383986,
+    "fem_stencils": 5314,
+    "fem_row1_dy_mm": -0.3020825193863614,
+    "fem_row2_dy_mm": 0.18599792022259753,
+    "fem_row3_dy_mm": -0.34165726458631146,
+    "fem_row4_dy_mm": 0.15448279577374557,
+    "fem_row5_dy_mm": -0.36026640585091335,
+    "fem_row6_dy_mm": -0.18672603509073196,
+    "fem_row7_dy_mm": -0.37964125958271655,
+    "fem_row8_dy_mm": 0.032786998462725,
+    "ddfem_interval_s": 3760.9846523749875,
+    "ddfem_evaluations": 627,
+    "ddfem_extra_steps": 0,
+    "ddfem_pairs": "1-3 3-5",
+    "ddfem_gap_um": 1.4360671198670096,
+    "ddfem_stencils": 4468,
+    "ddfem_row1_dy_mm": -0.30295362565759987,
+    "ddfem_row2_dy_mm": 0.19640043633845375,
+    "ddfem_row3_dy_mm": -0.331579850027431,
+    "ddfem_row4_dy_mm": 0.1618035956558344,
+    "ddfem_row5_dy_mm": -0.3548921721269561,
+    "ddfem_row6_dy_mm": -0.16815896770117705,
+    "ddfem_row7_dy_mm": -0.38086215549753444,
+    "ddfem_row8_dy_mm": 0.03638619357851711,
+    "coordinates": 167014,
+    "speedup": 7.0311305311235195,
+    "with_setup": 7.021753351760171,
+    "curve_error": 0.0170004131154022
+  },
+  "load_drops": {
+    "fem": [
+      {
+        "start": 0.325,
+        "end": 0.3375,
+        "delta_N": -281.6834862839637
+      }
+    ],
+    "ddfem": [
+      {
+        "start": 0.325,
+        "end": 0.3375,
+        "delta_N": -301.9207909499678
+      }
+    ]
+  },
+  "setup_s": {
+    "fem": 11.953167750005377,
+    "ddfem": 23.302141583990306
+  },
+  "switch": 0.275,
+  "switch_cost_s": 22.815824916004203,
+  "contact": {
+    "fem": {
+      "last_open": 0.2625,
+      "first_loaded": 0.275,
+      "pairs": [
+        [
+          3,
+          5
+        ]
+      ]
+    },
+    "ddfem": {
+      "last_open": 0.2625,
+      "first_loaded": 0.275,
+      "pairs": [
+        [
+          3,
+          5
+        ]
+      ]
+    }
+  },
+  "max_load_error": 0.03937174116983955,
+  "worst_level": 0.225,
+  "max_field_error": 0.17763129669624547,
+  "subdivided_intervals": [
+    [
+      0.325,
+      0.3375
+    ],
+    [
+      0.45,
+      0.475
+    ]
+  ],
+  "speedup_outside_subdivided_intervals": 7.2474762341650125,
+  "onset": {
+    "fem": {
+      "open": 0.27,
+      "loaded": 0.27125,
+      "pairs": [
+        [
+          3,
+          5
+        ]
+      ],
+      "extra_s": 2290.5884621239966,
+      "increments": 7
+    },
+    "ddfem": {
+      "open": 0.27125,
+      "loaded": 0.2725,
+      "pairs": [
+        [
+          3,
+          5
+        ]
+      ],
+      "extra_s": 823.2259419159964,
+      "increments": 8
+    }
+  },
+  "max_field_level": 0.225,
+  "speedup_including_onset_and_setup": 6.816715505192263,
+  "speedup_excluding_fem_split_interval": 6.072358624094834,
+  "target_met": true,
+  "adaptive": {
+    "initial": 115198,
+    "contact": 126814,
+    "updates": 13,
+    "final": 167014,
+    "added": 40200,
+    "prefix_online_s": 1691.856300835003,
+    "reconstruction_s": 0,
+    "trials": [
+      {
+        "strain": 0.3375,
+        "original_energy": 98.31456602349328,
+        "before_probe": false,
+        "drift": [
+          -0.028401337276193636,
+          -0.05705595831481335,
+          -0.07667015941956955,
+          -0.06223923862209451,
+          -0.1086390232735897,
+          -0.0329493885430612
+        ],
+        "rows": 5,
+        "directions": [
+          -1.0,
+          1.0,
+          -1.0,
+          1.0,
+          -1.0
+        ],
+        "force": 10.991122975470804,
+        "biased_steps": 129,
+        "predictor_drift": [
+          -0.22616267318039782,
+          0.08673904483508224,
+          -0.2814695886592298,
+          0.06494974042423776,
+          -0.29964974651329823,
+          -0.03280354343950929
+        ],
+        "energy": 92.5569871950374,
+        "accepted": true,
+        "steps": 383
+      },
+      {
+        "strain": 0.5,
+        "original_energy": 6580.12742271487,
+        "before_probe": true,
+        "drift": [
+          -0.3013506988087647,
+          0.19438735792596773,
+          -0.3301365994493368,
+          0.15580413150132913,
+          -0.35814441812683817,
+          -0.056549436880372575,
+          -0.4177457723854439
+        ],
+        "rows": 1,
+        "directions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "force": 34.07434458317638,
+        "biased_steps": 109,
+        "predictor_drift": [
+          -0.30468722334505,
+          0.19530174875063316,
+          -0.33277457962472246,
+          0.15743520295028832,
+          -0.36288212605844083,
+          -0.20844490780067967,
+          -0.4152287113324575
+        ],
+        "energy": 221.4916415342216,
+        "accepted": true,
+        "steps": 286
+      }
+    ]
+  },
+  "checks": {
+    "fem": {
+      "count": 21,
+      "max_residual": 1.619365263987733e-07,
+      "min_J": 0.00012147867519236556,
+      "intersections": 0
+    },
+    "ddfem": {
+      "count": 21,
+      "max_residual": 2.1900118050173575e-08,
+      "min_J": 0.00011165549699405682,
+      "intersections": 0
+    },
+    "fem_onset": {
+      "count": 7,
+      "max_residual": 7.2831539006898984e-09,
+      "min_J": 0.23073413643329943,
+      "intersections": 0
+    },
+    "ddfem_onset": {
+      "count": 8,
+      "max_residual": 4.4092039441624873e-10,
+      "min_J": 0.22595791224919456,
+      "intersections": 0
+    },
+    "max_subspace_error": 3.8716020530658635e-12
+  }
+}

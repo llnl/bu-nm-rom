@@ -11,6 +11,8 @@ measured **4.15× speed-up** and **1.24% load-curve error**.
 
 ![Sequential rerun showing three training specimens, component transfer and the 8 × 8 comparison with full FEM](results/validation/serial/woodpile.gif)
 
+The [16 × 16 follow-up](ADAPTIVE16.md) reuses these local models on four times as many bricks. The original adaptive run measured 7.03× speed-up and 1.70% load-curve error. A fresh run measured 4.34× and 2.95%. [Watch the six-layer comparison](results/adaptive16/compression.gif).
+
 The detailed training figures below illustrate the original benchmark.
 The [rerun](results/validation/README.md) used the same retained ranks and
 needed two fewer intermediate steps on the 6 × 6 specimen.

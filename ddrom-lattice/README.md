@@ -27,6 +27,11 @@ measured **4.15× online speed-up** and **1.24% load-curve error**.
 See the [animated walkthrough](contact/woodpile/results/validation/serial/woodpile.mp4)
 and [load measurements](contact/woodpile/results/validation/serial/loads.csv).
 
+The [adaptive 16 × 16 example](contact/woodpile/ADAPTIVE16.md) reuses the
+same training specimens. The original run achieved 7.03× speed-up at
+1.70% load-curve error. A fresh DD-FEM run achieved 4.34× at 2.95%.
+The report includes both paths and a [six-layer animation](contact/woodpile/results/adaptive16/compression.gif).
+
 ## Refined meshes
 
 The [mesh refinement study](linear/results/refinement/README.md) covers
