@@ -14,6 +14,20 @@ outlet and the inlet flow rate. The dark curves show full FEM, orange dots
 show hyper-reduced DD-FEM, and the teal marker tracks the current time.
 Both maps use fixed color scales and average four cells per displayed segment.
 
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["12 single vessels with two pressure drives<br/>Collect 960 flow snapshots and remove end lifts<br/>Fit three zero-endpoint modes and drag weights"]
+    B["Assemble 63 vessels at 31 forks<br/>A single junction pressure enforces<br/>parent flow = sum of daughter flows"]
+    C["Advance vessel flow and junction pressures<br/>Recover cell pressure and mean velocity<br/>Track the pulse from root to outlets"]
+    A --> B --> C
+```
+
+![Flow snapshots and three trained zero-endpoint modes of an isolated vessel](results/local-flow.png)
+
+The left panel uses saved flows 10, 20, 30 and 40 from the first seeded [single-vessel solve](vascular_flow.py). The right panel shows the three interior columns of the [published basis](results/basis.npz).
+
 ## Matched benchmark
 
 | Method | Linear system size | Drag samples per vessel | Median online | Speedup | Pressure error | Flow error | Velocity error |

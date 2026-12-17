@@ -6,6 +6,20 @@ The outer arms of a twisting rod start nearly straight. As the coil grows, more 
 
 [Performance report](SPEED.md) · [Reproduction instructions](#reproduce-the-adaptive-benchmark) · [Video](adaptive.mp4) · [Two contact regions](adaptive-two-regions.png) · [Final state](adaptive.png) · [Accuracy and ranks](rank_metrics.json) · [Five-run timings](rank_times.json)
 
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["Two-patch end-load training gives<br/>12 interior angle modes in frozen.npz<br/>Use six on straight arms and twelve near bends"]
+    B["64 patches on the whole rod<br/>Solve one symmetric half with 32 patches<br/>Neighbors share azimuth, elevation and spin"]
+    C["Condense interior Newton corrections<br/>Include contact on the reflected centerline<br/>Recover extension and normal contact forces"]
+    A --> B --> C
+```
+
+![Parent two-patch training geometry and three retained angle modes](../../rod.png)
+
+The adaptive solver selects columns from the [frozen angle basis](frozen.npz).
+
 ## Adaptive results
 
 Adaptive DD-FEM achieved a **7.76× online speedup** over full FEM with the

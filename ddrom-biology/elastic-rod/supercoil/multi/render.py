@@ -24,6 +24,9 @@ stats = json.loads(
 data = {k: np.load(k + ".npz")["x"] for k in ("full", "sampled")}
 if adaptive:
     data["sampled"] = np.load("adaptive.npz")["x"]
+    timings = json.loads(Path("rank_times.json").read_text())
+    standard_speedup = np.median(timings["full"]) / np.median(timings["prior"])
+    compiled_speedup = np.median(timings["full"]) / np.median(timings["adaptive"])
 ink = "#122f49"
 teal = "#00766b"
 blue = "#205592"
@@ -220,7 +223,11 @@ def frame(k):
         "rm",
     )
     rect(0, 850, 1500, 936, ink)
-    text(45, 893, f"{stats['speedup']:.2f}× online speedup", 24, "white", True)
+    if adaptive:
+        text(45, 878, f"{standard_speedup:.2f}× with standard Newton", 22, "white", True)
+        text(45, 908, f"{compiled_speedup:.2f}× with compiled ROM loop", 17, "white")
+    else:
+        text(45, 893, f"{stats['speedup']:.2f}× online speedup", 24, "white", True)
     line([(460, 893), (509, 893)], "#88bdf9", 4)
     text(523, 893, "Full FEM", 19, "white")
     dot(686, 893, 6, "#55d8c3")

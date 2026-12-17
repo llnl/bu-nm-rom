@@ -2,6 +2,7 @@ name: Tests
 
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [main]
 
@@ -20,13 +21,16 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Install Linux CBLAS headers and library
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libopenblas-dev
       - uses: mamba-org/setup-micromamba@v3
         with:
           environment-file: tests/environment.yml
       - name: Build Linux biology kernels
         run: |
-          sudo apt-get update
-          sudo apt-get install -y pkg-config libopenblas-dev liblapacke-dev
+          sudo apt-get install -y pkg-config liblapacke-dev
           pkg-config --exists openblas lapacke
           cd ddrom-biology/plant-tissue
           c++ -std=c++17 -O3 -fPIC -shared material.cpp -o material.so

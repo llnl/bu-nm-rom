@@ -46,6 +46,16 @@ area of each region. The stress and area calculations use true deformation.
    interior corrections per cell in DD-FEM. Reconstruct the complete
    displacement field at every pressure level.
 
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["Pressure and stiffness vary on 30 clusters<br/>Extract cell displacements from 3 × 3 cavities<br/>Fit eight edge modes and eight interior modes"]
+    B["Arrange 256 cavities in a 16 × 16 sheet<br/>Each pair of neighbors shares its corners<br/>and eight coefficients on the common edge"]
+    C["Eliminate the eight interior corrections<br/>Solve shared displacements at each pressure<br/>Reconstruct wall stress and air-space expansion"]
+    A --> B --> C
+```
+
 ## Matched cycle benchmark
 
 | Measure | Full FEM | Hyper-reduced DD-FEM |

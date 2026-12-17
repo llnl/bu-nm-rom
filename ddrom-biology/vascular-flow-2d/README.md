@@ -72,6 +72,16 @@ interior unknowns. Adding 448 shared velocity unknowns at the openings and
 ten mean pressures gives **828 global unknowns**. The [assembly description](#from-local-flow-data-to-a-global-solve)
 explains how these enforce flow conservation.
 
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["Pulse isolated tubes, bends and forks<br/>Retain central velocity snapshots<br/>Fit one interior POD basis per shape"]
+    B["Rotate ten components into the network<br/>At a joined port both components use<br/>the same global velocity coordinates"]
+    C["Solve 828 unknowns including port velocities,<br/>interior coefficients and ten mean pressures<br/>Recover velocity, pressure and vorticity"]
+    A --> B --> C
+```
+
 ## Matched benchmark
 
 | Measure | Full FEM | Hyper-reduced DD-FEM |

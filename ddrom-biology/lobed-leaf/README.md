@@ -16,6 +16,20 @@ in the ten displacement components at the five tips. In a separate five-run
 comparison, the optimized compact model integrating every triangle had
 similar runtime and lower displacement error (0.112%).
 
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["Load a 3 × 3 sheet with 28 pressure patterns<br/>Fit displacement POD modes and augment<br/>with unit-cell responses for rotation_basis.npz"]
+    B["Copy the compact map into 3,408 cells<br/>Two neighbors use one interface displacement<br/>Each cell keeps its own interior coordinates"]
+    C["Clamp the stem and ramp lobe pressures<br/>Solve interface equilibrium and recover<br/>the displacement field and tip motion"]
+    A --> B --> C
+```
+
+![Pressure-loaded nine-cell training sheet and a larger plant-tissue solve from the source example](../plant-tissue/comparison.png)
+
+The [compact map](rotation_basis.npz) is reused at every cell. The left panel shows the source training geometry. The [leaf movie](adaptive_density.mp4) shows how quadrature sites vary across the leaf.
+
 ## Sampling rules
 
 The compact basis uses rotationally paired POD modes from 28 small training

@@ -23,7 +23,7 @@ res = json.loads((w / "results.json").read_text())
 idx = np.array(res["sites"])
 stats = res["results"]
 fast = stats["sampled_dd"]
-speed = stats["single_dense_full"]["median_s"] / fast["median_s"]
+speed = stats["matched_active_full"]["median_s"] / fast["median_s"]
 err = 100 * fast["relative_error"]
 stem = str(w / "Density-Current-Hyper-Grids")
 ink = "#102e45"
@@ -115,12 +115,12 @@ for i, (left, base, width) in enumerate(
         ax.set_xlabel("Horizontal distance (km)", fontsize=11)
         main = ax
 x = 0.731
-txt(x, 0.862, f"{speed:.2f}× speedup", 22, teal, True)
-txt(x, 0.818, "vs. the FP32 full-grid solver", 13, ink)
+txt(x, 0.862, f"{speed:.2f}× matched speed", 22, teal, True)
+txt(x, 0.818, "Active full order / sampled ROM", 12, ink)
 txt(
     x,
     0.776,
-    f"{fast['median_s']:.3f} s vs. {stats['single_dense_full']['median_s']:.3f} s",
+    f"{stats['matched_active_full']['median_s']:.3f} s / {fast['median_s']:.3f} s",
     13,
     gray,
 )
@@ -180,7 +180,8 @@ cb.ax.tick_params(labelsize=10, length=3)
 txt(
     0.045,
     0.018,
-    "ERF-inspired 2D Boussinesq model. Each patch uses 48 modes per field. Timings are medians of seven runs and exclude training.",
+    f"Against the unscreened FP32 full grid: {stats['single_dense_full']['median_s'] / fast['median_s']:.2f}×. "
+    "48 modes per field. Seven-run medians exclude training.",
     10.5,
     gray,
 )
