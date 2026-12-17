@@ -12,6 +12,8 @@ without interface bases.
 Walk through local training, POD basis construction, shared-trace assembly,
 and the four-solver timing comparison. LLNL release number **LLNL-VIDEO-2027757**.
 
+- [Watch the 1D diffusion tutorial on YouTube](https://youtu.be/FnbBKURQU8k)
+- [DD-FEM Tutorials playlist](https://www.youtube.com/playlist?list=PLHydZQ06uUlo)
 - [Tutorial video and release notes](https://github.com/llnl/bu-nm-rom/releases/tag/ddrom-diffusion-tutorial)
 - [English captions (SRT)](https://github.com/llnl/bu-nm-rom/releases/download/ddrom-diffusion-tutorial/ddfem_heat_tutorial_github.srt)
 
