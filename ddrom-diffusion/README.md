@@ -7,6 +7,14 @@ with two analytic endpoint lifts per tile and explicit shared endpoint
 coordinates. The accompanying paper develops a nonlinear shared decoder
 without interface bases.
 
+## Tutorial video
+
+Walk through local training, POD basis construction, shared-trace assembly,
+and the four-solver timing comparison. LLNL release number **LLNL-VIDEO-2027757**.
+
+- [Tutorial video and release notes](https://github.com/llnl/bu-nm-rom/releases/tag/ddrom-diffusion-tutorial)
+- [English captions (SRT)](https://github.com/llnl/bu-nm-rom/releases/download/ddrom-diffusion-tutorial/ddfem_heat_tutorial_github.srt)
+
 ## Reproduce the rank-8 benchmark
 
 From the repository root, use Python 3.11 and the tutorial's local requirements.
