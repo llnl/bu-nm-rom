@@ -9,7 +9,7 @@ measured **4.15× speed-up** and **1.24% load-curve error**.
 
 [Validation report](results/validation/README.md) · [Watch the 35-second MP4](results/validation/serial/woodpile.mp4) · [Compare all runs](results/validation/comparison.csv) · [Reproduce the example](#reproduce-the-example)
 
-![Sequential rerun showing three training specimens, component transfer and the 8 × 8 comparison with full FEM](results/validation/serial/woodpile.gif)
+[![Sequential rerun showing three training specimens, component transfer and the 8 × 8 comparison with full FEM](results/validation/serial/results.png)](results/validation/serial/woodpile.mp4)
 
 The [16 × 16 follow-up](ADAPTIVE16.md) reuses these local models on four times as many bricks. The original adaptive run measured 7.03× speed-up and 1.70% load-curve error. A fresh run measured 4.34× and 2.95%. [Watch the six-layer comparison](results/adaptive16/compression.gif).
 

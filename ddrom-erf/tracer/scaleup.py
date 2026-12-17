@@ -35,12 +35,12 @@ PLUMES = [
 OUT = ROOT / "ERF-DD-FEM-Scaleup"
 
 
-def benchmark(full_run, reduced_run):
-    runs = {"full": full_run, "rom": reduced_run}
+def benchmark(full_run, reduced_run, serial_run):
+    runs = {"full": full_run, "rom": reduced_run, "previous": serial_run}
     samples = {name: [] for name in runs}
     rng = random.Random(42)
     for trial in range(34):
-        for key in rng.sample(list(runs), 2):
+        for key in rng.sample(list(runs), len(runs)):
             start = perf_counter_ns()
             runs[key]()
             elapsed = (perf_counter_ns() - start) / 1e6
@@ -81,7 +81,7 @@ def main():
     drift = float(np.max(abs(rom.sum(axis=(1, 2)) / field.sum() - 1)))
     assert drift < 1e-12
     errors = [rel(a, b) for a, b in zip(rom, full)]
-    times = benchmark(full_run, reduced_run)
+    times = benchmark(full_run, reduced_run, lambda: model.predict(field))
     metrics = dict(
         training_grid=48,
         basis_file="wide_pod_12.npy",

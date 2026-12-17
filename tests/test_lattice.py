@@ -28,3 +28,35 @@ def test_nonlinear_matched(tmp_path):
         subprocess.run(
             [sys.executable, *args], cwd=case / "nonlinear", check=True, timeout=180
         )
+
+
+@pytest.mark.regression
+def test_woodpile_projection():
+    # The 2 x 2 check creates a fresh displacement and compares the projected
+    # material force and tangent to direct nodal assembly with the frozen basis.
+    folder = Path(__file__).resolve().parents[1] / "ddrom-lattice/contact/woodpile"
+    subprocess.run([sys.executable, "check.py"], cwd=folder, check=True, timeout=180)
+
+
+@pytest.mark.regression
+def test_solid_plate_contact_cycle():
+    folder = Path(__file__).resolve().parents[1] / "ddrom-lattice/contact/self_contact"
+    subprocess.run(
+        [sys.executable, "-c", """
+import numpy as np
+from benchmark_solid_eqp import PLATE, STRUT
+from continuum import Mesh, simulate, STEPS
+from fast_continuum import Model, OUT
+
+mesh = Mesh(1, 1, 4)
+with np.load(OUT / "eqp.npz") as rules:
+    reduced = Model(mesh, rules[PLATE], rules[STRUT])
+had_contact = False
+for (u, multipliers, row, _), (u_full, exact, _) in zip(reduced.cycle(), simulate(mesh, False), strict=True):
+    np.testing.assert_array_equal(multipliers > 1e-8, exact > 1e-8)
+    assert np.linalg.norm(u - u_full) <= 0.002 * np.linalg.norm(u_full) + 1e-10
+    had_contact |= np.any(exact > 1e-8)
+assert had_contact and row["strain"] == STEPS[-1] and not np.any(exact > 1e-8)
+"""],
+        cwd=folder, check=True, timeout=180,
+    )

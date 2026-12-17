@@ -13,3 +13,6 @@ dependencies:
   - matplotlib-base
   - cmasher
   - pytest
+  - pip
+  - pip:
+      - ipctk==1.6.1

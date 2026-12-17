@@ -5,7 +5,7 @@ from the [original hyper-reduced test](../README.md). Every cell retains 32
 interior modes and each shared face has 13 modes. The top and bottom
 loading faces retain nodal coordinates. No retraining is needed.
 
-![Full FEM and optimized DD-FEM with the selected quadrature points](compression.gif)
+[![Full FEM and optimized DD-FEM with the selected quadrature points](compression.png)](compression.mp4)
 
 [Movie](compression.mp4) · [Final state](compression.png) ·
 [Reaction curve](reaction.png) · [Raw measurements](benchmark.json) ·

@@ -8,6 +8,18 @@ The original verified run reached **1.70% relative load-curve error** and **7.03
 
 [Matched loads](./results/adaptive16/loads.csv) · [Summary](./results/adaptive16/summary.json) · [Independent checks](./results/adaptive16/audit.json) · [Solver settings and training file hashes](./results/adaptive16/protocol.json) · [Previous DD-FEM measurements](results/adaptive16/previous.csv)
 
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["Compress 2 × 2, 4 × 4 and 6 × 6 specimens<br/>Fit local weld and span bases and contact modes<br/>Restore the packaged model from its manifest"]
+    B["Tile the six-layer 16 × 16 woodpile<br/>Neighbors share face-mode coordinates<br/>Switch to pretrained contact modes and<br/>enrich selected components during loading"]
+    C["Solve reduced equilibrium with contact<br/>Reconstruct all six layers as they buckle<br/>Sum platen reactions over the load path"]
+    A --> B --> C
+```
+
+The [8 × 8 walkthrough](README.md#1-compress-three-small-specimens-with-full-fem) shows the training specimens, weld modes and shared faces used for this transfer.
+
 ## Reproducibility of the performance targets
 
 A fresh DD-FEM calculation from the packaged model passed the physical checks but missed both performance targets. We compared both reduced paths to the **same archived full FEM path**. A full FEM rerun is available in the instructions below.

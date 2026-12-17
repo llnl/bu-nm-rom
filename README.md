@@ -131,7 +131,7 @@ interface basis on eight cells and reuses it on specimens with up to
 for uniform and off-center loading. The [mesh refinement study](ddrom-lattice/linear/results/refinement/README.md)
 separates discretization error from reduction error.
 
-![Off-center compression of a 1,000-cell lattice, with deformation magnified 100 times](ddrom-lattice/linear/results/compression.gif)
+[![Off-center compression of a 1,000-cell lattice, with deformation magnified 100 times](ddrom-lattice/linear/results/compression.png)](ddrom-lattice/linear/results/compression.mp4)
 
 The [nonlinear lattice example](ddrom-lattice/nonlinear/README.md) uses
 neo-Hookean elasticity and a shared 178-point quadrature rule. On a
@@ -152,7 +152,7 @@ with **about 1.25% relative load-curve error** through 50% compression.
 The [sequential rerun](ddrom-lattice/contact/woodpile/results/validation/README.md)
 measured **4.15×** and **1.24%**. [Watch the full-size movie](ddrom-lattice/contact/woodpile/results/validation/serial/woodpile.mp4).
 
-![Training on three small woodpiles and comparing six-layer compression with full FEM](ddrom-lattice/contact/woodpile/results/validation/serial/woodpile.gif)
+[![Training on three small woodpiles and comparing six-layer compression with full FEM](ddrom-lattice/contact/woodpile/results/validation/serial/results.png)](ddrom-lattice/contact/woodpile/results/validation/serial/woodpile.mp4)
 
 The [16 × 16 woodpile benchmark](ddrom-lattice/contact/woodpile/ADAPTIVE16.md)
 uses the same local training data on 1,179,648 bricks. Adaptive DD-FEM
@@ -173,6 +173,10 @@ python -m pytest
 `python -m pytest -m regression` runs the small solver and workflow cases.
 `python -m pytest -m 'not regression'` runs the unit checks. GitHub Actions
 runs both on pull requests and on pushes to `main`.
+
+The ERF tests check tracer and vortex trajectories against independent references, compile the native kernels, and compare a short density-current solve with a separately computed reference. On Linux, install a C++17 compiler with OpenMP and OpenBLAS development headers and libraries before running pytest.
+
+Lattice tests cover linear transfer, two nonlinear loads, full and reduced strut-contact cycles, and woodpile force and tangent projection.
 
 The suite checks Burgers residuals and Jacobians, the shared nonlinear decoder
 and its reduced assembly, periodic Navier–Stokes partitioning and time stepping,

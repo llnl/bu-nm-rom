@@ -1,6 +1,6 @@
 # Compression and self-contact in a connected 3D lattice
 
-![The lattice compresses until opposing bowed struts touch, then unloads. The inset shows the gap and contact force.](results/continuum/preview.gif)
+[![The lattice compresses until opposing bowed struts touch, then unloads. The inset shows the gap and contact force.](results/continuum/DD-FEM-1000-solid-plates.png)](results/continuum/DD-FEM-1000-solid-plates.mp4)
 
 [Watch the full-resolution MP4](results/continuum/DD-FEM-1000-solid-plates.mp4) · [View the results card](results/continuum/optimized/summary1000.png) · [Read the performance report](results/continuum/optimized/README.md)
 
@@ -14,6 +14,16 @@ Nine deformable neo-Hookean plates join ten tiers of bowed struts. The plates an
 Times are medians of three matched single-threaded trials. Both solvers exploit the same reflection symmetry. For 1,000 physical struts, each solver computes one full-height column of 20 struts and nine plate tiles. Peak local strut displacement error relative to the lower attachment was 0.08263%. At every state DD-FEM and FEM identified the same active contact pairs, including all 1,500 pairs at peak compression.
 
 Contact is frictionless between predefined opposing nodes. A full-order tangent check found a lateral instability at 4% compression. The movie follows the symmetric equilibrium branch through peak compression and unloading. [Geometry, boundary conditions and stability checks](results/continuum/README.md)
+
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["Compression snapshots from small solid models<br/>Reuse the strut modes and harmonic lifts<br/>Fit plate modes from a six-strut specimen<br/>and positive quadrature from local fields"]
+    B["Assemble ten tiers and nine plates<br/>Strut ends share plate-face displacements<br/>Condense interiors to 144 displacement<br/>unknowns on the symmetry-reduced column"]
+    C["Solve displacement and active contact constraints<br/>Reflect the column into the 1,000-strut lattice<br/>Recover gaps, normal forces and platen reaction"]
+    A --> B --> C
+```
 
 ## Reproduce the results
 

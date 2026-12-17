@@ -16,7 +16,7 @@ and **2.71 mm with linear FEM**. The vertical reaction alone obscures much
 of this difference. The linear model underpredicts the reaction by 2.33%,
 while its relative displacement difference is 40.87%.
 
-![Eight converged load increments and the lateral response](results/compression.gif)
+[![Eight converged load increments and the lateral response](results/compression.png)](results/compression.mp4)
 
 [Movie](results/compression.mp4) · [Final state](results/compression.png) ·
 [Force curve](results/reaction.png) · [Measurements](results/benchmark.json) ·
@@ -34,6 +34,16 @@ The [libROM and LP-EQP benchmark](results/hyper/eqp/README.md) compares
 four frozen rules on the same condensed solver. The 204-point libROM
 rule achieved 0.149% final displacement error and 0.0087% reaction error
 on 1,000 cells. Runtime was comparable to the original 207-point rule.
+
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["Six loading profiles on eight solid cells<br/>Five equilibria per profile supply snapshots<br/>Fit face and interior POD and sampled quadrature"]
+    B["Tile 1,000 cells<br/>Each neighboring pair shares face coordinates<br/>Interior modes and quadrature evaluations<br/>remain local to each cell"]
+    C["Advance nonlinear equilibrium through eight loads<br/>Reconstruct nodal displacements and sum<br/>the projected vertical platen reactions"]
+    A --> B --> C
+```
 
 ## Hyper-reduction
 

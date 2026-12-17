@@ -8,7 +8,7 @@ evaluations per residual from 448,000 to 207,000. The 13 interface and 32
 interior modes are unchanged. The sampled solver took 16.0% less time than
 fully integrated DD-FEM and 70.2% less time than full FEM.
 
-![Compression and quadrature samples in one top cell](compression.gif)
+[![Compression and quadrature samples in one top cell](compression.png)](compression.mp4)
 
 [Animation](compression.mp4) · [Final state](compression.png) ·
 [Reaction curve](reaction.png) · [Timings and errors](benchmark.json) ·

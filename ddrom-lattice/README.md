@@ -9,13 +9,23 @@ For [nonlinear strut-to-strut self-contact](contact/self_contact/README.md),
 see the connected solid-plate lattice, its compression and unloading movie,
 and the matched FEM timing and accuracy checks.
 
-![Lattice compression comparison](linear/results/compression.gif)
+[![Lattice compression comparison](linear/results/compression.png)](linear/results/compression.mp4)
 
 [Still image](linear/results/compression.png) · [Compression movie](linear/results/compression.mp4) · [Measurements](linear/results/benchmark.json) · [Frozen interface basis](linear/results/basis.npz)
 
 The movie shows a quasistatic ramp obtained by scaling the computed linear
 solutions. The deformation scale is 100×. All timing and error values refer
 to the final load. The apparent bending in the view is exaggerated.
+
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["Load a 2 × 2 × 2 lattice in 18 ways<br/>Collect 216 interface displacement snapshots<br/>Retain six rigid and four POD face modes"]
+    B["Build a 10 × 10 × 10 specimen<br/>Identify matching faces on neighboring cells<br/>One set of ten coefficients represents<br/>all 27 displacements on each reduced face"]
+    C["Condense the cell interiors and solve<br/>shared face and platen displacements<br/>Recover nodal deformation and top reaction"]
+    A --> B --> C
+```
 
 ## Woodpile compression and self-contact
 
@@ -155,7 +165,7 @@ compares optimized full FEM and DD-FEM on 64, 216 and 1,000 cells.
 On 1,000 cells the speedup was 4.31× for the original load and 4.28×
 for the shifted load.
 
-![Original nonlinear compression example at true scale](nonlinear/results/compression.gif)
+[![Original nonlinear compression example at true scale](nonlinear/results/compression.png)](nonlinear/results/compression.mp4)
 
 ## Next experiment
 
