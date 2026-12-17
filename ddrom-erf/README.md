@@ -18,6 +18,8 @@ Git tracks the seven looping GIFs. The reproduction commands below generate full
 
 ### Tracer transport in sheared wind
 
+[Local training, patch assembly and global solve](tracer/results/README.md#from-local-training-to-the-global-solve)
+
 ![Eight tracer plumes move in sheared wind. The panels compare the full grid, DD-LS-ROM and absolute error.](./tracer/results/ERF-DD-FEM-Scaleup.gif)
 
 <details>
@@ -36,6 +38,8 @@ Git tracks the seven looping GIFs. The reproduction commands below generate full
 
 ### Advecting isentropic vortices
 
+[Local training, patch assembly and global solve](vortex/results/README.md#from-local-training-to-the-global-solve)
+
 ![Four sharp and four smooth vortices move across the grid. The rank map tracks patches with 3, 64 or 160 modes.](./vortex/results/ERF-DD-FEM-Vortex-Mixed.gif)
 
 <details>
@@ -46,6 +50,8 @@ Git tracks the seven looping GIFs. The reproduction commands below generate full
 </details>
 
 ### Density current with adaptive residual sampling
+
+[Local training, patch assembly and global solve](density_current/results/README.md#from-local-training-to-the-global-solve)
 
 ![Two 12.8 km training runs and a 25.6 km prediction. The patch insets show 64 and 16 residual evaluations.](./density_current/results/Density-Current-Hyper-Grids.gif)
 

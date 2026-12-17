@@ -11,6 +11,20 @@ This guide uses the scripts included in the public distribution. Run all
 commands from the repository root. Datasets and trained models are generated
 locally and are not included in the public distribution.
 
+## From local training to the global solve
+
+```mermaid
+flowchart LR
+    A["3 × 3 periodic tiles<br/>Vary the forcing angles<br/>Pool tile snapshots of u, v and p<br/>Fit a POD basis or decoder for each field"]
+    B["15 × 15 tiles<br/>Each tile owns three sets of coordinates<br/>Decode neighbor stencil values for<br/>momentum and incompressibility"]
+    C["Gauss–Newton updates the coupled<br/>coordinates with a mean-pressure penalty<br/>Decode velocity and pressure on all tiles"]
+    A --> B --> C
+```
+
+![Local velocity snapshot, POD mode and reconstructed velocity in a larger periodic shear-flow test](media/pod-transfer.png)
+
+The [small POD illustration](plot_pod_transfer.py) uses a periodic shear forcing. The benchmark uses spatially varying forcing angles and also trains on pressure.
+
 ## Requirements
 
 Use a Python environment with:
