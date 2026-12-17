@@ -1,0 +1,130 @@
+[
+  {
+    "backend": "pardiso",
+    "host": "Dane",
+    "threads": 1,
+    "grid": "uniform2",
+    "model": "fem",
+    "pitches": 2,
+    "levels": [
+      0,
+      0.025,
+      0.05
+    ],
+    "onset": null,
+    "pairs": [],
+    "job": "single-node-2x2",
+    "coordinates": 21727,
+    "peak_residual": 1.3760942479310488e-07,
+    "evaluations": 47,
+    "loads": [
+      0,
+      1.982897124364058,
+      3.9226466149244743
+    ],
+    "online_s": 9.175715137738734,
+    "tangent_s": 0.7603964426089078,
+    "linear_s": 4.359433283098042,
+    "search_s": 3.9875639411620796,
+    "wall_s": 9.699255739105865,
+    "speedup": 1,
+    "displacement_change": 0,
+    "load_change": 0
+  },
+  {
+    "backend": "pardiso",
+    "host": "Dane",
+    "threads": 8,
+    "grid": "uniform2",
+    "model": "fem",
+    "pitches": 2,
+    "levels": [
+      0,
+      0.025,
+      0.05
+    ],
+    "onset": null,
+    "pairs": [],
+    "job": "single-node-2x2",
+    "coordinates": 21727,
+    "peak_residual": 1.376093182313752e-07,
+    "evaluations": 47,
+    "loads": [
+      0,
+      1.9828971246838023,
+      3.9226466146757843
+    ],
+    "online_s": 6.527963171014562,
+    "tangent_s": 0.5902461849618703,
+    "linear_s": 2.995990630472079,
+    "search_s": 2.9235685791354626,
+    "wall_s": 7.1229963588994,
+    "speedup": 1.4056015478887367,
+    "displacement_change": 2.9221793004061074e-15,
+    "load_change": 9.215929458210202e-11
+  },
+  {
+    "backend": "pardiso",
+    "host": "Dane",
+    "threads": 1,
+    "grid": "uniform2",
+    "model": "ddfem",
+    "pitches": 2,
+    "levels": [
+      0,
+      0.025,
+      0.05
+    ],
+    "onset": null,
+    "pairs": [],
+    "job": "single-node-2x2",
+    "coordinates": 2848,
+    "peak_residual": 1.3774215678151302e-07,
+    "evaluations": 45,
+    "loads": [
+      0,
+      1.9864987025286496,
+      3.926769984516909
+    ],
+    "online_s": 3.0260830242186785,
+    "tangent_s": 0.8612805125303566,
+    "linear_s": 0.3515463734511286,
+    "search_s": 1.7250286627095193,
+    "wall_s": 4.32239838805981,
+    "speedup": 1,
+    "displacement_change": 0,
+    "load_change": 0
+  },
+  {
+    "backend": "pardiso",
+    "host": "Dane",
+    "threads": 8,
+    "grid": "uniform2",
+    "model": "ddfem",
+    "pitches": 2,
+    "levels": [
+      0,
+      0.025,
+      0.05
+    ],
+    "onset": null,
+    "pairs": [],
+    "job": "single-node-2x2",
+    "coordinates": 2848,
+    "peak_residual": 1.377421565095775e-07,
+    "evaluations": 52,
+    "loads": [
+      0,
+      1.9864987021733782,
+      3.926769984801126
+    ],
+    "online_s": 1.7064817508216947,
+    "tangent_s": 0.5289892784785479,
+    "linear_s": 0.3680629674345255,
+    "search_s": 0.7685161896515638,
+    "wall_s": 2.914534632116556,
+    "speedup": 1.7732876561742177,
+    "displacement_change": 4.1390741078041033e-11,
+    "load_change": 1.0338690553197356e-10
+  }
+]

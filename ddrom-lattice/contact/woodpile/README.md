@@ -7,6 +7,11 @@ Across three new comparisons, DD-FEM ran **about 4× faster online**
 with **about 1.25% load-curve error**. The sequential rerun shown below
 measured **4.15× speed-up** and **1.24% load-curve error**.
 
+**Multicore results on Dane.** On 32 cores, the same 8 × 8 comparison through
+50% compression measured **8.14× online speed-up** and **1.27% load-curve error**.
+The [Dane report](results/dane/README.md) includes a separate 1–32 core sweep
+through 5% compression. [Reproduce both stages or redraw the plots](DANE.md).
+
 [Validation report](results/validation/README.md) · [Watch the 35-second MP4](results/validation/serial/woodpile.mp4) · [Compare all runs](results/validation/comparison.csv) · [Reproduce the example](#reproduce-the-example)
 
 [![Sequential rerun showing three training specimens, component transfer and the 8 × 8 comparison with full FEM](results/validation/serial/results.png)](results/validation/serial/woodpile.mp4)
@@ -176,6 +181,12 @@ macOS. Other Unix platforms need CBLAS headers and a BLAS library linkable
 with `-lblas`. The SciPy fallback uses a different sparse solver and has
 not been benchmarked here. Allow several hours for the full workflow.
 Use FFmpeg with libx264 on your PATH to encode the movie and GIF.
+
+### Run on multiple cores
+
+Set `WOODPILE_THREADS` before starting Python to control assembly and collision
+detection. For the Linux oneMKL sparse solver and the single-node Slurm
+launcher, follow the [Dane instructions](DANE.md) from the repository root.
 
 ### Regenerate the original visuals without a solve
 

@@ -4,6 +4,7 @@ import ctypes as ct
 from functools import lru_cache
 from pathlib import Path
 import subprocess
+import os
 import sys
 import tempfile
 
@@ -14,29 +15,53 @@ from scipy.sparse.linalg import splu
 
 @lru_cache(None)
 def library():
-    if sys.platform != "darwin":
+    mkl = os.environ.get("WOODPILE_SOLVER") == "pardiso"
+    if mkl:
+        root = Path(os.environ["MKLROOT"])
+        if os.getenv("MKL_INTERFACE_LAYER", "LP64") != "LP64":
+            raise ValueError("PARDISO expects an LP64 oneMKL installation")
+        flags = [
+            "-I" + str(root / "include"),
+            "-L" + str(root / "lib/intel64"),
+            "-lmkl_rt",
+            "-lpthread",
+            "-lm",
+            "-ldl",
+        ]
+    elif sys.platform == "darwin":
+        flags = ["-framework", "Accelerate"]
+    else:
         return None
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "factor.so"
+        code = "schur_mkl.c" if mkl else "schur_factor.c"
         subprocess.run(
             [
                 "cc",
                 "-O3",
                 "-shared",
                 "-fPIC",
-                str(Path(__file__).with_name("schur_factor.c")),
-                "-framework",
-                "Accelerate",
+                str(Path(__file__).with_name(code)),
+                *flags,
                 "-o",
                 str(path),
             ],
             check=True,
         )
         lib = ct.CDLL(str(path))
+    lib.pardiso = mkl
+
+    def checked(status, fn, args):
+        if status:
+            raise np.linalg.LinAlgError(f"{fn.__name__} PARDISO error {status}")
+        return None
+
+    if mkl:
+        lib.wp_solve.errcheck = lib.wp_solve_float.errcheck = checked
     p = ct.c_void_p
     lib.wp_factor.restype = p
     lib.wp_factor.argtypes = [ct.c_int, p, p, p]
-    lib.wp_solve.restype = None
+    lib.wp_solve.restype = ct.c_int if mkl else None
     lib.wp_solve.argtypes = [p, ct.c_int, p]
     lib.wp_destroy.restype = None
     lib.wp_destroy.argtypes = [p]
@@ -51,7 +76,7 @@ def library():
     lib.wp_numeric_float.argtypes = [p, p]
     lib.wp_numeric_float.restype = p
     lib.wp_solve_float.argtypes = [p, ct.c_int, p]
-    lib.wp_solve_float.restype = None
+    lib.wp_solve_float.restype = ct.c_int if mkl else None
     lib.wp_free_float.argtypes = [p]
     lib.wp_free_float.restype = None
     return lib

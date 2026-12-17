@@ -6,6 +6,7 @@ import json
 import shutil
 from finite import HERE, GRID, GRIDS, OUT, advance
 from finite_onset import refine
+from parallel_woodpile import workers
 from simulate import ipc
 from woodpile_fast import FastSpecimen
 
@@ -91,6 +92,7 @@ def run(n, onset=False, resume=False, stop=0.5, guard=False, long_snap=False):
             )
         }
         spec.update(grid=GRID, subdivisions=GRIDS[GRID], max_newton=1600)
+        spec["ipc_threads"] = workers(4)
         spec["max_platen_iterations"] = 24
         spec["guard"] = guard
         if guard:
@@ -98,7 +100,7 @@ def run(n, onset=False, resume=False, stop=0.5, guard=False, long_snap=False):
 
             spec.update(guard_after=START, guard_limit=LIMIT)
         (reference / "protocol.json").write_text(json.dumps(spec, indent=2) + "\n")
-    ipc.set_num_threads(4)
+    ipc.set_num_threads(workers(4))
 
     def model(n):
         m = factory(n)

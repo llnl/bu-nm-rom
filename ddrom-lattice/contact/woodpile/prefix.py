@@ -6,6 +6,7 @@ import numpy as np
 from finite import GRID, GRIDS, HERE, advance
 from finite_onset import refine
 from corner_guard import START, LIMIT
+from parallel_woodpile import workers
 from simulate import ipc
 from volume_pod import ROOT, build, describe
 from volume_rule import apply
@@ -15,7 +16,7 @@ from volume_block import DirectModel
 
 
 def run():
-    ipc.set_num_threads(4)
+    ipc.set_num_threads(workers(4))
     cfg = json.loads((HERE / "schedule.json").read_text())
     root = ROOT / "matched"
     folder = root / "ddfem8"
@@ -28,6 +29,7 @@ def run():
     mask = apply(8, dict(np.load(rule)))
     cfg.update(
         grid=GRID,
+        ipc_threads=workers(4),
         subdivisions=GRIDS[GRID],
         max_newton=1600,
         max_platen_iterations=160,

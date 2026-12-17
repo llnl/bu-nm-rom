@@ -6,6 +6,7 @@ import json
 import numpy as np
 from finite_report import Surface, audit, load_response
 from finite import OUT, GRID, Specimen, parallel_contact
+from parallel_woodpile import workers
 from simulate import ipc
 from contact_pod import read, snapshots, choose, extend, sha, ROOT, MAX_COORDINATES
 from contact_coupon import train, augment
@@ -80,7 +81,7 @@ def subspace_error(A, B):
 
 def verify(root, stop=0.5):
     assert GRID == "uniform2"
-    ipc.set_num_threads(4)
+    ipc.set_num_threads(workers(4))
     root = root.resolve()
     folder = root / "ddfem8"
     cfg = read(root / "protocol.json")

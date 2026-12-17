@@ -119,6 +119,7 @@ class Assembly:
     def __init__(self, model):
         self.lib = kernels()
         self.threads = model.projector.threads
+        self.workers = model.projector.workers
         self.model = model
         self.nd = model.T.shape[1]
         blocks = model.blocks
@@ -181,10 +182,12 @@ class Assembly:
             z = self.groups[index, 3]
             assert len(np.unique(z[z >= 0])) == np.sum(z >= 0)
             work = np.r_[self.groups[cuts[:-1], 0], self.groups[cuts[-1] - 1, 1]]
-            split = cuts[np.searchsorted(work, np.linspace(work[0], work[-1], 5))]
+            split = cuts[
+                np.searchsorted(work, np.linspace(work[0], work[-1], self.workers + 1))
+            ]
             self.passes.append(list(zip(split, split[1:])))
         n, r = map(int, self.meta[:, :2].max(axis=0))
-        self.work = np.empty((4, (3 * n + 96) * r))
+        self.work = np.empty((self.workers, (3 * n + 96) * r))
         self.head = np.empty((self.m, self.m), np.int32)
         self.links = np.empty((0, 4), np.int32)
         assert model.body.e.dtype == np.int32 and model.body.e.flags.c_contiguous
@@ -224,7 +227,7 @@ class Assembly:
 
         minimum = np.inf
         for ranges in self.passes:
-            minimum = min(minimum, min(self.threads.map(worker, range(4))))
+            minimum = min(minimum, min(self.threads.map(worker, range(self.workers))))
         if not np.isfinite(minimum):
             return np.inf, None, None, minimum
         return (
@@ -270,7 +273,7 @@ class Assembly:
         pairs = ints(np.column_stack((row, col, edges[:-1])))
         heads = ints(self.head[row, col])
         values = np.empty(edges[-1])
-        bounds = np.searchsorted(edges, np.linspace(0, edges[-1], 5))
+        bounds = np.searchsorted(edges, np.linspace(0, edges[-1], self.workers + 1))
 
         def worker(j):
             self.lib.trace(
@@ -288,5 +291,5 @@ class Assembly:
                 ),
             )
 
-        list(self.threads.map(worker, range(4)))
+        list(self.threads.map(worker, range(self.workers)))
         return Matrix(self, pairs, values)

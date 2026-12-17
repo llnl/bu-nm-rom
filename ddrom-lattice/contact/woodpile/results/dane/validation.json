@@ -1,0 +1,33 @@
+{
+  "full_history_sha256": "64d3ec31d3dff7cd7cda43fcfba135308aeddcedd487cd03a46a7afdd609a92f",
+  "dd_history_sha256": "c6fa1f82ba9bb674f84cde00472a898ff4f1ce9fbe0da289d6ea14b698966811",
+  "full_onset": [
+    0.26625,
+    0.2675
+  ],
+  "dd_onset": [
+    0.2675,
+    0.26875000000000004
+  ],
+  "full_peak_reassembled_residual": 1.764069719371264e-07,
+  "dd_peak_projected_residual": 1.2088116683849111e-08,
+  "full_seconds": 10755.27314655995,
+  "dd_seconds": 1320.6492604182567,
+  "full_final_N": 1056.3591997377666,
+  "dd_final_N": 1075.5308032447354,
+  "speedup": 8.143928497074006,
+  "relative_load_curve_error": 0.012737569851718736,
+  "final_displacement_error": 0.018638895101689815,
+  "peak_rebuilt_subspace_error": 1.1731408910749398e-11,
+  "full_min_J_bound": 0.00010938780141393378,
+  "dd_min_J_bound": 9.459064724822747e-05,
+  "full_final_gap_mm": 0.0014408868615780662,
+  "dd_final_gap_mm": 0.0014417558417963395,
+  "updates": 8,
+  "coordinates": 38918,
+  "points": 440104,
+  "full_max_relative_imbalance": 7.165507110809951e-06,
+  "dd_max_relative_imbalance": 1.7430960344835648e-10,
+  "full_intersections": 0,
+  "dd_intersections": 0
+}

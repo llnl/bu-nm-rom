@@ -7,6 +7,7 @@ from time import perf_counter
 
 import numpy as np
 from scipy import sparse
+from parallel_woodpile import configure_body
 from symmetric import solve as symmetric_solve, native
 from simulate import Woodpile, Solid, geometry, FACES, HALF_HEIGHT, PITCH, HERE, ipc
 
@@ -60,6 +61,7 @@ class Specimen(Woodpile):
         self.n = n
         self.x, self.e, self.ids, self.flips = mesh(n)
         self.body = Solid(self.x, self.e)
+        configure_body(self.body)
         faces = self.e[:, FACES].reshape(-1, 4)
         _, idx, count = np.unique(
             np.sort(faces, axis=1), axis=0, return_index=True, return_counts=True

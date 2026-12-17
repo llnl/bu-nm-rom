@@ -71,7 +71,7 @@ class BlockPlan:
         self.handle = self.lib.wp_plan(
             a.nd,
             *ptr(self.cols, self.rows),
-            1 if self.condense else 2,
+            (4 if self.lib.pardiso else 1) if self.condense else 2,
             self.ordering.ctypes.data,
         )
         if not self.handle:

@@ -8,6 +8,7 @@ import numpy as np
 
 from finite import HERE, GRID, advance
 from refined_fem import factory
+from parallel_woodpile import workers
 from simulate import ipc
 from volume_pod import ROOT, collection, transforms, family_name, affine
 from volume_solve import sha
@@ -16,7 +17,7 @@ from volume_solve import sha
 def continue_coupon():
     if GRID != "uniform2":
         raise ValueError("Use the fully refined grid")
-    ipc.set_num_threads(4)
+    ipc.set_num_threads(workers(4))
     target = ROOT / "contact6"
     if not target.exists():
         shutil.copytree(ROOT / "guarded6", target)

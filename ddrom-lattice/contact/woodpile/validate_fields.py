@@ -8,6 +8,7 @@ import csv
 import numpy as np
 from finite import Specimen, parallel_contact
 from corner_guard import evaluate
+from parallel_woodpile import workers
 from simulate import ipc
 
 
@@ -173,7 +174,7 @@ def check(case):
 
 
 if __name__ == "__main__":
-    ipc.set_num_threads(4)
+    ipc.set_num_threads(workers(4))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "cases", nargs="+", help="Case names under runs/ after the verify stage"

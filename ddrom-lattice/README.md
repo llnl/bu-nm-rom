@@ -37,6 +37,11 @@ measured **4.15× online speed-up** and **1.24% load-curve error**.
 See the [animated walkthrough](contact/woodpile/results/validation/serial/woodpile.mp4)
 and [load measurements](contact/woodpile/results/validation/serial/loads.csv).
 
+On 32 cores of a single Dane node, the 8 × 8 adaptive solve took **22.01 min**
+versus **179.25 min** for full FEM through 50% compression. See the
+[scaling and self-contact plots](contact/woodpile/results/dane/README.md)
+and [multicore reproduction guide](contact/woodpile/DANE.md).
+
 The [adaptive 16 × 16 example](contact/woodpile/ADAPTIVE16.md) reuses the
 same training specimens. The original run achieved 7.03× speed-up at
 1.70% load-curve error. A fresh DD-FEM run achieved 4.34× at 2.95%.

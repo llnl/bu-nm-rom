@@ -2,6 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 import ctypes as ct
+from parallel_woodpile import workers
 from functools import lru_cache
 from pathlib import Path
 import subprocess
@@ -41,7 +42,8 @@ class Projector:
     """Store each block product once and reflect the off-diagonal blocks."""
 
     def __init__(self, body, blocks, correction, *, packed_only=False):
-        self.threads = ThreadPoolExecutor(max_workers=4)
+        self.workers = workers(4)
+        self.threads = ThreadPoolExecutor(max_workers=self.workers)
         self.fn = kernel()
         tag = np.full(body.nd, -1, dtype=np.int32)
         local = np.empty(body.nd, dtype=np.int32)
@@ -112,9 +114,9 @@ class Projector:
             )
         self.jobs = np.ascontiguousarray(sizes, dtype=np.int32)
         costs = np.r_[0, np.cumsum(cost)]
-        cuts = np.searchsorted(costs, np.linspace(0, costs[-1], 5))
+        cuts = np.searchsorted(costs, np.linspace(0, costs[-1], self.workers + 1))
         self.slices = list(zip(cuts, cuts[1:]))
-        self.work = np.empty((4, max_tmp))
+        self.work = np.empty((self.workers, max_tmp))
         if packed_only:
             # Direct assembly reuses the fixed correction. No scalar graph
             # or nodal-to-block projection is needed during Newton steps.
@@ -143,7 +145,7 @@ class Projector:
         def run(k):
             self.fn(*self.slices[k], *pointers, self.work[k].ctypes.data)
 
-        list(self.threads.map(run, range(4)))
+        list(self.threads.map(run, range(self.workers)))
         return out
 
     def apply(self, values):

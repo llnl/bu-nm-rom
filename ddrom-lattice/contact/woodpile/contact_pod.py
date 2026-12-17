@@ -13,6 +13,7 @@ import numpy as np
 
 from finite import GRID, advance
 from corner_guard import START, evaluate
+from parallel_woodpile import workers
 from simulate import ipc
 from volume_pod import ROOT, assemble_blocks, build
 from volume_rule import apply
@@ -272,7 +273,7 @@ def main():
     assert cfg["direct"] and cfg["grid"] == GRID and cfg["guard_after"] == START
     assert cfg["basis_sha256"] == sha(ROOT / "all.npz")
     assert cfg["rule_sha256"] == sha(ROOT / "eqp_all.npz")
-    ipc.set_num_threads(4)
+    ipc.set_num_threads(workers(4))
     data = dict(np.load(ROOT / "all.npz"))
     stop = START
     if args.late_coupon:
