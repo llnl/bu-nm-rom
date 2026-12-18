@@ -1,0 +1,13 @@
+[
+  {"patch": 16, "rank": 48, "dimension": 24, "windows": 48, "steps": 3, "iterations": 1},
+  {"patch": 16, "rank": 48, "network": "sparse", "dimension": 24, "windows": 48, "steps": 3, "iterations": 1},
+  {"patch": 16, "rank": 48, "dimension": 32, "windows": 80, "steps": 4, "iterations": 1},
+  {"patch": 16, "rank": 48, "network": "silu2", "dimension": 32, "windows": 48, "steps": 4, "iterations": 1},
+  {"patch": 16, "rank": 48, "network": "sparse", "dimension": 30, "windows": 64, "steps": 4, "iterations": 1},
+  {"patch": 16, "rank": 48, "dimension": 56, "windows": 128, "steps": 8, "iterations": 1},
+  {"patch": 16, "rank": 48, "network": "sparse", "dimension": 56, "windows": 128, "steps": 8, "iterations": 1},
+  {"patch": 32, "rank": 80, "dimension": 40, "windows": 96, "steps": 6, "iterations": 1},
+  {"patch": 32, "rank": 80, "network": "silu2", "dimension": 40, "windows": 96, "steps": 6, "iterations": 1},
+  {"patch": 32, "rank": 80, "dimension": 56, "windows": 128, "steps": 8, "iterations": 1},
+  {"patch": 32, "rank": 80, "network": "silu2", "dimension": 56, "windows": 128, "steps": 8, "iterations": 1}
+]

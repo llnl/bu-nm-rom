@@ -5,6 +5,7 @@ channels:
 dependencies:
   - python=3.11
   - numpy
+  - h5py
   - scipy>=1.12
   - numba
   - scikit-sparse<0.5

@@ -45,6 +45,18 @@ jobs:
           python -c 'from packed import native; assert native is not None'
           cd ../elastic-rod/supercoil/multi
           python -c 'from native import library; assert hasattr(library(), "newton")'
+      - name: Build Athena++ for OT residual and sampling tests
+        run: |
+          cd ddrom-mhd/orszag-tang
+          python build.py
+          rev=$(python -c "from build import VORTEX_REV; print(VORTEX_REV)")
+          curl -fL "https://codeload.github.com/PrincetonUniversity/athena/tar.gz/$rev" -o .build/athena-vortex.tar.gz
+          python build.py --vortex --online --archive .build/athena-vortex.tar.gz
+          python build_transfer.py
+          python build_transfer.py --reduced
+          python build_transfer.py --sampled
+          python build_transfer.py --history
+        shell: micromamba-shell {0}
       - name: Run unit and regression tests
         run: python -m pytest -ra
         shell: micromamba-shell {0}

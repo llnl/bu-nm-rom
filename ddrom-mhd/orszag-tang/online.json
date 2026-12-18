@@ -1,0 +1,10 @@
+{
+  "p8_r20_d32_linear": {"patch":8,"rank":20,"network":"linear","dimension":32,"windows":48,"steps":4,"iterations":1},
+  "p8_r20_d32_silu2": {"patch":8,"rank":20,"network":"silu2","dimension":32,"windows":48,"steps":4,"iterations":1},
+  "p16_r20_d32_linear": {"patch":16,"rank":20,"network":"linear","dimension":32,"windows":64,"steps":4,"iterations":1},
+  "p16_r20_d32_silu2": {"patch":16,"rank":20,"network":"silu2","dimension":32,"windows":64,"steps":4,"iterations":1},
+  "p32_r80_d48_linear": {"patch":32,"rank":80,"network":"linear","dimension":48,"windows":96,"steps":8,"iterations":1},
+  "p32_r80_d48_silu2": {"patch":32,"rank":80,"network":"silu2","dimension":48,"windows":96,"steps":8,"iterations":1},
+  "p32_r80_d20_linear": {"patch":32,"rank":80,"network":"linear","dimension":20,"windows":32,"steps":4,"iterations":1},
+  "p32_r80_d20_silu2": {"patch":32,"rank":80,"network":"silu2","dimension":20,"windows":32,"steps":4,"iterations":1}
+}

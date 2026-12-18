@@ -1,0 +1,12 @@
+[
+  {"patch": 8, "rank": 24, "dimension": 20, "windows": 64, "steps": 3, "iterations": 1},
+  {"patch": 8, "rank": 24, "network": "silu2", "dimension": 20, "windows": 64, "steps": 3, "iterations": 1},
+  {"patch": 16, "rank": 48, "dimension": 20, "windows": 64, "steps": 3, "iterations": 1},
+  {"patch": 16, "rank": 48, "network": "sparse", "dimension": 20, "windows": 64, "steps": 3, "iterations": 1},
+  {"patch": 32, "rank": 48, "dimension": 12, "windows": 32, "steps": 2, "iterations": 1},
+  {"patch": 32, "rank": 48, "network": "silu2", "dimension": 12, "windows": 32, "steps": 2, "iterations": 1},
+  {"patch": 32, "rank": 48, "dimension": 20, "windows": 64, "steps": 3, "iterations": 1},
+  {"patch": 32, "rank": 48, "network": "band", "dimension": 20, "windows": 64, "steps": 3, "iterations": 1},
+  {"patch": 32, "rank": 80, "dimension": 20, "windows": 96, "steps": 8, "iterations": 1},
+  {"patch": 32, "rank": 80, "network": "tanh1", "dimension": 20, "windows": 96, "steps": 8, "iterations": 1}
+]
