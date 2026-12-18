@@ -71,8 +71,6 @@ this repository.
 ├── ddrom-burgers/     # 2D viscous Burgers experiments
 │   └── README.md      # Data generation, training, simulation, and comparison
 ├── ddrom-erf/         # Tracer, vortex and density-current examples
-├── ddrom-mhd/         # Magnetohydrodynamics examples with Athena++
-│   └── orszag-tang/   # Orszag–Tang vortex arrays with POD and autoencoder DDFEM
 ├── ddrom-ns/          # 2D incompressible Navier–Stokes experiments
 │   └── README.md      # Data generation, training, benchmarks, and comparison
 └── ddrom-diffusion/   # Standalone linear 1D diffusion tutorial
@@ -98,13 +96,6 @@ explain how to point the simulation configurations to your generated model files
 Follow the [diffusion guide](ddrom-diffusion/README.md) for a smaller Python
 environment and a worked example that generates its training data and results
 locally. [View the solution animations](ddrom-diffusion/README.md#solution-animations).
-
-### Magnetohydrodynamics
-
-The [MHD examples](ddrom-mhd/README.md) use Athena++ for finite-volume
-fluxes and constrained transport. The [Orszag–Tang example](ddrom-mhd/orszag-tang/README.md)
-compares POD-DDFEM and autoencoder DDFEM with coarse Athena++ on a 6×6 vortex
-array. [View the Pareto curves](ddrom-mhd/orszag-tang/figures/pareto.png).
 
 ### Additional ERF examples
 
