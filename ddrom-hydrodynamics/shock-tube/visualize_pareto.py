@@ -1,5 +1,6 @@
 """Render the Sod method fronts and a matched comparison of ringing at both waves."""
 
+import csv
 import json
 
 import matplotlib
@@ -13,8 +14,10 @@ from PIL import Image
 
 from benchmark import relative_l1
 from compare_manifolds import front_metrics
+from compare_sod_references import POINTS, comparison
+from visualize_assembly import render as plot_assembly
 from continuous_elements import ContinuousModalPOD
-from pareto_sod import OUT
+from pareto_sod import METHODS, OUT
 from pareto_training import sections, spatial_basis
 from shock_tube import conserved, exact, primitive, sod_waves
 from sod_elements import CompiledDG, rollout
@@ -31,87 +34,53 @@ STYLES = {
 INK = "#192b39"
 
 
-def method_fronts(report):
-    rows = {r["id"]: r for r in report["configurations"]}
-    return {
-        method: [rows[key] for key in report["fronts"]["mean"][method]]
-        for method in STYLES
-    }
+def plot_fronts(report):
+    with POINTS.open(newline="") as stream:
+        points = list(csv.DictReader(stream))
+    # Require the points file to describe the same campaign as the plotted timings.
+    valid = {r["id"]: r for r in report["configurations"] if r["method"] in METHODS and "seconds" in r}
+    if len(valid) != len(points) or set(valid) != {p["id"] for p in points}:
+        raise ValueError("Configuration IDs changed; rerun compare_sod_references.py")
+    for point in points:
+        row = valid[point["id"]]
+        if (float(point["seconds"]) != row["seconds"]
+                or float(point["exact_mean"]) != row["error"]["mean"]):
+            raise ValueError("Benchmark changed; rerun compare_sod_references.py")
 
-
-def plot_fronts(fronts, winners):
-    fig, (whole, detail) = plt.subplots(1, 2, figsize=(11.5, 4.8))
-    fig.subplots_adjust(left=0.083, right=0.98, top=0.73, bottom=0.16, wspace=0.24)
-    fig.text(
-        0.08,
-        0.92,
-        "Speed and accuracy on the Sod shock tube",
-        color=INK,
-        fontsize=19,
-        weight="bold",
-    )
-    for method, (label, color, marker, line) in STYLES.items():
-        points = fronts[method]
-        winner = winners[method]
-        for ax in (whole, detail):
-            ax.plot(
-                [r["speedup"] for r in points],
-                [100 * r["error"]["mean"] for r in points],
-                color=color,
-                ls=line,
-                lw=1.5,
-                marker=marker,
-                ms=3,
-                label=label,
-            )
-            ax.scatter(
-                winner["speedup"],
-                100 * winner["error"]["mean"],
-                marker=marker,
-                s=80,
-                facecolor="white",
-                edgecolor=color,
-                lw=1.8,
-                zorder=5,
-            )
-    for ax, title in [
-        (whole, "All measured front points"),
-        (detail, "Near the 0.30% error target"),
-    ]:
-        ax.set_title(title, loc="left", color=INK, fontsize=12, pad=8)
-        ax.axhline(TARGET_PERCENT, color="#6b7580", lw=1, ls=":", zorder=0)
-        ax.set_xlabel("Speedup over fine DG (×)")
+    groups, fronts = comparison(report, points)
+    fig, axes = plt.subplots(1, 2, sharex=True, sharey=True, figsize=(11, 5.3))
+    fig.subplots_adjust(left=0.08, right=0.98, top=0.74, bottom=0.22, wspace=0.12)
+    fig.suptitle("Sod shock tube   ·   speed versus final field error", fontsize=17,
+                 weight="bold", color=INK, x=0.08, ha="left")
+    for ax, (ref, title) in zip(axes, (("exact", "Analytic Riemann solution"),
+                                       ("fine", "Fine DG(0) solution")), strict=True):
+        ax.set_title(title, loc="left", fontsize=13)
+        ax.set(xscale="log", yscale="log", xlabel="Speedup over fine DG(0) (×)")
+        ax.axhline(TARGET_PERCENT, color="#697a83", ls=":", lw=1)
+        for method, (label, color, marker, line) in STYLES.items():
+            measured = groups[method]
+            front = fronts[ref][method]
+            ax.scatter([p["speedup"] for p in measured], [100 * p["error"][ref] for p in measured],
+                       s=10, marker=marker, c=color, alpha=0.20, linewidths=0)
+            ax.plot([p["speedup"] for p in front], [100 * p["error"][ref] for p in front],
+                    color=color, ls=line, marker=marker, ms=3, lw=1.25,
+                    label="Coarse DG" if method == "DG" else label)
+            at_target = [p for p in front if 100 * p["error"][ref] <= TARGET_PERCENT]
+            if at_target:
+                best = min(at_target, key=lambda p: p["seconds"])
+                ax.scatter(best["speedup"], 100 * best["error"][ref], marker=marker,
+                           s=60, facecolors="white", edgecolors=color, linewidths=1.6, zorder=5)
         ax.grid(axis="y", alpha=0.15)
         ax.spines[["top", "right"]].set_visible(False)
-    whole.set(xscale="log", yscale="log", ylabel="Final mean relative L1 error (%)")
-    whole.set_xticks([0.5, 1, 2, 5, 10, 20, 50])
-    whole.set_yticks([0.1, 0.3, 1, 3, 10])
-    for axis in (whole.xaxis, whole.yaxis):
-        axis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:g}"))
-    speeds = [r["speedup"] for r in winners.values()]
-    detail.set(
-        xlim=(0.7 * min(speeds), 1.24 * max(speeds)),
-        ylim=(0.55 * TARGET_PERCENT, 1.7 * TARGET_PERCENT),
-    )
-    detail.set_yticks([0.2, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50])
-    detail.text(
-        0.97,
-        0.94,
-        "Open symbols = fastest qualifying runs",
-        transform=detail.transAxes,
-        ha="right",
-        va="top",
-        fontsize=9,
-        color=INK,
-    )
-    fig.legend(
-        *whole.get_legend_handles_labels(),
-        loc="upper left",
-        bbox_to_anchor=(0.075, 0.895),
-        ncols=3,
-        frameon=False,
-        fontsize=10,
-    )
+        ax.set_xticks([0.5, 1, 2, 5, 10, 20, 50])
+        ax.set_yticks([0.05, 0.1, 0.3, 1, 3, 10])
+        for axis in (ax.xaxis, ax.yaxis):
+            axis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:g}"))
+    axes[0].set_ylabel("Mean relative L¹ error (%)")
+    fig.legend(*axes[0].get_legend_handles_labels(), ncol=3, loc="upper left",
+               bbox_to_anchor=(0.07, 0.91), frameon=False)
+    fig.text(0.08, 0.05, "Faint markers show measured configurations. Lines join each method’s front. "
+             "Open markers are the fastest at or below 0.30%.", fontsize=10)
     fig.savefig(OUT / "sod-method-fronts.png", dpi=160, facecolor="white")
     plt.close(fig)
 
@@ -319,18 +288,11 @@ def plot_waves(x, times, fields, info):
 
 def render_results():
     report = json.loads((OUT / "ae-tuning-pareto.json").read_text())
-    fronts = method_fronts(report)
-    winners = {
-        method: min(
-            (r for r in rows if 100 * r["error"]["mean"] <= TARGET_PERCENT),
-            key=lambda r: r["seconds"],
-        )
-        for method, rows in fronts.items()
-    }
     x, times, fields, info = ringing_case(report)
     with plt.rc_context():
         plt.style.use("default")
-        plot_fronts(fronts, winners)
+        plot_fronts(report)
+        plot_assembly(report)
         plot_waves(x, times, fields, info)
     (OUT / "sod-ringing.json").write_text(
         json.dumps(info, indent=2, allow_nan=False) + "\n"

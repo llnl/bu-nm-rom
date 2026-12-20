@@ -11,6 +11,7 @@ from numpy.testing import assert_allclose
 EXAMPLE = Path(__file__).resolve().parents[1] / "ddrom-hydrodynamics/shock-tube"
 with patch.object(sys, "path", [str(EXAMPLE), *sys.path]):
     from autoencoder import FrontAutoencoder, Gate, hidden_layer
+    from compare_sod_references import coarse_matches, comparison
     from pareto_elements import LinearDG, ModalPOD
     from pareto_sod import frontier
     from shock_tube import conserved
@@ -30,6 +31,33 @@ def test_pareto_ties_and_distinct_field_fronts():
     ]
     assert [r["id"] for r in frontier(rows, "mean")] == ["b", "d", "e"]
     assert [r["id"] for r in frontier(rows, "density")] == ["a"]
+
+
+def test_coarse_matches_use_one_strict_winner_per_reference():
+    def point(name, method, seconds, analytic, fine, cells=8):
+        return {
+            "id": name, "method": method, "native_cells": cells,
+            "seconds": seconds, "speedup": 4 / seconds,
+            "q25_seconds": seconds - 0.1, "q75_seconds": seconds + 0.1,
+            "exact_mean": analytic, "fine_mean": fine,
+        }
+
+    points = [
+        point("coarse", "DG", 2, 0.4, 0.4),
+        point("reference", "DG", 4, 0.1, 0.0, cells=16),
+        point("fast", "POD", 1, 0.4, 0.3),
+        point("accurate", "POD", 2, 0.1, 0.1),
+        point("close", "AE", 1.95, 0.3, 0.5),
+    ]
+    groups, fronts = comparison({"common_cells": 16}, points)
+    assert [p["id"] for p in groups["DG"]] == ["coarse"]
+    matches = {r["reference"]: r for r in coarse_matches(fronts)}
+    assert matches["exact"]["POD_id"] == ""
+    assert matches["exact"]["AE_id"] == "close"
+    assert matches["exact"]["AE_separated_iqr"] is False
+    assert matches["fine"]["POD_id"] == "fast"
+    assert matches["fine"]["POD_separated_iqr"] is True
+    assert matches["fine"]["AE_id"] == ""
 
 
 @pytest.mark.parametrize("activation", ["tanh", "rational", "silu"])

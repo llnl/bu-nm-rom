@@ -1,6 +1,6 @@
 # Sod shock-tube experiments and training details
 
-The [example overview](README.md) shows the current global wave comparison and method-wise Pareto fronts. The sections below document the tuning, element-size and earlier baseline experiments. Each timing table uses the reference run for its own experiment.
+The [example overview](README.md) shows the current global wave comparison and method-wise Pareto fronts. The [two-reference comparison](README.md#speed-versus-accuracy) pairs the original analytic errors with errors from replay against the fine DG trajectory, using the same archived timing trials. The sections below document the tuning, element-size and earlier baseline experiments. Each timing table uses the reference run for its own experiment.
 
 ## Tuning the autoencoder and its latent dimension
 
