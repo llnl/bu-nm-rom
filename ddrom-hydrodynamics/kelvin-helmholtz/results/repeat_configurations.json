@@ -602,6 +602,26 @@
             6,
             48
           ]
+        },
+        "pod_n128_m8_r64_k200_s2": {
+          "family": "pod",
+          "n": 128,
+          "dt": 0.00025,
+          "stride": 2,
+          "artifact": "fixtures/pareto/bd5ed98ecca7/basis.npz",
+          "artifact_sha256": "bd5ed98ecca7416407783ee443bc13930d19c24d29dfb0f27dedd26a9232a393",
+          "measured_fit_manifest_sha256": "1c60b8ef497fa00c23df2d781e1895ebcea659158cdf46e3f1e92985c2549517",
+          "portable_fit_manifest_sha256": "1c60b8ef497fa00c23df2d781e1895ebcea659158cdf46e3f1e92985c2549517",
+          "learned_coordinates": 64,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            8,
+            8
+          ],
+          "tile_grid_rows_columns": [
+            16,
+            128
+          ]
         }
       },
       "velocity_only": true

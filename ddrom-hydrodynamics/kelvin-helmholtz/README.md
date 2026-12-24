@@ -18,7 +18,44 @@ The full FEM and DD-FEM solvers use Taylor–Hood P2/P1 elements on a rectangula
 
 The fastest coarse FEM case motivates a separate low-resolution setting. Transfer the same eight donor fields to a `36 × 36` grid and extract 34,560 constrained velocity crops on `6 × 6` tiles. Both fast DD-FEM models use 24 learned and three analytic coordinates per tile. The autoencoder adds a four-unit sparse tanh decoder with a 12-mode correction. Both use a convection stride of two and 48 steps per saved frame. These settings trade fine vortex structure for runtime. [Fast POD training record](fixtures/pareto/e4585fc4f8f2/summary.json) · [Fast autoencoder training record](fixtures/pareto/1295e34eb923/model.json)
 
+The 1 × 4 and 1 × 8 domains are held out of all donor fits. The timing campaign reuses them as development benchmarks for selecting online operating points.
+
 ## Accuracy and speed
+
+### Repeated comparison through `t = 6`
+
+Use the median of two fine FEM timings per width as the speedup reference. Both fine meshes use 128 rectangular cells per unit length, with each cell split into two triangles. Their median online times were 653.78 s on `1 × 4` and 1,301.79 s on `1 × 8`. Every candidate advances through the same time horizon with 121 common output times. The errors use the fine FEM fields on the common refinement of the two meshes.
+
+These runs use one numerical thread per solver on an Apple M4 Max MacBook Pro running arm64 macOS. The fastest comparisons were timed in sequential interleaved order. The longer comparisons were timed in batches of up to three independent solver processes. The timers include time stepping, reconstruction, diagnostics, and copying the saved fields. Training, solver setup, file serialization, and scoring are excluded. On `1 × 4`, full FEM saves the pressure field and DD-FEM saves the pressure trace. On `1 × 8`, both methods retain only velocity fields and pressure diagnostics. The comparison metrics use velocity and vorticity.
+
+**1 × 4 periodic domain**
+
+![Repeated space–time velocity and vorticity Pareto fronts for the 1×4 domain.](results/repeated/1x4/pareto.png)
+
+[Repeated timing samples](results/repeated/1x4/repeated_timings.json) · [Gate inputs](results/repeated/1x4/points.csv) · [Timing-range witnesses](results/repeated/1x4/range_matches.csv)
+
+**1 × 8 periodic domain**
+
+![Repeated space–time velocity and vorticity Pareto fronts for the 1×8 domain.](results/repeated/1x8/pareto.png)
+
+[Repeated timing samples](results/repeated/1x8/repeated_timings.json) · [Gate inputs](results/repeated/1x8/points.csv) · [Timing-range witnesses](results/repeated/1x8/range_matches.csv)
+
+The repeated campaign includes all 27 coarse FEM configurations and 22 selected DD-FEM configurations across the two domains. For every coarse FEM point on a measured front, both DD-FEM families contain a case with strictly lower error whose slower timing repeat is still faster than the coarse FEM case's faster repeat. The checks cover space–time and peak errors for velocity and vorticity.
+
+The `36`-cell DD-FEM configurations improve the fast endpoint of both fronts. The same pre-trained model for each family is reused on both widths.
+
+| Domain | Method | Median online time | Space–time vorticity error | Fine FEM speedup |
+| --- | --- | ---: | ---: | ---: |
+| 1 × 4 | Coarse FEM, 24 cells per unit length | 3.244 s | 217.209% | 201.54× |
+| 1 × 4 | POD DD-FEM, rank 24 | 1.712 s | 94.370% | 381.91× |
+| 1 × 4 | Autoencoder DD-FEM, latent size 24 | 1.886 s | 94.448% | 346.62× |
+| 1 × 8 | Coarse FEM, 24 cells per unit length | 5.827 s | 217.086% | 223.43× |
+| 1 × 8 | POD DD-FEM, rank 24 | 3.383 s | 93.536% | 384.79× |
+| 1 × 8 | Autoencoder DD-FEM, latent size 24 | 3.623 s | 93.608% | 359.27× |
+
+For the high-accuracy comparison, the rank-64 POD basis on a 128-cell-per-unit grid gives 0.349% space–time vorticity error at both widths. Its median online times are 97.63 s and 200.85 s. The 96-cell coarse FEM runs take 169.55 s and 354.96 s at about 1.54% vorticity error.
+
+### Original single-run sweep
 
 Straight segments connect the nondominated points within each family. Faint markers show the other completed measurements. Width adds columns and keeps the physical height at one. Each width uses the corresponding fine FEM solution through `t = 6` as the reference for **both** error and speedup.
 
@@ -89,7 +126,7 @@ python plot_pareto.py --scores results/1x4/scores.csv --output pareto-1x4.png
 python plot_pareto.py --scores results/1x8/scores.csv --output pareto-1x8.png
 ```
 
-The two packaged checkpoints are sufficient for the four-configuration rerun. The larger archived sweeps also used additional frozen checkpoints. Their measurements and configuration metadata are included for plotting and comparison.
+The two rank-40 checkpoints reproduce the four-configuration benchmark. The archived sweeps also used additional frozen checkpoints. Their measurements and configuration metadata are included for plotting and comparison.
 
 ### Repeat a case from the extended comparison
 
@@ -99,4 +136,11 @@ The [configuration ledger](results/repeat_configurations.json) records the compe
 python repeat_case.py --width 4 --case fine_fem --output fine-1x4
 python repeat_case.py --width 4 --case pod_n36_m6_r24_k48_s2 --output fast-pod-1x4
 python score.py --reference fine-1x4/trial-01 --candidate fast-pod-1x4/trial-01 --output fast-pod-1x4-scores.json
+```
+
+The case command runs its repeats sequentially and measures the timings under the reader's local load. Use the recorded scores to regenerate the published figures.
+
+```bash
+python plot_pareto.py --scores results/repeated/1x4/scores.csv --output repeated-1x4.png
+python plot_pareto.py --scores results/repeated/1x8/scores.csv --output repeated-1x8.png
 ```
