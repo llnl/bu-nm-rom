@@ -48,9 +48,14 @@ def plot_fronts(report):
             raise ValueError("Benchmark changed; rerun compare_sod_references.py")
 
     groups, fronts = comparison(report, points)
+    render_fronts(groups, fronts, OUT / "sod-method-fronts.png",
+                  "Sod shock tube   ·   speed versus final field error")
+
+
+def render_fronts(groups, fronts, path, title):
     fig, axes = plt.subplots(1, 2, sharex=True, sharey=True, figsize=(11, 5.3))
     fig.subplots_adjust(left=0.08, right=0.98, top=0.74, bottom=0.22, wspace=0.12)
-    fig.suptitle("Sod shock tube   ·   speed versus final field error", fontsize=17,
+    fig.suptitle(title, fontsize=17,
                  weight="bold", color=INK, x=0.08, ha="left")
     for ax, (ref, title) in zip(axes, (("exact", "Analytic Riemann solution"),
                                        ("fine", "Fine DG(0) solution")), strict=True):
@@ -81,7 +86,7 @@ def plot_fronts(report):
                bbox_to_anchor=(0.07, 0.91), frameon=False)
     fig.text(0.08, 0.05, "Faint markers show measured configurations. Lines join each method’s front. "
              "Open markers are the fastest at or below 0.30%.", fontsize=10)
-    fig.savefig(OUT / "sod-method-fronts.png", dpi=160, facecolor="white")
+    fig.savefig(path, dpi=160, facecolor="white")
     plt.close(fig)
 
 

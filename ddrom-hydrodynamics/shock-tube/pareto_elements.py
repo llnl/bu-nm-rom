@@ -3,7 +3,7 @@
 import numpy as np
 from numba import njit
 from shock_tube import GAMMA
-from sod_elements import CompiledDG, limited_modes, shared_flux
+from sod_elements import limited_modes, numerical_flux, shared_flux
 
 
 class CommonOutput:
@@ -32,9 +32,10 @@ class CommonOutput:
 
 
 @njit(cache=True)
-def linear_dg_rhs(z, elements, contact, inverse_modal_mass=3.0):
+def linear_dg_rhs(z, elements, contact, inverse_modal_mass=3.0, trace_fraction=1.0):
     mean, slope = z[0], z[1]
-    faces = shared_flux(mean - slope, mean + slope, contact)
+    face_slope = slope if trace_fraction == 1.0 else trace_fraction * slope
+    faces = shared_flux(mean - face_slope, mean + face_slope, contact)
     rate = np.empty_like(z)
     # On [-1,1] the two-point Gauss rule has unit weights at ±1/sqrt(3).
     for i in range(elements):
@@ -126,6 +127,25 @@ def limit_pod(z, deviations, size):
     return z
 
 
+@njit(cache=True)
+def projected_cell_fluxes(cells, basis, blocks):
+    """Project each tile's boundary and interior DG(0) fluxes onto its tests."""
+    faces = shared_flux(blocks[:, 0], blocks[:, -1], True)
+    width, rank = basis.shape
+    rate = np.empty((len(blocks), rank, 3))
+    for i in range(len(blocks)):
+        for m in range(rank):
+            for k in range(3):
+                rate[i, m, k] = basis[0, m] * faces[i, k] - basis[-1, m] * faces[i + 1, k]
+        for j in range(width - 1):
+            left, right = blocks[i, j], blocks[i, j + 1]
+            flux = numerical_flux(left[0], left[1], left[2], right[0], right[1], right[2], True)
+            for m in range(rank):
+                for k in range(3):
+                    rate[i, m, k] += (basis[j + 1, m] - basis[j, m]) * flux[k]
+    return cells * rate, faces[0] - faces[-1]
+
+
 class ModalPOD:
     """Full interior quadrature for a constant and multiple trained orthonormal modes."""
 
@@ -133,7 +153,8 @@ class ModalPOD:
         self.cells = cells
         self.basis = np.ascontiguousarray(basis)
         self.size = basis.shape[0]
-        self.fine = CompiledDG(cells, contact=True)
+        if cells % self.size:
+            raise ValueError("POD elements must tile the mesh")
 
     def encode(self, q):
         return self.basis.T @ q.reshape(-1, self.size, 3)
@@ -142,8 +163,10 @@ class ModalPOD:
         return (self.basis @ z).reshape(-1, 3)
 
     def limit(self, z):
+        if self.basis.shape[1] == self.size:
+            # A complete cell-average space uses the native DG(0) stage policy.
+            return z
         return limit_pod(z, self.basis[:, 1:] @ z[:, 1:], self.size)
 
     def rhs(self, z):
-        rate, boundary = self.fine.rhs(self.decode(z))
-        return self.encode(rate), boundary
+        return projected_cell_fluxes(self.cells, self.basis, self.basis @ z)

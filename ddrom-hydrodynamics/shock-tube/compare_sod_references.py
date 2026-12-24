@@ -77,11 +77,15 @@ def replay(report):
 
 def comparison(report, points):
     """Group measured configurations and build separate fronts for each reference."""
+    eligible = [p for p in points if p["method"] != "DG" or int(p["native_cells"]) < report["common_cells"]]
+    return eligible_fronts(eligible)
+
+
+def eligible_fronts(points):
+    """Build both reference fronts from an already eligible, single-campaign table."""
     groups = {method: [] for method in METHODS}
     for point in points:
         method = point["method"]
-        if method == "DG" and int(point["native_cells"]) >= report["common_cells"]:
-            continue
         groups[method].append({
             "id": point["id"], "seconds": float(point["seconds"]),
             "speedup": float(point["speedup"]),

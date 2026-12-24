@@ -2,7 +2,7 @@
 
 The [1D Sod shock tube](shock-tube/README.md) compares full DG, POD DD-FEM and autoencoder DD-FEM against the exact Riemann solution. The animation uses 3,072 unknowns and 1,440 steps for both reduced models. The autoencoder gives 88% less density ringing at the contact and 81% less at the shock in this comparison. The Pareto study measures the fastest runs at a 0.30% mean error against the analytic solution, where coarse DG, POD and autoencoder reach 9.98×, 10.62× and 19.68× speedup over fine DG, respectively. Against the fine DG trajectory at the same error target, the corresponding speedups are 18.81×, 22.09× and 12.16×.
 
-[Watch the waves evolve](shock-tube/results/sod.gif) · [Read the Pareto fronts](shock-tube/README.md#speed-versus-accuracy) · [See how the local elements are trained](shock-tube/README.md#from-local-training-to-the-global-solve) · [Explore element size and latent dimension](shock-tube/STUDIES.md)
+[Watch the waves evolve](shock-tube/results/sod.gif) · [Read the historical Pareto fronts](shock-tube/README.md#speed-versus-accuracy) · [Check recovery and the follow-up sweep](shock-tube/README.md#recovery-of-the-native-dg-update) · [See how the local elements are trained](shock-tube/README.md#from-local-training-to-the-global-solve) · [Explore element size and latent dimension](shock-tube/STUDIES.md)
 
 The [2D four-quadrant Riemann problem](four-quadrant/README.md) tests whether elements trained on small, rotated shocks and local shock interactions transfer to a held-out four-shock configuration. It compares full DG, POD and shallow sparse autoencoders under identical time steps and a coarser reduced time step.
 

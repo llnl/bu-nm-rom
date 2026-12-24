@@ -12,7 +12,9 @@ EXAMPLE = Path(__file__).resolve().parents[1] / "ddrom-hydrodynamics/shock-tube"
 with patch.object(sys, "path", [str(EXAMPLE), *sys.path]):
     from autoencoder import Gate
     from continuous_elements import (
+        BatchedCellPOD,
         BatchedLinearDG,
+        CellAverageGate,
         ContinuousGate,
         ContinuousModalPOD,
         ContinuousPOD,
@@ -20,9 +22,9 @@ with patch.object(sys, "path", [str(EXAMPLE), *sys.path]):
         subgroup_profile,
         trace_table,
     )
-    from pareto_elements import LinearDG
+    from pareto_elements import LinearDG, ModalPOD
     from shock_tube import conserved, exact, primitive
-    from sod_elements import rollout
+    from sod_elements import CompiledDG, LinearElement, rollout
 
 
 def gate_for(weights, label):
@@ -112,3 +114,61 @@ def test_continuous_gated_sod_and_bin_conservation():
     err = np.abs(primitive(h[-1]) - target).sum(axis=0) / np.abs(target).sum(axis=0)
     assert err.mean() < 0.0026
     assert np.abs(b).max() < 1e-12
+
+
+@pytest.mark.parametrize("family", ["POD", "AE"])
+def test_reduced_residual_projects_the_native_fluxes(family):
+    cells, size = 64, 4
+    with np.load(EXAMPLE / "results/pareto-weights.npz") as w:
+        if family == "POD":
+            model = ModalPOD(cells, w["targeted64_s4_basis"][:, :2])
+        else:
+            model = CellAverageGate(cells, size, w["scales"], gate_for(w, "targeted64_s4"), 2)
+    x = (np.arange(cells) + 0.5) / cells
+    q = conserved(np.stack((1 + 0.12 * np.sin(8 * x), 0.2 * np.cos(3 * x), 0.7 + 0.3 * x), axis=1))
+    z = model.encode(q)
+    cell_rate, expected_boundary = CompiledDG(cells, contact=True).rhs(model.decode(z))
+    rate, boundary = model.rhs(z)
+    assert_allclose(rate, model.encode(cell_rate), atol=2e-13)
+    assert_allclose(boundary, expected_boundary, atol=2e-14)
+
+
+def test_continuous_mode_conserves_native_bin_averages_on_finer_output():
+    with np.load(EXAMPLE / "results/pareto-weights.npz") as w:
+        mode = w["original16_s8_mode"]
+    native = ContinuousPOD(256, mode)
+    fine = ContinuousPOD(256, mode, output_cells=1024)
+    z = np.random.default_rng(450).normal(size=(2, 32, 3))
+    assert_allclose(fine.decode(z).reshape(256, 4, 3).mean(axis=1),
+                    native.decode(z), atol=8e-15)
+
+    x = (np.arange(1024) + 0.5) / 1024
+    q = conserved(np.column_stack((1 + 0.2 * np.sin(8 * x), 0.2 * x, 0.9 + 0.2 * x)))
+    fine.trace_fraction = 0.875
+    z = fine.limit(fine.encode(q))
+    dt = 0.001
+    first, b1 = fine.rhs(z)
+    stage = fine.limit(z + dt * first)
+    second, b2 = fine.rhs(stage)
+    expected = fine.limit(0.5 * (z + stage + dt * second))
+    step, net = fine.advance(z, 1, dt)
+    assert_allclose(step, expected, atol=2e-14)
+    assert_allclose(net, 0.5 * dt * (b1 + b2), atol=2e-14)
+
+
+@pytest.mark.parametrize("samples", [1, 7])
+def test_batched_cell_pod_matches_the_projected_update(samples):
+    cells = 256
+    with np.load(EXAMPLE / "results/pareto-weights.npz") as weights:
+        mode = weights["original16_s8_mode"]
+    initial = conserved(exact((np.arange(cells) + 0.5) / cells, 0))
+    native = LinearElement(cells, mode, samples=samples, contact=True)
+    batched = BatchedCellPOD(cells, mode, samples=samples, contact=True)
+    _, expected, budget = rollout(native, initial, 80, 9, 0.15)
+    _, saved, balance = rollout(batched, initial, 80, 9, 0.15)
+    assert_allclose(saved, expected, rtol=0, atol=3e-13)
+    assert_allclose(balance, budget, rtol=0, atol=3e-14)
+    if samples == 7:
+        z = batched.encode(expected[-1])
+        rate, _ = CompiledDG(cells, contact=True).rhs(batched.decode(z))
+        assert_allclose(batched.rhs(z)[0], batched.encode(rate), atol=5e-13)

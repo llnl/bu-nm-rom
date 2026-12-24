@@ -9,22 +9,24 @@ from pareto_elements import LinearDG, limit_pod, linear_dg_rhs
 from shock_tube import GAMMA
 from sod_elements import (
     CompiledDG,
+    LinearElement,
     NonlinearElement,
     gate_profile,
     limited_modes,
     numerical_flux,
+    pod_rhs,
     shared_flux,
 )
 
 
 @njit(cache=True)
-def modal_steps(z, count, dt, blocks, contact, inverse_mass):
+def modal_steps(z, count, dt, blocks, contact, inverse_mass, trace_fraction=1.0):
     boundary = np.zeros(3)
     for _ in range(count):
-        rate, load = linear_dg_rhs(z, blocks, contact, inverse_mass)
+        rate, load = linear_dg_rhs(z, blocks, contact, inverse_mass, trace_fraction)
         stage = z + dt * rate
         stage[1] = limited_modes(stage[0], stage[1])
-        rate, second = linear_dg_rhs(stage, blocks, contact, inverse_mass)
+        rate, second = linear_dg_rhs(stage, blocks, contact, inverse_mass, trace_fraction)
         z = 0.5 * (z + stage + dt * rate)
         z[1] = limited_modes(z[0], z[1])
         boundary += 0.5 * dt * (load + second)
@@ -34,18 +36,45 @@ def modal_steps(z, count, dt, blocks, contact, inverse_mass):
 class BatchedLinearDG(LinearDG):
     """DG(1) timing control using the same compiled RK loop as continuous POD."""
 
+    trace_fraction = 1.0
+
+    def rhs(self, z):
+        return linear_dg_rhs(z, self.elements, self.contact, 3.0, self.trace_fraction)
+
     def advance(self, z, count, dt):
-        return modal_steps(z, count, dt, self.elements, self.contact, 3.0)
+        return modal_steps(z, count, dt, self.elements, self.contact, 3.0, self.trace_fraction)
+
+
+@njit(cache=True)
+def cell_modal_steps(z, count, dt, mode, ids, weights, blocks, modal_factor, contact):
+    boundary = np.zeros(3)
+    for _ in range(count):
+        rate, first = pod_rhs(z, mode, ids, weights, blocks, modal_factor, contact)
+        stage = z + dt * rate
+        stage[1] = limited_modes(stage[0], stage[1])
+        rate, second = pod_rhs(stage, mode, ids, weights, blocks, modal_factor, contact)
+        z = 0.5 * (z + stage + dt * rate)
+        z[1] = limited_modes(z[0], z[1])
+        boundary += 0.5 * dt * (first + second)
+    return z, boundary
+
+
+class BatchedCellPOD(LinearElement):
+    """Advance the sampled cell-flux POD equations between requested outputs."""
+
+    def advance(self, z, count, dt):
+        return cell_modal_steps(z, count, dt, self.mode, self.ids, self.weights,
+                                self.cells // self.size, self.modal_factor, self.contact)
 
 
 class ContinuousPOD(BatchedLinearDG):
     """Weak Galerkin projection on a continuous interpolant of a trained odd mode."""
 
-    def __init__(self, cells, mode, contact=True):
+    def __init__(self, cells, mode, contact=True, *, output_cells=None):
         size = len(mode)
         if cells % size:
             raise ValueError("The learned element must tile the mesh")
-        super().__init__(cells // size, cells, contact)
+        super().__init__(cells // size, cells if output_cells is None else output_cells, contact)
         # Interpolate center samples and extrapolate half a bin to each physical
         # face. Normalize the traces to ±1. Integrate each linear segment exactly.
         edge = mode[-1] + 0.5 * (mode[-1] - mode[-2])
@@ -58,15 +87,25 @@ class ContinuousPOD(BatchedLinearDG):
             )
             / 3
         )
-        edges = np.interp(np.linspace(0.0, 1.0, size + 1), coords, values)
-        self.xi = 0.25 * (edges[:-1] + 2 * values[1:-1] + edges[1:])
+        bins = self.cells // self.elements
+        if bins == size:
+            edges = np.interp(np.linspace(0.0, 1.0, size + 1), coords, values)
+            self.xi = 0.25 * (edges[:-1] + 2 * values[1:-1] + edges[1:])
+        else:
+            # Integrate the same continuous learned mode on the requested output bins.
+            cumulative = np.r_[0.0, np.cumsum(widths * (values[1:] + values[:-1]) / 2)]
+            edges = np.linspace(0.0, 1.0, bins + 1)
+            i = np.minimum(np.searchsorted(coords, edges, side="right") - 1, len(widths) - 1)
+            offset = edges - coords[i]
+            integral = cumulative[i] + offset * (values[i] + 0.5 * offset * np.diff(values)[i] / widths[i])
+            self.xi = bins * np.diff(integral)
 
     def rhs(self, z):
-        return linear_dg_rhs(z, self.elements, self.contact, 1 / self.mass)
+        return linear_dg_rhs(z, self.elements, self.contact, 1 / self.mass, self.trace_fraction)
 
     def advance(self, z, count, dt):
         # For monotone phi, integral F(q) phi' dx = integral_{-1}^1 F(m+y*a) dy.
-        return modal_steps(z, count, dt, self.elements, self.contact, 1 / self.mass)
+        return modal_steps(z, count, dt, self.elements, self.contact, 1 / self.mass, self.trace_fraction)
 
 
 def trace_table(size, steepness=10.0):
@@ -127,17 +166,21 @@ def hancock_update(z, ends, ratio, contact):
 
 
 @njit(cache=True)
-def gated_steps(z, count, dt, blocks, args, threshold, contact, activation):
+def gated_steps(z, count, dt, blocks, args, threshold, contact, activation, trace_fraction=1.0):
     """MUSCL–Hancock half-time face prediction, one decoder call per time step."""
     boundary = np.zeros(3)
     for _ in range(count):
         ends = gate_profile(z, *args, True, threshold, contact, activation, True)
+        if trace_fraction != 1.0:
+            ends = z[:, None, :] + trace_fraction * (ends - z[:, None, :])
         boundary += dt * hancock_update(z, ends, dt * blocks, contact)
     return z, boundary
 
 
 class ContinuousGate(NonlinearElement):
     """Use analytic sigmoid/slope face values while saving conservative bin averages."""
+
+    trace_fraction = 1.0
 
     def __init__(self, cells, size, scales, gate, contact=True, *, steepness=10.0):
         super().__init__(cells, size, scales, gate, contact=contact)
@@ -153,6 +196,8 @@ class ContinuousGate(NonlinearElement):
         faces = gate_profile(
             z, *self.args, True, self.threshold, self.contact, self.activation, True
         )
+        if self.trace_fraction != 1.0:
+            faces = z[:, None, :] + self.trace_fraction * (faces - z[:, None, :])
         f = shared_flux(faces[:, 0], faces[:, 1], self.contact)
         return (f[:-1] - f[1:]) * (self.cells / self.size), f[0] - f[-1]
 
@@ -166,6 +211,7 @@ class ContinuousGate(NonlinearElement):
             self.threshold,
             self.contact,
             self.activation,
+            self.trace_fraction,
         )
 
 
@@ -391,3 +437,39 @@ class MultiMeanGate(ContinuousGate):
             self.contact,
             self.activation,
         )
+
+
+@njit(cache=True)
+def subgroup_cell_rhs(z, submeans, args, coords, bins, threshold, contact, activation):
+    # Group means telescope: only the two outer native bin averages enter.
+    cells = subgroup_profile(z, submeans, args, coords, bins, False, threshold, contact, activation)
+    f = shared_flux(cells[:, 0], cells[:, -1], contact)
+    return len(z) * (f[:-1] - f[1:]), f[0] - f[-1]
+
+
+@njit(cache=True)
+def subgroup_rk2(z, count, dt, submeans, args, coords, bins, threshold, contact, activation):
+    net = np.zeros(3)
+    for _ in range(count):
+        d, first = subgroup_cell_rhs(z, submeans, args, coords, bins, threshold, contact, activation)
+        stage = z + dt * d
+        d, second = subgroup_cell_rhs(stage, submeans, args, coords, bins, threshold, contact, activation)
+        z = 0.5 * (z + stage + dt * d)
+        net += 0.5 * dt * (first + second)
+    return z, net
+
+
+class CellAverageGate(MultiMeanGate):
+    """Conservative subgroup decoder projected on the native DG(0) residual.
+
+    Use native bin averages at interfaces and SSP-RK2, at every latent rank.
+    The continuous-trace Hancock model remains a separate discretization.
+    """
+
+    def rhs(self, z):
+        return subgroup_cell_rhs(z, self.submeans, self.args, self.coords, self.bins,
+                                 self.threshold, self.contact, self.activation)
+
+    def advance(self, z, count, dt):
+        return subgroup_rk2(z, count, dt, self.submeans, self.args, self.coords, self.bins,
+                            self.threshold, self.contact, self.activation)

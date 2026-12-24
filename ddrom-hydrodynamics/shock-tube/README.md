@@ -19,6 +19,10 @@ At this setting the autoencoder reduces ringing by **88% at the contact** and **
 
 ## Speed versus accuracy
 
+![Original measured analytic Pareto fronts and the detail around 0.30% error.](results/sod-analytic-fronts.png)
+
+The original plot above preserves the measured fronts and their 0.30% zoom. At that analytic error budget, coarse DG reached 9.98×, POD DD-FEM 10.62× and autoencoder DD-FEM 19.68×. Their respective errors were 0.2978%, 0.2996% and 0.2796%. [Original plot and renderer](https://github.com/llnl/bu-nm-rom/blob/3e5e734e7b592caad93411580366d81e3834ea45/ddrom-hydrodynamics/shock-tube/visualize_pareto.py).
+
 ![Measured Sod configurations and the three method fronts. The left panel uses analytic Riemann error and the right panel uses error against fine DG on the same grid.](results/sod-method-fronts.png)
 
 The accuracy reference changes which solver is fastest at a given error. Both panels use the same seven interleaved timings and the same 4,096 output cells. Faint markers show all 619 qualifying coarse DG, POD and AE configurations (194, 48 and 377, respectively). Lines join the nondominated points within each family. Farther right is faster and lower is more accurate. Open markers identify the fastest settings at or below 0.30% for each reference.
@@ -55,6 +59,45 @@ The contact profile depends on the choice of operating point. In these fastest q
 
 Of 812 configurations, 774 passed the rollout checks. The 135 gate-off controls are separate ablations. The 20 DG runs on the full 4,096-cell mesh are recorded in the table and excluded from the coarse front. The additional fine-DG errors come from replaying the successful configurations with the archived weights and checking their analytic errors field by field. The replay uses the published timings. The global Sod trajectory is held out from local training and is used to compare configurations in this sweep. The earlier [element-size and rank sweep](results/element-size-pareto.json) tested POD ranks 2, 3, 4 and 8 per conserved field. The final timing campaign retained its analytic-front POD candidates, all rank 2. The fine-DG counts therefore describe this retained set. The final campaign also measured DG(0), DG(1) and autoencoders with 1, 2, 4 or 8 means per field. The autoencoder curve pools the earlier, default and locally tuned learned decoders. Gate-off controls have their own results in the benchmark data. [All settings, per-field errors and individual timings](results/ae-tuning-pareto.json).
 
+### Recovery of the native DG update
+
+The discrete control uses 64 cells on the unit interval, grouped into 16 four-cell elements. The POD control completes two donor-fitted modes to an orthonormal basis and evaluates every native flux. The autoencoder control retains four subgroup means per field, evaluates the shared flux using adjacent decoded cell averages, and advances those means with the same SSP-RK2 update as native DG(0). At full rank POD uses the native stage policy. At reduced rank it limits the modal fluctuation for positivity and bounds.
+
+On a smooth nonuniform Euler state and on Sod, both controls recover the native residual and physical boundary fluxes. Across nine saved states from 96 independent steps to time 0.12, the largest conserved-field discrepancy was 4.0 × 10⁻¹⁵. These checks cover the cell-average formulations. The historical continuous POD has a separate affine-mode regression against DG(1). The historical autoencoder evaluates physical face traces and uses a Hancock predictor. The recovery report isolates its face and time-update differences on the same 64-cell cases. [Recovery measurements](results/sod-full-recovery.json) · [Runnable regression](verify_sod_recovery.py).
+
+![Assembly of 64 four-cell tiles and density after the independent reduced solves, alongside snapshot and rollout errors at different ranks.](results/sod-rank-recovery.png)
+
+The rank study holds the native grid, coupling, donor weights and time steps fixed. Each tile encodes density, momentum and energy by POD coefficients or conservative subgroup means. Adjacent tiles decode their edge cells and exchange a single flux with opposite signs. The left panel shows the assembled density for two coordinates per field. At rank two, decoding the final native snapshot gives 0.104% mean error for POD and 0.054% for AE. Starting from the initial condition and advancing independently raises those errors to 0.279% and 0.189%, respectively. [Per-rank measurements](results/sod-rank-recovery.json).
+
+### Remeasuring the unresolved coarse-DG points
+
+![All measured Sod configurations and nondominated fronts in the follow-up timing campaign, using analytic and fine-DG errors.](results/sod-local-fronts.png)
+
+The follow-up reruns all 619 eligible historical configurations and the fine reference alongside new candidates. All solvers return 41 full fields on 4,096 cells through time 0.2. Seven warmed runs in shuffled order on a single Apple silicon CPU thread include reconstruction, admissibility checks and conservation accounting. Setup, compilation, offline training and plotting are outside the timer. Each speedup uses the fine-DG median from this campaign. The model weights were frozen before the sweep. The global Sod problem was used to investigate the remaining gaps, so the results describe this tube.
+
+The fine DG(0) timing baseline was 235.16 ms. All 1,095 eligible configurations completed seven runs. The gate asks whether one DD-FEM family beats every coarse-front point across both references. Neither family passed.
+
+| Reference | Coarse-front points | Beaten by POD | Beaten by autoencoder |
+|---|---:|---:|---:|
+| Analytic Riemann | 53 | 30 | 50 |
+| Fine DG(0) | 27 | 14 | 23 |
+
+At the most accurate point on the fine-DG coarse front, both DD-FEMs achieved strictly lower error in less time. The quartile intervals are separated from the coarse interval for both comparisons.
+
+| Configuration | Fine-DG mean error | Median time | Timing IQR |
+|---|---:|---:|---:|
+| DG(1), 1,024 elements, trace fraction 0.875, 600 steps | 0.14855% | 50.90 ms | 45.60–52.94 ms |
+| POD, 512 eight-cell elements, two coordinates and one sampled interior flux, 440 steps | 0.12474% | 25.38 ms | 21.61–28.74 ms |
+| AE, 512 elements, four-cell donor, one mean, trace fraction 0.875, 320 steps | 0.14618% | 12.44 ms | 11.61–13.83 ms |
+
+Three fast coarse runs still lack an autoencoder witness on both references. Their median times span 3.99–4.31 ms. A fourth coarse setting, DG(1) with 256 elements and 240 steps, also lacks an autoencoder witness on the fine-DG comparison at 0.27471% error and 10.27 ms. These are the four remaining points for the family closest to passing. Coverage counts use medians and include close calls where timing quartiles overlap.
+
+**POD.** The cell-average rank study projects the DG(0) residual onto the trained local modes. The batched two-coordinate cell-flux model advances the mean and a trained odd mode in compiled RK2 blocks. It keeps either every interior flux or one representative flux, lumping the positive mode differences as weights. A separate continuous POD model integrates the interpolated odd mode over each requested output bin and uses a two-point Gauss volume rule. The sweep tests direct output and expansion from native bins. The 2,048-element transfer reuses the shape learned on four- or eight-cell supports at a smaller physical scale. Its 12,288 evolving coefficients equal the fine DG(0) unknown count.
+
+**Autoencoder.** The cell-average variant advances one or two conservative subgroup means per field using native cell fluxes and RK2. The continuous variant advances one mean per field using a locally trained gate that blends a limited slope with a shifted sigmoid profile. It uses half-time face prediction and reconstructs either native bins or the common output bins. For both continuous DD-FEMs the interface study moves reconstructed face states toward their element means before evaluating a shared flux. Coarse DG(1) receives the same trace and step-count options. The DG(0) sweep includes very small meshes to test the low-cost endpoint.
+
+[Configuration table](results/sod-local-points.csv) · [Solver settings, input hashes, field errors and individual timings](results/sod-local-campaign.json) · [Strict dominance witnesses for each coarse point](results/sod-local-matches.csv).
+
 ## From local training to the global solve
 
 1. **Generate local data.** Solve independent 512-cell shock tubes with varying gas states and diaphragm locations. Keep the central 256 cells at 17 times per tube. For the animation, four tubes each supply examples of general Riemann problems, moving contacts, isolated shocks and a broader range of initial states. At the 0.30% analytic error target, the POD model used the 16 original Riemann problems and the autoencoder used 64 tubes across the four families. [View the original training tubes](results/training-cases.png).
@@ -84,3 +127,16 @@ python visualize.py
 ```
 
 The renderer regenerates the local POD basis from the decoder's training corpus, advances both reduced models and the fine DG reference, and writes the animation, final frame and ringing measurements. It also renders the tuned assembly figure and both Pareto panels from the published results. To independently replay the sweep and rebuild both comparison CSVs using the saved timing campaign, run `python compare_sod_references.py`, then `python visualize.py`. To repeat the local model search and timing sweep, run `python tune_autoencoder.py`, then `python benchmark_tuned_autoencoder.py`, `python compare_sod_references.py` and `python visualize.py`. [Full study and reproduction details](STUDIES.md) · [Tuned decoder weights](results/ae-tuning-weights.npz).
+
+To reproduce the full-order controls, rank study and follow-up timing campaign from this directory, use the same environment and single-thread settings as above.
+
+```sh
+python verify_sod_recovery.py > results/sod-full-recovery.json
+python plot_sod_reduction.py
+python benchmark_sod_recovery.py
+python ~/.codex/skills/bu-nm-rom-pr-preflight/scripts/check_pareto_gate.py \
+  results/sod-local-points.csv --coarse DG --reduced POD AE --errors fine_mean exact_mean \
+  > results/sod-local-matches.csv
+```
+
+A blank witness in the last CSV means the checker found no strictly faster and more accurate run from that family. The checker returns status 1 if every DD-FEM family has a missing witness somewhere in the comparison.

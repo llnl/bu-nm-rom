@@ -12,6 +12,7 @@ EXAMPLE = Path(__file__).resolve().parents[1] / "ddrom-hydrodynamics/shock-tube"
 with patch.object(sys, "path", [str(EXAMPLE), *sys.path]):
     from autoencoder import FrontAutoencoder, Gate, hidden_layer
     from compare_sod_references import coarse_matches, comparison
+    from verify_sod_recovery import check_recovery
     from pareto_elements import LinearDG, ModalPOD
     from pareto_sod import frontier
     from shock_tube import conserved
@@ -127,3 +128,7 @@ def test_multimode_pod_galerkin_preserves_means_through_limiting():
     full, _ = CompiledDG(128, contact=True).rhs(model.decode(z))
     assert_allclose(delta, model.encode(full), atol=1e-12)
     assert_allclose(model.decode(delta).mean(axis=0), bc, atol=1e-12)
+
+
+def test_complete_cell_average_spaces_recover_native_dg0():
+    check_recovery()
