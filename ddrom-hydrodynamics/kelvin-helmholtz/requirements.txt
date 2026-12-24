@@ -1,0 +1,5 @@
+numpy
+scipy>=1.12
+scikit-fem>=12,<13
+threadpoolctl
+matplotlib

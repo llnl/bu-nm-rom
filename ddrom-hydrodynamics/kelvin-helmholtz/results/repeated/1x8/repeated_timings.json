@@ -1,0 +1,1478 @@
+{
+  "timing_environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 11:23:37) [Clang 14.0.6 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit_fem": "12.0.2",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "thread_pools": []
+  },
+  "width": 8,
+  "scope": "witnesses",
+  "fine_fem": {
+    "seconds": 1301.792519916431,
+    "min_seconds": 1294.7303704998922,
+    "max_seconds": 1308.85466933297,
+    "samples": [
+      1294.7303704998922,
+      1308.85466933297
+    ]
+  },
+  "points": [
+    {
+      "id": "fem_n24_k50",
+      "method": "coarse_fem",
+      "workers": 1,
+      "n": 24,
+      "dt": 0.001,
+      "stride": 1,
+      "rank": null,
+      "seconds": 5.826509229023941,
+      "min_seconds": 5.8143957909196615,
+      "max_seconds": 5.83862266712822,
+      "samples": [
+        5.8143957909196615,
+        5.83862266712822
+      ],
+      "velocity_space_time_percent": 67.41339120770957,
+      "vorticity_space_time_percent": 217.0856500704173,
+      "velocity_peak_percent": 87.80423054770328,
+      "vorticity_peak_percent": 434.31138141684846,
+      "trials": [
+        {
+          "batch_size": 1,
+          "load_before": [
+            7.623046875,
+            5.65478515625,
+            4.34716796875
+          ],
+          "load_after": [
+            7.57275390625,
+            5.6767578125,
+            4.3623046875
+          ],
+          "wave_cases": [
+            "fem_n24_k50"
+          ]
+        },
+        {
+          "batch_size": 1,
+          "load_before": [
+            7.1640625,
+            5.6533203125,
+            4.369140625
+          ],
+          "load_after": [
+            6.83056640625,
+            5.60888671875,
+            4.36083984375
+          ],
+          "wave_cases": [
+            "fem_n24_k50"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 223.42580587219078
+    },
+    {
+      "id": "fem_n40_k70",
+      "method": "coarse_fem",
+      "workers": 3,
+      "n": 40,
+      "dt": 0.0007142857142857143,
+      "stride": 1,
+      "rank": null,
+      "seconds": 23.815978979459032,
+      "min_seconds": 23.391845624893904,
+      "max_seconds": 24.24011233402416,
+      "samples": [
+        24.24011233402416,
+        23.391845624893904
+      ],
+      "velocity_space_time_percent": 52.269127199267686,
+      "vorticity_space_time_percent": 158.65660755036313,
+      "velocity_peak_percent": 95.71069321837871,
+      "vorticity_peak_percent": 283.62866944007135,
+      "trials": [
+        {
+          "batch_size": 3,
+          "load_before": [
+            5.5498046875,
+            6.58447265625,
+            6.4091796875
+          ],
+          "load_after": [
+            6.45654296875,
+            6.72607421875,
+            6.46533203125
+          ],
+          "wave_cases": [
+            "more_ae_n60_m6_r32_tanh_w8_curl_k84_s3",
+            "pod_n64_m8_r64_mass_k80_s2",
+            "fem_n40_k70"
+          ]
+        },
+        {
+          "batch_size": 3,
+          "load_before": [
+            6.10595703125,
+            5.83447265625,
+            6.51025390625
+          ],
+          "load_after": [
+            5.99072265625,
+            5.82958984375,
+            6.48828125
+          ],
+          "wave_cases": [
+            "more_ae_n60_m6_r32_tanh_w8_curl_k84_s3",
+            "pod_n64_m8_r64_mass_k80_s2",
+            "fem_n40_k70"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 54.66046644730456
+    },
+    {
+      "id": "fem_n48_k80",
+      "method": "coarse_fem",
+      "workers": 3,
+      "n": 48,
+      "dt": 0.000625,
+      "stride": 1,
+      "rank": null,
+      "seconds": 39.333938020979986,
+      "min_seconds": 38.79230112489313,
+      "max_seconds": 39.87557491706684,
+      "samples": [
+        39.87557491706684,
+        38.79230112489313
+      ],
+      "velocity_space_time_percent": 17.757623989739027,
+      "vorticity_space_time_percent": 96.86779572613148,
+      "velocity_peak_percent": 49.787533981152755,
+      "vorticity_peak_percent": 150.83502337269488,
+      "trials": [
+        {
+          "batch_size": 3,
+          "load_before": [
+            6.28515625,
+            6.6455078125,
+            6.44482421875
+          ],
+          "load_after": [
+            6.3701171875,
+            6.59912109375,
+            6.43359375
+          ],
+          "wave_cases": [
+            "fem_n48_k80",
+            "fem_n48_k125",
+            "fem_n56_k95"
+          ]
+        },
+        {
+          "batch_size": 3,
+          "load_before": [
+            5.99072265625,
+            5.82958984375,
+            6.48828125
+          ],
+          "load_after": [
+            5.82861328125,
+            5.82470703125,
+            6.4609375
+          ],
+          "wave_cases": [
+            "fem_n48_k80",
+            "fem_n48_k125",
+            "fem_n56_k95"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 33.0959112007061
+    },
+    {
+      "id": "fem_n56_k95",
+      "method": "coarse_fem",
+      "workers": 3,
+      "n": 56,
+      "dt": 0.0005263157894736842,
+      "stride": 1,
+      "rank": null,
+      "seconds": 66.10856731259264,
+      "min_seconds": 65.13988725002855,
+      "max_seconds": 67.07724737515673,
+      "samples": [
+        67.07724737515673,
+        65.13988725002855
+      ],
+      "velocity_space_time_percent": 4.520117570187774,
+      "vorticity_space_time_percent": 23.668870399191047,
+      "velocity_peak_percent": 8.157964952031444,
+      "vorticity_peak_percent": 32.31334872496024,
+      "trials": [
+        {
+          "batch_size": 3,
+          "load_before": [
+            6.28515625,
+            6.6455078125,
+            6.44482421875
+          ],
+          "load_after": [
+            5.71435546875,
+            6.421875,
+            6.37353515625
+          ],
+          "wave_cases": [
+            "fem_n48_k80",
+            "fem_n48_k125",
+            "fem_n56_k95"
+          ]
+        },
+        {
+          "batch_size": 3,
+          "load_before": [
+            5.99072265625,
+            5.82958984375,
+            6.48828125
+          ],
+          "load_after": [
+            5.18017578125,
+            5.6904296875,
+            6.390625
+          ],
+          "wave_cases": [
+            "fem_n48_k80",
+            "fem_n48_k125",
+            "fem_n56_k95"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 19.69173698411794
+    },
+    {
+      "id": "fem_n64_k100",
+      "method": "coarse_fem",
+      "workers": 3,
+      "n": 64,
+      "dt": 0.0005,
+      "stride": 1,
+      "rank": null,
+      "seconds": 107.01667002053,
+      "min_seconds": 103.93307791603729,
+      "max_seconds": 110.10026212502271,
+      "samples": [
+        110.10026212502271,
+        103.93307791603729
+      ],
+      "velocity_space_time_percent": 2.0209402200679407,
+      "vorticity_space_time_percent": 8.169626573080185,
+      "velocity_peak_percent": 3.7405291580452187,
+      "vorticity_peak_percent": 12.897850993908946,
+      "trials": [
+        {
+          "batch_size": 3,
+          "load_before": [
+            5.234375,
+            6.2294921875,
+            6.3046875
+          ],
+          "load_after": [
+            6.8974609375,
+            6.45947265625,
+            6.38037109375
+          ],
+          "wave_cases": [
+            "fem_n60_k105",
+            "fem_n64_k100",
+            "more_ae_n128_m16_r128_tanh_w16_k125_s2"
+          ]
+        },
+        {
+          "batch_size": 3,
+          "load_before": [
+            5.18017578125,
+            5.6904296875,
+            6.390625
+          ],
+          "load_after": [
+            5.357421875,
+            5.67626953125,
+            6.30517578125
+          ],
+          "wave_cases": [
+            "fem_n60_k105",
+            "fem_n64_k100",
+            "more_ae_n128_m16_r128_tanh_w16_k125_s2"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 12.164390086765886
+    },
+    {
+      "id": "fem_n72",
+      "method": "coarse_fem",
+      "workers": 3,
+      "n": 72,
+      "dt": 0.0004,
+      "stride": 1,
+      "rank": null,
+      "seconds": 151.46928866649978,
+      "min_seconds": 147.60244733304717,
+      "max_seconds": 155.3361299999524,
+      "samples": [
+        155.3361299999524,
+        147.60244733304717
+      ],
+      "velocity_space_time_percent": 0.857038648607916,
+      "vorticity_space_time_percent": 4.4991001769362375,
+      "velocity_peak_percent": 1.6029888925570508,
+      "vorticity_peak_percent": 7.6539606541644005,
+      "trials": [
+        {
+          "batch_size": 3,
+          "load_before": [
+            7.83544921875,
+            6.82080078125,
+            6.51904296875
+          ],
+          "load_after": [
+            7.4755859375,
+            6.92333984375,
+            6.59716796875
+          ],
+          "wave_cases": [
+            "fem_n72",
+            "pod_n128_m16_r128_curl1_k160_s2",
+            "fem_n80"
+          ]
+        },
+        {
+          "batch_size": 3,
+          "load_before": [
+            4.9580078125,
+            5.56982421875,
+            6.24853515625
+          ],
+          "load_after": [
+            5.685546875,
+            5.61865234375,
+            6.154296875
+          ],
+          "wave_cases": [
+            "fem_n72",
+            "pod_n128_m16_r128_curl1_k160_s2",
+            "fem_n80"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 8.594432121370003
+    },
+    {
+      "id": "fem_n80",
+      "method": "coarse_fem",
+      "workers": 3,
+      "n": 80,
+      "dt": 0.0004,
+      "stride": 1,
+      "rank": null,
+      "seconds": 185.73678731243126,
+      "min_seconds": 180.8681991249323,
+      "max_seconds": 190.60537549993023,
+      "samples": [
+        190.60537549993023,
+        180.8681991249323
+      ],
+      "velocity_space_time_percent": 0.32159048411579205,
+      "vorticity_space_time_percent": 2.8754098433818345,
+      "velocity_peak_percent": 0.597835980089929,
+      "vorticity_peak_percent": 5.091141799970661,
+      "trials": [
+        {
+          "batch_size": 3,
+          "load_before": [
+            7.83544921875,
+            6.82080078125,
+            6.51904296875
+          ],
+          "load_after": [
+            6.14306640625,
+            6.65966796875,
+            6.51318359375
+          ],
+          "wave_cases": [
+            "fem_n72",
+            "pod_n128_m16_r128_curl1_k160_s2",
+            "fem_n80"
+          ]
+        },
+        {
+          "batch_size": 3,
+          "load_before": [
+            4.9580078125,
+            5.56982421875,
+            6.24853515625
+          ],
+          "load_after": [
+            5.28662109375,
+            5.51806640625,
+            6.0947265625
+          ],
+          "wave_cases": [
+            "fem_n72",
+            "pod_n128_m16_r128_curl1_k160_s2",
+            "fem_n80"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 7.008802826586324
+    },
+    {
+      "id": "fem_n88_k130",
+      "method": "coarse_fem",
+      "workers": 3,
+      "n": 88,
+      "dt": 0.0003846153846153846,
+      "stride": 1,
+      "rank": null,
+      "seconds": 240.42834666697308,
+      "min_seconds": 238.33528287499212,
+      "max_seconds": 242.52141045895405,
+      "samples": [
+        242.52141045895405,
+        238.33528287499212
+      ],
+      "velocity_space_time_percent": 0.11245293423001806,
+      "vorticity_space_time_percent": 2.0565281026352187,
+      "velocity_peak_percent": 0.19956662226917193,
+      "vorticity_peak_percent": 3.693836076066111,
+      "trials": [
+        {
+          "batch_size": 3,
+          "load_before": [
+            5.6357421875,
+            6.48779296875,
+            6.4560546875
+          ],
+          "load_after": [
+            11.53076171875,
+            9.72216796875,
+            7.95654296875
+          ],
+          "wave_cases": [
+            "ae_n128_m8_r96_softsign_k180_s2",
+            "fem_n88_k130",
+            "pod_128_k200_s2"
+          ]
+        },
+        {
+          "batch_size": 2,
+          "load_before": [
+            5.28662109375,
+            5.51806640625,
+            6.0947265625
+          ],
+          "load_after": [
+            4.88427734375,
+            5.19287109375,
+            5.806640625
+          ],
+          "wave_cases": [
+            "ae_n128_m8_r96_softsign_k180_s2",
+            "fem_n88_k130"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 5.414471870571884
+    },
+    {
+      "id": "fem_n104_k145",
+      "method": "coarse_fem",
+      "workers": 3,
+      "n": 104,
+      "dt": 0.0003448275862068966,
+      "stride": 1,
+      "rank": null,
+      "seconds": 412.4350094370311,
+      "min_seconds": 403.5398286660202,
+      "max_seconds": 421.33019020804204,
+      "samples": [
+        421.33019020804204,
+        403.5398286660202
+      ],
+      "velocity_space_time_percent": 0.023023180320872503,
+      "vorticity_space_time_percent": 1.2706819403088567,
+      "velocity_peak_percent": 0.04022609471973034,
+      "vorticity_peak_percent": 2.3022605116472543,
+      "trials": [
+        {
+          "batch_size": 2,
+          "load_before": [
+            6.875,
+            8.55126953125,
+            7.74853515625
+          ],
+          "load_after": [
+            6.94970703125,
+            7.6103515625,
+            7.552734375
+          ],
+          "wave_cases": [
+            "fem_n96",
+            "fem_n104_k145"
+          ]
+        },
+        {
+          "batch_size": 2,
+          "load_before": [
+            11.63720703125,
+            8.23681640625,
+            6.86572265625
+          ],
+          "load_after": [
+            12.1708984375,
+            11.1162109375,
+            8.80517578125
+          ],
+          "wave_cases": [
+            "fem_n104_k145",
+            "fem_n112_k180"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 3.1563579476275847
+    },
+    {
+      "id": "pod_n48_m6_r24_mass_k60_s2",
+      "method": "pod",
+      "workers": 3,
+      "n": 48,
+      "dt": 0.0008333333333333334,
+      "stride": 2,
+      "rank": 24,
+      "seconds": 7.950659792055376,
+      "min_seconds": 7.861831542104483,
+      "max_seconds": 8.039488042006269,
+      "samples": [
+        8.039488042006269,
+        7.861831542104483
+      ],
+      "velocity_space_time_percent": 10.779134077161508,
+      "vorticity_space_time_percent": 71.73883869638048,
+      "velocity_peak_percent": 25.8957788358554,
+      "vorticity_peak_percent": 122.74850760446007,
+      "trials": [
+        {
+          "batch_size": 3,
+          "load_before": [
+            6.13330078125,
+            6.82958984375,
+            6.48193359375
+          ],
+          "load_after": [
+            6.3525390625,
+            6.8515625,
+            6.49365234375
+          ],
+          "wave_cases": [
+            "pod_n48_m6_r24_mass_k60_s2",
+            "more_ae_n48_m6_r24_tanh_w4_anchor_k55_s2",
+            "fem_n32_k60"
+          ]
+        },
+        {
+          "batch_size": 3,
+          "load_before": [
+            4.515625,
+            5.52099609375,
+            6.41357421875
+          ],
+          "load_after": [
+            5.94140625,
+            5.79833984375,
+            6.501953125
+          ],
+          "wave_cases": [
+            "pod_n48_m6_r24_mass_k60_s2",
+            "more_ae_n48_m6_r24_tanh_w4_anchor_k55_s2",
+            "fem_n32_k60"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 163.73389806179802
+    },
+    {
+      "id": "pod_n128_m16_r128_curl1_k160_s2",
+      "method": "pod",
+      "workers": 3,
+      "n": 128,
+      "dt": 0.0003125,
+      "stride": 2,
+      "rank": 128,
+      "seconds": 159.82106514601037,
+      "min_seconds": 156.68020683410577,
+      "max_seconds": 162.96192345791496,
+      "samples": [
+        162.96192345791496,
+        156.68020683410577
+      ],
+      "velocity_space_time_percent": 0.06939064535663021,
+      "vorticity_space_time_percent": 0.7057378607790378,
+      "velocity_peak_percent": 0.1269681723130225,
+      "vorticity_peak_percent": 1.4425872877214236,
+      "trials": [
+        {
+          "batch_size": 3,
+          "load_before": [
+            7.83544921875,
+            6.82080078125,
+            6.51904296875
+          ],
+          "load_after": [
+            6.99462890625,
+            6.8447265625,
+            6.57373046875
+          ],
+          "wave_cases": [
+            "fem_n72",
+            "pod_n128_m16_r128_curl1_k160_s2",
+            "fem_n80"
+          ]
+        },
+        {
+          "batch_size": 3,
+          "load_before": [
+            4.9580078125,
+            5.56982421875,
+            6.24853515625
+          ],
+          "load_after": [
+            5.30517578125,
+            5.5380859375,
+            6.1162109375
+          ],
+          "wave_cases": [
+            "fem_n72",
+            "pod_n128_m16_r128_curl1_k160_s2",
+            "fem_n80"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 8.145312501372276
+    },
+    {
+      "id": "pod_128_k200_s2",
+      "method": "pod",
+      "workers": 3,
+      "n": 128,
+      "dt": 0.00025,
+      "stride": 2,
+      "rank": 128,
+      "seconds": 323.4294656869024,
+      "min_seconds": 311.7252781658899,
+      "max_seconds": 335.1336532079149,
+      "samples": [
+        335.1336532079149,
+        311.7252781658899
+      ],
+      "velocity_space_time_percent": 0.00613902260408645,
+      "vorticity_space_time_percent": 0.13626452750664345,
+      "velocity_peak_percent": 0.011190460619442245,
+      "vorticity_peak_percent": 0.2859634400644482,
+      "trials": [
+        {
+          "batch_size": 3,
+          "load_before": [
+            5.6357421875,
+            6.48779296875,
+            6.4560546875
+          ],
+          "load_after": [
+            8.08251953125,
+            8.9423828125,
+            7.84765625
+          ],
+          "wave_cases": [
+            "ae_n128_m8_r96_softsign_k180_s2",
+            "fem_n88_k130",
+            "pod_128_k200_s2"
+          ]
+        },
+        {
+          "batch_size": 2,
+          "load_before": [
+            4.88427734375,
+            5.19287109375,
+            5.806640625
+          ],
+          "load_after": [
+            10.83251953125,
+            7.72607421875,
+            6.638671875
+          ],
+          "wave_cases": [
+            "pod_128_k200_s2",
+            "fem_n96"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 4.024965743772517
+    },
+    {
+      "id": "more_ae_n48_m6_r24_tanh_w4_anchor_k55_s2",
+      "method": "autoencoder",
+      "workers": 3,
+      "n": 48,
+      "dt": 0.0009090909090909091,
+      "stride": 2,
+      "rank": 24,
+      "seconds": 7.654981687432155,
+      "min_seconds": 7.565255499910563,
+      "max_seconds": 7.744707874953747,
+      "samples": [
+        7.744707874953747,
+        7.565255499910563
+      ],
+      "velocity_space_time_percent": 10.761387799795122,
+      "vorticity_space_time_percent": 71.86367982448789,
+      "velocity_peak_percent": 25.739253672852957,
+      "vorticity_peak_percent": 122.9626793011479,
+      "trials": [
+        {
+          "batch_size": 3,
+          "load_before": [
+            6.13330078125,
+            6.82958984375,
+            6.48193359375
+          ],
+          "load_after": [
+            6.3525390625,
+            6.8515625,
+            6.49365234375
+          ],
+          "wave_cases": [
+            "pod_n48_m6_r24_mass_k60_s2",
+            "more_ae_n48_m6_r24_tanh_w4_anchor_k55_s2",
+            "fem_n32_k60"
+          ]
+        },
+        {
+          "batch_size": 3,
+          "load_before": [
+            4.515625,
+            5.52099609375,
+            6.41357421875
+          ],
+          "load_after": [
+            5.94140625,
+            5.79833984375,
+            6.501953125
+          ],
+          "wave_cases": [
+            "pod_n48_m6_r24_mass_k60_s2",
+            "more_ae_n48_m6_r24_tanh_w4_anchor_k55_s2",
+            "fem_n32_k60"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 170.0582147771426
+    },
+    {
+      "id": "more_ae_n60_m6_r32_tanh_w8_curl_k84_s3",
+      "method": "autoencoder",
+      "workers": 3,
+      "n": 60,
+      "dt": 0.0005952380952380953,
+      "stride": 3,
+      "rank": 32,
+      "seconds": 13.809067645925097,
+      "min_seconds": 13.560292624868453,
+      "max_seconds": 14.057842666981742,
+      "samples": [
+        14.057842666981742,
+        13.560292624868453
+      ],
+      "velocity_space_time_percent": 1.7689883512054294,
+      "vorticity_space_time_percent": 5.945785917822638,
+      "velocity_peak_percent": 3.496435106491206,
+      "vorticity_peak_percent": 7.935007612421469,
+      "trials": [
+        {
+          "batch_size": 3,
+          "load_before": [
+            5.5498046875,
+            6.58447265625,
+            6.4091796875
+          ],
+          "load_after": [
+            6.4375,
+            6.7333984375,
+            6.46533203125
+          ],
+          "wave_cases": [
+            "more_ae_n60_m6_r32_tanh_w8_curl_k84_s3",
+            "pod_n64_m8_r64_mass_k80_s2",
+            "fem_n40_k70"
+          ]
+        },
+        {
+          "batch_size": 3,
+          "load_before": [
+            6.10595703125,
+            5.83447265625,
+            6.51025390625
+          ],
+          "load_after": [
+            6.0693359375,
+            5.8408203125,
+            6.5
+          ],
+          "wave_cases": [
+            "more_ae_n60_m6_r32_tanh_w8_curl_k84_s3",
+            "pod_n64_m8_r64_mass_k80_s2",
+            "fem_n40_k70"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 94.27084820607534
+    },
+    {
+      "id": "more_ae_n128_m16_r128_tanh_w16_k125_s2",
+      "method": "autoencoder",
+      "workers": 3,
+      "n": 128,
+      "dt": 0.0004,
+      "stride": 2,
+      "rank": 128,
+      "seconds": 126.88888391642831,
+      "min_seconds": 124.22870754101314,
+      "max_seconds": 129.5490602918435,
+      "samples": [
+        129.5490602918435,
+        124.22870754101314
+      ],
+      "velocity_space_time_percent": 0.049148784177963895,
+      "vorticity_space_time_percent": 0.6255255512663319,
+      "velocity_peak_percent": 0.09345780265842626,
+      "vorticity_peak_percent": 1.078167433599564,
+      "trials": [
+        {
+          "batch_size": 3,
+          "load_before": [
+            5.234375,
+            6.2294921875,
+            6.3046875
+          ],
+          "load_after": [
+            6.02587890625,
+            6.2919921875,
+            6.3212890625
+          ],
+          "wave_cases": [
+            "fem_n60_k105",
+            "fem_n64_k100",
+            "more_ae_n128_m16_r128_tanh_w16_k125_s2"
+          ]
+        },
+        {
+          "batch_size": 3,
+          "load_before": [
+            5.18017578125,
+            5.6904296875,
+            6.390625
+          ],
+          "load_after": [
+            4.9580078125,
+            5.56982421875,
+            6.24853515625
+          ],
+          "wave_cases": [
+            "fem_n60_k105",
+            "fem_n64_k100",
+            "more_ae_n128_m16_r128_tanh_w16_k125_s2"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 10.259310979311781
+    },
+    {
+      "id": "ae_n128_m8_r96_softsign_k180_s2",
+      "method": "autoencoder",
+      "workers": 3,
+      "n": 128,
+      "dt": 0.0002777777777777778,
+      "stride": 2,
+      "rank": 96,
+      "seconds": 242.52997991640586,
+      "min_seconds": 229.0852395829279,
+      "max_seconds": 255.97472024988383,
+      "samples": [
+        255.97472024988383,
+        229.0852395829279
+      ],
+      "velocity_space_time_percent": 0.008581685548179632,
+      "vorticity_space_time_percent": 0.20541711676909385,
+      "velocity_peak_percent": 0.014774882940323412,
+      "vorticity_peak_percent": 0.415852234825856,
+      "trials": [
+        {
+          "batch_size": 3,
+          "load_before": [
+            5.6357421875,
+            6.48779296875,
+            6.4560546875
+          ],
+          "load_after": [
+            10.1259765625,
+            9.52197265625,
+            7.93359375
+          ],
+          "wave_cases": [
+            "ae_n128_m8_r96_softsign_k180_s2",
+            "fem_n88_k130",
+            "pod_128_k200_s2"
+          ]
+        },
+        {
+          "batch_size": 2,
+          "load_before": [
+            5.28662109375,
+            5.51806640625,
+            6.0947265625
+          ],
+          "load_after": [
+            4.88427734375,
+            5.19287109375,
+            5.806640625
+          ],
+          "wave_cases": [
+            "ae_n128_m8_r96_softsign_k180_s2",
+            "fem_n88_k130"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 5.367552994335492
+    },
+    {
+      "id": "fem_n32_k60",
+      "method": "coarse_fem",
+      "workers": 3,
+      "n": 32,
+      "dt": 0.0008333333333333334,
+      "stride": 1,
+      "rank": null,
+      "seconds": 12.951669041416608,
+      "min_seconds": 12.68782754195854,
+      "max_seconds": 13.215510540874675,
+      "samples": [
+        13.215510540874675,
+        12.68782754195854
+      ],
+      "velocity_space_time_percent": 60.64355056245625,
+      "vorticity_space_time_percent": 198.70750671134815,
+      "velocity_peak_percent": 89.14060794776029,
+      "vorticity_peak_percent": 383.24336112715673,
+      "trials": [
+        {
+          "batch_size": 3,
+          "load_before": [
+            6.13330078125,
+            6.82958984375,
+            6.48193359375
+          ],
+          "load_after": [
+            6.1640625,
+            6.80419921875,
+            6.47900390625
+          ],
+          "wave_cases": [
+            "pod_n48_m6_r24_mass_k60_s2",
+            "more_ae_n48_m6_r24_tanh_w4_anchor_k55_s2",
+            "fem_n32_k60"
+          ]
+        },
+        {
+          "batch_size": 3,
+          "load_before": [
+            4.515625,
+            5.52099609375,
+            6.41357421875
+          ],
+          "load_after": [
+            6.10595703125,
+            5.83447265625,
+            6.51025390625
+          ],
+          "wave_cases": [
+            "pod_n48_m6_r24_mass_k60_s2",
+            "more_ae_n48_m6_r24_tanh_w4_anchor_k55_s2",
+            "fem_n32_k60"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 100.51156462951478
+    },
+    {
+      "id": "fem_n48_k125",
+      "method": "coarse_fem",
+      "workers": 3,
+      "n": 48,
+      "dt": 0.0004,
+      "stride": 1,
+      "rank": null,
+      "seconds": 60.26434987504035,
+      "min_seconds": 59.320076417177916,
+      "max_seconds": 61.20862333290279,
+      "samples": [
+        61.20862333290279,
+        59.320076417177916
+      ],
+      "velocity_space_time_percent": 17.644589204699464,
+      "vorticity_space_time_percent": 96.49129911088625,
+      "velocity_peak_percent": 49.68635875453847,
+      "vorticity_peak_percent": 150.11815455327445,
+      "trials": [
+        {
+          "batch_size": 3,
+          "load_before": [
+            6.28515625,
+            6.6455078125,
+            6.44482421875
+          ],
+          "load_after": [
+            5.77685546875,
+            6.4462890625,
+            6.3818359375
+          ],
+          "wave_cases": [
+            "fem_n48_k80",
+            "fem_n48_k125",
+            "fem_n56_k95"
+          ]
+        },
+        {
+          "batch_size": 3,
+          "load_before": [
+            5.99072265625,
+            5.82958984375,
+            6.48828125
+          ],
+          "load_after": [
+            5.45703125,
+            5.7529296875,
+            6.4169921875
+          ],
+          "wave_cases": [
+            "fem_n48_k80",
+            "fem_n48_k125",
+            "fem_n56_k95"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 21.60137000757049
+    },
+    {
+      "id": "fem_n60_k105",
+      "method": "coarse_fem",
+      "workers": 3,
+      "n": 60,
+      "dt": 0.0004761904761904762,
+      "stride": 1,
+      "rank": null,
+      "seconds": 82.67702720849775,
+      "min_seconds": 80.37127287499607,
+      "max_seconds": 84.98278154199943,
+      "samples": [
+        84.98278154199943,
+        80.37127287499607
+      ],
+      "velocity_space_time_percent": 3.0555440295249885,
+      "vorticity_space_time_percent": 12.698204352464618,
+      "velocity_peak_percent": 5.6043515513045,
+      "vorticity_peak_percent": 18.993356128791376,
+      "trials": [
+        {
+          "batch_size": 3,
+          "load_before": [
+            5.234375,
+            6.2294921875,
+            6.3046875
+          ],
+          "load_after": [
+            6.3330078125,
+            6.32666015625,
+            6.33349609375
+          ],
+          "wave_cases": [
+            "fem_n60_k105",
+            "fem_n64_k100",
+            "more_ae_n128_m16_r128_tanh_w16_k125_s2"
+          ]
+        },
+        {
+          "batch_size": 3,
+          "load_before": [
+            5.18017578125,
+            5.6904296875,
+            6.390625
+          ],
+          "load_after": [
+            5.771484375,
+            5.7724609375,
+            6.357421875
+          ],
+          "wave_cases": [
+            "fem_n60_k105",
+            "fem_n64_k100",
+            "more_ae_n128_m16_r128_tanh_w16_k125_s2"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 15.745516788279364
+    },
+    {
+      "id": "fem_n96",
+      "method": "coarse_fem",
+      "workers": 3,
+      "n": 96,
+      "dt": 0.0003333333333333334,
+      "stride": 1,
+      "rank": null,
+      "seconds": 354.95956254191697,
+      "min_seconds": 353.72249529184774,
+      "max_seconds": 356.1966297919862,
+      "samples": [
+        356.1966297919862,
+        353.72249529184774
+      ],
+      "velocity_space_time_percent": 0.04334183925032398,
+      "vorticity_space_time_percent": 1.542102523090667,
+      "velocity_peak_percent": 0.06392449395371648,
+      "vorticity_peak_percent": 2.7823349186456166,
+      "trials": [
+        {
+          "batch_size": 2,
+          "load_before": [
+            6.875,
+            8.55126953125,
+            7.74853515625
+          ],
+          "load_after": [
+            8.43310546875,
+            7.919921875,
+            7.6494140625
+          ],
+          "wave_cases": [
+            "fem_n96",
+            "fem_n104_k145"
+          ]
+        },
+        {
+          "batch_size": 2,
+          "load_before": [
+            4.88427734375,
+            5.19287109375,
+            5.806640625
+          ],
+          "load_after": [
+            11.431640625,
+            8.1396484375,
+            6.82373046875
+          ],
+          "wave_cases": [
+            "pod_128_k200_s2",
+            "fem_n96"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 3.667438934717256
+    },
+    {
+      "id": "pod_n64_m8_r64_mass_k80_s2",
+      "method": "pod",
+      "workers": 3,
+      "n": 64,
+      "dt": 0.000625,
+      "stride": 2,
+      "rank": 64,
+      "seconds": 20.430792270461097,
+      "min_seconds": 20.04830350005068,
+      "max_seconds": 20.813281040871516,
+      "samples": [
+        20.813281040871516,
+        20.04830350005068
+      ],
+      "velocity_space_time_percent": 0.32077054568412894,
+      "vorticity_space_time_percent": 3.928152116848121,
+      "velocity_peak_percent": 0.7185526852120809,
+      "vorticity_peak_percent": 6.404417697969407,
+      "trials": [
+        {
+          "batch_size": 3,
+          "load_before": [
+            5.5498046875,
+            6.58447265625,
+            6.4091796875
+          ],
+          "load_after": [
+            6.45654296875,
+            6.72607421875,
+            6.46533203125
+          ],
+          "wave_cases": [
+            "more_ae_n60_m6_r32_tanh_w8_curl_k84_s3",
+            "pod_n64_m8_r64_mass_k80_s2",
+            "fem_n40_k70"
+          ]
+        },
+        {
+          "batch_size": 3,
+          "load_before": [
+            6.10595703125,
+            5.83447265625,
+            6.51025390625
+          ],
+          "load_after": [
+            5.9033203125,
+            5.81005859375,
+            6.4853515625
+          ],
+          "wave_cases": [
+            "more_ae_n60_m6_r32_tanh_w8_curl_k84_s3",
+            "pod_n64_m8_r64_mass_k80_s2",
+            "fem_n40_k70"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 63.71718250978288
+    },
+    {
+      "id": "fem_n112_k180",
+      "method": "coarse_fem",
+      "workers": 3,
+      "n": 112,
+      "dt": 0.0002777777777777778,
+      "stride": 1,
+      "rank": null,
+      "seconds": 544.3207830210449,
+      "min_seconds": 537.1125521669164,
+      "max_seconds": 551.5290138751734,
+      "samples": [
+        537.1125521669164,
+        551.5290138751734
+      ],
+      "velocity_space_time_percent": 0.016101466143223612,
+      "vorticity_space_time_percent": 1.0671458536877365,
+      "velocity_peak_percent": 0.03160338939066802,
+      "vorticity_peak_percent": 1.957708152437192,
+      "trials": [
+        {
+          "batch_size": 1,
+          "load_before": [
+            6.41015625,
+            7.4208984375,
+            7.48583984375
+          ],
+          "load_after": [
+            4.876953125,
+            5.66015625,
+            6.4833984375
+          ],
+          "wave_cases": [
+            "fem_n112_k180"
+          ]
+        },
+        {
+          "batch_size": 2,
+          "load_before": [
+            11.63720703125,
+            8.23681640625,
+            6.86572265625
+          ],
+          "load_after": [
+            9.705078125,
+            10.94287109375,
+            9.13525390625
+          ],
+          "wave_cases": [
+            "fem_n104_k145",
+            "fem_n112_k180"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 2.39159069527224
+    },
+    {
+      "id": "pod_n36_m6_r24_k48_s2",
+      "method": "pod",
+      "workers": 1,
+      "n": 36,
+      "dt": 0.0010416666666666667,
+      "stride": 2,
+      "rank": 24,
+      "seconds": 3.3831039373762906,
+      "min_seconds": 3.3759513748809695,
+      "max_seconds": 3.3902564998716116,
+      "samples": [
+        3.3902564998716116,
+        3.3759513748809695
+      ],
+      "velocity_space_time_percent": 22.152356077141818,
+      "vorticity_space_time_percent": 93.53609389981271,
+      "velocity_peak_percent": 42.80624617879317,
+      "vorticity_peak_percent": 131.86266572934022,
+      "trials": [
+        {
+          "batch_size": 1,
+          "load_before": [
+            7.57275390625,
+            5.6767578125,
+            4.3623046875
+          ],
+          "load_after": [
+            7.52685546875,
+            5.6982421875,
+            4.37744140625
+          ],
+          "wave_cases": [
+            "pod_n36_m6_r24_k48_s2"
+          ]
+        },
+        {
+          "batch_size": 1,
+          "load_before": [
+            6.83056640625,
+            5.60888671875,
+            4.36083984375
+          ],
+          "load_after": [
+            6.763671875,
+            5.615234375,
+            4.3701171875
+          ],
+          "wave_cases": [
+            "pod_n36_m6_r24_k48_s2"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 384.79235164321153
+    },
+    {
+      "id": "ae_n36_m6_r24_tanh_w4_k48_s2",
+      "method": "autoencoder",
+      "workers": 1,
+      "n": 36,
+      "dt": 0.0010416666666666667,
+      "stride": 2,
+      "rank": 24,
+      "seconds": 3.623472562409006,
+      "min_seconds": 3.6043497079517692,
+      "max_seconds": 3.642595416866243,
+      "samples": [
+        3.6043497079517692,
+        3.642595416866243
+      ],
+      "velocity_space_time_percent": 22.22081685857582,
+      "vorticity_space_time_percent": 93.60752939341927,
+      "velocity_peak_percent": 42.90011468626119,
+      "vorticity_peak_percent": 132.1683034724251,
+      "trials": [
+        {
+          "batch_size": 1,
+          "load_before": [
+            7.52685546875,
+            5.6982421875,
+            4.37744140625
+          ],
+          "load_after": [
+            7.1640625,
+            5.6533203125,
+            4.369140625
+          ],
+          "wave_cases": [
+            "ae_n36_m6_r24_tanh_w4_k48_s2"
+          ]
+        },
+        {
+          "batch_size": 1,
+          "load_before": [
+            6.763671875,
+            5.615234375,
+            4.3701171875
+          ],
+          "load_after": [
+            6.8623046875,
+            5.65478515625,
+            4.39111328125
+          ],
+          "wave_cases": [
+            "ae_n36_m6_r24_tanh_w4_k48_s2"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 359.2665592177013
+    },
+    {
+      "id": "pod_n128_m8_r64_k200_s2",
+      "method": "pod",
+      "workers": 3,
+      "n": 128,
+      "dt": 0.00025,
+      "stride": 2,
+      "rank": 64,
+      "seconds": 200.84806118812412,
+      "min_seconds": 199.84391541709192,
+      "max_seconds": 201.85220695915632,
+      "samples": [
+        201.85220695915632,
+        199.84391541709192
+      ],
+      "velocity_space_time_percent": 0.027184562286472962,
+      "vorticity_space_time_percent": 0.3488536688522554,
+      "velocity_peak_percent": 0.05033017863812438,
+      "vorticity_peak_percent": 0.6614488936371177,
+      "trials": [
+        {
+          "batch_size": 1,
+          "load_before": [
+            7.6455078125,
+            7.7490234375,
+            7.5771484375
+          ],
+          "load_after": [
+            5.63671875,
+            7.05712890625,
+            7.3466796875
+          ],
+          "wave_cases": [
+            "pod_n128_m8_r64_k200_s2"
+          ]
+        },
+        {
+          "batch_size": 1,
+          "load_before": [
+            5.50537109375,
+            7.00634765625,
+            7.32666015625
+          ],
+          "load_after": [
+            5.6669921875,
+            6.3271484375,
+            6.95703125
+          ],
+          "wave_cases": [
+            "pod_n128_m8_r64_k200_s2"
+          ]
+        }
+      ],
+      "speedup_vs_fine_fem": 6.481479145059351
+    }
+  ]
+}

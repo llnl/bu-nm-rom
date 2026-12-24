@@ -1,0 +1,167 @@
+{
+  "model_sha256": "1295e34eb923db98fbb2d059aa6fd21b1911cafbf53f4cc09f1ae40e0753c757",
+  "optimizer_state_sha256": "9bc29693b8fe73476f37459908b8927b701b6e1fe1498c3829be6a1aa6912fe1",
+  "source_sha256": {
+    "fit_full.py": "ac4410762537e4b3f0c4acac82213233809a41b1e011229f4a83730221075d1a",
+    "train_ae.py": "11b748b555d8be07657ec543d85dc2fecbfff7c0c0c340f763f548a3f153658d",
+    "prepare_data.py": "fc84d8ed8cfacf05596eb0e4cd8afba220fc141e6ab8a1713b2b3ee8fd043a70",
+    "fit_masked.py": "883342cd2ced50fd3262707756851ad6763664ed1372766e885b39d135c3f7f0"
+  },
+  "feature_sha256": "9e09c3aa4d194fa320f63b0ae54a8f6f043e0ed66951ba1888d3b5829ea01e31",
+  "feature_manifest_sha256": "eb2fdc519399a4d0fd836a9d8ab099b7f48663fafb838bb8412304bad509ddeb",
+  "donor_manifest_sha256": "6589f59b1b11a4e0d5b29e2bbc284fccc35e9baee9198ec14febc50ebf6c3a14",
+  "dataset": "independent8",
+  "n": 36,
+  "m": 6,
+  "latent_rank": 24,
+  "analytic_coordinates": 3,
+  "correction_rank": 12,
+  "activation": "tanh",
+  "width": 4,
+  "density": 0.25,
+  "effective_input_density": 0.25,
+  "trainable_input_weights": 24,
+  "seed": 92047,
+  "converged": true,
+  "training_rows": 34560,
+  "available_training_rows": 34560,
+  "training_parents": [
+    {
+      "id": "train_00",
+      "trajectory_sha256": "7e52d8114cbc46930d26acb37aff163547bcca7f83ee7fd18184f5b13bde3571",
+      "rows": 4320
+    },
+    {
+      "id": "train_01",
+      "trajectory_sha256": "a72d58c773f36537e1774193ff9ee9c0abf9e6d583da0cf465104ba824038a5c",
+      "rows": 4320
+    },
+    {
+      "id": "train_02",
+      "trajectory_sha256": "5f8e23e62ee58e4b2644067bcb7248f78c12cbff4d9455f51429579640687e3a",
+      "rows": 4320
+    },
+    {
+      "id": "train_03",
+      "trajectory_sha256": "bd404ac39969d6e07851b37d003bc0703f244c9c66742aada361806e4905033e",
+      "rows": 4320
+    },
+    {
+      "id": "train_04",
+      "trajectory_sha256": "6a03e4d663c2e0988444e48a21aa0642fa19af287103d808c37246c4f9294b1c",
+      "rows": 4320
+    },
+    {
+      "id": "train_05",
+      "trajectory_sha256": "434b48b4146681d16da33953deae6d56cfa7a99210b2a42e0cca5deb7e169be8",
+      "rows": 4320
+    },
+    {
+      "id": "train_06",
+      "trajectory_sha256": "5394475fb895577fcd43d078056545e446b00ba532b614283a380b6968e65d69",
+      "rows": 4320
+    },
+    {
+      "id": "train_07",
+      "trajectory_sha256": "c0033eb99704a7b233e46c2193119fd2cffaea7c74f2a6fdbfb47ea9942bb7fa",
+      "rows": 4320
+    }
+  ],
+  "correction_constraints": {
+    "max_abs_local_weak_divergence": 2.0568487329367702e-13,
+    "max_abs_test_mass_coupling": 8.006711475354815e-14,
+    "max_scaled_test_mass_coupling": 9.874183327728719e-14,
+    "max_abs_test_stiffness_coupling": 7.694148676598527e-10,
+    "max_scaled_test_stiffness_coupling": 6.450700645123222e-14
+  },
+  "convergence": {
+    "objective_scope": "all_sealed_training_rows",
+    "gradient_linf_limit": 8e-05,
+    "terminal_gradient_linf": 5.760343241727073e-05,
+    "independent_replayed_gradient_linf": 5.760343241727073e-05,
+    "initial_objective": 5.9957447699744675,
+    "terminal_objective": 5.975419932430717,
+    "replayed_objective": 5.975419932430717,
+    "train_only_schedule": [
+      {
+        "scope": "balanced_training_warm_start",
+        "rows": 8192,
+        "max_iterations": 450,
+        "iterations": 68,
+        "function_evaluations": 82,
+        "objective": 5.897014583974126,
+        "gradient_linf": 6.569708377973329e-05,
+        "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "elapsed_seconds": 0.07068779179826379
+      },
+      {
+        "scope": "balanced_training_warm_start",
+        "rows": 32768,
+        "max_iterations": 220,
+        "iterations": 50,
+        "function_evaluations": 59,
+        "objective": 5.992239871696166,
+        "gradient_linf": 6.920092933161371e-05,
+        "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "elapsed_seconds": 0.21992237493395805
+      },
+      {
+        "scope": "all_sealed_training_rows",
+        "rows": 34560,
+        "max_iterations": 160,
+        "iterations": 7,
+        "function_evaluations": 10,
+        "objective": 5.975419932430717,
+        "gradient_linf": 5.760343241727073e-05,
+        "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "elapsed_seconds": 0.24945037486031651
+      }
+    ],
+    "frozen_chunked_audit": {
+      "training_rows": 34560,
+      "chunk_rows": 8192,
+      "input_gradient_linf": 5.760343241727223e-05,
+      "input_gradient_limit": 8e-05,
+      "output_gradient_linf": 5.08072384619758e-16,
+      "output_gradient_limit": 1e-10,
+      "objective": 5.975419932430717,
+      "passed": true
+    }
+  },
+  "directional_gradient_check": {
+    "finite_difference": 0.0009502864273258637,
+    "analytic": 0.0009502863737719869
+  },
+  "training_relative_mass_error": {
+    "pod": 0.030622332711938923,
+    "autoencoder": 0.03061777390987407
+  },
+  "ridge_input": 0.0002,
+  "ridge_output": 0.0002,
+  "architecture": "Fixed FEM mass encoder, three analytic bypass coordinates and constrained sparse one-hidden-layer residual decoder",
+  "elapsed_seconds": 0.26218808395788074,
+  "mask_topology": "anchored-band",
+  "input_mask": {
+    "topology": "anchored-band",
+    "shape": [
+      24,
+      4
+    ],
+    "fan_in": 6,
+    "active_count": 24,
+    "sha256": "ccd47964763a2992752ef5c8adde3cb26644840f5efebf83e34676bf30af2aa9",
+    "array": "optimizer_state.npz:mask"
+  },
+  "canonical_converged": true,
+  "thread_pools": [],
+  "full_budgets": [
+    160,
+    400,
+    900,
+    1600
+  ],
+  "resume_optimizer_state_sha256": null,
+  "archived_manifest_sha256": "beb779b4ca87e275555fadf824bade9b35bc411d157192cd454513522477dc63",
+  "archived_artifact_id": "kh_pr_ae_endpoints/ae_n36_m6_r24/model.npz",
+  "tile_geometry": "p2-p1-zero-trace-v1"
+}

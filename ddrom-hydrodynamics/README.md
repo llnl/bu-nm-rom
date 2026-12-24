@@ -11,3 +11,5 @@ The [2D four-quadrant Riemann problem](four-quadrant/README.md) tests whether el
 [Watch the local training](four-quadrant/results/local-training.gif) · [Watch the global solutions](four-quadrant/results/global-comparison.gif) · [Inspect autoencoder convergence](four-quadrant/results/training-convergence.png)
 
 The default 2D solver uses the revised 64-case decoder. The training-set comparison measures how additional local data and directionally limited reconstruction affect ringing at the shock junction. [Watch the comparison](four-quadrant/results/ringing-comparison.gif) · [See the accuracy and speed measurements](four-quadrant/README.md#reducing-ringing-at-the-shock-interaction)
+
+The [periodic Kelvin–Helmholtz problem](kelvin-helmholtz/README.md) uses Taylor–Hood finite elements for viscous incompressible shear-layer flow. It transfers frozen local POD and autoencoder models to horizontally extended `1 × 4` and `1 × 8` domains. [See local training and global assembly](kelvin-helmholtz/README.md#from-local-training-to-the-global-solve) · [Compare accuracy and speed](kelvin-helmholtz/README.md#accuracy-and-speed)
