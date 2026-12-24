@@ -148,7 +148,8 @@ def new_cases(n):
     return cases
 
 
-def run():
+def run(*, extra_cases=None, solve=rollout, stem="sod-local",
+        title="Sod shock tube   ·   recovery and interface sweep"):
     check_recovery()
     archive = json.loads((OUT / "ae-tuning-pareto.json").read_text())
     n, frames, end = archive["common_cells"], archive["times"], archive["end_time"]
@@ -166,6 +167,8 @@ def run():
         settings["campaign"] = "archived"
         cases.append((models[row["id"]], settings))
     cases.extend(new_cases(n))
+    if extra_cases is not None:
+        cases.extend(extra_cases(n))
     assert len({r["id"] for _, r in cases}) == len(cases)
 
     x = (np.arange(n) + 0.5) / n
@@ -173,7 +176,7 @@ def run():
     times = np.linspace(0, end, frames)
     analytic = exact(x, end)
     base_row = next(row for _, row in cases if row["id"] == baseline)
-    _, q, _ = rollout(models[baseline], initial, base_row["steps"], frames, end)
+    _, q, _ = solve(models[baseline], initial, base_row["steps"], frames, end)
     fine = primitive(q[-1])
     del q
     with (OUT / "sod-reference-points.csv").open() as stream:
@@ -182,7 +185,7 @@ def run():
     original = {row["id"]: row for row in archive["configurations"]}
     for model, row in cases:
         try:
-            t, q, balance = rollout(model, initial, row["steps"], frames, end)
+            t, q, balance = solve(model, initial, row["steps"], frames, end)
             np.testing.assert_allclose(t, times, rtol=0, atol=1e-14)
             row["max_abs_balance"] = float(np.max(np.abs(balance)))
             if not row["max_abs_balance"] < 1e-10:
@@ -204,7 +207,10 @@ def run():
             valid.append((model, row))
             del q
         except ValueError as exc:
-            if row["campaign"] == "archived" or str(exc) != "Inadmissible group mean":
+            if row["campaign"] == "archived" or str(exc) not in {
+                "Inadmissible group mean", "Inadmissible updated group mean",
+                "Inadmissible Euler density", "Inadmissible Euler trace",
+            }:
                 raise
             row["rejected"] = str(exc)
         except (FloatingPointError, ZeroDivisionError, OverflowError) as exc:
@@ -217,7 +223,7 @@ def run():
         for index in rng.permutation(len(valid)):
             model, row = valid[index]
             start = perf_counter()
-            output = rollout(model, initial, row["steps"], frames, end)
+            output = solve(model, initial, row["steps"], frames, end)
             row["timings"].append(perf_counter() - start)
             del output
         print(f"Finished timing pass {repeat + 1}/7", flush=True)
@@ -240,10 +246,9 @@ def run():
                   python=platform.python_version(),
                   sha256={name: sha256((OUT / name).read_bytes()).hexdigest() for name in artifacts},
                   configurations=[row for _, row in cases])
-    (OUT / "sod-local-campaign.json").write_text(json.dumps(report, indent=1, allow_nan=False) + "\n")
-    write_table(OUT / "sod-local-points.csv", points)
-    render_fronts(*eligible_fronts(points), OUT / "sod-local-fronts.png",
-                  "Sod shock tube   ·   recovery and interface sweep")
+    (OUT / f"{stem}-campaign.json").write_text(json.dumps(report, indent=1, allow_nan=False) + "\n")
+    write_table(OUT / f"{stem}-points.csv", points)
+    render_fronts(*eligible_fronts(points), OUT / f"{stem}-fronts.png", title)
 
 
 if __name__ == "__main__":

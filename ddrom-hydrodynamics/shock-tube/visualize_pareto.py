@@ -77,7 +77,9 @@ def render_fronts(groups, fronts, path, title):
                            s=60, facecolors="white", edgecolors=color, linewidths=1.6, zorder=5)
         ax.grid(axis="y", alpha=0.15)
         ax.spines[["top", "right"]].set_visible(False)
-        ax.set_xticks([0.5, 1, 2, 5, 10, 20, 50])
+        max_speedup = max(p["speedup"] for points in groups.values() for p in points)
+        extra_ticks = [tick for tick in (100, 200, 500, 1000) if tick <= max_speedup]
+        ax.set_xticks([0.5, 1, 2, 5, 10, 20, 50, *extra_ticks])
         ax.set_yticks([0.05, 0.1, 0.3, 1, 3, 10])
         for axis in (ax.xaxis, ax.yaxis):
             axis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:g}"))

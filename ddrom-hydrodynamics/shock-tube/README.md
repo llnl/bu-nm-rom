@@ -98,6 +98,31 @@ Three fast coarse runs still lack an autoencoder witness on both references. The
 
 [Configuration table](results/sod-local-points.csv) · [Solver settings, input hashes, field errors and individual timings](results/sod-local-campaign.json) · [Strict dominance witnesses for each coarse point](results/sod-local-matches.csv).
 
+### Autoencoder endpoint study
+
+![Full Sod comparison after the targeted autoencoder study. Both panels use seven interleaved timings and show every eligible configuration.](results/sod-ae-endpoints-fronts.png)
+
+This study follows the three fast DG(0) configurations and the 256-element DG(1) configuration at 0.27471% fine-DG error. It remeasures every previous candidate and adds competing coarse models on the new meshes and time grids. Speedups use a fresh 4,096-cell DG(0) median. Each method runs on one thread after setup and compilation. The separate 32-pair timing check alternates which solver runs first in a balanced randomized order. The original plots above retain their published measurements.
+
+All 1,667 eligible configurations completed seven timings, alongside a 236.67 ms fine reference. The autoencoder beat 69 of 70 coarse-front points against the analytic solution and 35 of 36 against fine DG. **The full gate remains closed.** On both references, the same eight-element DG(1) run finished in 0.449 ms. The fastest more accurate AE took 0.463 ms and won 10 of 32 paired retimings.
+
+| Original target, scored against fine DG | Coarse error | AE error | Coarse median | AE median | Paired trials faster for AE |
+|---|---:|---:|---:|---:|---:|
+| 64-cell DG(0), 40 steps, standard flux | 9.21125% | 8.55733% | 0.652 ms | 0.513 ms | 18 / 32 |
+| 64-cell DG(0), 80 steps, standard flux | 9.19586% | 8.55733% | 0.712 ms | 0.513 ms | 31 / 32 |
+| 64-cell DG(0), 80 steps, contact correction | 9.19286% | 8.55733% | 0.754 ms | 0.513 ms | 28 / 32 |
+| 256-element DG(1), 240 steps, trace fraction 0.875 | 0.27471% | 0.24774% | 8.577 ms | 4.643 ms | 32 / 32 |
+
+For the fast targets, the AE advances 16 elements over 20 steps. Its time advantage over the 40-step DG(0) control was marginal in the paired check. Its fine-DG error averaged over the 40 positive output times was 18.62%, versus 13.96–14.02% for the three controls. At the tighter target, the AE advances 320 elements over 160 steps. Its time-averaged error fell from the control's 0.874% to 0.721%. The gate scores final-time errors. Across the full sweep, 59 analytic-reference points and 25 fine-DG-reference points had an AE witness with separated timing quartiles.
+
+The same frozen local gates advance one mean per conserved field. On small meshes, a compiled loop advances the native means, saves their decoded cell averages and integrated boundary loads, and interpolates both in time when a run uses fewer than 40 steps. Each autoencoder decode supplies both the native bin averages and the face states for its next Hancock step. Every run returns all 41 full fields on the 4,096-cell grid. The same temporal interpolation and compiled stepping are available to the batched DG(0), DG(1) and continuous POD controls. The shared output routine checks each distinct decoded cell for positive density and pressure and integrates its volume before writing it to the common grid.
+
+Around the 0.27471% point, 320- and 384-element meshes allow finer changes in cost than doubling the element count. Overlap integration conservatively maps nonnested meshes to and from the common grid. The autoencoder uses the same Hancock predictor and tests a separate face contraction for material contacts, detected from local density, pressure and velocity jumps. DG(1) also tests the uniform contraction factors. The gate evaluates final error, and the target table separately reports the average field error over all 40 positive output times.
+
+![Local donor supports and final assembled density for the autoencoders used at the fast and fine-error targets.](results/sod-ae-endpoints-assembly.png)
+
+[Four original controls and the fastest more accurate AE for each](results/sod-ae-endpoints-targets.csv) · [Independent 32-pair timing checks](results/sod-ae-endpoints-confirmation.json) · [Full gate](results/sod-ae-endpoints-matches.csv) · [All eligible points](results/sod-ae-endpoints-points.csv) · [Configurations and individual timings](results/sod-ae-endpoints-campaign.json).
+
 ## From local training to the global solve
 
 1. **Generate local data.** Solve independent 512-cell shock tubes with varying gas states and diaphragm locations. Keep the central 256 cells at 17 times per tube. For the animation, four tubes each supply examples of general Riemann problems, moving contacts, isolated shocks and a broader range of initial states. At the 0.30% analytic error target, the POD model used the 16 original Riemann problems and the autoencoder used 64 tubes across the four families. [View the original training tubes](results/training-cases.png).
@@ -140,3 +165,13 @@ python ~/.codex/skills/bu-nm-rom-pr-preflight/scripts/check_pareto_gate.py \
 ```
 
 A blank witness in the last CSV means the checker found no strictly faster and more accurate run from that family. The checker returns status 1 if every DD-FEM family has a missing witness somewhere in the comparison.
+
+
+To reproduce the autoencoder endpoint campaign and its separate four-control replay, run the following commands with the same environment. Use `python benchmark_sod_endpoints.py --report-only` to rebuild the plot and replay the target configurations using saved timings. Add `--confirm` for a fresh independent timing check.
+
+```sh
+python benchmark_sod_endpoints.py
+python ~/.codex/skills/bu-nm-rom-pr-preflight/scripts/check_pareto_gate.py \
+  results/sod-ae-endpoints-points.csv --coarse DG --reduced POD AE --errors fine_mean exact_mean \
+  > results/sod-ae-endpoints-matches.csv
+```

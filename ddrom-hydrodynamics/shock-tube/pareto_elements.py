@@ -15,6 +15,8 @@ class CommonOutput:
         self.ratio, remainder = divmod(cells, model.cells)
         if remainder:
             raise ValueError("Nested uniform meshes are required")
+        self.decode_native = model.decode
+        self.output_repeat = self.ratio
         self.rhs = model.rhs
         if hasattr(model, "limit"):
             self.limit = model.limit

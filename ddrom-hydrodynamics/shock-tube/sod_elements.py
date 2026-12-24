@@ -420,6 +420,38 @@ class CompiledDG:
         return self.cells * (f[:-1] - f[1:]), f[0] - f[-1]
 
 
+@njit(cache=True, inline="always")
+def check_saved_cell(rho, momentum, energy):
+    if not np.isfinite(rho) or rho <= 0.0:
+        raise FloatingPointError("Inadmissible saved state")
+    velocity = momentum / rho
+    pressure = (GAMMA - 1) * (energy - 0.5 * momentum * velocity)
+    if not np.isfinite(velocity) or not np.isfinite(pressure) or pressure <= 0.0:
+        raise FloatingPointError("Inadmissible saved state")
+
+
+@njit(cache=True)
+def save_cell_averages(q, initial_means, boundary, out, next_q=None, fraction=0.0):
+    """Check native bin averages and fill every repeated common-grid cell."""
+    if q.shape != initial_means.shape or len(out) % len(q):
+        raise ValueError("Decoded cells must tile the output grid")
+    ratio = len(out) // len(q)
+    change = np.zeros(3)
+    for i in range(len(q)):
+        rho, momentum, energy = q[i]
+        if next_q is not None:
+            rho += fraction * (next_q[i, 0] - rho)
+            momentum += fraction * (next_q[i, 1] - momentum)
+            energy += fraction * (next_q[i, 2] - energy)
+        check_saved_cell(rho, momentum, energy)
+        change[0] += rho - initial_means[i, 0]
+        change[1] += momentum - initial_means[i, 1]
+        change[2] += energy - initial_means[i, 2]
+        for j in range(i * ratio, (i + 1) * ratio):
+            out[j, 0], out[j, 1], out[j, 2] = rho, momentum, energy
+    return change / len(q) - boundary
+
+
 def rollout(model, initial, steps, frames, end):
     """SSP-RK2, including limiting both POD stages and identical saved-output checks."""
     if initial.shape != (model.cells, 3) or steps < 1 or not 2 <= frames <= steps + 1:
@@ -431,22 +463,23 @@ def rollout(model, initial, steps, frames, end):
     dt = end / steps
     schedule = np.rint(np.linspace(0, steps, frames)).astype(int)
     times = schedule * dt
-    saved, budgets = [], []
+    decode = getattr(model, "decode_native", model.decode)
+    ratio = getattr(model, "output_repeat", 1)
+    initial_means = initial if ratio == 1 else initial.reshape(-1, ratio, 3).mean(axis=1)
+    saved = np.empty((frames, model.cells, 3))
+    budgets = np.empty((frames, 3))
+    frame = 0
     boundary = np.zeros(3)
     advance = getattr(model, "advance", None)
     it = 0
     while True:
-        if it == schedule[len(saved)]:
-            q = model.decode(z)
-            w = primitive(q)
-            if not np.isfinite(w).all() or np.min(w[:, [0, 2]]) <= 0:
-                raise FloatingPointError("Inadmissible saved state")
-            saved.append(q.copy())
-            budgets.append((q - initial).mean(axis=0) - boundary)
+        if it == schedule[frame]:
+            budgets[frame] = save_cell_averages(decode(z), initial_means, boundary, saved[frame])
+            frame += 1
         if it == steps:
             break
         if advance is not None:
-            count = schedule[len(saved)] - it
+            count = schedule[frame] - it
             z, net = advance(z, count, dt)
             boundary += net
             it += count
@@ -461,4 +494,4 @@ def rollout(model, initial, steps, frames, end):
             z = limit(z)
         boundary += 0.5 * dt * (b + b2)
         it += 1
-    return times, np.stack(saved), np.array(budgets)
+    return times, saved, budgets

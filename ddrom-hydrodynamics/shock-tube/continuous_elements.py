@@ -166,13 +166,40 @@ def hancock_update(z, ends, ratio, contact):
 
 
 @njit(cache=True)
-def gated_steps(z, count, dt, blocks, args, threshold, contact, activation, trace_fraction=1.0):
+def contract_gate_faces(ends, means, acoustic_fraction, material_fraction):
+    """Scale face fluctuations, with a separate coefficient at material contacts."""
+    if acoustic_fraction == material_fraction == 1.0:
+        return
+    for i in range(len(means)):
+        fraction = acoustic_fraction
+        if material_fraction != acoustic_fraction:
+            left, right = max(i - 1, 0), min(i + 1, len(means) - 1)
+            rl, ml, el = means[left]
+            rr, mr, er = means[right]
+            ul, ur = ml / rl, mr / rr
+            pl = (GAMMA - 1) * (el - 0.5 * ml * ul)
+            pr = (GAMMA - 1) * (er - 0.5 * mr * ur)
+            jump = abs(rr - rl) / (rl + rr)
+            if jump > 1e-6:
+                sound = np.sqrt(GAMMA * pl / rl) + np.sqrt(GAMMA * pr / rr)
+                acoustic = abs(pr - pl) / (pr + pl) + abs(ur - ul) / sound
+                material = max(0.0, 1.0 - 10.0 * acoustic / jump)
+                fraction += material * (material_fraction - acoustic_fraction)
+        for side in range(2):
+            for k in range(3):
+                ends[i, side, k] = means[i, k] + fraction * (ends[i, side, k] - means[i, k])
+
+
+@njit(cache=True)
+def gated_steps(z, count, dt, blocks, args, threshold, contact, activation,
+                trace_fraction=1.0, material_fraction=None):
     """MUSCL–Hancock half-time face prediction, one decoder call per time step."""
+    if material_fraction is None:
+        material_fraction = trace_fraction
     boundary = np.zeros(3)
     for _ in range(count):
         ends = gate_profile(z, *args, True, threshold, contact, activation, True)
-        if trace_fraction != 1.0:
-            ends = z[:, None, :] + trace_fraction * (ends - z[:, None, :])
+        contract_gate_faces(ends, z, trace_fraction, material_fraction)
         boundary += dt * hancock_update(z, ends, dt * blocks, contact)
     return z, boundary
 
@@ -181,6 +208,7 @@ class ContinuousGate(NonlinearElement):
     """Use analytic sigmoid/slope face values while saving conservative bin averages."""
 
     trace_fraction = 1.0
+    material_fraction = None
 
     def __init__(self, cells, size, scales, gate, contact=True, *, steepness=10.0):
         super().__init__(cells, size, scales, gate, contact=contact)
@@ -196,8 +224,8 @@ class ContinuousGate(NonlinearElement):
         faces = gate_profile(
             z, *self.args, True, self.threshold, self.contact, self.activation, True
         )
-        if self.trace_fraction != 1.0:
-            faces = z[:, None, :] + self.trace_fraction * (faces - z[:, None, :])
+        material = self.trace_fraction if self.material_fraction is None else self.material_fraction
+        contract_gate_faces(faces, z, self.trace_fraction, material)
         f = shared_flux(faces[:, 0], faces[:, 1], self.contact)
         return (f[:-1] - f[1:]) * (self.cells / self.size), f[0] - f[-1]
 
@@ -212,6 +240,7 @@ class ContinuousGate(NonlinearElement):
             self.contact,
             self.activation,
             self.trace_fraction,
+            self.trace_fraction if self.material_fraction is None else self.material_fraction,
         )
 
 
