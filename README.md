@@ -145,7 +145,7 @@ runs both on pull requests and on pushes to `main`.
 
 The ERF tests check tracer and vortex trajectories against independent references, compile the native kernels, and compare a short density-current solve with a separately computed reference. On Linux, install a C++17 compiler with OpenMP and OpenBLAS development headers and libraries before running pytest.
 
-Hydrodynamics tests cover the Sod shock tube, conservative learned elements and the four-quadrant shock interaction.
+Hydrodynamics tests cover the Sod shock tube, conservative learned elements, the four-quadrant shock interaction and recovery of monolithic DG by the two-rate patch solver. [Two-rate POD/DG comparison](ddrom-hydrodynamics/four-quadrant/README.md#two-rate-poddg-dd-fem-against-coarse-dg)
 
 The suite checks Burgers residuals and Jacobians, the shared nonlinear decoder
 and its reduced assembly, periodic Navier–Stokes partitioning and time stepping,

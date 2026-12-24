@@ -86,7 +86,18 @@ def balance(q, size, length):
     return rhs, net * (length / n)
 
 
-def solve(initial, decoder, size, steps, frames, end, length=1.0):
+def solve(
+    initial,
+    decoder,
+    size,
+    steps,
+    frames,
+    end,
+    length=1.0,
+    *,
+    euler=False,
+    observe=None,
+):
     if steps % (frames - 1) or initial.shape[0] % size:
         raise ValueError("Output stride and subcells must divide the run evenly")
     z = initial.copy() if size == 1 else pool(initial, size)
@@ -96,6 +107,8 @@ def solve(initial, decoder, size, steps, frames, end, length=1.0):
     net = np.zeros(4)
     for i in range(steps + 1):
         q = decoder(z) if decoder is not None else z
+        if observe is not None:
+            observe(i, q, z.mean(axis=(0, 1)) * length**2 - initial_total - net)
         if i % (steps // (frames - 1)) == 0:
             saved.append(q.copy())
             budgets.append(z.mean(axis=(0, 1)) * length**2 - initial_total - net)
@@ -103,6 +116,10 @@ def solve(initial, decoder, size, steps, frames, end, length=1.0):
             break
         k1, b1 = balance(q, size, length)
         stage = z + dt * k1
+        if euler:
+            z = stage
+            net += dt * b1
+            continue
         q1 = decoder(stage) if decoder is not None else stage
         k2, b2 = balance(q1, size, length)
         z += 0.5 * dt * (k1 + k2)

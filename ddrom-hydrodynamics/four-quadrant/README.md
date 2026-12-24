@@ -11,6 +11,44 @@ Four constant gas states meet at the center of the unit square. Each initial int
 
 ![Density-gradient fields with tile edges, shock cross-section and evolving density error](results/global-comparison.gif)
 
+## Two-rate POD/DG DD-FEM against coarse DG
+
+This hybrid DD-FEM uses a trained linear POD reconstruction on smooth patches and full DG(0) cell states on shock patches to solve the **nonlinear two-dimensional Euler equations**. The density sensor reclassifies each 6×6 patch every six fine steps using neighboring mean jumps and within-patch density variation. Its refinement and coarsening thresholds are 20% and 10% of the patch mean density.
+
+![Local donor density and modes, patch assembly with a shared flux, matched global fields and error](results/two-rate-pod-workflow.png)
+
+On a smooth patch, four 3×3 subcell averages per conserved field determine the constant plus three spatial modes. Shock patches retain all 36 cell values per field. The 174² example above assembles 29×29 patches. The outlined donor and assembled smooth patch show where the trained map applies. The marked interface uses one Rusanov flux with opposite signs on its two neighbors. Faces touching a DG patch use fresh fluxes every fine step. Smooth-only faces use midpoint quadrature on the three-cell spans and reuse the resulting residual for two steps. The state receives its update on every fine step.
+
+The modes come from 65,536 mean-free patch fluctuations drawn from 512² DG simulations of local waves and rotated interactions. Each training field contributed normalized fluctuations from density, the two momenta and total energy. The donor pictured is a 24×24 window from a trajectory with transmissive exterior boundaries. Its 6×6 crop inherits the surrounding DG solution. The packaged three-mode projector can be recovered from the included empirical Gram matrix. [POD modes](results/two-rate-pod-modes.npy) · [Training covariance and donor window](results/two-rate-pod-training.npz)
+
+![Measured settings and nondominated fronts for two-rate POD/DG and coarse DG](results/two-rate-pod-pareto.png)
+
+Each setting uses one mesh and one fine-step count on all eight shocks. The table gives the fastest eligible shared setting per family under each error ceiling.
+
+| Worst-error ceiling | Two-rate POD/DG mesh / steps | Worst error | Speedup over 512² DG | Coarse DG mesh / steps | Worst error | Speedup over 512² DG | Coarse time / POD time |
+|---|---|---:|---:|---|---:|---:|---:|
+| 3% | 222² / 288 | 2.978% | 136.4× | 216² / 288 | 2.885% | 72.7× | 1.88× |
+| 4% | 174² / 192 | 3.903% | 234.8× | 172² / 192 | 3.793% | 155.4× | 1.51× |
+| 5% | 144² / 192 | 4.913% | 287.7× | 138² / 144 | 4.949% | 239.5× | 1.20× |
+
+The POD/DG sweep contains 23 qualifying settings and coarse DG has 35. Of the 26 coarse-front points, **23 have a POD/DG setting with both lower error and shorter runtime**. The 252², 258² and 264² coarse meshes with 288 steps retain their advantage at the accurate end. The best measured worst-case errors are 2.011% for coarse DG and 2.274% for POD/DG. These three points keep the strict Pareto gate from passing. [Settings, field errors, every-step checks, gate results and raw timings](results/two-rate-pod-dg.json)
+
+For each shock, error is the mean of the four final relative spatial L¹ errors in density, both velocities and pressure. Conserved fields are conservatively remapped to the 512² reference grid before conversion to primitive variables. Qualification requires at most 5% worst error, positive density and pressure, boundary-corrected conservation defect at most 10⁻¹⁰ and strictly below 2% excess central density-line total variation at initialization and every fine step on the 128² diagnostic grid. Plot markers show all qualifying settings and lines connect each family’s nondominated points.
+
+The archived timings use warmed CPU kernels on macOS arm64 with one BLAS thread. Speedup divides the sum of eight reference solve times by the sum of eight case medians. Each reference used 512² DG(0) with 1,152 SSPRK2 steps. The two competitors used forward Euler to the same final time of 0.25. Timed solves include initialization and 25 complete fields on the same 512² output grid. Basis fitting and every-step certification run separately. Front points have three measurements per shock. Some dominated settings have one, and each reference was timed once.
+
+From this directory, run the following commands with the example dependencies installed. The first prints the archived comparison. Verification builds and caches the eight reference trajectories on first use. Timings are written as JSON lines. Use the same hardware and thread count when reproducing both sides.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg
+python two_rate_study.py summary
+python two_rate_study.py verify
+python two_rate_study.py time --repeats 3 > two-rate-timings.jsonl
+python two_rate_study.py time-reference --repeats 1 > reference-timings.jsonl
+python plot_two_rate_pod.py
+python -m pytest -q ../../tests/test_two_rate_pod.py
+```
+
 ## Reducing ringing at the shock interaction
 
 The default is the revised **64-case rational autoencoder** with directionally limited slopes on 2 × 2 fine-cell subcells. It gave **2.74× online speedup** and **0.58% final density error** against 128² full DG in a four-run benchmark. Central excess density variation fell from 9.99% to 0.42%. Run `python refine_shocks.py` in the example environment to use the included 64-case weights and reproduce the benchmark. [64-case measurements](results/selected.json)
