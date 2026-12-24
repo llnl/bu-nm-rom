@@ -1,0 +1,175 @@
+{
+  "model_sha256": "ccf762c43572f24233269eb147fa5413d013376f84b54ffaf0044024f2eb01b5",
+  "optimizer_state_sha256": "f4ca05aa788bf868c4ffe0696769b186bbf270cf89e8fdac0414d9c6a78e400b",
+  "source_sha256": {
+    "fit_full.py": "ac4410762537e4b3f0c4acac82213233809a41b1e011229f4a83730221075d1a",
+    "train_ae.py": "11b748b555d8be07657ec543d85dc2fecbfff7c0c0c340f763f548a3f153658d",
+    "prepare_data.py": "fc84d8ed8cfacf05596eb0e4cd8afba220fc141e6ab8a1713b2b3ee8fd043a70"
+  },
+  "feature_sha256": "6e29e0c871222e118aa94a92fed9b1069bd25d036b2ab14ea7bcb46b766fec4b",
+  "feature_manifest_sha256": "c296e41a8c370e2aa0c1b1aa0ec34aeeed4c08bc9308e7893d66f0eb6609f40c",
+  "donor_manifest_sha256": "b7ab68e9fe5a71543d03a1190b30bdb172e273f7b4d69a221f876e4702ff4c0a",
+  "dataset": "enriched8",
+  "n": 128,
+  "m": 16,
+  "latent_rank": 128,
+  "analytic_coordinates": 3,
+  "correction_rank": 24,
+  "activation": "tanh",
+  "width": 16,
+  "density": 0.25,
+  "effective_input_density": 0.25,
+  "trainable_input_weights": 512,
+  "seed": 92047,
+  "converged": true,
+  "training_rows": 40960,
+  "available_training_rows": 40960,
+  "training_parents": [
+    {
+      "id": "archived_0",
+      "trajectory_sha256": "053fb50d5cf64b496460e0eff1b8d054c084b388cb8b1ea8b972f598a0f55247",
+      "rows": 5120
+    },
+    {
+      "id": "archived_1",
+      "trajectory_sha256": "27dd079f429e7f77d5665d9686b7763a53886c53409b56e41a994ac0b90b127b",
+      "rows": 5120
+    },
+    {
+      "id": "archived_2",
+      "trajectory_sha256": "3bb2f3c6e5efbdb290e599704dee038cda587f8bcd3879f5dd4d6abb01a0fb56",
+      "rows": 5120
+    },
+    {
+      "id": "archived_3",
+      "trajectory_sha256": "f209251e168f8a273cc77aaa2e06a2bccbd6cf6c013341c19cd637844d96bc8b",
+      "rows": 5120
+    },
+    {
+      "id": "train_00",
+      "trajectory_sha256": "56e94a9e7638b0378b110b5221eda60395251dd0337a14c6ed7577286e28bc26",
+      "rows": 5120
+    },
+    {
+      "id": "train_01",
+      "trajectory_sha256": "368893252390eb835687df4fe729a4bfa612ff9da57a038c4672a3ed59e641a9",
+      "rows": 5120
+    },
+    {
+      "id": "train_02",
+      "trajectory_sha256": "921de68691019e58826853d284fd9ef7e7790d251d46cfb4f87205c747d947e7",
+      "rows": 5120
+    },
+    {
+      "id": "train_03",
+      "trajectory_sha256": "4e4352fa6be2555f2aee64e210ba2d72df9644000394b36061a89eb2264b9a09",
+      "rows": 5120
+    }
+  ],
+  "correction_constraints": {
+    "divergence": {
+      "max_absolute": 1.4930141557497425e-15,
+      "max_normalized": 5.808508927613998e-16
+    },
+    "mass": {
+      "max_absolute": 9.152943738672836e-16,
+      "max_normalized": 5.848336922523835e-16
+    },
+    "stiffness": {
+      "max_absolute": 5.28767711207812e-10,
+      "max_normalized": 6.915806632381434e-16
+    }
+  },
+  "convergence": {
+    "objective_scope": "all_sealed_training_rows",
+    "gradient_linf_limit": 8e-05,
+    "terminal_gradient_linf": 5.900504564886849e-05,
+    "independent_replayed_gradient_linf": 5.900504564886849e-05,
+    "initial_objective": 11.98931075783338,
+    "terminal_objective": 11.457478158401592,
+    "replayed_objective": 11.457478158401592,
+    "train_only_schedule": [
+      {
+        "scope": "balanced_training_warm_start",
+        "rows": 8192,
+        "max_iterations": 450,
+        "iterations": 450,
+        "function_evaluations": 460,
+        "objective": 10.786015183363707,
+        "gradient_linf": 0.04968221382598164,
+        "stop": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "elapsed_seconds": 1.8779000830836594
+      },
+      {
+        "scope": "balanced_training_warm_start",
+        "rows": 32768,
+        "max_iterations": 220,
+        "iterations": 220,
+        "function_evaluations": 228,
+        "objective": 11.48390990054549,
+        "gradient_linf": 0.02146542006165255,
+        "stop": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "elapsed_seconds": 5.909529000055045
+      },
+      {
+        "scope": "all_sealed_training_rows",
+        "rows": 40960,
+        "max_iterations": 160,
+        "iterations": 160,
+        "function_evaluations": 166,
+        "objective": 11.524714945667835,
+        "gradient_linf": 0.01171010586096764,
+        "stop": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "elapsed_seconds": 9.833076125010848
+      },
+      {
+        "scope": "all_sealed_training_rows",
+        "rows": 40960,
+        "max_iterations": 400,
+        "iterations": 400,
+        "function_evaluations": 406,
+        "objective": 11.482068668516984,
+        "gradient_linf": 0.019168215271862334,
+        "stop": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "elapsed_seconds": 18.946438333019614
+      },
+      {
+        "scope": "all_sealed_training_rows",
+        "rows": 40960,
+        "max_iterations": 900,
+        "iterations": 900,
+        "function_evaluations": 919,
+        "objective": 11.457485465570985,
+        "gradient_linf": 0.00035901073916415533,
+        "stop": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "elapsed_seconds": 38.12220804102253
+      },
+      {
+        "scope": "all_sealed_training_rows",
+        "rows": 40960,
+        "max_iterations": 1600,
+        "iterations": 339,
+        "function_evaluations": 349,
+        "objective": 11.457478158401592,
+        "gradient_linf": 5.900504564886849e-05,
+        "stop": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "elapsed_seconds": 45.63533920806367
+      }
+    ]
+  },
+  "directional_gradient_check": {
+    "finite_difference": -0.0007010987346234286,
+    "analytic": -0.0007010986196523594
+  },
+  "training_relative_mass_error": {
+    "pod": 0.001806435112721979,
+    "autoencoder": 0.0017993117249164674
+  },
+  "ridge_input": 0.0002,
+  "ridge_output": 0.0002,
+  "architecture": "Fixed FEM mass encoder, three analytic bypass coordinates and constrained sparse one-hidden-layer residual decoder",
+  "elapsed_seconds": 45.73883966600988,
+  "archived_manifest_sha256": "d27349e8be1cc66ea15218750a3683751e68727013ecdf3ad55bd048c2182e17",
+  "archived_artifact_id": "kh_fem_pareto_patch_sizes/ae_training/ae_m16_r128_tanh_w16_d25/model.npz",
+  "tile_geometry": "p2-p1-zero-trace-v1"
+}

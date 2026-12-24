@@ -12,6 +12,12 @@ This example solves the **nonlinear**, constant-density incompressible Navier–
 
 The full FEM and DD-FEM solvers use Taylor–Hood P2/P1 elements on a rectangular grid split into triangles. An IMEX backward Euler step starts the time integration, followed by IMEX BDF2. Native C kernels accelerate exact degree-five convection and the modal update. A convection stride of three in the compact benchmark extrapolates the convective load between evaluations after startup. The plotted runs use full spatial quadrature.
 
+### Fast configurations
+
+![The fast configuration transfers a periodic donor to a 36-cell-per-unit grid, learns a shared local tile, assembles larger periodic domains, and reconstructs vorticity at t=6.](results/workflow_fast.png)
+
+The fastest coarse FEM case motivates a separate low-resolution setting. Transfer the same eight donor fields to a `36 × 36` grid and extract 34,560 constrained velocity crops on `6 × 6` tiles. Both fast DD-FEM models use 24 learned and three analytic coordinates per tile. The autoencoder adds a four-unit sparse tanh decoder with a 12-mode correction. Both use a convection stride of two and 48 steps per saved frame. These settings trade fine vortex structure for runtime. [Fast POD training record](fixtures/pareto/e4585fc4f8f2/summary.json) · [Fast autoencoder training record](fixtures/pareto/1295e34eb923/model.json)
+
 ## Accuracy and speed
 
 Straight segments connect the nondominated points within each family. Faint markers show the other completed measurements. Width adds columns and keeps the physical height at one. Each width uses the corresponding fine FEM solution through `t = 6` as the reference for **both** error and speedup.
@@ -26,7 +32,7 @@ Straight segments connect the nondominated points within each family. Faint mark
 
 The archived sweeps vary coarse resolution and time step, and the DD-FEM sweeps vary patch size, POD rank or autoencoder latent size, time step and convection stride. The autoencoder sweep also varies its decoder activation, width and sparsity pattern. Case IDs join the error and timing tables to mesh, partition, rank, protocol and checkpoint hashes.
 
-The fastest coarse-FEM configuration, with 24 cells per unit length, is faster than all measured DD-FEM configurations at either width. The fronts retain this endpoint.
+In the original sweep, the coarse FEM configuration with 24 cells per unit length was the fastest measurement at both widths. The archived fronts retain this endpoint.
 
 | Domain | Fine reference cells, rows × columns | Fine online time | Case data |
 | --- | ---: | ---: | --- |
@@ -84,3 +90,13 @@ python plot_pareto.py --scores results/1x8/scores.csv --output pareto-1x8.png
 ```
 
 The two packaged checkpoints are sufficient for the four-configuration rerun. The larger archived sweeps also used additional frozen checkpoints. Their measurements and configuration metadata are included for plotting and comparison.
+
+### Repeat a case from the extended comparison
+
+The [configuration ledger](results/repeat_configurations.json) records the competing coarse solvers, the frozen DD-FEM witnesses, and their checkpoint hashes. Use `repeat_case.py` to run any listed case with the same outputs and time horizon. It keeps the first trajectory and records one online timing for each repeat with its median and range.
+
+```bash
+python repeat_case.py --width 4 --case fine_fem --output fine-1x4
+python repeat_case.py --width 4 --case pod_n36_m6_r24_k48_s2 --output fast-pod-1x4
+python score.py --reference fine-1x4/trial-01 --candidate fast-pod-1x4/trial-01 --output fast-pod-1x4-scores.json
+```

@@ -18,7 +18,7 @@ with patch.object(sys, "path", [str(EXAMPLE), *sys.path]):
     SPEC.loader.exec_module(verification)
     from artifacts import load_artifact
     from score import manufactured_check
-    from solve import initial_functions
+    from solve import initial_functions, prepare_reduced, reduced_frames
 
 
 @pytest.mark.parametrize("width", (1, 2, 4, 8))
@@ -78,3 +78,33 @@ def test_pod_rank_and_frozen_artifact_integrity(tmp_path):
 def test_p2_cross_mesh_norms_and_space_time_weighting():
     with threadpool_limits(limits=1):
         manufactured_check()
+
+
+@pytest.mark.regression
+@pytest.mark.parametrize("width", (4, 8))
+def test_coarsened_tiles_advance_both_frozen_representations(width):
+    artifacts = verification.FIXTURES / "pareto"
+    time_step, stride, steps = .05 / 48, 2, 48
+    settings = (
+        {"basis": artifacts / "e4585fc4f8f2/basis.npz", "model": None, "rank": 24},
+        {"basis": None, "model": artifacts / "1295e34eb923/model.npz", "rank": None},
+    )
+    fields = []
+    with threadpool_limits(limits=1):
+        for setting in settings:
+            args = SimpleNamespace(width=width, dt=time_step, stride=stride, **setting)
+            model, fem, origin, reconstruct, stepper, meta = prepare_reduced(args)
+            frames = list(reduced_frames(model, fem, origin, reconstruct, stepper,
+                                         meta["diagnostics"], steps, steps))
+            step, velocity, pressure, diagnostics = frames[-1]
+            assert step == steps
+            assert model.shape[:2] == (6, 6 * width)
+            assert model.r == 27
+            assert fem.ny == 36 and fem.nx == 36 * width
+            assert stepper.evaluations == 25
+            assert diagnostics["periodic_velocity_jump"] < 1e-12
+            assert diagnostics["weak_divergence_linf"] < 1e-9
+            assert abs(pressure.mean()) < 1e-12
+            assert np.max(np.abs(velocity - origin)) > 1e-4
+            fields.append(velocity)
+    assert np.max(np.abs(fields[0] - fields[1])) > 1e-10
