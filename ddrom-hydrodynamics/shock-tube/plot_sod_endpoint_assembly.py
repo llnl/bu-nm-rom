@@ -4,10 +4,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Rectangle
 
-from pareto_sod import OUT
 
-
-def plot_assemblies(selections, x, fine_density):
+def plot_assemblies(selections, x, fine_density, path):
     fig, axes = plt.subplots(2, 2, figsize=(10.8, 5.3), layout="constrained",
                              gridspec_kw={"width_ratios": (1, 1.55)})
     learned = "#00756b"
@@ -26,7 +24,8 @@ def plot_assemblies(selections, x, fine_density):
         coordinates = "mean" if means == 1 else "means"
         geometry.text(0, 0.43, f"Density, momentum, energy → {means} {coordinates} per field", fontsize=9)
         geometry.text(0, 0.24, r"Shared face flux    $-\hat{F}$ on left    $+\hat{F}$ on right", fontsize=10, color=face)
-        geometry.text(0, 0.05, f"{elements} elements · {native.size} bins/element · {row['steps']} steps", fontsize=9)
+        bin_label = "bin" if native.size == 1 else "bins"
+        geometry.text(0, 0.05, f"{elements} elements · {native.size} {bin_label}/element · {row['steps']} steps", fontsize=9)
         field.plot(x, fine_density, color="#45678b", lw=1.5, label="Fine DG(0)")
         field.plot(x, density, color=learned, lw=1.5, ls="--", label="Autoencoder")
         location = int(0.68 * elements)
@@ -39,5 +38,5 @@ def plot_assemblies(selections, x, fine_density):
     axes[0, 1].set_title("Assembled tube · highlighted element and its right flux", fontsize=11)
     axes[-1, 1].set_xlabel("Position along the unit tube")
     axes[0, 1].legend(fontsize=9, loc="center left", frameon=False)
-    fig.savefig(OUT / "sod-ae-endpoints-assembly.png", dpi=155)
+    fig.savefig(path, dpi=155)
     plt.close(fig)

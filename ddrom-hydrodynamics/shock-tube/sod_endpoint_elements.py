@@ -71,6 +71,39 @@ def store_native_bins(profile, target):
 
 
 @njit(cache=True)
+def nested_means(field, count):
+    """Restrict conserved averages from a nested uniform grid in one pass."""
+    width, remainder = divmod(len(field), count)
+    if not width or remainder:
+        raise ValueError("Native cells must tile the input grid")
+    means = np.empty((count, 3))
+    for i in range(count):
+        rho = momentum = energy = 0.0
+        for j in range(i * width, (i + 1) * width):
+            rho += field[j, 0]
+            momentum += field[j, 1]
+            energy += field[j, 2]
+        means[i, 0], means[i, 1], means[i, 2] = rho / width, momentum / width, energy / width
+    return means
+
+
+@njit(cache=True)
+def record_gate_means(initial, steps, dt, args, threshold, contact, activation,
+                      trace_fraction, material_fraction):
+    """For one output bin the exact conservative decoder integral is the mean."""
+    z = initial.copy()
+    states = np.empty((steps + 1, len(z), 3))
+    loads = np.zeros((steps + 1, 3))
+    store_native_bins(z.reshape(-1, 1, 3), states[0])
+    for i in range(steps):
+        faces = gate_profile(z, *args, True, threshold, contact, activation, True)
+        contract_gate_faces(faces, z, trace_fraction, material_fraction)
+        loads[i + 1] = loads[i] + dt * hancock_update(z, faces, dt * len(z), contact)
+        store_native_bins(z.reshape(-1, 1, 3), states[i + 1])
+    return states, loads
+
+
+@njit(cache=True)
 def record_gate_endpoints(z, steps, dt, initial, args, threshold, contact, activation,
                           trace_fraction, material_fraction):
     """Reuse each full spatial decode for both the saved field and the Hancock faces."""
@@ -128,12 +161,18 @@ def endpoint_rollout(model, initial, steps, frames, end):
     # Gate subclasses with subgroup coordinates use different updates.
     if type(native) is ContinuousGate:
         material = native.trace_fraction if native.material_fraction is None else native.material_fraction
-        native_initial = initial.reshape(native.cells, model.ratio, 3).mean(axis=1)
-        states, loads = record_gate_endpoints(
-            native.encode(native_initial), steps, end / steps, native_initial,
-            native.args, native.threshold, native.contact, native.activation,
-            native.trace_fraction, material,
-        )
+        native_initial = nested_means(initial, native.cells)
+        if native.size == 1:
+            states, loads = record_gate_means(
+                native_initial, steps, end / steps, native.args, native.threshold,
+                native.contact, native.activation, native.trace_fraction, material,
+            )
+        else:
+            states, loads = record_gate_endpoints(
+                nested_means(native_initial, native.cells // native.size),
+                steps, end / steps, native_initial, native.args, native.threshold,
+                native.contact, native.activation, native.trace_fraction, material,
+            )
         fields, balance = interpolate_outputs(states, loads, native_initial, len(initial), frames)
         return np.linspace(0, end, frames), fields, balance
     elif type(native) is BatchedDG0:
@@ -146,7 +185,7 @@ def endpoint_rollout(model, initial, steps, frames, end):
         decode_args = (native.xi,)
     else:
         return rollout(model, initial, steps, frames, end)
-    native_initial = initial.reshape(native.cells, model.ratio, 3).mean(axis=1)
+    native_initial = nested_means(initial, native.cells)
     z = native.encode(native_initial)
     if hasattr(native, "limit"):
         z = native.limit(z)

@@ -148,7 +148,7 @@ def new_cases(n):
     return cases
 
 
-def run(*, extra_cases=None, solve=rollout, stem="sod-local",
+def run(*, extra_cases=None, solve=rollout, stem="sod-local", repeats=7, seed=41027,
         title="Sod shock tube   ·   recovery and interface sweep"):
     check_recovery()
     archive = json.loads((OUT / "ae-tuning-pareto.json").read_text())
@@ -218,15 +218,15 @@ def run(*, extra_cases=None, solve=rollout, stem="sod-local",
                 raise
             row["rejected"] = str(exc)
     print(f"Screened {len(cases)} configurations, {len(valid)} admissible", flush=True)
-    rng = np.random.default_rng(41027)
-    for repeat in range(7):
+    rng = np.random.default_rng(seed)
+    for repeat in range(repeats):
         for index in rng.permutation(len(valid)):
             model, row = valid[index]
             start = perf_counter()
             output = solve(model, initial, row["steps"], frames, end)
             row["timings"].append(perf_counter() - start)
             del output
-        print(f"Finished timing pass {repeat + 1}/7", flush=True)
+        print(f"Finished timing pass {repeat + 1}/{repeats}", flush=True)
 
     for _, row in valid:
         row["seconds"] = float(np.median(row["timings"]))
@@ -241,7 +241,7 @@ def run(*, extra_cases=None, solve=rollout, stem="sod-local",
     artifacts = ("pareto-weights.npz", "ae-tuning-weights.npz", "ae-tuning-selection.json",
                  "ae-tuning-pareto.json", "sod-reference-points.csv", "large-element-weights.npz")
     report = dict(baseline_id=baseline, baseline_seconds=base_row["seconds"], common_cells=n,
-                  times=frames, end_time=end, seed=41027, repeats=7, numerical_threads=1,
+                  times=frames, end_time=end, seed=seed, repeats=repeats, numerical_threads=1,
                   platform=platform.platform(), numpy=np.__version__, numba=numba.__version__,
                   python=platform.python_version(),
                   sha256={name: sha256((OUT / name).read_bytes()).hexdigest() for name in artifacts},

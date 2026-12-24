@@ -20,11 +20,12 @@ with patch.object(sys, "path", [str(EXAMPLE), *sys.path]):
 
 
 @pytest.mark.parametrize("family,case", [("DG0", "smooth"), ("DG1", "smooth"), ("POD", "smooth"),
-                                        ("AE", "smooth"), ("AE", "Sod")])
+                                        ("AE", "smooth"), ("AE", "Sod"),
+                                        ("AE-mean", "smooth"), ("AE-mean", "Sod")])
 def test_dense_fields_match_interpolated_native_solutions(family, case):
-    blocks, bins, n = 8, 4, 128
+    blocks, bins, n = 8, (1 if family == "AE-mean" else 4), 128
     with np.load(EXAMPLE / "results/pareto-weights.npz") as w:
-        if family == "AE":
+        if family.startswith("AE"):
             key = "targeted64_s4_rational_h4_"
             gate = Gate(*(w[key + k] for k in ("hidden", "bias", "output")),
                         float(w[key + "offset"]), "rational")

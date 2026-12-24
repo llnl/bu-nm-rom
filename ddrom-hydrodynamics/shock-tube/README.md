@@ -104,7 +104,7 @@ Three fast coarse runs still lack an autoencoder witness on both references. The
 
 This study follows the three fast DG(0) configurations and the 256-element DG(1) configuration at 0.27471% fine-DG error. It remeasures every previous candidate and adds competing coarse models on the new meshes and time grids. Speedups use a fresh 4,096-cell DG(0) median. Each method runs on one thread after setup and compilation. The separate 32-pair timing check alternates which solver runs first in a balanced randomized order. The original plots above retain their published measurements.
 
-All 1,667 eligible configurations completed seven timings, alongside a 236.67 ms fine reference. The autoencoder beat 69 of 70 coarse-front points against the analytic solution and 35 of 36 against fine DG. **The full gate remains closed.** On both references, the same eight-element DG(1) run finished in 0.449 ms. The fastest more accurate AE took 0.463 ms and won 10 of 32 paired retimings.
+All 1,667 eligible configurations completed seven timings, alongside a 236.67 ms fine reference. The autoencoder beat 69 of 70 coarse-front points against the analytic solution and 35 of 36 against fine DG. **The gate failed in this sweep.** On both references, the same eight-element DG(1) run finished in 0.449 ms. The fastest more accurate AE took 0.463 ms and won 10 of 32 paired retimings.
 
 | Original target, scored against fine DG | Coarse error | AE error | Coarse median | AE median | Paired trials faster for AE |
 |---|---:|---:|---:|---:|---:|
@@ -122,6 +122,28 @@ Around the 0.27471% point, 320- and 384-element meshes allow finer changes in co
 ![Local donor supports and final assembled density for the autoencoders used at the fast and fine-error targets.](results/sod-ae-endpoints-assembly.png)
 
 [Four original controls and the fastest more accurate AE for each](results/sod-ae-endpoints-targets.csv) · [Independent 32-pair timing checks](results/sod-ae-endpoints-confirmation.json) · [Full gate](results/sod-ae-endpoints-matches.csv) · [All eligible points](results/sod-ae-endpoints-points.csv) · [Configurations and individual timings](results/sod-ae-endpoints-campaign.json).
+
+### Eight-element DG(1) comparison
+
+**The autoencoder beats the eight-element, eight-step DG(1) target on both references.** An independent 21-repeat sweep timed all 1,752 candidates and the fine DG reference in a fresh order. The autoencoder beat 52 of 53 coarse-front points against fine DG and 75 of 76 against the analytic Riemann solution. The fastest more accurate autoencoder at the remaining 64-element DG(1) point took 0.3863 ms, versus 0.3851 ms for DG. In 128 balanced pairs DG was faster every time, with a median advantage of 9.4 µs. The full gate stays closed.
+
+| Solver | Final error vs. fine DG | Final error vs. analytic | Median runtime, 21 repeats | Paired runs faster than target DG |
+|---|---:|---:|---:|---:|
+| Target DG(1), 8 elements, 8 steps | 15.8191% | 16.2201% | 0.2485 ms | — |
+| AE, 16 elements, 8 steps, rational gate, one bin | 11.1638% | 11.5588% | 0.1967 ms | 126/128 |
+| AE, 16 elements, 8 steps, SiLU gate, two bins | 9.5961% | 9.9870% | 0.2196 ms | 124/128 |
+| Remaining DG(1), 64 elements, 32 steps | 3.1092% | 3.5128% | 0.3851 ms | — |
+| Fastest more accurate AE for that DG, 64 elements, 32 steps | 1.9305% | 2.3267% | 0.3863 ms | 0/128 |
+
+The one-bin model also reduced fine-DG error averaged over the 40 positive output times from 31.83% to 20.43% at the eight-element target. The 40-step DG(0) point identified in the seven-repeat sweep was covered in the independent sweep, with the previously identified AE faster in 123 of 128 pairs. Direct checks at two 32-element DG(1) settings favored DG over the tested AE matches despite their lower sweep medians. [Full gate](results/sod-ae-small-confirmatory-matches.csv) · [Target errors and trajectory averages](results/sod-ae-small-confirmatory-targets.csv) · [Individual paired timings](results/sod-ae-small-confirmatory-confirmation.json) · [All measured configurations](results/sod-ae-small-confirmatory-campaign.json).
+
+![Accuracy versus speedup for all configurations in the 21-repeat Sod comparison.](results/sod-ae-small-confirmatory-fronts.png)
+
+![Local four-cell donor patches, shared fluxes and assembled density for the two autoencoder targets.](results/sod-ae-small-confirmatory-assembly.png)
+
+For the nonlinear Sod problem, the small autoencoder advances one conservative mean for each of density, momentum and total energy per element. The four-unit rational gate was trained on four-cell patches from 64 independent local donor tubes. At each shared face it blends a limited linear reconstruction with a conservative sigmoid, then a Hancock half-step predicts both states for a single numerical flux. With one output bin per element, the cell average is exactly the evolved mean. Only the two face states need the learned reconstruction. The sweep also includes two- and four-bin output and the frozen SiLU gates. The short-run solvers all use the same compiled restriction of the initial field and return all 41 full fields on 4,096 cells.
+
+The seven-repeat sweep retained all 1,667 earlier candidates and added 85 small autoencoders. The fastest AE below the eight-element, eight-step DG(1) error used 16 elements, four output bins per element and eight steps. Against fine DG it reduced final error from 15.8191% to 10.0446% and median runtime from 0.3135 to 0.2360 ms. It was faster in 27 of 32 balanced pairs. The full gate still missed the eight-element, 40-step DG(0) control on both references. Its sweep median was 0.2245 ms versus 0.2304 ms for the fastest more accurate AE, although that AE was faster in 30 of 32 paired trials. [Seven-repeat curves](results/sod-ae-small-fronts.png) · [Full gate](results/sod-ae-small-matches.csv) · [Raw timings and parameters](results/sod-ae-small-campaign.json) · [Paired timings](results/sod-ae-small-confirmation.json).
 
 ## From local training to the global solve
 
@@ -174,4 +196,22 @@ python benchmark_sod_endpoints.py
 python ~/.codex/skills/bu-nm-rom-pr-preflight/scripts/check_pareto_gate.py \
   results/sod-ae-endpoints-points.csv --coarse DG --reduced POD AE --errors fine_mean exact_mean \
   > results/sod-ae-endpoints-matches.csv
+```
+
+The eight-element DG(1) follow-up writes its data and figures under a separate prefix. The replay checks both errors of every configuration from the preceding endpoint study. The timing confirmation alternates DG-first and AE-first order, with 16 pairs in each order.
+
+```sh
+python benchmark_sod_endpoints.py --mean-output
+python ~/.codex/skills/bu-nm-rom-pr-preflight/scripts/check_pareto_gate.py \
+  results/sod-ae-small-points.csv --coarse DG --reduced POD AE --errors fine_mean exact_mean \
+  > results/sod-ae-small-matches.csv
+```
+
+For the independent confirmatory run, use the same environment and the following commands. It remeasures the entire fixed candidate set in a fresh random order 21 times and uses a new seed for the 128-pair checks. Each pair has one full rollout from each solver, with 64 pairs in each execution order.
+
+```sh
+python benchmark_sod_endpoints.py --confirmatory
+python ~/.codex/skills/bu-nm-rom-pr-preflight/scripts/check_pareto_gate.py \
+  results/sod-ae-small-confirmatory-points.csv --coarse DG --reduced POD AE --errors fine_mean exact_mean \
+  > results/sod-ae-small-confirmatory-matches.csv
 ```

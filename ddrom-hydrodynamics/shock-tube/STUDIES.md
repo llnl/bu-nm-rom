@@ -1,6 +1,6 @@
 # Sod shock-tube experiments and training details
 
-The follow-up checks discrete full-order recovery, then varies retained coordinates, output reconstruction and interface fluxes. [Rank study](README.md#recovery-of-the-native-dg-update) · [Remeasured fronts and raw timings](README.md#remeasuring-the-unresolved-coarse-dg-points). [Autoencoder endpoint study and four-control replay](README.md#autoencoder-endpoint-study).
+The follow-up checks discrete full-order recovery, then varies retained coordinates, output reconstruction and interface fluxes. [Rank study](README.md#recovery-of-the-native-dg-update) · [Remeasured fronts and raw timings](README.md#remeasuring-the-unresolved-coarse-dg-points). [Autoencoder endpoint study and four-control replay](README.md#autoencoder-endpoint-study) · [Eight-element DG(1) comparison and paired timings](README.md#eight-element-dg1-comparison).
 
 The [example overview](README.md) shows the current global wave comparison and method-wise Pareto fronts. The [two-reference comparison](README.md#speed-versus-accuracy) pairs the original analytic errors with errors from replay against the fine DG trajectory, using the same archived timing trials. The sections below document the tuning, element-size and earlier baseline experiments. Each timing table uses the reference run for its own experiment.
 
