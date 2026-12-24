@@ -9,8 +9,9 @@ import numpy as np
 EXAMPLE = Path(__file__).resolve().parents[1] / "ddrom-hydrodynamics" / "four-quadrant"
 with patch.object(sys, "path", [str(EXAMPLE), *sys.path]):
     from euler2d import primitive, solve
-    from two_rate_pod import MODES, decoder, solve_two_rate
-    from two_rate_study import initial
+    from fine_mesh_study import audit_setting, timed_settings
+    from two_rate_pod import MODES, decoder, project_outputs, solve_two_rate
+    from two_rate_study import DG, density_lines, initial
 
 
 def test_donor_modes_and_four_average_constraints():
@@ -59,3 +60,24 @@ def test_both_rates_with_switching_preserve_conservation():
     h = solve_two_rate(q, 72, side=60, frames=7, observer=observe)
     assert h.shape == (7, 60, 60, 4) and len(counts) == 73
     assert min(counts) > 0 and max(counts) < 100 and len(set(counts)) > 1
+
+
+def test_every_step_ringing_audit_matches_reference_time():
+    case = "shock_537001"
+    mesh, steps = 24, 48
+    spec = {"method": DG, "mesh": mesh, "steps": steps}
+    history, _ = solve(initial(case, mesh), None, 1, steps, steps + 1, 0.25, euler=True)
+    fine = project_outputs(history[-1:], 512)[0]
+    exact = [density_lines(q[..., 0]) for q in project_outputs(history, 128)]
+    # A reference with twice as many time levels must use only the coincident states.
+    lines = np.zeros((2 * steps + 1, len(exact[0])))
+    lines[::2] = exact
+    for step in (0, 7, steps):
+        perturbed = lines.copy()
+        perturbed[2 * step] *= 0.97
+        record = audit_setting(case, spec, fine, perturbed)
+        np.testing.assert_allclose(record["field_errors"], 0, atol=1e-14)
+        np.testing.assert_allclose(record["peak_ringing"], 1 / 0.97 - 1, atol=1e-13)
+        assert record["observations"] == steps + 1 and record["peak_step"] == step
+        assert timed_settings([record], [case]) == []
+    assert timed_settings([audit_setting(case, spec, fine, lines)], [case]) == [spec]

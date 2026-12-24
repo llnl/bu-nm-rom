@@ -31,7 +31,7 @@ Each setting uses one mesh and one fine-step count on all eight shocks. The tabl
 | 4% | 174² / 192 | 3.903% | 234.8× | 172² / 192 | 3.793% | 155.4× | 1.51× |
 | 5% | 144² / 192 | 4.913% | 287.7× | 138² / 144 | 4.949% | 239.5× | 1.20× |
 
-The POD/DG sweep contains 23 qualifying settings and coarse DG has 35. Of the 26 coarse-front points, **23 have a POD/DG setting with both lower error and shorter runtime**. The 252², 258² and 264² coarse meshes with 288 steps retain their advantage at the accurate end. The best measured worst-case errors are 2.011% for coarse DG and 2.274% for POD/DG. These three points keep the strict Pareto gate from passing. [Settings, field errors, every-step checks, gate results and raw timings](results/two-rate-pod-dg.json)
+The original sweep through 264² contained 23 qualifying POD/DG settings and 35 coarse-DG settings. Of the 26 coarse-front points, **23 have a POD/DG setting with both lower error and shorter runtime**. In that sweep the 252², 258² and 264² coarse meshes with 288 steps retained the accurate end of the front. The lowest worst-case errors were 2.011% for coarse DG and 2.274% for POD/DG. The finer-mesh comparison below retests those three endpoints. [Settings, field errors, every-step checks, gate results and raw timings](results/two-rate-pod-dg.json)
 
 For each shock, error is the mean of the four final relative spatial L¹ errors in density, both velocities and pressure. Conserved fields are conservatively remapped to the 512² reference grid before conversion to primitive variables. Qualification requires at most 5% worst error, positive density and pressure, boundary-corrected conservation defect at most 10⁻¹⁰ and strictly below 2% excess central density-line total variation at initialization and every fine step on the 128² diagnostic grid. Plot markers show all qualifying settings and lines connect each family’s nondominated points.
 
@@ -47,6 +47,37 @@ python two_rate_study.py time --repeats 3 > two-rate-timings.jsonl
 python two_rate_study.py time-reference --repeats 1 > reference-timings.jsonl
 python plot_two_rate_pod.py
 python -m pytest -q ../../tests/test_two_rate_pod.py
+```
+
+### Finer meshes at the three accurate DG endpoints
+
+The second sweep held the 6×6 patch, learned basis, shock sensor, quadrature and two-rate update fixed. It tried eight meshes from 270² through 312² in increments of six cells per side. Each mesh ran with 192, 288, 384 and 576 fine steps to the same final time. The eight evaluation shocks also informed this tuning.
+
+All eight meshes encountered an inadmissible run with 192 or 288 steps. The 384- and 576-step runs completed on every shock. Thirteen of these settings achieved lower worst-case error than 252² DG and advanced to the every-step checks. All thirteen passed. On every mesh, 384 steps gave lower final worst-case error than 576 steps. For the 384-step runs we regenerated density-line variations at all 1,153 reference time levels and checked each candidate against the coincident reference state.
+
+![Worst final error and matched runtime for the finer POD/DG settings and three DG controls](results/two-rate-fine-mesh.png)
+
+**One setting beat all three DG endpoints on each of the eight shocks.** Two-rate POD/DG on 294² cells with 384 fine steps reached 1.944% worst-case error, peaked at 0.852% ringing and averaged 498.5 ms. The table compares that same setting with each DG mesh, all run for 288 steps.
+
+| Coarse DG mesh | DG worst error | DG runtime | DG time / POD time | Range across five timing blocks |
+|---|---:|---:|---:|---:|
+| 252² | 2.212% | 631.0 ms | 1.27× | 1.21–1.31× |
+| 258² | 2.108% | 716.8 ms | 1.44× | 1.42–1.50× |
+| 264² | 2.011% | 757.5 ms | 1.52× | 1.48–1.53× |
+
+Selecting the fastest POD/DG mesh for each endpoint gave 276² for 252² DG (459.9 ms, 2.191% worst error, 1.37× faster), 288² for 258² DG (478.8 ms, 2.046%, 1.50×) and 294² for 264² DG (498.5 ms, 1.944%, 1.52×). Each used 384 steps and won all 40 paired timings against its respective DG control. The 312² mesh with 384 steps gave the lowest worst-case error in this sweep, 1.781%, at 546.3 ms.
+
+Taken together, the original sweep and these head-to-head timings cover all 26 points on the original **eight-shock aggregate** coarse-DG front. Checking each shock separately still leaves the 172² DG mesh with 192 steps on `shock_638060` without a POD/DG setting verified to win in both metrics. That point was outside this finer-mesh campaign.
+
+The comparison times initialization, advancement and 25 complete fields on the 512² output grid. Each of five serial timing blocks randomized shock order and then solver order within each shock. The reported runtime is the mean of the eight per-shock medians. Each setting uses the same mesh and step count across the shocks. [Screening outcomes, per-step extrema, per-shock errors and all timing samples](results/two-rate-fine-mesh.json)
+
+To regenerate the focused figure from the packaged data, run `python report_fine_mesh.py`. To repeat the experiment with the thread settings above, run the following commands.
+
+```sh
+python fine_mesh_study.py screen
+python fine_mesh_study.py audit
+python fine_mesh_study.py time --repeats 5
+python report_fine_mesh.py --from-runs
 ```
 
 ## Reducing ringing at the shock interaction
