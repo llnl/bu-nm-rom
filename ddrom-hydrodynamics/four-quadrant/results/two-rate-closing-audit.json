@@ -1,0 +1,4909 @@
+{
+ "cohort": [
+  "shock_537001",
+  "shock_537002",
+  "shock_537003",
+  "shock_537004",
+  "shock_537005",
+  "shock_537006",
+  "shock_638007",
+  "shock_638060"
+ ],
+ "settings_by_case": [
+  {
+   "method": "Coarse DG",
+   "mesh": 172,
+   "steps": 192,
+   "case": "shock_638060",
+   "field_errors": [
+    0.025765855101986118,
+    0.04934027916375575,
+    0.05337457079694631,
+    0.023257923689418116
+   ],
+   "peak_ringing": 0.0037195111140715703,
+   "peak_step": 5,
+   "observations": 193,
+   "balance_defect": 2.1016521856154213e-13,
+   "min_density_pressure": [
+    0.12682173562867746,
+    0.029014531507827405
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 192,
+   "case": "shock_638060",
+   "field_errors": [
+    0.026520700797467593,
+    0.05098722900208564,
+    0.05388244713500361,
+    0.024730806876941146
+   ],
+   "peak_ringing": 0.003062296948104171,
+   "peak_step": 5,
+   "observations": 193,
+   "balance_defect": 3.086420008457935e-13,
+   "min_density_pressure": [
+    0.12636282574052785,
+    0.028838822747746323
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 216,
+   "case": "shock_638060",
+   "field_errors": [
+    0.026649379507011146,
+    0.051202002380974714,
+    0.05436257282640406,
+    0.02489428401271969
+   ],
+   "peak_ringing": 0.003199737631365874,
+   "peak_step": 5,
+   "observations": 217,
+   "balance_defect": 3.1524262367188527e-13,
+   "min_density_pressure": [
+    0.12636301161097707,
+    0.028845952416910976
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 240,
+   "case": "shock_638060",
+   "field_errors": [
+    0.026806708580868126,
+    0.05152037378719235,
+    0.054776693305494756,
+    0.025085975266528483
+   ],
+   "peak_ringing": 0.003203678635599984,
+   "peak_step": 6,
+   "observations": 241,
+   "balance_defect": 3.086420008457935e-13,
+   "min_density_pressure": [
+    0.1264024878856122,
+    0.028861162975086424
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 264,
+   "case": "shock_638060",
+   "field_errors": [
+    0.02691436352695412,
+    0.05161212311343156,
+    0.05523085593643936,
+    0.025197163287879003
+   ],
+   "peak_ringing": 0.003202112211666086,
+   "peak_step": 6,
+   "observations": 265,
+   "balance_defect": 3.086420008457935e-13,
+   "min_density_pressure": [
+    0.12646063997762017,
+    0.028883299694914127
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 288,
+   "case": "shock_638060",
+   "field_errors": [
+    0.027012168653727436,
+    0.05188420992381116,
+    0.055435951616820835,
+    0.02529302491130259
+   ],
+   "peak_ringing": 0.0031895882667138196,
+   "peak_step": 7,
+   "observations": 289,
+   "balance_defect": 3.086420008457935e-13,
+   "min_density_pressure": [
+    0.12647467444508478,
+    0.028889828401039847
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 192,
+   "case": "shock_638060",
+   "field_errors": [
+    0.025793658165555917,
+    0.04992649114120119,
+    0.05295343494561115,
+    0.02423749157492512
+   ],
+   "peak_ringing": 0.003192186375027303,
+   "peak_step": 5,
+   "observations": 193,
+   "balance_defect": 2.475797344914099e-13,
+   "min_density_pressure": [
+    0.12635949878388844,
+    0.02884503220608094
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 216,
+   "case": "shock_638060",
+   "field_errors": [
+    0.02595294837698242,
+    0.05027316618245485,
+    0.05350944405040371,
+    0.02442602297856784
+   ],
+   "peak_ringing": 0.0033069277636974654,
+   "peak_step": 5,
+   "observations": 217,
+   "balance_defect": 2.496371165339184e-13,
+   "min_density_pressure": [
+    0.12636795737875395,
+    0.028848007062602658
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 240,
+   "case": "shock_638060",
+   "field_errors": [
+    0.02606734230118567,
+    0.050446051810452704,
+    0.053903507927370614,
+    0.024556618411980775
+   ],
+   "peak_ringing": 0.0032796385734040934,
+   "peak_step": 6,
+   "observations": 241,
+   "balance_defect": 2.5282033411233584e-13,
+   "min_density_pressure": [
+    0.12639267099079576,
+    0.028857363875682922
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 264,
+   "case": "shock_638060",
+   "field_errors": [
+    0.02619197711291385,
+    0.05072434386720309,
+    0.05424991679164319,
+    0.024693719015574576
+   ],
+   "peak_ringing": 0.00332925613862365,
+   "peak_step": 6,
+   "observations": 265,
+   "balance_defect": 2.5560976946170655e-13,
+   "min_density_pressure": [
+    0.126425777538432,
+    0.02887074713825089
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 288,
+   "case": "shock_638060",
+   "field_errors": [
+    0.02628635817684485,
+    0.05094310235173541,
+    0.054509834577616344,
+    0.024797416552909724
+   ],
+   "peak_ringing": 0.0033066549226144918,
+   "peak_step": 7,
+   "observations": 289,
+   "balance_defect": 2.4938731635337774e-13,
+   "min_density_pressure": [
+    0.12646954033987112,
+    0.028887435710928916
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 192,
+   "case": "shock_638060",
+   "failure": "Inadmissible Euler flux trace"
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 216,
+   "case": "shock_638060",
+   "field_errors": [
+    0.024880982525851796,
+    0.04752661751946601,
+    0.051419084582525636,
+    0.023184121869311396
+   ],
+   "peak_ringing": 0.002834515304158863,
+   "peak_step": 5,
+   "observations": 217,
+   "balance_defect": 2.2071233729548112e-13,
+   "min_density_pressure": [
+    0.12601106194977946,
+    0.028741214111709462
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 240,
+   "case": "shock_638060",
+   "field_errors": [
+    0.02500788486455905,
+    0.04788410447543605,
+    0.05174915330307568,
+    0.0233552136839716
+   ],
+   "peak_ringing": 0.0028404321327399305,
+   "peak_step": 6,
+   "observations": 241,
+   "balance_defect": 2.2288681317261805e-13,
+   "min_density_pressure": [
+    0.12601421017072345,
+    0.028742285343372923
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 264,
+   "case": "shock_638060",
+   "field_errors": [
+    0.02508179317500912,
+    0.04802474323830376,
+    0.052066752799098795,
+    0.023434682544568514
+   ],
+   "peak_ringing": 0.002842731551780422,
+   "peak_step": 6,
+   "observations": 265,
+   "balance_defect": 2.2071233729548112e-13,
+   "min_density_pressure": [
+    0.12601743356819511,
+    0.028743175021700144
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 288,
+   "case": "shock_638060",
+   "field_errors": [
+    0.0252010983998912,
+    0.04822595443313336,
+    0.05240836991490348,
+    0.02357869343014877
+   ],
+   "peak_ringing": 0.0028048669230781222,
+   "peak_step": 7,
+   "observations": 289,
+   "balance_defect": 2.2071233729548112e-13,
+   "min_density_pressure": [
+    0.12601942056288373,
+    0.028743857512288334
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 192,
+   "case": "shock_638060",
+   "failure": "Inadmissible Euler flux trace"
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 216,
+   "case": "shock_638060",
+   "field_errors": [
+    0.02412131628371972,
+    0.04660480564454624,
+    0.049725020347640154,
+    0.02291737260319204
+   ],
+   "peak_ringing": 0.0028459545240225696,
+   "peak_step": 1,
+   "observations": 217,
+   "balance_defect": 1.9343207591226985e-13,
+   "min_density_pressure": [
+    0.12600947736511484,
+    0.02874202330473517
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 240,
+   "case": "shock_638060",
+   "field_errors": [
+    0.024254503352633756,
+    0.046846934569522845,
+    0.05016657881840496,
+    0.023037028558345413
+   ],
+   "peak_ringing": 0.002602767179309213,
+   "peak_step": 0,
+   "observations": 241,
+   "balance_defect": 1.8409232471761072e-13,
+   "min_density_pressure": [
+    0.1260154346628757,
+    0.028744048508853953
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 264,
+   "case": "shock_638060",
+   "field_errors": [
+    0.024353089726455862,
+    0.04708023020842411,
+    0.05038698691865791,
+    0.023139846594338875
+   ],
+   "peak_ringing": 0.002626913004893962,
+   "peak_step": 6,
+   "observations": 265,
+   "balance_defect": 1.8631407180946802e-13,
+   "min_density_pressure": [
+    0.12601871863597577,
+    0.028745266300124965
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 288,
+   "case": "shock_638060",
+   "field_errors": [
+    0.024446309107135987,
+    0.04714529615314854,
+    0.050757221176243275,
+    0.023274439900933936
+   ],
+   "peak_ringing": 0.002602767179309213,
+   "peak_step": 0,
+   "observations": 289,
+   "balance_defect": 1.8551653269138768e-13,
+   "min_density_pressure": [
+    0.1260113918056191,
+    0.02874293100428931
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 192,
+   "case": "shock_638060",
+   "failure": "Inadmissible Euler flux trace"
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 216,
+   "case": "shock_638060",
+   "field_errors": [
+    0.0230035881972889,
+    0.044363469557183774,
+    0.04692787011975111,
+    0.021847424042860455
+   ],
+   "peak_ringing": 0.002660461046370894,
+   "peak_step": 5,
+   "observations": 217,
+   "balance_defect": 1.5071667872068595e-13,
+   "min_density_pressure": [
+    0.12600764626186434,
+    0.02874169687168589
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 240,
+   "case": "shock_638060",
+   "field_errors": [
+    0.0231299659122232,
+    0.044640209064651555,
+    0.04735885411420377,
+    0.02197523101776409
+   ],
+   "peak_ringing": 0.0026533089115470007,
+   "peak_step": 6,
+   "observations": 241,
+   "balance_defect": 1.4839041453940105e-13,
+   "min_density_pressure": [
+    0.12600593174602912,
+    0.028741141028530308
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 264,
+   "case": "shock_638060",
+   "field_errors": [
+    0.02322228498069747,
+    0.04485637255229275,
+    0.047653982090670906,
+    0.02206086572281536
+   ],
+   "peak_ringing": 0.00271275853153836,
+   "peak_step": 6,
+   "observations": 265,
+   "balance_defect": 1.586109715789874e-13,
+   "min_density_pressure": [
+    0.1260110612689672,
+    0.0287430188485494
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 288,
+   "case": "shock_638060",
+   "field_errors": [
+    0.02333530538537682,
+    0.045051793057710766,
+    0.04797619091319064,
+    0.022177134279391945
+   ],
+   "peak_ringing": 0.0026166431360038628,
+   "peak_step": 7,
+   "observations": 289,
+   "balance_defect": 1.6215327691693204e-13,
+   "min_density_pressure": [
+    0.1260144701879886,
+    0.028744399240809043
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 192,
+   "case": "shock_638060",
+   "failure": "Inadmissible Euler flux trace"
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 216,
+   "case": "shock_638060",
+   "failure": "Inadmissible Euler flux trace"
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 240,
+   "case": "shock_638060",
+   "field_errors": [
+    0.022122159618525237,
+    0.04215473246273104,
+    0.0449191632875636,
+    0.020919556054040528
+   ],
+   "peak_ringing": 0.002020114575507785,
+   "peak_step": 6,
+   "observations": 241,
+   "balance_defect": 1.8379742172669467e-13,
+   "min_density_pressure": [
+    0.12635783079962792,
+    0.028844058095656506
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 264,
+   "case": "shock_638060",
+   "field_errors": [
+    0.022241732004347137,
+    0.04236260628246891,
+    0.045234476207906965,
+    0.02103262147520781
+   ],
+   "peak_ringing": 0.0021580289098539506,
+   "peak_step": 6,
+   "observations": 265,
+   "balance_defect": 1.81230030982249e-13,
+   "min_density_pressure": [
+    0.12638156492029845,
+    0.02885357950213287
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 288,
+   "case": "shock_638060",
+   "field_errors": [
+    0.022337485119719783,
+    0.042573971549237116,
+    0.04546825948288933,
+    0.021146301843236053
+   ],
+   "peak_ringing": 0.002013787238406654,
+   "peak_step": 7,
+   "observations": 289,
+   "balance_defect": 1.8082757513582237e-13,
+   "min_density_pressure": [
+    0.1264074363738989,
+    0.028863902160481684
+   ]
+  },
+  {
+   "method": "Coarse DG",
+   "mesh": 172,
+   "steps": 192,
+   "case": "shock_537001",
+   "field_errors": [
+    0.01805391397109355,
+    0.036398206888494766,
+    0.04323859130093073,
+    0.019213576944277066
+   ],
+   "peak_ringing": 0.005609203158170237,
+   "peak_step": 10,
+   "observations": 193,
+   "balance_defect": 5.456746166032644e-13,
+   "min_density_pressure": [
+    0.12395982545087036,
+    0.032294185124301836
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 192,
+   "case": "shock_537001",
+   "field_errors": [
+    0.018282416552274302,
+    0.03686543275640251,
+    0.04377370984283199,
+    0.019436830558409682
+   ],
+   "peak_ringing": 0.005598001091991842,
+   "peak_step": 10,
+   "observations": 193,
+   "balance_defect": 5.03819208574896e-13,
+   "min_density_pressure": [
+    0.12384205230450976,
+    0.032250002619054655
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 216,
+   "case": "shock_537001",
+   "field_errors": [
+    0.01840564619629205,
+    0.036937393301120496,
+    0.043889987407072464,
+    0.01957364195139037
+   ],
+   "peak_ringing": 0.005549584471386017,
+   "peak_step": 11,
+   "observations": 217,
+   "balance_defect": 5.054845431118338e-13,
+   "min_density_pressure": [
+    0.12384336929734645,
+    0.032250489852142634
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 240,
+   "case": "shock_537001",
+   "field_errors": [
+    0.018508105758597664,
+    0.037025625462860354,
+    0.04398915752604869,
+    0.01968196292200634
+   ],
+   "peak_ringing": 0.005526490310555474,
+   "peak_step": 13,
+   "observations": 241,
+   "balance_defect": 5.048184092970587e-13,
+   "min_density_pressure": [
+    0.1238503608090658,
+    0.03225314380319411
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 264,
+   "case": "shock_537001",
+   "field_errors": [
+    0.01859230419323933,
+    0.037112420922013126,
+    0.044091572428193164,
+    0.019759788890866745
+   ],
+   "peak_ringing": 0.005658733227273373,
+   "peak_step": 18,
+   "observations": 265,
+   "balance_defect": 5.085931675807842e-13,
+   "min_density_pressure": [
+    0.12385292471849631,
+    0.032254139950836175
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 288,
+   "case": "shock_537001",
+   "field_errors": [
+    0.018669712352612496,
+    0.03718321908224457,
+    0.04417801835448653,
+    0.01985966731200882
+   ],
+   "peak_ringing": 0.005614495875700048,
+   "peak_step": 19,
+   "observations": 289,
+   "balance_defect": 5.032085859113522e-13,
+   "min_density_pressure": [
+    0.12385246458496785,
+    0.03225396482672258
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 192,
+   "case": "shock_537001",
+   "field_errors": [
+    0.017472910652514814,
+    0.03549964425610615,
+    0.042476399998922235,
+    0.018706802402581966
+   ],
+   "peak_ringing": 0.00539231372698202,
+   "peak_step": 13,
+   "observations": 193,
+   "balance_defect": 4.968248035197576e-13,
+   "min_density_pressure": [
+    0.12384625396075967,
+    0.03225167543924649
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 216,
+   "case": "shock_537001",
+   "field_errors": [
+    0.017594978353907116,
+    0.03556370249565839,
+    0.04256498374449069,
+    0.018830976434248404
+   ],
+   "peak_ringing": 0.005328856457907962,
+   "peak_step": 15,
+   "observations": 217,
+   "balance_defect": 4.96713781217295e-13,
+   "min_density_pressure": [
+    0.1238002453022112,
+    0.03222418272713561
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 240,
+   "case": "shock_537001",
+   "field_errors": [
+    0.01769713412160071,
+    0.0356506470611623,
+    0.0426497078116052,
+    0.018936842799840793
+   ],
+   "peak_ringing": 0.00535063940478876,
+   "peak_step": 16,
+   "observations": 241,
+   "balance_defect": 4.984901380566953e-13,
+   "min_density_pressure": [
+    0.12384390706574487,
+    0.032250790268967613
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 264,
+   "case": "shock_537001",
+   "field_errors": [
+    0.01778942177842045,
+    0.03573988161665107,
+    0.042746927105325544,
+    0.01903468915712221
+   ],
+   "peak_ringing": 0.005528885061407426,
+   "peak_step": 18,
+   "observations": 265,
+   "balance_defect": 4.997668945350142e-13,
+   "min_density_pressure": [
+    0.123848921642536,
+    0.032252669262864
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 288,
+   "case": "shock_537001",
+   "field_errors": [
+    0.017847780498045644,
+    0.03577285445248584,
+    0.04280479747252121,
+    0.019089438857840493
+   ],
+   "peak_ringing": 0.005382761409693256,
+   "peak_step": 19,
+   "observations": 289,
+   "balance_defect": 5.048739204482899e-13,
+   "min_density_pressure": [
+    0.12385558160882432,
+    0.0322552122340429
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 192,
+   "case": "shock_537001",
+   "field_errors": [
+    0.016460527122557907,
+    0.033340653640277156,
+    0.03975671070892908,
+    0.01729626206203465
+   ],
+   "peak_ringing": 0.0055789302651520585,
+   "peak_step": 13,
+   "observations": 193,
+   "balance_defect": 4.897748873133878e-13,
+   "min_density_pressure": [
+    0.12384933671969267,
+    0.032252728640281864
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 216,
+   "case": "shock_537001",
+   "field_errors": [
+    0.01658312806658963,
+    0.03341293871381195,
+    0.03987943986899602,
+    0.01742512893491427
+   ],
+   "peak_ringing": 0.0053574910465621,
+   "peak_step": 15,
+   "observations": 217,
+   "balance_defect": 4.914402218503255e-13,
+   "min_density_pressure": [
+    0.12384053218933123,
+    0.03224937461993101
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 240,
+   "case": "shock_537001",
+   "field_errors": [
+    0.01669195186953753,
+    0.03351523960637054,
+    0.03997726455678029,
+    0.01753655820869552
+   ],
+   "peak_ringing": 0.005348457767792475,
+   "peak_step": 16,
+   "observations": 241,
+   "balance_defect": 4.889977311961502e-13,
+   "min_density_pressure": [
+    0.12385076307030539,
+    0.03225329715613701
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 264,
+   "case": "shock_537001",
+   "field_errors": [
+    0.016776939844163594,
+    0.033592799711013865,
+    0.04005879565072907,
+    0.017632601300838942
+   ],
+   "peak_ringing": 0.005590056413803012,
+   "peak_step": 18,
+   "observations": 265,
+   "balance_defect": 4.91329199547863e-13,
+   "min_density_pressure": [
+    0.12385400352015925,
+    0.032254523254069335
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 288,
+   "case": "shock_537001",
+   "field_errors": [
+    0.016854792725693242,
+    0.03364486111316059,
+    0.040138458909944205,
+    0.017715595508951517
+   ],
+   "peak_ringing": 0.005530492919655312,
+   "peak_step": 20,
+   "observations": 289,
+   "balance_defect": 4.917177776064818e-13,
+   "min_density_pressure": [
+    0.1238548027887106,
+    0.03225481041666533
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 192,
+   "case": "shock_537001",
+   "field_errors": [
+    0.015748685935745757,
+    0.032037464384147486,
+    0.03829166946993132,
+    0.01666208013259072
+   ],
+   "peak_ringing": 0.005205266169706907,
+   "peak_step": 12,
+   "observations": 193,
+   "balance_defect": 4.816147480823929e-13,
+   "min_density_pressure": [
+    0.12382530568461132,
+    0.032235073025300445
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 216,
+   "case": "shock_537001",
+   "field_errors": [
+    0.01586551239640794,
+    0.032085213190629604,
+    0.03838191907768211,
+    0.016780945574279962
+   ],
+   "peak_ringing": 0.005146652558619543,
+   "peak_step": 12,
+   "observations": 217,
+   "balance_defect": 4.852784840636559e-13,
+   "min_density_pressure": [
+    0.12384706328896546,
+    0.03225198257220821
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 240,
+   "case": "shock_537001",
+   "field_errors": [
+    0.01596691309206207,
+    0.032174253056609856,
+    0.0384811346931361,
+    0.016883474461566947
+   ],
+   "peak_ringing": 0.005031291001007507,
+   "peak_step": 16,
+   "observations": 241,
+   "balance_defect": 4.837241718291807e-13,
+   "min_density_pressure": [
+    0.12383994662177428,
+    0.032249220740686375
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 264,
+   "case": "shock_537001",
+   "field_errors": [
+    0.016051045043872073,
+    0.03224703377953321,
+    0.03854499094152779,
+    0.016973753954076926
+   ],
+   "peak_ringing": 0.005370105788637307,
+   "peak_step": 18,
+   "observations": 265,
+   "balance_defect": 4.834466160730244e-13,
+   "min_density_pressure": [
+    0.12384561996532471,
+    0.03225139915901522
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 288,
+   "case": "shock_537001",
+   "field_errors": [
+    0.01612746506372601,
+    0.0323089697644977,
+    0.038622029730634215,
+    0.017056312529249707
+   ],
+   "peak_ringing": 0.005200834949772349,
+   "peak_step": 19,
+   "observations": 289,
+   "balance_defect": 4.827249711070181e-13,
+   "min_density_pressure": [
+    0.12384974285998507,
+    0.032252974959011554
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 192,
+   "case": "shock_537001",
+   "field_errors": [
+    0.014933699564724795,
+    0.03145252778746142,
+    0.037966187733934495,
+    0.015670253628982844
+   ],
+   "peak_ringing": 0.0054587607578087454,
+   "peak_step": 0,
+   "observations": 193,
+   "balance_defect": 2.8793634143653435e-13,
+   "min_density_pressure": [
+    0.12384246943001155,
+    0.032250244303311096
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 216,
+   "case": "shock_537001",
+   "field_errors": [
+    0.015057604344274755,
+    0.031520895081169335,
+    0.03806791999861535,
+    0.01579538938551752
+   ],
+   "peak_ringing": 0.0054587607578087454,
+   "peak_step": 0,
+   "observations": 217,
+   "balance_defect": 2.9098945475425353e-13,
+   "min_density_pressure": [
+    0.12384157250262394,
+    0.03224989821310747
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 240,
+   "case": "shock_537001",
+   "field_errors": [
+    0.015162039005362152,
+    0.03159959655180394,
+    0.038159556373869086,
+    0.015909891070427975
+   ],
+   "peak_ringing": 0.0054587607578087454,
+   "peak_step": 0,
+   "observations": 241,
+   "balance_defect": 2.9137803281287233e-13,
+   "min_density_pressure": [
+    0.12384520937340696,
+    0.03225128254078055
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 264,
+   "case": "shock_537001",
+   "field_errors": [
+    0.015249848846178039,
+    0.03167872646487277,
+    0.038235559797009065,
+    0.01599662316895199
+   ],
+   "peak_ringing": 0.0054587607578087454,
+   "peak_step": 0,
+   "observations": 265,
+   "balance_defect": 2.8926860906608454e-13,
+   "min_density_pressure": [
+    0.12380715603653482,
+    0.03222614263929368
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 288,
+   "case": "shock_537001",
+   "field_errors": [
+    0.01531320694499529,
+    0.03174459714268988,
+    0.03829875355758171,
+    0.01606646944914062
+   ],
+   "peak_ringing": 0.0054587607578087454,
+   "peak_step": 0,
+   "observations": 289,
+   "balance_defect": 2.894351425197783e-13,
+   "min_density_pressure": [
+    0.12385037425135882,
+    0.0322530264850215
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 192,
+   "case": "shock_537001",
+   "field_errors": [
+    0.01436343254296061,
+    0.030395977516609118,
+    0.035937402267472024,
+    0.015160983429144289
+   ],
+   "peak_ringing": 0.004689712408141613,
+   "peak_step": 0,
+   "observations": 193,
+   "balance_defect": 1.3145040611561853e-13,
+   "min_density_pressure": [
+    0.12383656231791862,
+    0.03224754396743387
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 216,
+   "case": "shock_537001",
+   "field_errors": [
+    0.014479848173422767,
+    0.030517580366120838,
+    0.03603385062967588,
+    0.015271048684788296
+   ],
+   "peak_ringing": 0.004689712408141613,
+   "peak_step": 0,
+   "observations": 217,
+   "balance_defect": 1.3145040611561853e-13,
+   "min_density_pressure": [
+    0.12385448923477516,
+    0.03225471065709054
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 240,
+   "case": "shock_537001",
+   "field_errors": [
+    0.014572043826303902,
+    0.030549672683350994,
+    0.036097943206871125,
+    0.01537140047223545
+   ],
+   "peak_ringing": 0.004689712408141613,
+   "peak_step": 0,
+   "observations": 241,
+   "balance_defect": 1.3145040611561853e-13,
+   "min_density_pressure": [
+    0.12385029116137239,
+    0.03225303997479811
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 264,
+   "case": "shock_537001",
+   "field_errors": [
+    0.014666915233664623,
+    0.030661166473806057,
+    0.036167045664845875,
+    0.015464343709799499
+   ],
+   "peak_ringing": 0.004689712408141613,
+   "peak_step": 0,
+   "observations": 265,
+   "balance_defect": 1.3145040611561853e-13,
+   "min_density_pressure": [
+    0.1238495276857536,
+    0.03225279088145391
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 288,
+   "case": "shock_537001",
+   "field_errors": [
+    0.014734611552528863,
+    0.03071898203683653,
+    0.036229714665465464,
+    0.01553067347105639
+   ],
+   "peak_ringing": 0.004689712408141613,
+   "peak_step": 0,
+   "observations": 289,
+   "balance_defect": 1.37025373686539e-13,
+   "min_density_pressure": [
+    0.12384906020595021,
+    0.03225259422739107
+   ]
+  },
+  {
+   "method": "Coarse DG",
+   "mesh": 172,
+   "steps": 192,
+   "case": "shock_537002",
+   "field_errors": [
+    0.018853630433930124,
+    0.04885693834343906,
+    0.04277328444189878,
+    0.01959524074724884
+   ],
+   "peak_ringing": 0.004821027146251783,
+   "peak_step": 10,
+   "observations": 193,
+   "balance_defect": 2.839395385478838e-13,
+   "min_density_pressure": [
+    0.1260231774446092,
+    0.028358509688109462
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 192,
+   "case": "shock_537002",
+   "field_errors": [
+    0.01902721302081719,
+    0.0504736196008986,
+    0.04386679736277906,
+    0.019361842929811017
+   ],
+   "peak_ringing": 0.004318582224054542,
+   "peak_step": 16,
+   "observations": 193,
+   "balance_defect": 2.969915979811333e-13,
+   "min_density_pressure": [
+    0.12579461539707545,
+    0.02828065940992164
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 216,
+   "case": "shock_537002",
+   "field_errors": [
+    0.0191765656911131,
+    0.050791989372164864,
+    0.04401168496496378,
+    0.019531880992676557
+   ],
+   "peak_ringing": 0.004317567194174247,
+   "peak_step": 18,
+   "observations": 217,
+   "balance_defect": 2.9876795482053353e-13,
+   "min_density_pressure": [
+    0.1257945777933369,
+    0.028280410433689968
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 240,
+   "case": "shock_537002",
+   "field_errors": [
+    0.019294167178098336,
+    0.051056002726403905,
+    0.04418953589462618,
+    0.019701570644152015
+   ],
+   "peak_ringing": 0.004343514138430117,
+   "peak_step": 18,
+   "observations": 241,
+   "balance_defect": 2.948058464014025e-13,
+   "min_density_pressure": [
+    0.12581919317482668,
+    0.02828930004625932
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 264,
+   "case": "shock_537002",
+   "field_errors": [
+    0.019387957105885194,
+    0.05127788235483131,
+    0.04432232133175437,
+    0.019825367592176117
+   ],
+   "peak_ringing": 0.004320751447223074,
+   "peak_step": 20,
+   "observations": 265,
+   "balance_defect": 2.9271723933632643e-13,
+   "min_density_pressure": [
+    0.1258426926512985,
+    0.02829753723865817
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 288,
+   "case": "shock_537002",
+   "field_errors": [
+    0.019492076065806663,
+    0.05146896938577369,
+    0.04442472925594071,
+    0.019954385272798456
+   ],
+   "peak_ringing": 0.004322638881733564,
+   "peak_step": 22,
+   "observations": 289,
+   "balance_defect": 2.950070743246158e-13,
+   "min_density_pressure": [
+    0.12585086210092677,
+    0.028301056795406947
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 192,
+   "case": "shock_537002",
+   "field_errors": [
+    0.018667535278855663,
+    0.048349477114310556,
+    0.04298254787581737,
+    0.019433202717585796
+   ],
+   "peak_ringing": 0.004285925968997861,
+   "peak_step": 192,
+   "observations": 193,
+   "balance_defect": 3.424205363700139e-13,
+   "min_density_pressure": [
+    0.12579989721908508,
+    0.028282465805599292
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 216,
+   "case": "shock_537002",
+   "field_errors": [
+    0.01881204138507223,
+    0.04864944433825013,
+    0.04311103346570074,
+    0.019604645780442465
+   ],
+   "peak_ringing": 0.004396144779566538,
+   "peak_step": 12,
+   "observations": 217,
+   "balance_defect": 3.396172232328354e-13,
+   "min_density_pressure": [
+    0.12581144480425474,
+    0.028286194617418842
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 240,
+   "case": "shock_537002",
+   "field_errors": [
+    0.018947815403087223,
+    0.0488876107642821,
+    0.04329162733414878,
+    0.01977576471604012
+   ],
+   "peak_ringing": 0.004364305497012453,
+   "peak_step": 13,
+   "observations": 241,
+   "balance_defect": 3.404013182439769e-13,
+   "min_density_pressure": [
+    0.12580665698120058,
+    0.02828483177007241
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 264,
+   "case": "shock_537002",
+   "field_errors": [
+    0.019040657768222984,
+    0.04909496172411803,
+    0.043360246060911885,
+    0.01988304931700601
+   ],
+   "peak_ringing": 0.004376638288947194,
+   "peak_step": 14,
+   "observations": 265,
+   "balance_defect": 3.4162256357106457e-13,
+   "min_density_pressure": [
+    0.1258172969006127,
+    0.028288458281551358
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 288,
+   "case": "shock_537002",
+   "field_errors": [
+    0.019128765242420256,
+    0.04927758934104715,
+    0.043449198311401455,
+    0.019981526828382078
+   ],
+   "peak_ringing": 0.004375456464769279,
+   "peak_step": 16,
+   "observations": 289,
+   "balance_defect": 3.431109563134527e-13,
+   "min_density_pressure": [
+    0.12583989013618294,
+    0.028296301439480392
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 192,
+   "case": "shock_537002",
+   "field_errors": [
+    0.017717990004559044,
+    0.04669011927870655,
+    0.04145687168952472,
+    0.01820473204381304
+   ],
+   "peak_ringing": 0.004483877774383051,
+   "peak_step": 192,
+   "observations": 193,
+   "balance_defect": 3.8679476288550063e-13,
+   "min_density_pressure": [
+    0.12577860750378464,
+    0.028274776901213387
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 216,
+   "case": "shock_537002",
+   "field_errors": [
+    0.01788749220372944,
+    0.047041013872169454,
+    0.04160900462764172,
+    0.018388021258394442
+   ],
+   "peak_ringing": 0.004312104699933309,
+   "peak_step": 216,
+   "observations": 217,
+   "balance_defect": 3.8413022762640026e-13,
+   "min_density_pressure": [
+    0.12579619891784052,
+    0.028280976064614244
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 240,
+   "case": "shock_537002",
+   "field_errors": [
+    0.017979788669124842,
+    0.04730827075114429,
+    0.04172917430771639,
+    0.018520037536602408
+   ],
+   "peak_ringing": 0.004187017514668368,
+   "peak_step": 240,
+   "observations": 241,
+   "balance_defect": 3.871625242624077e-13,
+   "min_density_pressure": [
+    0.12580757126283093,
+    0.028285094431542427
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 264,
+   "case": "shock_537002",
+   "field_errors": [
+    0.01809251244424498,
+    0.047546983455370014,
+    0.04187335407619482,
+    0.01870230528353891
+   ],
+   "peak_ringing": 0.004092145845495769,
+   "peak_step": 264,
+   "observations": 265,
+   "balance_defect": 3.864963904476326e-13,
+   "min_density_pressure": [
+    0.12581509675659255,
+    0.02828768134849589
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 288,
+   "case": "shock_537002",
+   "field_errors": [
+    0.018195204335852214,
+    0.047758795365669036,
+    0.04195646727702013,
+    0.018812628098157584
+   ],
+   "peak_ringing": 0.00404086939140771,
+   "peak_step": 15,
+   "observations": 289,
+   "balance_defect": 3.8868561147431535e-13,
+   "min_density_pressure": [
+    0.12582465289217196,
+    0.028291145039739247
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 192,
+   "case": "shock_537002",
+   "field_errors": [
+    0.016978498515062404,
+    0.044057839231184476,
+    0.0386399743804054,
+    0.017525247257169526
+   ],
+   "peak_ringing": 0.005000175634491323,
+   "peak_step": 192,
+   "observations": 193,
+   "balance_defect": 4.2378600628723007e-13,
+   "min_density_pressure": [
+    0.1257714048894294,
+    0.028272179664980527
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 216,
+   "case": "shock_537002",
+   "field_errors": [
+    0.01715046971803717,
+    0.04442909519651544,
+    0.03877830517818315,
+    0.01774128823859275
+   ],
+   "peak_ringing": 0.004815797804325504,
+   "peak_step": 216,
+   "observations": 217,
+   "balance_defect": 4.2789383147834315e-13,
+   "min_density_pressure": [
+    0.1257901051706404,
+    0.02827883034999801
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 240,
+   "case": "shock_537002",
+   "field_errors": [
+    0.017247724815428946,
+    0.04469749836261779,
+    0.03888375061584432,
+    0.017858794295760694
+   ],
+   "peak_ringing": 0.0046804986483211745,
+   "peak_step": 240,
+   "observations": 241,
+   "balance_defect": 4.2663095278783203e-13,
+   "min_density_pressure": [
+    0.12580197095226597,
+    0.02828310428377086
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 264,
+   "case": "shock_537002",
+   "field_errors": [
+    0.017342581405587035,
+    0.044937503336558667,
+    0.03897460757460856,
+    0.017957344917764746
+   ],
+   "peak_ringing": 0.004564880410284397,
+   "peak_step": 264,
+   "observations": 265,
+   "balance_defect": 4.304924472453564e-13,
+   "min_density_pressure": [
+    0.1258082725531622,
+    0.028285414767003674
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 288,
+   "case": "shock_537002",
+   "field_errors": [
+    0.017439180203014475,
+    0.04515247114643445,
+    0.03905937038382114,
+    0.01811255264278374
+   ],
+   "peak_ringing": 0.004480711920466195,
+   "peak_step": 288,
+   "observations": 289,
+   "balance_defect": 4.2915671016885426e-13,
+   "min_density_pressure": [
+    0.1258204985896884,
+    0.02828966664144807
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 192,
+   "case": "shock_537002",
+   "field_errors": [
+    0.016184951409841962,
+    0.04262730851244181,
+    0.03704694202239132,
+    0.01659049844844501
+   ],
+   "peak_ringing": 0.0045363671685241524,
+   "peak_step": 192,
+   "observations": 193,
+   "balance_defect": 4.89309981421826e-13,
+   "min_density_pressure": [
+    0.1257595935625911,
+    0.028267840044278885
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 216,
+   "case": "shock_537002",
+   "field_errors": [
+    0.01633597556439964,
+    0.04298372638368125,
+    0.037196703514822634,
+    0.016787697768783513
+   ],
+   "peak_ringing": 0.004317209884020156,
+   "peak_step": 216,
+   "observations": 217,
+   "balance_defect": 4.923561558456413e-13,
+   "min_density_pressure": [
+    0.12577279664506044,
+    0.0282726359241594
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 240,
+   "case": "shock_537002",
+   "field_errors": [
+    0.016442000732014937,
+    0.04323238624093393,
+    0.03732560044331668,
+    0.016935826526718732
+   ],
+   "peak_ringing": 0.004161089128164409,
+   "peak_step": 240,
+   "observations": 241,
+   "balance_defect": 4.912320550332083e-13,
+   "min_density_pressure": [
+    0.12579968095984206,
+    0.028282294871243566
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 264,
+   "case": "shock_537002",
+   "field_errors": [
+    0.016538166239950747,
+    0.043458838777597986,
+    0.037434063624861624,
+    0.01706252004750327
+   ],
+   "peak_ringing": 0.00403246164794503,
+   "peak_step": 264,
+   "observations": 265,
+   "balance_defect": 4.89164264649844e-13,
+   "min_density_pressure": [
+    0.12580987741938032,
+    0.028286082724127918
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 288,
+   "case": "shock_537002",
+   "field_errors": [
+    0.016633096995939376,
+    0.043662957673112526,
+    0.03751403392202312,
+    0.017176084818403943
+   ],
+   "peak_ringing": 0.003983097894373308,
+   "peak_step": 16,
+   "observations": 289,
+   "balance_defect": 4.906006156879528e-13,
+   "min_density_pressure": [
+    0.12582534484080682,
+    0.028291620107139474
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 192,
+   "case": "shock_537002",
+   "field_errors": [
+    0.01567178496484816,
+    0.04123714158381245,
+    0.03591191578058669,
+    0.016111992729169147
+   ],
+   "peak_ringing": 0.004635777452043737,
+   "peak_step": 192,
+   "observations": 193,
+   "balance_defect": 5.660749646807517e-13,
+   "min_density_pressure": [
+    0.12576047322249498,
+    0.028268451623374817
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 216,
+   "case": "shock_537002",
+   "field_errors": [
+    0.0157423363584256,
+    0.040988601359052225,
+    0.03582709749853554,
+    0.016178497865894096
+   ],
+   "peak_ringing": 0.004428769759811382,
+   "peak_step": 216,
+   "observations": 217,
+   "balance_defect": 5.655337309562469e-13,
+   "min_density_pressure": [
+    0.125780194306595,
+    0.02827514310370554
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 240,
+   "case": "shock_537002",
+   "field_errors": [
+    0.015852021118683918,
+    0.04124660741092557,
+    0.03594866165344115,
+    0.016328906391116366
+   ],
+   "peak_ringing": 0.004258699171664347,
+   "peak_step": 240,
+   "observations": 241,
+   "balance_defect": 5.643610578864866e-13,
+   "min_density_pressure": [
+    0.12579310453149853,
+    0.028279984594253977
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 264,
+   "case": "shock_537002",
+   "field_errors": [
+    0.015946004405952622,
+    0.04145345556584849,
+    0.036044054485645814,
+    0.016456132550197403
+   ],
+   "peak_ringing": 0.004114971290230797,
+   "peak_step": 264,
+   "observations": 265,
+   "balance_defect": 5.647426970512015e-13,
+   "min_density_pressure": [
+    0.1258092029513674,
+    0.028285773779292082
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 288,
+   "case": "shock_537002",
+   "field_errors": [
+    0.016031151095275514,
+    0.04161038829998167,
+    0.036113963508903724,
+    0.016542871606742945
+   ],
+   "peak_ringing": 0.00401196014122434,
+   "peak_step": 288,
+   "observations": 289,
+   "balance_defect": 5.643992218029581e-13,
+   "min_density_pressure": [
+    0.12581485018137914,
+    0.028287601231975008
+   ]
+  },
+  {
+   "method": "Coarse DG",
+   "mesh": 172,
+   "steps": 192,
+   "case": "shock_537003",
+   "field_errors": [
+    0.018790653438022244,
+    0.029396217803663496,
+    0.038113969966134094,
+    0.02078868458528383
+   ],
+   "peak_ringing": 0.010059501851442722,
+   "peak_step": 33,
+   "observations": 193,
+   "balance_defect": 3.262945469373335e-13,
+   "min_density_pressure": [
+    0.12242070515465729,
+    0.02688885975402438
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 192,
+   "case": "shock_537003",
+   "field_errors": [
+    0.01853833830270156,
+    0.029149049095442376,
+    0.03758902048301273,
+    0.020266776797288544
+   ],
+   "peak_ringing": 0.010551444261598274,
+   "peak_step": 33,
+   "observations": 193,
+   "balance_defect": 3.988476215965875e-13,
+   "min_density_pressure": [
+    0.12236125661948184,
+    0.026868314762151405
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 216,
+   "case": "shock_537003",
+   "field_errors": [
+    0.01866578709211382,
+    0.029161367761496953,
+    0.03772668038450285,
+    0.020402493476077904
+   ],
+   "peak_ringing": 0.010486921860318918,
+   "peak_step": 37,
+   "observations": 217,
+   "balance_defect": 4.056963098797439e-13,
+   "min_density_pressure": [
+    0.12234697663004232,
+    0.026862792824224883
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 240,
+   "case": "shock_537003",
+   "field_errors": [
+    0.018769221746637744,
+    0.02917918762458691,
+    0.03783423777861658,
+    0.02051376243397141
+   ],
+   "peak_ringing": 0.010416171596310177,
+   "peak_step": 41,
+   "observations": 241,
+   "balance_defect": 3.961102279514961e-13,
+   "min_density_pressure": [
+    0.12228184052447698,
+    0.02683404922708507
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 264,
+   "case": "shock_537003",
+   "field_errors": [
+    0.01885609526937145,
+    0.029206247059895593,
+    0.03792700051279796,
+    0.020605726803762787
+   ],
+   "peak_ringing": 0.010375170783234695,
+   "peak_step": 45,
+   "observations": 265,
+   "balance_defect": 3.9968722775896026e-13,
+   "min_density_pressure": [
+    0.12238569165088428,
+    0.026876841511447907
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 288,
+   "case": "shock_537003",
+   "field_errors": [
+    0.01892168905581155,
+    0.029225905184321204,
+    0.03800946774173284,
+    0.020670215382793986
+   ],
+   "peak_ringing": 0.010327788643717003,
+   "peak_step": 49,
+   "observations": 289,
+   "balance_defect": 4.022580879503579e-13,
+   "min_density_pressure": [
+    0.12237395856872654,
+    0.026872245969701385
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 192,
+   "case": "shock_537003",
+   "field_errors": [
+    0.017676688113766433,
+    0.028208916921182582,
+    0.03543064180309995,
+    0.019186494067842366
+   ],
+   "peak_ringing": 0.010072701047769358,
+   "peak_step": 32,
+   "observations": 193,
+   "balance_defect": 4.1967471164916503e-13,
+   "min_density_pressure": [
+    0.12237933929991701,
+    0.02687586060812203
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 216,
+   "case": "shock_537003",
+   "field_errors": [
+    0.017797760004039025,
+    0.02823741072275837,
+    0.03554400507722836,
+    0.019304694618581007
+   ],
+   "peak_ringing": 0.01001679158242061,
+   "peak_step": 36,
+   "observations": 217,
+   "balance_defect": 4.1750283785724207e-13,
+   "min_density_pressure": [
+    0.12236073505448072,
+    0.026867348493561642
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 240,
+   "case": "shock_537003",
+   "field_errors": [
+    0.017908239275640017,
+    0.02825708899869688,
+    0.035644050935992405,
+    0.019427549054913566
+   ],
+   "peak_ringing": 0.009985450053389236,
+   "peak_step": 41,
+   "observations": 241,
+   "balance_defect": 4.2447642623066884e-13,
+   "min_density_pressure": [
+    0.12230991887447328,
+    0.026846626835591286
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 264,
+   "case": "shock_537003",
+   "field_errors": [
+    0.017991103216864403,
+    0.028288357711581075,
+    0.03571857368673873,
+    0.019513133274222293
+   ],
+   "peak_ringing": 0.009968844292762112,
+   "peak_step": 45,
+   "observations": 265,
+   "balance_defect": 4.177162088447872e-13,
+   "min_density_pressure": [
+    0.12236009954817106,
+    0.026867096691219488
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 288,
+   "case": "shock_537003",
+   "field_errors": [
+    0.01806799210077282,
+    0.028301721190869763,
+    0.03579474613043976,
+    0.019602647736466756
+   ],
+   "peak_ringing": 0.009950012440302745,
+   "peak_step": 49,
+   "observations": 289,
+   "balance_defect": 4.194231767451484e-13,
+   "min_density_pressure": [
+    0.12238360673773191,
+    0.026876030060750403
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 192,
+   "case": "shock_537003",
+   "field_errors": [
+    0.017242279979972568,
+    0.028455024744905032,
+    0.03678357337566489,
+    0.018907596934791295
+   ],
+   "peak_ringing": 0.011307537282161868,
+   "peak_step": 32,
+   "observations": 193,
+   "balance_defect": 4.352490590164848e-13,
+   "min_density_pressure": [
+    0.12222691381122201,
+    0.026808550170266305
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 216,
+   "case": "shock_537003",
+   "field_errors": [
+    0.017352536177939196,
+    0.028474017266666596,
+    0.03689669224049034,
+    0.019019102154369534
+   ],
+   "peak_ringing": 0.011275009092789586,
+   "peak_step": 36,
+   "observations": 217,
+   "balance_defect": 4.296788619351233e-13,
+   "min_density_pressure": [
+    0.12231280372929956,
+    0.026847390144849353
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 240,
+   "case": "shock_537003",
+   "field_errors": [
+    0.017455991163645383,
+    0.028492601674593915,
+    0.036973998868441244,
+    0.019130323464837146
+   ],
+   "peak_ringing": 0.011194793850483975,
+   "peak_step": 40,
+   "observations": 241,
+   "balance_defect": 4.421081556404971e-13,
+   "min_density_pressure": [
+    0.12235275531206939,
+    0.026863912459337728
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 264,
+   "case": "shock_537003",
+   "field_errors": [
+    0.017536046968414456,
+    0.028500534267239534,
+    0.03705499840546316,
+    0.01921884175774433
+   ],
+   "peak_ringing": 0.011163163182677257,
+   "peak_step": 44,
+   "observations": 265,
+   "balance_defect": 4.2698830582388325e-13,
+   "min_density_pressure": [
+    0.12236390389129696,
+    0.026868541213132684
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 288,
+   "case": "shock_537003",
+   "field_errors": [
+    0.017606703090189073,
+    0.028529693441485628,
+    0.03711766894847181,
+    0.019290271393099023
+   ],
+   "peak_ringing": 0.0111324306635442,
+   "peak_step": 48,
+   "observations": 289,
+   "balance_defect": 4.261174746389429e-13,
+   "min_density_pressure": [
+    0.1223421475683093,
+    0.026859274806774008
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 192,
+   "case": "shock_537003",
+   "field_errors": [
+    0.016027523813402243,
+    0.02655699984849589,
+    0.03408810460499266,
+    0.017186694629967896
+   ],
+   "peak_ringing": 0.010446274869775193,
+   "peak_step": 32,
+   "observations": 193,
+   "balance_defect": 4.4482126315692483e-13,
+   "min_density_pressure": [
+    0.12223931288140355,
+    0.026814437286279472
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 216,
+   "case": "shock_537003",
+   "field_errors": [
+    0.016148503831183374,
+    0.026579841724206455,
+    0.03419497123843482,
+    0.017317251128775416
+   ],
+   "peak_ringing": 0.010407341435904187,
+   "peak_step": 36,
+   "observations": 217,
+   "balance_defect": 4.4015832645349917e-13,
+   "min_density_pressure": [
+    0.1222673126613792,
+    0.02682757099663974
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 240,
+   "case": "shock_537003",
+   "field_errors": [
+    0.016247393616940515,
+    0.026599477687075473,
+    0.034300185478528374,
+    0.017424916856746762
+   ],
+   "peak_ringing": 0.010346298694134252,
+   "peak_step": 40,
+   "observations": 241,
+   "balance_defect": 4.46753745109163e-13,
+   "min_density_pressure": [
+    0.12234028471927506,
+    0.02685987371776172
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 264,
+   "case": "shock_537003",
+   "field_errors": [
+    0.016327831096583353,
+    0.026615239507050074,
+    0.03438552206853561,
+    0.01751521841322541
+   ],
+   "peak_ringing": 0.010325385030346346,
+   "peak_step": 44,
+   "observations": 265,
+   "balance_defect": 4.422712196472389e-13,
+   "min_density_pressure": [
+    0.12230303053434016,
+    0.026843230520832255
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 288,
+   "case": "shock_537003",
+   "field_errors": [
+    0.016402660526031895,
+    0.02663537952091877,
+    0.034457760170416886,
+    0.017598697062590728
+   ],
+   "peak_ringing": 0.010288925202748283,
+   "peak_step": 48,
+   "observations": 289,
+   "balance_defect": 4.4650394492862233e-13,
+   "min_density_pressure": [
+    0.1223526565498021,
+    0.02686473220405316
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 192,
+   "case": "shock_537003",
+   "field_errors": [
+    0.015358132597386363,
+    0.025734620506234776,
+    0.03190110749834761,
+    0.01653756247952065
+   ],
+   "peak_ringing": 0.00866944426710027,
+   "peak_step": 32,
+   "observations": 193,
+   "balance_defect": 4.4585862779555896e-13,
+   "min_density_pressure": [
+    0.12217845487098127,
+    0.02678569917600148
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 216,
+   "case": "shock_537003",
+   "field_errors": [
+    0.015473651490521656,
+    0.025752947096134335,
+    0.03199803460533338,
+    0.016654365362599434
+   ],
+   "peak_ringing": 0.008636248220528386,
+   "peak_step": 36,
+   "observations": 217,
+   "balance_defect": 4.4217060568563227e-13,
+   "min_density_pressure": [
+    0.12237741899738547,
+    0.026875237647966402
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 240,
+   "case": "shock_537003",
+   "field_errors": [
+    0.015578845884752774,
+    0.02578869376983645,
+    0.032122938257988336,
+    0.01675426503603335
+   ],
+   "peak_ringing": 0.008632734236484125,
+   "peak_step": 41,
+   "observations": 241,
+   "balance_defect": 4.474476344995537e-13,
+   "min_density_pressure": [
+    0.12234261775755378,
+    0.02685979776790675
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 264,
+   "case": "shock_537003",
+   "field_errors": [
+    0.015658636630493637,
+    0.025811712629626758,
+    0.03220081301021655,
+    0.01683932693605052
+   ],
+   "peak_ringing": 0.008569399626422001,
+   "peak_step": 45,
+   "observations": 265,
+   "balance_defect": 4.606384718108814e-13,
+   "min_density_pressure": [
+    0.12231848008124857,
+    0.02685027966854862
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 288,
+   "case": "shock_537003",
+   "field_errors": [
+    0.015733715440335985,
+    0.025839281504552704,
+    0.03229452374913263,
+    0.01691502312739545
+   ],
+   "peak_ringing": 0.008545437218707166,
+   "peak_step": 49,
+   "observations": 289,
+   "balance_defect": 4.627132010881496e-13,
+   "min_density_pressure": [
+    0.12236063843153173,
+    0.02686679915888967
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 192,
+   "case": "shock_537003",
+   "field_errors": [
+    0.014599524094184897,
+    0.02422424158470322,
+    0.03046647878198486,
+    0.015729535743126476
+   ],
+   "peak_ringing": 0.009536352474919456,
+   "peak_step": 32,
+   "observations": 193,
+   "balance_defect": 4.645103746092616e-13,
+   "min_density_pressure": [
+    0.1221510682732249,
+    0.02677314028145525
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 216,
+   "case": "shock_537003",
+   "field_errors": [
+    0.014720402566366591,
+    0.024222959818719934,
+    0.03057445648618297,
+    0.015854451803104762
+   ],
+   "peak_ringing": 0.009423286031303074,
+   "peak_step": 36,
+   "observations": 217,
+   "balance_defect": 4.617278781537948e-13,
+   "min_density_pressure": [
+    0.12210145086678763,
+    0.026745026455821323
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 240,
+   "case": "shock_537003",
+   "field_errors": [
+    0.01482228475032638,
+    0.024234579823646178,
+    0.030668578497750967,
+    0.015960044356195528
+   ],
+   "peak_ringing": 0.009349070075148926,
+   "peak_step": 40,
+   "observations": 241,
+   "balance_defect": 4.578351586737028e-13,
+   "min_density_pressure": [
+    0.12229046722096944,
+    0.02683739206440385
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 264,
+   "case": "shock_537003",
+   "field_errors": [
+    0.014909039569459378,
+    0.024245041396747106,
+    0.030744734288728936,
+    0.016055722213204924
+   ],
+   "peak_ringing": 0.009294049180226182,
+   "peak_step": 44,
+   "observations": 265,
+   "balance_defect": 4.567422828838374e-13,
+   "min_density_pressure": [
+    0.12230069992299633,
+    0.026841139797256833
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 288,
+   "case": "shock_537003",
+   "field_errors": [
+    0.014978108850715405,
+    0.024255620310208757,
+    0.03080975382308704,
+    0.01613108511534668
+   ],
+   "peak_ringing": 0.009242831605089806,
+   "peak_step": 48,
+   "observations": 289,
+   "balance_defect": 4.733852199123589e-13,
+   "min_density_pressure": [
+    0.12238023409307927,
+    0.0268747664443787
+   ]
+  },
+  {
+   "method": "Coarse DG",
+   "mesh": 172,
+   "steps": 192,
+   "case": "shock_537004",
+   "field_errors": [
+    0.020433705653130817,
+    0.037485582434978036,
+    0.03162887127661163,
+    0.021782687023758664
+   ],
+   "peak_ringing": 0.005429808712787246,
+   "peak_step": 0,
+   "observations": 193,
+   "balance_defect": 2.885469641000782e-13,
+   "min_density_pressure": [
+    0.13412568512210254,
+    0.02763298660206254
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 192,
+   "case": "shock_537004",
+   "field_errors": [
+    0.020493254335768547,
+    0.03978982540947525,
+    0.0335710255721694,
+    0.02155857535325104
+   ],
+   "peak_ringing": 0.004454385239996844,
+   "peak_step": 180,
+   "observations": 193,
+   "balance_defect": 3.454875274755409e-13,
+   "min_density_pressure": [
+    0.13400882851017723,
+    0.027597403805791402
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 216,
+   "case": "shock_537004",
+   "field_errors": [
+    0.020614698736759113,
+    0.03999848396111876,
+    0.033663798029061026,
+    0.021670494478609997
+   ],
+   "peak_ringing": 0.004413471252177543,
+   "peak_step": 154,
+   "observations": 217,
+   "balance_defect": 3.409252047337219e-13,
+   "min_density_pressure": [
+    0.13402416018434377,
+    0.027602216285482845
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 240,
+   "case": "shock_537004",
+   "field_errors": [
+    0.0207057897242021,
+    0.04017770111509782,
+    0.03374113408232353,
+    0.021760954489259795
+   ],
+   "peak_ringing": 0.004416730191185818,
+   "peak_step": 171,
+   "observations": 241,
+   "balance_defect": 3.43535963565067e-13,
+   "min_density_pressure": [
+    0.13403581808178164,
+    0.02760608546769389
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 264,
+   "case": "shock_537004",
+   "field_errors": [
+    0.02078015977739149,
+    0.04027648494244201,
+    0.033768201353158875,
+    0.021845134370112613
+   ],
+   "peak_ringing": 0.004425550544413444,
+   "peak_step": 188,
+   "observations": 265,
+   "balance_defect": 3.4041346130830874e-13,
+   "min_density_pressure": [
+    0.1340305886231023,
+    0.027604427047674844
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 288,
+   "case": "shock_537004",
+   "field_errors": [
+    0.020856362524967958,
+    0.040421119845883605,
+    0.033864261888873703,
+    0.021918797984801567
+   ],
+   "peak_ringing": 0.004430345539444481,
+   "peak_step": 205,
+   "observations": 289,
+   "balance_defect": 3.3920088959860095e-13,
+   "min_density_pressure": [
+    0.13402619495557053,
+    0.02760286977256497
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 192,
+   "case": "shock_537004",
+   "field_errors": [
+    0.019489195746127227,
+    0.03754800088512326,
+    0.03130926266034043,
+    0.020436185454644457
+   ],
+   "peak_ringing": 0.004370863982119788,
+   "peak_step": 5,
+   "observations": 193,
+   "balance_defect": 3.9046717248414353e-13,
+   "min_density_pressure": [
+    0.13400870609899837,
+    0.027597314345758798
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 216,
+   "case": "shock_537004",
+   "field_errors": [
+    0.019601191746414948,
+    0.03773623776349502,
+    0.031375631965169085,
+    0.020536444903943962
+   ],
+   "peak_ringing": 0.0043215185024591644,
+   "peak_step": 5,
+   "observations": 217,
+   "balance_defect": 3.9048105027195135e-13,
+   "min_density_pressure": [
+    0.13401015996056775,
+    0.027597884543186697
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 240,
+   "case": "shock_537004",
+   "field_errors": [
+    0.019711721849790097,
+    0.037924503224544104,
+    0.0314801129191689,
+    0.02065997521134572
+   ],
+   "peak_ringing": 0.004297861607569966,
+   "peak_step": 6,
+   "observations": 241,
+   "balance_defect": 3.886804073038874e-13,
+   "min_density_pressure": [
+    0.13401888905299444,
+    0.02760061337456245
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 264,
+   "case": "shock_537004",
+   "field_errors": [
+    0.019793069649409085,
+    0.03803630433334985,
+    0.031498692312726,
+    0.020742870475588593
+   ],
+   "peak_ringing": 0.004295974933850559,
+   "peak_step": 12,
+   "observations": 265,
+   "balance_defect": 3.915166801871095e-13,
+   "min_density_pressure": [
+    0.13402089340375875,
+    0.02760134324974726
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 288,
+   "case": "shock_537004",
+   "field_errors": [
+    0.019851465301887597,
+    0.03817852442648199,
+    0.031577327500876086,
+    0.020798979063710733
+   ],
+   "peak_ringing": 0.004288060148701693,
+   "peak_step": 13,
+   "observations": 289,
+   "balance_defect": 3.9374926930069165e-13,
+   "min_density_pressure": [
+    0.1340273512486365,
+    0.02760336396522173
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 192,
+   "case": "shock_537004",
+   "field_errors": [
+    0.018660287096504403,
+    0.03661199282517037,
+    0.03056767054584039,
+    0.019510184873305515
+   ],
+   "peak_ringing": 0.004371370814011477,
+   "peak_step": 180,
+   "observations": 193,
+   "balance_defect": 4.3787196091216174e-13,
+   "min_density_pressure": [
+    0.13400243157527414,
+    0.027595428699331976
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 216,
+   "case": "shock_537004",
+   "field_errors": [
+    0.018790699021645197,
+    0.0368162214631129,
+    0.0306550645515908,
+    0.019642589675666625
+   ],
+   "peak_ringing": 0.004285765247026256,
+   "peak_step": 203,
+   "observations": 217,
+   "balance_defect": 4.3787196091216174e-13,
+   "min_density_pressure": [
+    0.13401443831466225,
+    0.027599194672119125
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 240,
+   "case": "shock_537004",
+   "field_errors": [
+    0.018879632385065803,
+    0.03694291361367837,
+    0.030698298867251377,
+    0.01973693120045909
+   ],
+   "peak_ringing": 0.004251446229412187,
+   "peak_step": 225,
+   "observations": 241,
+   "balance_defect": 4.383229890159157e-13,
+   "min_density_pressure": [
+    0.13402459924274313,
+    0.02760244892035018
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 264,
+   "case": "shock_537004",
+   "field_errors": [
+    0.018949656170649642,
+    0.03708639375398172,
+    0.030774251819639883,
+    0.019806946180769162
+   ],
+   "peak_ringing": 0.004211466004262692,
+   "peak_step": 248,
+   "observations": 265,
+   "balance_defect": 4.3787196091216174e-13,
+   "min_density_pressure": [
+    0.13402164834339175,
+    0.027601435142153068
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 288,
+   "case": "shock_537004",
+   "field_errors": [
+    0.019047390924690294,
+    0.03723932356352131,
+    0.030851976940474243,
+    0.019911990503327204
+   ],
+   "peak_ringing": 0.004203272527305751,
+   "peak_step": 270,
+   "observations": 289,
+   "balance_defect": 4.3787196091216174e-13,
+   "min_density_pressure": [
+    0.13402629494563897,
+    0.027602898935610125
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 192,
+   "case": "shock_537004",
+   "field_errors": [
+    0.018434015628388988,
+    0.035300210669419296,
+    0.02989124084728365,
+    0.01978591668176731
+   ],
+   "peak_ringing": 0.004584557928186983,
+   "peak_step": 180,
+   "observations": 193,
+   "balance_defect": 4.827249711070181e-13,
+   "min_density_pressure": [
+    0.13399752084914748,
+    0.027593961380478
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 216,
+   "case": "shock_537004",
+   "field_errors": [
+    0.0185555126902741,
+    0.035533043769235856,
+    0.029977759157919205,
+    0.019903967281297567
+   ],
+   "peak_ringing": 0.0044594080913784254,
+   "peak_step": 203,
+   "observations": 217,
+   "balance_defect": 4.827249711070181e-13,
+   "min_density_pressure": [
+    0.13402228369665267,
+    0.027601499438536285
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 240,
+   "case": "shock_537004",
+   "field_errors": [
+    0.018644755262680696,
+    0.03566794446271927,
+    0.030030578902823887,
+    0.019987071899762895
+   ],
+   "peak_ringing": 0.004421108880070825,
+   "peak_step": 225,
+   "observations": 241,
+   "balance_defect": 4.827249711070181e-13,
+   "min_density_pressure": [
+    0.13402747213334834,
+    0.027603131948106766
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 264,
+   "case": "shock_537004",
+   "field_errors": [
+    0.018722746937684564,
+    0.03583055733711737,
+    0.030095816534172943,
+    0.0200535277599756
+   ],
+   "peak_ringing": 0.004381217065926156,
+   "peak_step": 248,
+   "observations": 265,
+   "balance_defect": 4.827249711070181e-13,
+   "min_density_pressure": [
+    0.1340239477309715,
+    0.027602166699002933
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 288,
+   "case": "shock_537004",
+   "field_errors": [
+    0.01878341864831619,
+    0.03593906406391125,
+    0.03015983229982825,
+    0.020109108356274604
+   ],
+   "peak_ringing": 0.004338063889226294,
+   "peak_step": 270,
+   "observations": 289,
+   "balance_defect": 4.827249711070181e-13,
+   "min_density_pressure": [
+    0.13402120034246573,
+    0.027601325439152828
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 192,
+   "case": "shock_537004",
+   "field_errors": [
+    0.017499061468162144,
+    0.03402292955321088,
+    0.028802539173008738,
+    0.018732674863794593
+   ],
+   "peak_ringing": 0.00458508176216806,
+   "peak_step": 180,
+   "observations": 193,
+   "balance_defect": 5.133671265866724e-13,
+   "min_density_pressure": [
+    0.13400706925422382,
+    0.027597067498864595
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 216,
+   "case": "shock_537004",
+   "field_errors": [
+    0.017634388808346103,
+    0.03423584170484701,
+    0.028915878644231334,
+    0.018877786193001355
+   ],
+   "peak_ringing": 0.004467209767053129,
+   "peak_step": 202,
+   "observations": 217,
+   "balance_defect": 5.133671265866724e-13,
+   "min_density_pressure": [
+    0.13401178517122014,
+    0.02759856510503293
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 240,
+   "case": "shock_537004",
+   "field_errors": [
+    0.01771181594199502,
+    0.03436207027465414,
+    0.028952492663448945,
+    0.0189391310942246
+   ],
+   "peak_ringing": 0.004423102531247004,
+   "peak_step": 225,
+   "observations": 241,
+   "balance_defect": 5.133671265866724e-13,
+   "min_density_pressure": [
+    0.13401816116099352,
+    0.027600515443264244
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 264,
+   "case": "shock_537004",
+   "field_errors": [
+    0.017786324822167767,
+    0.034499200247567266,
+    0.029014942632789573,
+    0.019006556586016757
+   ],
+   "peak_ringing": 0.004367432434847084,
+   "peak_step": 247,
+   "observations": 265,
+   "balance_defect": 5.133671265866724e-13,
+   "min_density_pressure": [
+    0.13401891369353627,
+    0.027600614652406458
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 288,
+   "case": "shock_537004",
+   "field_errors": [
+    0.017857959259953853,
+    0.034627575010190474,
+    0.02908740828625981,
+    0.019079835128349334
+   ],
+   "peak_ringing": 0.004336642383441844,
+   "peak_step": 270,
+   "observations": 289,
+   "balance_defect": 5.13771317156575e-13,
+   "min_density_pressure": [
+    0.13401975180902098,
+    0.027600884799217688
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 192,
+   "case": "shock_537004",
+   "field_errors": [
+    0.016732445461495896,
+    0.03232708324687143,
+    0.027034657523251484,
+    0.01779490546911786
+   ],
+   "peak_ringing": 0.003959713528017742,
+   "peak_step": 180,
+   "observations": 193,
+   "balance_defect": 5.397904345727511e-13,
+   "min_density_pressure": [
+    0.13399422414802575,
+    0.02759282975329666
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 216,
+   "case": "shock_537004",
+   "field_errors": [
+    0.016871601167769493,
+    0.03256331720097114,
+    0.02714298658290605,
+    0.01794655195846853
+   ],
+   "peak_ringing": 0.0038675290520734963,
+   "peak_step": 202,
+   "observations": 217,
+   "balance_defect": 5.397904345727511e-13,
+   "min_density_pressure": [
+    0.13401418571694046,
+    0.02759910727823062
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 240,
+   "case": "shock_537004",
+   "field_errors": [
+    0.016947261330928793,
+    0.03268334632438805,
+    0.02717724174379391,
+    0.018004866554020966
+   ],
+   "peak_ringing": 0.003835978444705314,
+   "peak_step": 225,
+   "observations": 241,
+   "balance_defect": 5.397904345727511e-13,
+   "min_density_pressure": [
+    0.1340292116000907,
+    0.02760416197071786
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 264,
+   "case": "shock_537004",
+   "field_errors": [
+    0.017019679022815273,
+    0.032776668712100616,
+    0.027204878244977155,
+    0.018091055832862236
+   ],
+   "peak_ringing": 0.0038034733968061187,
+   "peak_step": 248,
+   "observations": 265,
+   "balance_defect": 5.397904345727511e-13,
+   "min_density_pressure": [
+    0.1340153973042826,
+    0.02759957718610286
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 288,
+   "case": "shock_537004",
+   "field_errors": [
+    0.017094940068887007,
+    0.03293745493281308,
+    0.027287586732073366,
+    0.018157740338866298
+   ],
+   "peak_ringing": 0.003791067172120224,
+   "peak_step": 270,
+   "observations": 289,
+   "balance_defect": 5.397904345727511e-13,
+   "min_density_pressure": [
+    0.13402247499429187,
+    0.02760179247622661
+   ]
+  },
+  {
+   "method": "Coarse DG",
+   "mesh": 172,
+   "steps": 192,
+   "case": "shock_537005",
+   "field_errors": [
+    0.020010141546913086,
+    0.04560022966040877,
+    0.043693969199537754,
+    0.020378344752056125
+   ],
+   "peak_ringing": 0.005735090943122891,
+   "peak_step": 192,
+   "observations": 193,
+   "balance_defect": 3.622657729351886e-13,
+   "min_density_pressure": [
+    0.13053547259586337,
+    0.0320888360571734
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 192,
+   "case": "shock_537005",
+   "field_errors": [
+    0.020067965721727157,
+    0.04586851233577402,
+    0.043926909804459326,
+    0.02020639095062914
+   ],
+   "peak_ringing": 0.005370577015871251,
+   "peak_step": 192,
+   "observations": 193,
+   "balance_defect": 4.1998696187484086e-13,
+   "min_density_pressure": [
+    0.1302337811225347,
+    0.03197602659701494
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 216,
+   "case": "shock_537005",
+   "field_errors": [
+    0.020197003446257904,
+    0.04608304346995442,
+    0.044050075913902684,
+    0.020330627186242966
+   ],
+   "peak_ringing": 0.005190129724950831,
+   "peak_step": 216,
+   "observations": 217,
+   "balance_defect": 4.254062380137924e-13,
+   "min_density_pressure": [
+    0.1302565033691035,
+    0.03198529738135432
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 240,
+   "case": "shock_537005",
+   "field_errors": [
+    0.02033229722363099,
+    0.04627322481733314,
+    0.04413822017289189,
+    0.020503403196600777
+   ],
+   "peak_ringing": 0.005059090506983773,
+   "peak_step": 240,
+   "observations": 241,
+   "balance_defect": 4.289069099883136e-13,
+   "min_density_pressure": [
+    0.13026656035965367,
+    0.03198909474743368
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 264,
+   "case": "shock_537005",
+   "field_errors": [
+    0.02042882814510927,
+    0.046446753165525996,
+    0.04424204112837298,
+    0.020623569344883557
+   ],
+   "peak_ringing": 0.004960460605447915,
+   "peak_step": 264,
+   "observations": 265,
+   "balance_defect": 4.2177372705509697e-13,
+   "min_density_pressure": [
+    0.13028197755152804,
+    0.03199505865044806
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 288,
+   "case": "shock_537005",
+   "field_errors": [
+    0.020500648367644342,
+    0.04657348271854806,
+    0.04431354763563352,
+    0.020690433547273727
+   ],
+   "peak_ringing": 0.0048882143283868655,
+   "peak_step": 288,
+   "observations": 289,
+   "balance_defect": 4.2814016221193185e-13,
+   "min_density_pressure": [
+    0.13028047458639094,
+    0.031994245047997485
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 192,
+   "case": "shock_537005",
+   "field_errors": [
+    0.01957960489883277,
+    0.04412152519809974,
+    0.0436479375359342,
+    0.02011044715652637
+   ],
+   "peak_ringing": 0.0057264168634285064,
+   "peak_step": 192,
+   "observations": 193,
+   "balance_defect": 4.955723331701023e-13,
+   "min_density_pressure": [
+    0.13021450068877072,
+    0.03196865631140408
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 216,
+   "case": "shock_537005",
+   "field_errors": [
+    0.01970735147737655,
+    0.04435627947865603,
+    0.043758308588607714,
+    0.02022067911275017
+   ],
+   "peak_ringing": 0.005553942453450353,
+   "peak_step": 216,
+   "observations": 217,
+   "balance_defect": 4.919467611053108e-13,
+   "min_density_pressure": [
+    0.13027185647904763,
+    0.031991223266537486
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 240,
+   "case": "shock_537005",
+   "field_errors": [
+    0.019846987623281895,
+    0.04456322721605355,
+    0.04389296363877423,
+    0.020389590907644476
+   ],
+   "peak_ringing": 0.005421250379150054,
+   "peak_step": 240,
+   "observations": 241,
+   "balance_defect": 4.911730744350251e-13,
+   "min_density_pressure": [
+    0.1302559893167083,
+    0.03198470911786582
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 264,
+   "case": "shock_537005",
+   "field_errors": [
+    0.019947837145141728,
+    0.04471398508334422,
+    0.044010825864245005,
+    0.02049068849563507
+   ],
+   "peak_ringing": 0.005333440288567705,
+   "peak_step": 264,
+   "observations": 265,
+   "balance_defect": 4.929459618274734e-13,
+   "min_density_pressure": [
+    0.13027368410266646,
+    0.03199171322100681
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 288,
+   "case": "shock_537005",
+   "field_errors": [
+    0.020010533966059202,
+    0.04484017371143461,
+    0.04406622853284466,
+    0.020564546507487992
+   ],
+   "peak_ringing": 0.005255393644664479,
+   "peak_step": 288,
+   "observations": 289,
+   "balance_defect": 4.92456769807248e-13,
+   "min_density_pressure": [
+    0.13029289896130908,
+    0.031999133720368826
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 192,
+   "case": "shock_537005",
+   "field_errors": [
+    0.01860540544742355,
+    0.04268693390256256,
+    0.041592283605145546,
+    0.01896526683273894
+   ],
+   "peak_ringing": 0.005790783895849422,
+   "peak_step": 192,
+   "observations": 193,
+   "balance_defect": 5.692217530661736e-13,
+   "min_density_pressure": [
+    0.13023002523205437,
+    0.03197468921954388
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 216,
+   "case": "shock_537005",
+   "field_errors": [
+    0.018713172197733434,
+    0.04285464689458923,
+    0.04170639572053929,
+    0.019028489256031754
+   ],
+   "peak_ringing": 0.005595763687701926,
+   "peak_step": 216,
+   "observations": 217,
+   "balance_defect": 5.651208667689644e-13,
+   "min_density_pressure": [
+    0.13024514195418185,
+    0.031980675063124
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 240,
+   "case": "shock_537005",
+   "field_errors": [
+    0.018845607918426696,
+    0.04306212178243642,
+    0.04182408936249589,
+    0.019189672498327245
+   ],
+   "peak_ringing": 0.005440280525061122,
+   "peak_step": 240,
+   "observations": 241,
+   "balance_defect": 5.720771079076314e-13,
+   "min_density_pressure": [
+    0.13025982545198136,
+    0.03198633279562838
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 264,
+   "case": "shock_537005",
+   "field_errors": [
+    0.018907495450790325,
+    0.04319382305274389,
+    0.04188767866443936,
+    0.019219337277277156
+   ],
+   "peak_ringing": 0.005323159887613473,
+   "peak_step": 264,
+   "observations": 265,
+   "balance_defect": 5.636671684960959e-13,
+   "min_density_pressure": [
+    0.13026815101471734,
+    0.031989631694441294
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 288,
+   "case": "shock_537005",
+   "field_errors": [
+    0.01902391139403667,
+    0.04335136927755055,
+    0.04201304548432065,
+    0.01937529585547958
+   ],
+   "peak_ringing": 0.005220744250500021,
+   "peak_step": 288,
+   "observations": 289,
+   "balance_defect": 5.651867862610516e-13,
+   "min_density_pressure": [
+    0.13027810482789487,
+    0.03199342492358576
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 192,
+   "case": "shock_537005",
+   "field_errors": [
+    0.01791434522453427,
+    0.04052555026407969,
+    0.04008450346212392,
+    0.018411005759779338
+   ],
+   "peak_ringing": 0.006335950563452686,
+   "peak_step": 192,
+   "observations": 193,
+   "balance_defect": 6.197958812848015e-13,
+   "min_density_pressure": [
+    0.1302104744728704,
+    0.031966828911595614
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 216,
+   "case": "shock_537005",
+   "field_errors": [
+    0.01805749938295832,
+    0.040776904325188094,
+    0.04021197777386338,
+    0.01856626013308028
+   ],
+   "peak_ringing": 0.006158533542076746,
+   "peak_step": 216,
+   "observations": 217,
+   "balance_defect": 6.189909695919482e-13,
+   "min_density_pressure": [
+    0.1302344671504278,
+    0.031976219293394906
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 240,
+   "case": "shock_537005",
+   "field_errors": [
+    0.01818081914522129,
+    0.04096284566191737,
+    0.04030166394380849,
+    0.018682409095818447
+   ],
+   "peak_ringing": 0.006013514420018399,
+   "peak_step": 240,
+   "observations": 241,
+   "balance_defect": 6.193517920749514e-13,
+   "min_density_pressure": [
+    0.13025839000753067,
+    0.03198591294850838
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 264,
+   "case": "shock_537005",
+   "field_errors": [
+    0.01828771642190305,
+    0.04113308661148323,
+    0.040419136728576534,
+    0.018804206332448278
+   ],
+   "peak_ringing": 0.005911533718977455,
+   "peak_step": 264,
+   "observations": 265,
+   "balance_defect": 6.196848589823389e-13,
+   "min_density_pressure": [
+    0.13026817740772748,
+    0.03198970768466084
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 288,
+   "case": "shock_537005",
+   "field_errors": [
+    0.018348157621940354,
+    0.0412826000516117,
+    0.04046838604429296,
+    0.018858686520582115
+   ],
+   "peak_ringing": 0.005822398795073491,
+   "peak_step": 288,
+   "observations": 289,
+   "balance_defect": 6.198756785646964e-13,
+   "min_density_pressure": [
+    0.13026951442766105,
+    0.031990092184862956
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 192,
+   "case": "shock_537005",
+   "field_errors": [
+    0.016947810202034827,
+    0.03827982130939518,
+    0.03787140064028779,
+    0.01726446150802119
+   ],
+   "peak_ringing": 0.006041616025937719,
+   "peak_step": 192,
+   "observations": 193,
+   "balance_defect": 5.367373212550319e-13,
+   "min_density_pressure": [
+    0.13021194242670928,
+    0.031967345003972164
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 216,
+   "case": "shock_537005",
+   "field_errors": [
+    0.017114271449484224,
+    0.038533638660322764,
+    0.03801904496802178,
+    0.01744581828931472
+   ],
+   "peak_ringing": 0.005832279421130536,
+   "peak_step": 216,
+   "observations": 217,
+   "balance_defect": 5.396447178007691e-13,
+   "min_density_pressure": [
+    0.1302297003952342,
+    0.03197446970757796
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 240,
+   "case": "shock_537005",
+   "field_errors": [
+    0.017237368753078425,
+    0.03874282929063558,
+    0.03812990544021218,
+    0.01757792225906229
+   ],
+   "peak_ringing": 0.005682752869997898,
+   "peak_step": 240,
+   "observations": 241,
+   "balance_defect": 5.373861078350473e-13,
+   "min_density_pressure": [
+    0.13022862182312817,
+    0.03197425666548124
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 264,
+   "case": "shock_537005",
+   "field_errors": [
+    0.017323622848969582,
+    0.038894050299445905,
+    0.038210723909265505,
+    0.017645802780842133
+   ],
+   "peak_ringing": 0.005577591365617342,
+   "peak_step": 264,
+   "observations": 265,
+   "balance_defect": 5.318800955222969e-13,
+   "min_density_pressure": [
+    0.1302587895746388,
+    0.03198598067450414
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 288,
+   "case": "shock_537005",
+   "field_errors": [
+    0.017403780708390652,
+    0.03902831583029222,
+    0.03827159199737127,
+    0.017725662850034074
+   ],
+   "peak_ringing": 0.005489170145591102,
+   "peak_step": 288,
+   "observations": 289,
+   "balance_defect": 5.366158906117136e-13,
+   "min_density_pressure": [
+    0.1302531931694215,
+    0.03198385462326672
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 192,
+   "case": "shock_537005",
+   "field_errors": [
+    0.016200927939371286,
+    0.037342160345987065,
+    0.036212972094091904,
+    0.016387834682025558
+   ],
+   "peak_ringing": 0.005444229146075767,
+   "peak_step": 192,
+   "observations": 193,
+   "balance_defect": 3.5741548609635743e-13,
+   "min_density_pressure": [
+    0.13019044945378602,
+    0.03195905633583384
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 216,
+   "case": "shock_537005",
+   "field_errors": [
+    0.01635688276396779,
+    0.03759056598566584,
+    0.036344630664773205,
+    0.016589900690214657
+   ],
+   "peak_ringing": 0.005232522809431926,
+   "peak_step": 216,
+   "observations": 217,
+   "balance_defect": 3.570303774846906e-13,
+   "min_density_pressure": [
+    0.1302058960621705,
+    0.03196523046231001
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 240,
+   "case": "shock_537005",
+   "field_errors": [
+    0.0164480883362975,
+    0.03776344357188922,
+    0.0364268987735529,
+    0.016635715497208256
+   ],
+   "peak_ringing": 0.0050872235148767785,
+   "peak_step": 240,
+   "observations": 241,
+   "balance_defect": 3.626474120999035e-13,
+   "min_density_pressure": [
+    0.13023011248117441,
+    0.03197493250041336
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 264,
+   "case": "shock_537005",
+   "field_errors": [
+    0.016563823777734046,
+    0.03793127952449299,
+    0.03652678283927253,
+    0.016761234833364846
+   ],
+   "peak_ringing": 0.004974039727803553,
+   "peak_step": 264,
+   "observations": 265,
+   "balance_defect": 3.6395192415383804e-13,
+   "min_density_pressure": [
+    0.13025886249750146,
+    0.0319859451737808
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 288,
+   "case": "shock_537005",
+   "field_errors": [
+    0.01664233568465552,
+    0.03807533186134912,
+    0.036611297927775045,
+    0.01685600757198374
+   ],
+   "peak_ringing": 0.004872898928025066,
+   "peak_step": 288,
+   "observations": 289,
+   "balance_defect": 3.654299085553703e-13,
+   "min_density_pressure": [
+    0.13026135540443728,
+    0.03198703013386546
+   ]
+  },
+  {
+   "method": "Coarse DG",
+   "mesh": 172,
+   "steps": 192,
+   "case": "shock_537006",
+   "field_errors": [
+    0.019880883197934268,
+    0.037425522692485926,
+    0.0356253921666428,
+    0.02075721442334458
+   ],
+   "peak_ringing": 0.005154230276359644,
+   "peak_step": 10,
+   "observations": 193,
+   "balance_defect": 2.9398705692074145e-13,
+   "min_density_pressure": [
+    0.136491663667976,
+    0.025949114654237753
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 192,
+   "case": "shock_537006",
+   "field_errors": [
+    0.019498078634169247,
+    0.03743816375601813,
+    0.03596920047049449,
+    0.020329536293878972
+   ],
+   "peak_ringing": 0.005289373069966499,
+   "peak_step": 12,
+   "observations": 193,
+   "balance_defect": 3.2107649872159527e-13,
+   "min_density_pressure": [
+    0.13635252577413032,
+    0.025909861347084624
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 216,
+   "case": "shock_537006",
+   "field_errors": [
+    0.019624863246890105,
+    0.037677426875721336,
+    0.03607113813797686,
+    0.02044978075631397
+   ],
+   "peak_ringing": 0.0053503954016635566,
+   "peak_step": 12,
+   "observations": 217,
+   "balance_defect": 3.209238430557093e-13,
+   "min_density_pressure": [
+    0.13634995538442082,
+    0.025909041790034077
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 240,
+   "case": "shock_537006",
+   "field_errors": [
+    0.019726067893022628,
+    0.03783686834084971,
+    0.03610115595422262,
+    0.020535684436309484
+   ],
+   "peak_ringing": 0.005359220922272016,
+   "peak_step": 14,
+   "observations": 241,
+   "balance_defect": 3.2057689836051395e-13,
+   "min_density_pressure": [
+    0.13637989905734743,
+    0.02591801892974143
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 264,
+   "case": "shock_537006",
+   "field_errors": [
+    0.019814372910999693,
+    0.038014889735585845,
+    0.03620032364100487,
+    0.020624881762372933
+   ],
+   "peak_ringing": 0.0053589487615762574,
+   "peak_step": 16,
+   "observations": 265,
+   "balance_defect": 3.2132629890213593e-13,
+   "min_density_pressure": [
+    0.13636889094802704,
+    0.02591443279243652
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 288,
+   "case": "shock_537006",
+   "field_errors": [
+    0.01991342623652999,
+    0.03814058873539034,
+    0.03624846354868312,
+    0.02074019740504005
+   ],
+   "peak_ringing": 0.005378019544647472,
+   "peak_step": 17,
+   "observations": 289,
+   "balance_defect": 3.206324095117452e-13,
+   "min_density_pressure": [
+    0.1363713142108865,
+    0.025915197071736035
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 192,
+   "case": "shock_537006",
+   "field_errors": [
+    0.019116667665186503,
+    0.036925098592033426,
+    0.03543657314844397,
+    0.02019454891058999
+   ],
+   "peak_ringing": 0.005036073985277858,
+   "peak_step": 12,
+   "observations": 193,
+   "balance_defect": 3.721745134299681e-13,
+   "min_density_pressure": [
+    0.1363443469963335,
+    0.025907359744742637
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 216,
+   "case": "shock_537006",
+   "field_errors": [
+    0.019258680272220594,
+    0.03714938665084775,
+    0.03552290940573929,
+    0.020323221619167296
+   ],
+   "peak_ringing": 0.0050847426498632185,
+   "peak_step": 12,
+   "observations": 217,
+   "balance_defect": 3.6684544291176735e-13,
+   "min_density_pressure": [
+    0.13634670056630638,
+    0.025908072612113635
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 240,
+   "case": "shock_537006",
+   "field_errors": [
+    0.019346264313633593,
+    0.03734072653406198,
+    0.035606770314972135,
+    0.020391889173797282
+   ],
+   "peak_ringing": 0.004973720508829957,
+   "peak_step": 13,
+   "observations": 241,
+   "balance_defect": 3.702663176063936e-13,
+   "min_density_pressure": [
+    0.13637246002609618,
+    0.02591567701901824
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 264,
+   "case": "shock_537006",
+   "field_errors": [
+    0.019441941905411087,
+    0.0374930250123439,
+    0.035681495296681076,
+    0.020497207602385447
+   ],
+   "peak_ringing": 0.0049435163441243985,
+   "peak_step": 14,
+   "observations": 265,
+   "balance_defect": 3.661827785439442e-13,
+   "min_density_pressure": [
+    0.13636112511263698,
+    0.025912347360569625
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 288,
+   "case": "shock_537006",
+   "field_errors": [
+    0.019527769671051052,
+    0.03763868805179255,
+    0.03575305150020943,
+    0.020587318452609152
+   ],
+   "peak_ringing": 0.005056273405861842,
+   "peak_step": 18,
+   "observations": 289,
+   "balance_defect": 3.705646900442616e-13,
+   "min_density_pressure": [
+    0.136368007165378,
+    0.02591426382181053
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 192,
+   "case": "shock_537006",
+   "field_errors": [
+    0.01814244982044236,
+    0.03501379230820639,
+    0.03387179024897806,
+    0.019126643148344207
+   ],
+   "peak_ringing": 0.004830696744613423,
+   "peak_step": 12,
+   "observations": 193,
+   "balance_defect": 4.071326609178527e-13,
+   "min_density_pressure": [
+    0.13634642331534147,
+    0.025907748481369036
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 216,
+   "case": "shock_537006",
+   "field_errors": [
+    0.018270345791036466,
+    0.035221832153863035,
+    0.03393758689789235,
+    0.019256923283988144
+   ],
+   "peak_ringing": 0.0048638407891971255,
+   "peak_step": 13,
+   "observations": 217,
+   "balance_defect": 4.1125089444982166e-13,
+   "min_density_pressure": [
+    0.13635957968793191,
+    0.025911840089860933
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 240,
+   "case": "shock_537006",
+   "field_errors": [
+    0.018352123523796126,
+    0.03538736703253748,
+    0.03397634217821741,
+    0.01930108200629772
+   ],
+   "peak_ringing": 0.004867916818491688,
+   "peak_step": 14,
+   "observations": 241,
+   "balance_defect": 4.0756287233989497e-13,
+   "min_density_pressure": [
+    0.1363577761636959,
+    0.025911354507245014
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 264,
+   "case": "shock_537006",
+   "field_errors": [
+    0.01844491499913924,
+    0.03556596626771549,
+    0.034081232444941684,
+    0.019400344291221516
+   ],
+   "peak_ringing": 0.004844746386519547,
+   "peak_step": 16,
+   "observations": 265,
+   "balance_defect": 4.0856554250900956e-13,
+   "min_density_pressure": [
+    0.13637701199177338,
+    0.025917182150408585
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 288,
+   "case": "shock_537006",
+   "field_errors": [
+    0.018526386242785735,
+    0.03570111124716089,
+    0.034128379860475115,
+    0.01948938720331053
+   ],
+   "peak_ringing": 0.004854100849904111,
+   "peak_step": 17,
+   "observations": 289,
+   "balance_defect": 4.07861244777763e-13,
+   "min_density_pressure": [
+    0.13637187836447923,
+    0.02591564580246241
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 192,
+   "case": "shock_537006",
+   "field_errors": [
+    0.01736783779415122,
+    0.034113321546376425,
+    0.032240827732204866,
+    0.01828548113654193
+   ],
+   "peak_ringing": 0.004934497434373833,
+   "peak_step": 10,
+   "observations": 193,
+   "balance_defect": 4.537169251417339e-13,
+   "min_density_pressure": [
+    0.13632886793549226,
+    0.02590283461322281
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 216,
+   "case": "shock_537006",
+   "field_errors": [
+    0.017537108574820843,
+    0.0343843525012393,
+    0.03236267101432587,
+    0.0184601465354087
+   ],
+   "peak_ringing": 0.00501721728653974,
+   "peak_step": 12,
+   "observations": 217,
+   "balance_defect": 4.509032036636995e-13,
+   "min_density_pressure": [
+    0.13635587215156902,
+    0.02591078815764008
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 240,
+   "case": "shock_537006",
+   "field_errors": [
+    0.017622668180749285,
+    0.034591853889518055,
+    0.03243256393959448,
+    0.018533309311478723
+   ],
+   "peak_ringing": 0.005035316006824347,
+   "peak_step": 12,
+   "observations": 241,
+   "balance_defect": 4.522424101871536e-13,
+   "min_density_pressure": [
+    0.1363509506418051,
+    0.025909348190180786
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 264,
+   "case": "shock_537006",
+   "field_errors": [
+    0.017719460259617015,
+    0.03475800347576457,
+    0.03249321892775364,
+    0.018629181128154097
+   ],
+   "peak_ringing": 0.005055585691657547,
+   "peak_step": 14,
+   "observations": 265,
+   "balance_defect": 4.499386974110564e-13,
+   "min_density_pressure": [
+    0.13636240084777398,
+    0.025912823094260122
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 288,
+   "case": "shock_537006",
+   "field_errors": [
+    0.017784559543164824,
+    0.03487868119993658,
+    0.032561293297528736,
+    0.018697260529520407
+   ],
+   "peak_ringing": 0.005040556400475249,
+   "peak_step": 15,
+   "observations": 289,
+   "balance_defect": 4.4935929977008016e-13,
+   "min_density_pressure": [
+    0.13636054799644365,
+    0.025912150098127425
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 192,
+   "case": "shock_537006",
+   "field_errors": [
+    0.016383898979896862,
+    0.031820658668394196,
+    0.031237032876647138,
+    0.0172871100833956
+   ],
+   "peak_ringing": 0.004572989607052667,
+   "peak_step": 172,
+   "observations": 193,
+   "balance_defect": 4.977407375150733e-13,
+   "min_density_pressure": [
+    0.13632578472677176,
+    0.025901936022819587
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 216,
+   "case": "shock_537006",
+   "field_errors": [
+    0.0164952878479462,
+    0.03207670235528455,
+    0.03134219265134784,
+    0.017351008912468595
+   ],
+   "peak_ringing": 0.004459208639773743,
+   "peak_step": 193,
+   "observations": 217,
+   "balance_defect": 4.981536017023558e-13,
+   "min_density_pressure": [
+    0.1363468935432199,
+    0.025908245654177403
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 240,
+   "case": "shock_537006",
+   "field_errors": [
+    0.016619604669732852,
+    0.03229036893647609,
+    0.031445891610316794,
+    0.017481054489943706
+   ],
+   "peak_ringing": 0.004428055507352992,
+   "peak_step": 215,
+   "observations": 241,
+   "balance_defect": 4.948368104162881e-13,
+   "min_density_pressure": [
+    0.1363533975667865,
+    0.025910062828278506
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 264,
+   "case": "shock_537006",
+   "field_errors": [
+    0.0167001083686616,
+    0.03243724944383604,
+    0.031499519915581364,
+    0.01753813772510585
+   ],
+   "peak_ringing": 0.004374129683247873,
+   "peak_step": 236,
+   "observations": 265,
+   "balance_defect": 4.967970479441419e-13,
+   "min_density_pressure": [
+    0.1363664075278333,
+    0.025913750682064456
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 288,
+   "case": "shock_537006",
+   "field_errors": [
+    0.01679038574623567,
+    0.032541233160077426,
+    0.03155868247952729,
+    0.01765036378498621
+   ],
+   "peak_ringing": 0.004377442146640509,
+   "peak_step": 18,
+   "observations": 289,
+   "balance_defect": 4.967085770468671e-13,
+   "min_density_pressure": [
+    0.13636518075501863,
+    0.0259135410089321
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 192,
+   "case": "shock_537006",
+   "field_errors": [
+    0.015824917826087123,
+    0.03166241774368946,
+    0.03009086885144711,
+    0.016604341208603945
+   ],
+   "peak_ringing": 0.0045845512569657855,
+   "peak_step": 172,
+   "observations": 193,
+   "balance_defect": 5.341838082983941e-13,
+   "min_density_pressure": [
+    0.1363279359900012,
+    0.025902595117774603
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 216,
+   "case": "shock_537006",
+   "field_errors": [
+    0.015957001769110527,
+    0.031862129115498954,
+    0.030158726467346585,
+    0.016736217177201754
+   ],
+   "peak_ringing": 0.004423190697498259,
+   "peak_step": 193,
+   "observations": 217,
+   "balance_defect": 5.321229568089336e-13,
+   "min_density_pressure": [
+    0.136344472574845,
+    0.02590728981918549
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 240,
+   "case": "shock_537006",
+   "field_errors": [
+    0.016060461414526016,
+    0.03203936977593767,
+    0.030241953301228107,
+    0.016834397905510307
+   ],
+   "peak_ringing": 0.004396118239310604,
+   "peak_step": 215,
+   "observations": 241,
+   "balance_defect": 5.311896755788581e-13,
+   "min_density_pressure": [
+    0.1363499876939941,
+    0.02590904018592873
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 264,
+   "case": "shock_537006",
+   "field_errors": [
+    0.01614361580206087,
+    0.03221229341098161,
+    0.030292854172073582,
+    0.01691578187584334
+   ],
+   "peak_ringing": 0.004324492264518706,
+   "peak_step": 236,
+   "observations": 265,
+   "balance_defect": 5.327058238968618e-13,
+   "min_density_pressure": [
+    0.1363546331807679,
+    0.025910368430604642
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 288,
+   "case": "shock_537006",
+   "field_errors": [
+    0.016218209690150046,
+    0.03234632708597779,
+    0.030361605923530995,
+    0.01698039184663715
+   ],
+   "peak_ringing": 0.004285118590537573,
+   "peak_step": 258,
+   "observations": 289,
+   "balance_defect": 5.315504980618613e-13,
+   "min_density_pressure": [
+    0.13636020573690827,
+    0.025912060826219434
+   ]
+  },
+  {
+   "method": "Coarse DG",
+   "mesh": 172,
+   "steps": 192,
+   "case": "shock_638007",
+   "field_errors": [
+    0.018734516362091815,
+    0.03392631693203475,
+    0.028475486094837688,
+    0.020750603993091647
+   ],
+   "peak_ringing": 0.006154563121356073,
+   "peak_step": 160,
+   "observations": 193,
+   "balance_defect": 1.7361112547575885e-13,
+   "min_density_pressure": [
+    0.13706089490798934,
+    0.026764750623279515
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 192,
+   "case": "shock_638007",
+   "field_errors": [
+    0.018381050865081502,
+    0.0333760934865548,
+    0.027372062708425314,
+    0.020382398090348107
+   ],
+   "peak_ringing": 0.0058421390217701045,
+   "peak_step": 31,
+   "observations": 193,
+   "balance_defect": 2.320088565710421e-13,
+   "min_density_pressure": [
+    0.13697491937428993,
+    0.026737333487789266
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 216,
+   "case": "shock_638007",
+   "field_errors": [
+    0.018490038643717566,
+    0.03348539180560912,
+    0.02744671220393118,
+    0.02047672714672829
+   ],
+   "peak_ringing": 0.005789893130477665,
+   "peak_step": 35,
+   "observations": 217,
+   "balance_defect": 2.298161660974074e-13,
+   "min_density_pressure": [
+    0.13700466263467267,
+    0.026747528321480855
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 240,
+   "case": "shock_638007",
+   "field_errors": [
+    0.01857745006756387,
+    0.0335860637242312,
+    0.027515611768723806,
+    0.020551123961808165
+   ],
+   "peak_ringing": 0.005746832787277823,
+   "peak_step": 39,
+   "observations": 241,
+   "balance_defect": 2.298161660974074e-13,
+   "min_density_pressure": [
+    0.13698930360801065,
+    0.026742037547736602
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 264,
+   "case": "shock_638007",
+   "field_errors": [
+    0.018650378081245204,
+    0.03366332786944735,
+    0.027572602233420777,
+    0.02061209077596829
+   ],
+   "peak_ringing": 0.005703208055077981,
+   "peak_step": 43,
+   "observations": 265,
+   "balance_defect": 2.298161660974074e-13,
+   "min_density_pressure": [
+    0.13702677552482437,
+    0.026754381120960274
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 174,
+   "steps": 288,
+   "case": "shock_638007",
+   "field_errors": [
+    0.01871033355048891,
+    0.03373122535981605,
+    0.0276201504593334,
+    0.020666713451770582
+   ],
+   "peak_ringing": 0.0056655023389239004,
+   "peak_step": 47,
+   "observations": 289,
+   "balance_defect": 2.2987167724863866e-13,
+   "min_density_pressure": [
+    0.13698382652743432,
+    0.026739386711988004
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 192,
+   "case": "shock_638007",
+   "field_errors": [
+    0.017192752437743198,
+    0.03223485788829988,
+    0.026591836253010634,
+    0.018826711736132453
+   ],
+   "peak_ringing": 0.00843875054259789,
+   "peak_step": 120,
+   "observations": 193,
+   "balance_defect": 3.115285807098189e-13,
+   "min_density_pressure": [
+    0.1369700922587566,
+    0.02673446623291709
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 216,
+   "case": "shock_638007",
+   "field_errors": [
+    0.0173003997597429,
+    0.03235183979162529,
+    0.026671622047174687,
+    0.01891313732543706
+   ],
+   "peak_ringing": 0.008015605517074037,
+   "peak_step": 135,
+   "observations": 217,
+   "balance_defect": 3.115285807098189e-13,
+   "min_density_pressure": [
+    0.13694934445508258,
+    0.026726720496309902
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 240,
+   "case": "shock_638007",
+   "field_errors": [
+    0.017388196051211686,
+    0.032448441494422414,
+    0.026739026397750908,
+    0.01898678681327443
+   ],
+   "peak_ringing": 0.007846291161839486,
+   "peak_step": 150,
+   "observations": 241,
+   "balance_defect": 3.115285807098189e-13,
+   "min_density_pressure": [
+    0.13701942450198265,
+    0.026753173211353926
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 264,
+   "case": "shock_638007",
+   "field_errors": [
+    0.017461158891982444,
+    0.03253981054775399,
+    0.026802367156274126,
+    0.019049177861215027
+   ],
+   "peak_ringing": 0.007727681366836172,
+   "peak_step": 18,
+   "observations": 265,
+   "balance_defect": 3.115285807098189e-13,
+   "min_density_pressure": [
+    0.13697571705951292,
+    0.026736794931257305
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 180,
+   "steps": 288,
+   "case": "shock_638007",
+   "field_errors": [
+    0.017522898053915176,
+    0.03260880422935762,
+    0.026852433610218475,
+    0.019101483944853035
+   ],
+   "peak_ringing": 0.007696580101314839,
+   "peak_step": 18,
+   "observations": 289,
+   "balance_defect": 3.115285807098189e-13,
+   "min_density_pressure": [
+    0.1370218731038097,
+    0.026753864184881064
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 192,
+   "case": "shock_638007",
+   "field_errors": [
+    0.016640587222438875,
+    0.030856262908013177,
+    0.02563688387798499,
+    0.018345342766253225
+   ],
+   "peak_ringing": 0.008775724264040228,
+   "peak_step": 31,
+   "observations": 193,
+   "balance_defect": 3.7614356074300304e-13,
+   "min_density_pressure": [
+    0.13697125931576012,
+    0.02673502427889595
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 216,
+   "case": "shock_638007",
+   "field_errors": [
+    0.016746329927992493,
+    0.0309799101105784,
+    0.025723480529751038,
+    0.01843579735609177
+   ],
+   "peak_ringing": 0.008707480649290528,
+   "peak_step": 35,
+   "observations": 217,
+   "balance_defect": 3.7614356074300304e-13,
+   "min_density_pressure": [
+    0.1369008148750199,
+    0.02670822021902843
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 240,
+   "case": "shock_638007",
+   "field_errors": [
+    0.01683000129264935,
+    0.03107279275004343,
+    0.025795629975014424,
+    0.018505686743766372
+   ],
+   "peak_ringing": 0.008665695014851326,
+   "peak_step": 39,
+   "observations": 241,
+   "balance_defect": 3.7614356074300304e-13,
+   "min_density_pressure": [
+    0.13700709059638952,
+    0.026748600886412316
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 264,
+   "case": "shock_638007",
+   "field_errors": [
+    0.016899031619790356,
+    0.0311541004598345,
+    0.025850310264301884,
+    0.01856488588783304
+   ],
+   "peak_ringing": 0.008621462632069251,
+   "peak_step": 43,
+   "observations": 265,
+   "balance_defect": 3.7614356074300304e-13,
+   "min_density_pressure": [
+    0.13701477375313528,
+    0.026750608912915003
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 186,
+   "steps": 288,
+   "case": "shock_638007",
+   "field_errors": [
+    0.016960216009539546,
+    0.031228393342605923,
+    0.025905999620772134,
+    0.018620926759970274
+   ],
+   "peak_ringing": 0.008600057092013565,
+   "peak_step": 47,
+   "observations": 289,
+   "balance_defect": 3.7614356074300304e-13,
+   "min_density_pressure": [
+    0.137004672409672,
+    0.026746695716864447
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 192,
+   "case": "shock_638007",
+   "field_errors": [
+    0.015913859004718527,
+    0.02928453051827975,
+    0.024701118430498187,
+    0.01758869562119615
+   ],
+   "peak_ringing": 0.00815561989769137,
+   "peak_step": 31,
+   "observations": 193,
+   "balance_defect": 4.39870362356487e-13,
+   "min_density_pressure": [
+    0.13694437136067428,
+    0.026725276168249674
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 216,
+   "case": "shock_638007",
+   "field_errors": [
+    0.01601426414812056,
+    0.029384111255538768,
+    0.024785580859628533,
+    0.017672738582793376
+   ],
+   "peak_ringing": 0.008055406463317906,
+   "peak_step": 35,
+   "observations": 217,
+   "balance_defect": 4.39870362356487e-13,
+   "min_density_pressure": [
+    0.136917777053624,
+    0.026714919243264607
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 240,
+   "case": "shock_638007",
+   "field_errors": [
+    0.016099961715569863,
+    0.02947268330432769,
+    0.024845412092777897,
+    0.01774597126067601
+   ],
+   "peak_ringing": 0.007974567875251044,
+   "peak_step": 39,
+   "observations": 241,
+   "balance_defect": 4.39870362356487e-13,
+   "min_density_pressure": [
+    0.13701590118107262,
+    0.026752190003951654
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 264,
+   "case": "shock_638007",
+   "field_errors": [
+    0.016166845498070154,
+    0.029545119029108245,
+    0.024898251626477085,
+    0.01780426791869462
+   ],
+   "peak_ringing": 0.007912496202345872,
+   "peak_step": 43,
+   "observations": 265,
+   "balance_defect": 4.39870362356487e-13,
+   "min_density_pressure": [
+    0.13695546415314988,
+    0.026729189158210858
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 192,
+   "steps": 288,
+   "case": "shock_638007",
+   "field_errors": [
+    0.01622677043612029,
+    0.029614741474110865,
+    0.024947242187330933,
+    0.017857950650652397
+   ],
+   "peak_ringing": 0.007866760653788255,
+   "peak_step": 47,
+   "observations": 289,
+   "balance_defect": 4.39870362356487e-13,
+   "min_density_pressure": [
+    0.1369938300234802,
+    0.026742790041741286
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 192,
+   "case": "shock_638007",
+   "field_errors": [
+    0.01525970795162588,
+    0.02845175439810825,
+    0.024012907104873252,
+    0.016829684550993408
+   ],
+   "peak_ringing": 0.006634675519189793,
+   "peak_step": 135,
+   "observations": 193,
+   "balance_defect": 5.002664948960955e-13,
+   "min_density_pressure": [
+    0.13699731418222547,
+    0.02674617022018399
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 216,
+   "case": "shock_638007",
+   "field_errors": [
+    0.01535521607441385,
+    0.02853452748719381,
+    0.024076393441973265,
+    0.016908527424739785
+   ],
+   "peak_ringing": 0.006406342005151484,
+   "peak_step": 151,
+   "observations": 217,
+   "balance_defect": 5.002664948960955e-13,
+   "min_density_pressure": [
+    0.13697083695020376,
+    0.02673480076501106
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 240,
+   "case": "shock_638007",
+   "field_errors": [
+    0.015436873081230025,
+    0.02862407513090056,
+    0.02413136093830306,
+    0.016981975564460128
+   ],
+   "peak_ringing": 0.006244507681215296,
+   "peak_step": 168,
+   "observations": 241,
+   "balance_defect": 5.002664948960955e-13,
+   "min_density_pressure": [
+    0.13694571959393534,
+    0.02672588574464822
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 264,
+   "case": "shock_638007",
+   "field_errors": [
+    0.015502486409772434,
+    0.028687547101445988,
+    0.024182575136229376,
+    0.017039394481865828
+   ],
+   "peak_ringing": 0.006045968672372054,
+   "peak_step": 185,
+   "observations": 265,
+   "balance_defect": 5.002664948960955e-13,
+   "min_density_pressure": [
+    0.1368918817377996,
+    0.026704870220422467
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 198,
+   "steps": 288,
+   "case": "shock_638007",
+   "field_errors": [
+    0.01556110145372857,
+    0.02874908810390555,
+    0.024222146339922982,
+    0.017090608976999568
+   ],
+   "peak_ringing": 0.0059715465625332035,
+   "peak_step": 199,
+   "observations": 289,
+   "balance_defect": 5.002664948960955e-13,
+   "min_density_pressure": [
+    0.13692049792564412,
+    0.026715640106153276
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 192,
+   "case": "shock_638007",
+   "field_errors": [
+    0.014754741768494927,
+    0.027110049295175586,
+    0.023081402428243032,
+    0.01642332757223321
+   ],
+   "peak_ringing": 0.008044577615467997,
+   "peak_step": 110,
+   "observations": 193,
+   "balance_defect": 5.46007683510652e-13,
+   "min_density_pressure": [
+    0.1366660243842011,
+    0.026604739851057352
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 216,
+   "case": "shock_638007",
+   "field_errors": [
+    0.014836020904665992,
+    0.027206214258550857,
+    0.023132966577965135,
+    0.01648169971384407
+   ],
+   "peak_ringing": 0.007551744292238592,
+   "peak_step": 124,
+   "observations": 217,
+   "balance_defect": 5.46007683510652e-13,
+   "min_density_pressure": [
+    0.13683890547364722,
+    0.026682886454176196
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 240,
+   "case": "shock_638007",
+   "field_errors": [
+    0.014922316161335436,
+    0.027269842435801515,
+    0.023198263584325817,
+    0.01655493230020572
+   ],
+   "peak_ringing": 0.007278690987574251,
+   "peak_step": 138,
+   "observations": 241,
+   "balance_defect": 5.46007683510652e-13,
+   "min_density_pressure": [
+    0.13692078376292713,
+    0.026716023890524437
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 264,
+   "case": "shock_638007",
+   "field_errors": [
+    0.014979946209310827,
+    0.02735066300665658,
+    0.023246378889289643,
+    0.016601028790299354
+   ],
+   "peak_ringing": 0.007066155991604891,
+   "peak_step": 163,
+   "observations": 265,
+   "balance_defect": 5.46007683510652e-13,
+   "min_density_pressure": [
+    0.13696521732156192,
+    0.026732780973018115
+   ]
+  },
+  {
+   "method": "Two-rate POD/DG",
+   "mesh": 204,
+   "steps": 288,
+   "case": "shock_638007",
+   "field_errors": [
+    0.015039112402337306,
+    0.027400825988866454,
+    0.02329675386111132,
+    0.016654706754867243
+   ],
+   "peak_ringing": 0.006931357096612264,
+   "peak_step": 178,
+   "observations": 289,
+   "balance_defect": 5.46007683510652e-13,
+   "min_density_pressure": [
+    0.136981682723733,
+    0.026739841901111578
+   ]
+  }
+ ]
+}

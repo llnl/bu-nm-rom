@@ -1,0 +1,610 @@
+{
+ "sha256": {
+  "two-rate-pod-dg.json": "e343072d37dc3d32fdd423e63a841a0feb0ecaa6d71147b9b7abc70c2651f6a4",
+  "two-rate-fine-mesh.json": "68a1b254517f75d23539e90f35eb836343dd24ede5f8b95ba522bd901de758fb",
+  "two-rate-ae-comparators.json": "bf75309fe2c08d6f1b5abc12a20dee640d9298e0de08c25dcfc4cabffb3bef39",
+  "two-rate-closing-audit.json": "4b771ea57b96531702a952c3d27f6bf415d3b9688700439e836679eb13f0d7db",
+  "two-rate-gate-timings.json": "979cd3bd72d8d9a067d7f76cd3806a9d2b97c76ccbe669b8978687e1492f797b",
+  "two-rate-target-timings.json": "912ec2099238ea58e4118af191b7ea28ecb9de931eb1c4496ea774496ee979bd",
+  "two-rate-worst-error.json": "6b0051fa7837ff0ef6da133428486f09c5f139f8a6a72f9d39194a980e2f6536",
+  "two-rate-close-pairs.json": "e5353620d6914bcde8e287afb72b0ece18f7afa23e7a6483e872cce7f20e2723"
+ },
+ "scope": {
+  "cohort": {
+   "original": {
+    "status": 1,
+    "coarse_front": 26,
+    "coverage": {
+     "POD": 23,
+     "AE": 0
+    }
+   },
+   "current": {
+    "status": 0,
+    "coarse_front": 26,
+    "coverage": {
+     "POD": 26,
+     "AE": 0
+    }
+   },
+   "fine_mesh_paired_witnesses": {
+    "Coarse DG 264/288": "Two-rate POD/DG 312/384",
+    "Coarse DG 348/384": "Two-rate POD/DG 384/576 threshold=0.08",
+    "Coarse DG 384/576": "Two-rate POD/DG 456/576 threshold=0.08"
+   },
+   "protected_endpoint_witnesses": {
+    "Coarse DG||138|144": "Two-rate POD/DG||144|192",
+    "Coarse DG||140|192": "Two-rate POD/DG||150|192",
+    "Coarse DG||144|192": "Two-rate POD/DG||150|192",
+    "Coarse DG||150|192": "Two-rate POD/DG||156|192",
+    "Coarse DG||156|192": "Two-rate POD/DG||162|192",
+    "Coarse DG||162|192": "Two-rate POD/DG||168|192",
+    "Coarse DG||172|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||174|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||176|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||180|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||182|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||186|288": "Two-rate POD/DG||198|216",
+    "Coarse DG||188|288": "Two-rate POD/DG||198|216",
+    "Coarse DG||190|288": "Two-rate POD/DG||198|216",
+    "Coarse DG||192|288": "Two-rate POD/DG||198|216",
+    "Coarse DG||198|288": "Two-rate POD/DG||210|288",
+    "Coarse DG||200|288": "Two-rate POD/DG||216|288",
+    "Coarse DG||204|288": "Two-rate POD/DG||222|288",
+    "Coarse DG||210|288": "Two-rate POD/DG||222|288",
+    "Coarse DG||216|288": "Two-rate POD/DG||228|288",
+    "Coarse DG||222|288": "Two-rate POD/DG||234|288",
+    "Coarse DG||228|288": "Two-rate POD/DG||246|288",
+    "Coarse DG||234|288": "Two-rate POD/DG||252|288",
+    "Coarse DG||240|288": "Two-rate POD/DG||258|288",
+    "Coarse DG||246|288": "Two-rate POD/DG||264|288",
+    "Coarse DG||252|288": "Two-rate POD/DG||276|384",
+    "Coarse DG||258|288": "Two-rate POD/DG||288|384",
+    "Coarse DG||264|288": "Two-rate POD/DG||294|384"
+   },
+   "independent_close_pairs": {},
+   "pass": true
+  },
+  "shock_537001": {
+   "original": {
+    "status": 1,
+    "coarse_front": 26,
+    "coverage": {
+     "POD": 24,
+     "AE": 0
+    }
+   },
+   "current": {
+    "status": 0,
+    "coarse_front": 25,
+    "coverage": {
+     "POD": 25,
+     "AE": 0
+    }
+   },
+   "fine_mesh_paired_witnesses": {
+    "Coarse DG 264/288": "Two-rate POD/DG 312/384",
+    "Coarse DG 348/384": "Two-rate POD/DG 384/576 threshold=0.08",
+    "Coarse DG 384/576": "Two-rate POD/DG 456/576 threshold=0.08"
+   },
+   "protected_endpoint_witnesses": {
+    "Coarse DG||138|144": "Two-rate POD/DG||144|192",
+    "Coarse DG||140|192": "Two-rate POD/DG||144|192",
+    "Coarse DG||144|192": "Two-rate POD/DG||150|192",
+    "Coarse DG||150|192": "Two-rate POD/DG||156|192",
+    "Coarse DG||156|192": "Two-rate POD/DG||162|192",
+    "Coarse DG||162|192": "Two-rate POD/DG||168|192",
+    "Coarse DG||168|192": "Two-rate POD/DG||174|192",
+    "Coarse DG||172|192": "Two-rate POD/DG||180|192",
+    "Coarse DG||174|192": "Two-rate POD/DG||180|192",
+    "Coarse DG||176|192": "Two-rate POD/DG||186|216",
+    "Coarse DG||180|192": "Two-rate POD/DG||186|216",
+    "Coarse DG||182|192": "Two-rate POD/DG||186|216",
+    "Coarse DG||184|288": "Two-rate POD/DG||186|216",
+    "Coarse DG||188|288": "Two-rate POD/DG||192|216",
+    "Coarse DG||190|288": "Two-rate POD/DG||192|216",
+    "Coarse DG||192|288": "Two-rate POD/DG||198|216",
+    "Coarse DG||198|288": "Two-rate POD/DG||204|240",
+    "Coarse DG||200|288": "Two-rate POD/DG||210|288",
+    "Coarse DG||204|288": "Two-rate POD/DG||210|288",
+    "Coarse DG||210|288": "Two-rate POD/DG||222|288",
+    "Coarse DG||216|288": "Two-rate POD/DG||228|288",
+    "Coarse DG||222|288": "Two-rate POD/DG||234|288",
+    "Coarse DG||228|288": "Two-rate POD/DG||234|288",
+    "Coarse DG||234|288": "Two-rate POD/DG||246|288",
+    "Coarse DG||240|288": "Two-rate POD/DG||246|288",
+    "Coarse DG||246|288": "Two-rate POD/DG||264|288",
+    "Coarse DG||252|288": "Two-rate POD/DG||264|288",
+    "Coarse DG||258|288": "Two-rate POD/DG||276|384",
+    "Coarse DG||264|288": "Two-rate POD/DG||276|384"
+   },
+   "independent_close_pairs": {},
+   "pass": true
+  },
+  "shock_537002": {
+   "original": {
+    "status": 1,
+    "coarse_front": 24,
+    "coverage": {
+     "POD": 21,
+     "AE": 0
+    }
+   },
+   "current": {
+    "status": 0,
+    "coarse_front": 23,
+    "coverage": {
+     "POD": 23,
+     "AE": 0
+    }
+   },
+   "fine_mesh_paired_witnesses": {
+    "Coarse DG 264/288": "Two-rate POD/DG 312/384",
+    "Coarse DG 348/384": "Two-rate POD/DG 384/576 threshold=0.08",
+    "Coarse DG 384/576": "Two-rate POD/DG 456/576 threshold=0.08"
+   },
+   "protected_endpoint_witnesses": {
+    "Coarse DG||138|144": "Two-rate POD/DG||144|192",
+    "Coarse DG||140|192": "Two-rate POD/DG||144|192",
+    "Coarse DG||150|192": "Two-rate POD/DG||156|192",
+    "Coarse DG||156|192": "Two-rate POD/DG||162|192",
+    "Coarse DG||162|192": "Two-rate POD/DG||174|192",
+    "Coarse DG||172|192": "Two-rate POD/DG||180|192",
+    "Coarse DG||174|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||176|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||180|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||182|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||188|288": "Two-rate POD/DG||198|240",
+    "Coarse DG||190|288": "Two-rate POD/DG||198|240",
+    "Coarse DG||192|288": "Two-rate POD/DG||198|216",
+    "Coarse DG||198|288": "Two-rate POD/DG||204|240",
+    "Coarse DG||200|288": "Two-rate POD/DG||210|288",
+    "Coarse DG||204|288": "Two-rate POD/DG||216|288",
+    "Coarse DG||210|288": "Two-rate POD/DG||228|288",
+    "Coarse DG||216|288": "Two-rate POD/DG||228|288",
+    "Coarse DG||222|288": "Two-rate POD/DG||234|288",
+    "Coarse DG||228|288": "Two-rate POD/DG||240|288",
+    "Coarse DG||234|288": "Two-rate POD/DG||246|288",
+    "Coarse DG||240|288": "Two-rate POD/DG||252|288",
+    "Coarse DG||246|288": "Two-rate POD/DG||258|288",
+    "Coarse DG||252|288": "Two-rate POD/DG||276|384",
+    "Coarse DG||258|288": "Two-rate POD/DG||276|384",
+    "Coarse DG||264|288": "Two-rate POD/DG||282|384"
+   },
+   "independent_close_pairs": {},
+   "pass": true
+  },
+  "shock_537003": {
+   "original": {
+    "status": 1,
+    "coarse_front": 21,
+    "coverage": {
+     "POD": 18,
+     "AE": 0
+    }
+   },
+   "current": {
+    "status": 0,
+    "coarse_front": 21,
+    "coverage": {
+     "POD": 21,
+     "AE": 0
+    }
+   },
+   "fine_mesh_paired_witnesses": {
+    "Coarse DG 264/288": "Two-rate POD/DG 312/384",
+    "Coarse DG 348/384": "Two-rate POD/DG 384/576 threshold=0.08",
+    "Coarse DG 384/576": "Two-rate POD/DG 456/576 threshold=0.08"
+   },
+   "protected_endpoint_witnesses": {
+    "Coarse DG||138|144": "Two-rate POD/DG||144|192",
+    "Coarse DG||144|192": "Two-rate POD/DG||150|192",
+    "Coarse DG||150|192": "Two-rate POD/DG||156|192",
+    "Coarse DG||156|192": "Two-rate POD/DG||162|192",
+    "Coarse DG||162|192": "Two-rate POD/DG||168|192",
+    "Coarse DG||168|192": "Two-rate POD/DG||174|192",
+    "Coarse DG||172|192": "Two-rate POD/DG||174|192",
+    "Coarse DG||174|192": "Two-rate POD/DG||180|192",
+    "Coarse DG||176|192": "Two-rate POD/DG||180|192",
+    "Coarse DG||180|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||188|288": "Two-rate POD/DG||192|216",
+    "Coarse DG||190|288": "Two-rate POD/DG||192|216",
+    "Coarse DG||192|288": "Two-rate POD/DG||198|216",
+    "Coarse DG||198|288": "Two-rate POD/DG||204|240",
+    "Coarse DG||200|288": "Two-rate POD/DG||204|240",
+    "Coarse DG||204|288": "Two-rate POD/DG||216|288",
+    "Coarse DG||216|288": "Two-rate POD/DG||222|288",
+    "Coarse DG||222|288": "Two-rate POD/DG||228|288",
+    "Coarse DG||228|288": "Two-rate POD/DG||234|288",
+    "Coarse DG||234|288": "Two-rate POD/DG||252|288",
+    "Coarse DG||246|288": "Two-rate POD/DG||252|288",
+    "Coarse DG||252|288": "Two-rate POD/DG||276|384",
+    "Coarse DG||258|288": "Two-rate POD/DG||276|384",
+    "Coarse DG||264|288": "Two-rate POD/DG||276|384"
+   },
+   "independent_close_pairs": {},
+   "pass": true
+  },
+  "shock_537004": {
+   "original": {
+    "status": 1,
+    "coarse_front": 25,
+    "coverage": {
+     "POD": 22,
+     "AE": 0
+    }
+   },
+   "current": {
+    "status": 0,
+    "coarse_front": 22,
+    "coverage": {
+     "POD": 22,
+     "AE": 0
+    }
+   },
+   "fine_mesh_paired_witnesses": {
+    "Coarse DG 264/288": "Two-rate POD/DG 312/384",
+    "Coarse DG 348/384": "Two-rate POD/DG 384/576 threshold=0.08",
+    "Coarse DG 384/576": "Two-rate POD/DG 456/576 threshold=0.08"
+   },
+   "protected_endpoint_witnesses": {
+    "Coarse DG||138|144": "Two-rate POD/DG||144|192",
+    "Coarse DG||140|192": "Two-rate POD/DG||144|192",
+    "Coarse DG||148|192": "Two-rate POD/DG||156|192",
+    "Coarse DG||150|192": "Two-rate POD/DG||156|192",
+    "Coarse DG||156|192": "Two-rate POD/DG||162|192",
+    "Coarse DG||162|192": "Two-rate POD/DG||174|192",
+    "Coarse DG||172|192": "Two-rate POD/DG||180|192",
+    "Coarse DG||174|192": "Two-rate POD/DG||180|192",
+    "Coarse DG||180|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||182|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||184|288": "Two-rate POD/DG||192|216",
+    "Coarse DG||186|288": "Two-rate POD/DG||198|240",
+    "Coarse DG||188|288": "Two-rate POD/DG||198|240",
+    "Coarse DG||190|288": "Two-rate POD/DG||198|240",
+    "Coarse DG||198|288": "Two-rate POD/DG||204|264",
+    "Coarse DG||200|288": "Two-rate POD/DG||210|288",
+    "Coarse DG||204|288": "Two-rate POD/DG||216|288",
+    "Coarse DG||210|288": "Two-rate POD/DG||222|288",
+    "Coarse DG||216|288": "Two-rate POD/DG||228|288",
+    "Coarse DG||222|288": "Two-rate POD/DG||234|288",
+    "Coarse DG||228|288": "Two-rate POD/DG||240|288",
+    "Coarse DG||234|288": "Two-rate POD/DG||246|288",
+    "Coarse DG||240|288": "Two-rate POD/DG||252|288",
+    "Coarse DG||246|288": "Two-rate POD/DG||264|288",
+    "Coarse DG||252|288": "Two-rate POD/DG||276|384",
+    "Coarse DG||258|288": "Two-rate POD/DG||276|384",
+    "Coarse DG||264|288": "Two-rate POD/DG||294|384"
+   },
+   "independent_close_pairs": {},
+   "pass": true
+  },
+  "shock_537005": {
+   "original": {
+    "status": 1,
+    "coarse_front": 26,
+    "coverage": {
+     "POD": 23,
+     "AE": 0
+    }
+   },
+   "current": {
+    "status": 0,
+    "coarse_front": 23,
+    "coverage": {
+     "POD": 23,
+     "AE": 0
+    }
+   },
+   "fine_mesh_paired_witnesses": {
+    "Coarse DG 264/288": "Two-rate POD/DG 312/384",
+    "Coarse DG 348/384": "Two-rate POD/DG 384/576 threshold=0.08",
+    "Coarse DG 384/576": "Two-rate POD/DG 456/576 threshold=0.08"
+   },
+   "protected_endpoint_witnesses": {
+    "Coarse DG||138|144": "Two-rate POD/DG||144|192",
+    "Coarse DG||144|192": "Two-rate POD/DG||150|192",
+    "Coarse DG||148|192": "Two-rate POD/DG||156|192",
+    "Coarse DG||150|192": "Two-rate POD/DG||156|192",
+    "Coarse DG||156|192": "Two-rate POD/DG||162|192",
+    "Coarse DG||162|192": "Two-rate POD/DG||174|192",
+    "Coarse DG||168|192": "Two-rate POD/DG||174|192",
+    "Coarse DG||172|192": "Two-rate POD/DG||180|192",
+    "Coarse DG||174|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||176|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||180|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||182|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||188|288": "Two-rate POD/DG||198|216",
+    "Coarse DG||190|288": "Two-rate POD/DG||198|216",
+    "Coarse DG||198|288": "Two-rate POD/DG||210|288",
+    "Coarse DG||200|288": "Two-rate POD/DG||210|288",
+    "Coarse DG||204|288": "Two-rate POD/DG||216|288",
+    "Coarse DG||210|288": "Two-rate POD/DG||222|288",
+    "Coarse DG||216|288": "Two-rate POD/DG||228|288",
+    "Coarse DG||222|288": "Two-rate POD/DG||234|288",
+    "Coarse DG||224|288": "Two-rate POD/DG||234|288",
+    "Coarse DG||228|288": "Two-rate POD/DG||240|288",
+    "Coarse DG||234|288": "Two-rate POD/DG||252|288",
+    "Coarse DG||240|288": "Two-rate POD/DG||258|288",
+    "Coarse DG||246|288": "Two-rate POD/DG||258|288",
+    "Coarse DG||252|288": "Two-rate POD/DG||276|384",
+    "Coarse DG||258|288": "Two-rate POD/DG||276|384",
+    "Coarse DG||264|288": "Two-rate POD/DG||282|384"
+   },
+   "independent_close_pairs": {},
+   "pass": true
+  },
+  "shock_537006": {
+   "original": {
+    "status": 1,
+    "coarse_front": 23,
+    "coverage": {
+     "POD": 20,
+     "AE": 0
+    }
+   },
+   "current": {
+    "status": 0,
+    "coarse_front": 21,
+    "coverage": {
+     "POD": 21,
+     "AE": 0
+    }
+   },
+   "fine_mesh_paired_witnesses": {
+    "Coarse DG 264/288": "Two-rate POD/DG 312/384",
+    "Coarse DG 348/384": "Two-rate POD/DG 384/576 threshold=0.08",
+    "Coarse DG 384/576": "Two-rate POD/DG 456/576 threshold=0.08"
+   },
+   "protected_endpoint_witnesses": {
+    "Coarse DG||138|144": "Two-rate POD/DG||144|192",
+    "Coarse DG||140|192": "Two-rate POD/DG||144|192",
+    "Coarse DG||150|192": "Two-rate POD/DG||156|192",
+    "Coarse DG||156|192": "Two-rate POD/DG||162|192",
+    "Coarse DG||160|192": "Two-rate POD/DG||174|192",
+    "Coarse DG||162|192": "Two-rate POD/DG||174|192",
+    "Coarse DG||168|192": "Two-rate POD/DG||174|192",
+    "Coarse DG||172|192": "Two-rate POD/DG||174|192",
+    "Coarse DG||174|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||176|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||180|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||182|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||190|288": "Two-rate POD/DG||198|216",
+    "Coarse DG||192|288": "Two-rate POD/DG||198|216",
+    "Coarse DG||198|288": "Two-rate POD/DG||210|288",
+    "Coarse DG||200|288": "Two-rate POD/DG||210|288",
+    "Coarse DG||204|288": "Two-rate POD/DG||210|288",
+    "Coarse DG||210|288": "Two-rate POD/DG||228|288",
+    "Coarse DG||216|288": "Two-rate POD/DG||228|288",
+    "Coarse DG||222|288": "Two-rate POD/DG||234|288",
+    "Coarse DG||228|288": "Two-rate POD/DG||240|288",
+    "Coarse DG||234|288": "Two-rate POD/DG||252|288",
+    "Coarse DG||246|288": "Two-rate POD/DG||264|288",
+    "Coarse DG||252|288": "Two-rate POD/DG||276|384",
+    "Coarse DG||258|288": "Two-rate POD/DG||276|384",
+    "Coarse DG||264|288": "Two-rate POD/DG||288|384"
+   },
+   "independent_close_pairs": {
+    "Coarse DG||138|144": {
+     "candidate": "Two-rate POD/DG||144|192",
+     "pairs": 15,
+     "faster_pairs": 15,
+     "speedup": 1.117716949943682,
+     "sign_test_p": 3.0517578125e-05,
+     "pass": true
+    }
+   },
+   "pass": true
+  },
+  "shock_638007": {
+   "original": {
+    "status": 1,
+    "coarse_front": 22,
+    "coverage": {
+     "POD": 21,
+     "AE": 0
+    }
+   },
+   "current": {
+    "status": 0,
+    "coarse_front": 22,
+    "coverage": {
+     "POD": 22,
+     "AE": 0
+    }
+   },
+   "fine_mesh_paired_witnesses": {
+    "Coarse DG 264/288": "Two-rate POD/DG 312/384",
+    "Coarse DG 348/384": "Two-rate POD/DG 384/576 threshold=0.08",
+    "Coarse DG 384/576": "Two-rate POD/DG 456/576 threshold=0.08"
+   },
+   "protected_endpoint_witnesses": {
+    "Coarse DG||138|144": "Two-rate POD/DG||144|192",
+    "Coarse DG||140|192": "Two-rate POD/DG||144|192",
+    "Coarse DG||144|192": "Two-rate POD/DG||150|192",
+    "Coarse DG||150|192": "Two-rate POD/DG||156|192",
+    "Coarse DG||156|192": "Two-rate POD/DG||162|192",
+    "Coarse DG||162|192": "Two-rate POD/DG||168|192",
+    "Coarse DG||168|192": "Two-rate POD/DG||174|192",
+    "Coarse DG||172|192": "Two-rate POD/DG||174|192",
+    "Coarse DG||174|192": "Two-rate POD/DG||180|192",
+    "Coarse DG||176|192": "Two-rate POD/DG||180|192",
+    "Coarse DG||180|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||182|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||188|288": "Two-rate POD/DG||192|216",
+    "Coarse DG||190|288": "Two-rate POD/DG||192|216",
+    "Coarse DG||198|288": "Two-rate POD/DG||204|240",
+    "Coarse DG||200|288": "Two-rate POD/DG||204|240",
+    "Coarse DG||204|288": "Two-rate POD/DG||210|288",
+    "Coarse DG||210|288": "Two-rate POD/DG||216|288",
+    "Coarse DG||216|288": "Two-rate POD/DG||222|288",
+    "Coarse DG||222|288": "Two-rate POD/DG||228|288",
+    "Coarse DG||228|288": "Two-rate POD/DG||234|288",
+    "Coarse DG||234|288": "Two-rate POD/DG||240|288",
+    "Coarse DG||240|288": "Two-rate POD/DG||246|288",
+    "Coarse DG||246|288": "Two-rate POD/DG||252|288",
+    "Coarse DG||252|288": "Two-rate POD/DG||258|288",
+    "Coarse DG||258|288": "Two-rate POD/DG||264|288",
+    "Coarse DG||264|288": "Two-rate POD/DG||276|384"
+   },
+   "independent_close_pairs": {},
+   "pass": true
+  },
+  "shock_638060": {
+   "original": {
+    "status": 1,
+    "coarse_front": 22,
+    "coverage": {
+     "POD": 18,
+     "AE": 0
+    }
+   },
+   "current": {
+    "status": 0,
+    "coarse_front": 20,
+    "coverage": {
+     "POD": 20,
+     "AE": 0
+    }
+   },
+   "fine_mesh_paired_witnesses": {
+    "Coarse DG 264/288": "Two-rate POD/DG 312/384",
+    "Coarse DG 348/384": "Two-rate POD/DG 384/576 threshold=0.08",
+    "Coarse DG 384/576": "Two-rate POD/DG 456/576 threshold=0.08"
+   },
+   "protected_endpoint_witnesses": {
+    "Coarse DG||138|144": "Two-rate POD/DG||144|192",
+    "Coarse DG||140|192": "Two-rate POD/DG||150|192",
+    "Coarse DG||150|192": "Two-rate POD/DG||156|192",
+    "Coarse DG||156|192": "Two-rate POD/DG||162|192",
+    "Coarse DG||162|192": "Two-rate POD/DG||174|192",
+    "Coarse DG||168|192": "Two-rate POD/DG||174|192",
+    "Coarse DG||172|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||174|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||176|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||180|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||182|192": "Two-rate POD/DG||192|216",
+    "Coarse DG||186|288": "Two-rate POD/DG||198|240",
+    "Coarse DG||190|288": "Two-rate POD/DG||198|240",
+    "Coarse DG||200|288": "Two-rate POD/DG||216|288",
+    "Coarse DG||204|288": "Two-rate POD/DG||222|288",
+    "Coarse DG||210|288": "Two-rate POD/DG||222|288",
+    "Coarse DG||216|288": "Two-rate POD/DG||228|288",
+    "Coarse DG||222|288": "Two-rate POD/DG||234|288",
+    "Coarse DG||228|288": "Two-rate POD/DG||246|288",
+    "Coarse DG||234|288": "Two-rate POD/DG||252|288",
+    "Coarse DG||240|288": "Two-rate POD/DG||258|288",
+    "Coarse DG||246|288": "Two-rate POD/DG||264|288",
+    "Coarse DG||252|288": "Two-rate POD/DG||276|384",
+    "Coarse DG||258|288": "Two-rate POD/DG||288|384",
+    "Coarse DG||264|288": "Two-rate POD/DG||294|384"
+   },
+   "independent_close_pairs": {
+    "Coarse DG||138|144": {
+     "candidate": "Two-rate POD/DG||144|192",
+     "pairs": 15,
+     "faster_pairs": 14,
+     "speedup": 1.0504168701289827,
+     "sign_test_p": 0.00048828125,
+     "pass": true
+    }
+   },
+   "pass": true
+  }
+ },
+ "target": {
+  "control_id": "Coarse DG||172|192",
+  "case": "shock_638060",
+  "control_ms": 219.9464999139309,
+  "control_error_pct": 3.793465718802657,
+  "control_peak_ringing_pct": 0.37195111140715703,
+  "candidates": [
+   {
+    "id": "Two-rate POD/DG||186|216",
+    "seconds": 0.18881808314472437,
+    "error_pct": 3.675270162428871,
+    "peak_ringing_pct": 0.28345153041588633,
+    "observations": 217,
+    "faster_pairs": 9,
+    "pairs": 9,
+    "paired_speedup_range": [
+     1.1037297082929323,
+     1.2644128420589178
+    ],
+    "speedup": 1.1648592987004711
+   },
+   {
+    "id": "Two-rate POD/DG||186|240",
+    "seconds": 0.20200491603463888,
+    "error_pct": 3.69990890817606,
+    "peak_ringing_pct": 0.28404321327399307,
+    "observations": 241,
+    "faster_pairs": 9,
+    "pairs": 9,
+    "paired_speedup_range": [
+     1.0035628221149555,
+     1.1913246105007063
+    ],
+    "speedup": 1.0888175606390464
+   },
+   {
+    "id": "Two-rate POD/DG||192|216",
+    "seconds": 0.18794266716577113,
+    "error_pct": 3.5842128719774538,
+    "peak_ringing_pct": 0.284595452402257,
+    "observations": 217,
+    "faster_pairs": 9,
+    "pairs": 9,
+    "paired_speedup_range": [
+     1.1118599321644234,
+     1.2686435869698762
+    ],
+    "speedup": 1.1702850833756202
+   },
+   {
+    "id": "Two-rate POD/DG||192|240",
+    "seconds": 0.19776120805181563,
+    "error_pct": 3.6076261324726744,
+    "peak_ringing_pct": 0.26027671793092133,
+    "observations": 241,
+    "faster_pairs": 9,
+    "pairs": 9,
+    "paired_speedup_range": [
+     1.0024091349323003,
+     1.2444992685760952
+    ],
+    "speedup": 1.11218222259394
+   },
+   {
+    "id": "Two-rate POD/DG||198|216",
+    "seconds": 0.201171875,
+    "error_pct": 3.403558797927106,
+    "peak_ringing_pct": 0.2660461046370894,
+    "observations": 217,
+    "faster_pairs": 9,
+    "pairs": 9,
+    "paired_speedup_range": [
+     1.0271406476678153,
+     1.1397044778189396
+    ],
+    "speedup": 1.0933262908342973
+   },
+   {
+    "id": "Two-rate POD/DG||198|240",
+    "seconds": 0.21421716595068574,
+    "error_pct": 3.427606502721065,
+    "peak_ringing_pct": 0.26533089115470004,
+    "observations": 241,
+    "faster_pairs": 7,
+    "pairs": 9,
+    "paired_speedup_range": [
+     0.9659459442443744,
+     1.1020014937582219
+    ],
+    "speedup": 1.0267454474893207
+   }
+  ],
+  "winner": "Two-rate POD/DG||192|216"
+ },
+ "pass": true
+}
