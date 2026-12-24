@@ -1,6 +1,12 @@
 # Four interacting shocks with local DD-FEM
 
-Four constant gas states meet at the center of the unit square. Each initial interface produces a shock. The curved fronts and their intersection test how well a reduced element trained on small patches transfers to a larger mesh. We use Configuration 3, ideal-gas Euler with γ = 1.4, transmissive boundaries, and a final time of 0.25. [Kurganov and Tadmor, Configuration 3](https://doi.org/10.1002/num.10025)
+![Synchronized density fields for full DG, coarse DG and two-rate POD/DG above a density cross-section and the error history for each competitor](results/two-rate-dg-comparison.gif)
+
+**Full DG, coarse DG and two-rate POD/DG on the same shock.** The three panels follow `shock_638060`, a rotated four-quadrant interaction from the eight-shock study, at 25 matching times from 0 to 0.25. From left to right they show the 512² full DG reference (1,152 steps), 172² coarse DG (192 steps) and 192² two-rate POD/DG (216 fine steps). All three use the same density scale. The dashed line marks the cut plotted below. The error plot averages the relative spatial L¹ errors in density, both velocities and pressure on the 512² reference grid.
+
+On this shock, two-rate POD/DG finished with **3.58% error in 188 ms**, compared with **3.79% in 220 ms** for coarse DG. These are median solve times from the paired benchmark. Run `python animate_two_rate.py` from this directory to reproduce the animation. [Eight-shock Pareto results](#eight-shock-pareto-gate)
+
+The unrotated baseline uses the four constant gas states below, which meet at the center of the unit square. Each initial interface produces a shock. The curved fronts and their intersection test how well a reduced element trained on small patches transfers to a larger mesh. We use Configuration 3, ideal-gas Euler with γ = 1.4, transmissive boundaries, and a final time of 0.25. [Kurganov and Tadmor, Configuration 3](https://doi.org/10.1002/num.10025)
 
 | Quadrant | Density | x velocity | y velocity | Pressure |
 |---|---:|---:|---:|---:|
@@ -8,8 +14,6 @@ Four constant gas states meet at the center of the unit square. Each initial int
 | Northwest | 0.5323 | 1.206 | 0 | 0.3 |
 | Southwest | 0.138 | 1.206 | 1.206 | 0.029 |
 | Southeast | 0.5323 | 0 | 1.206 | 0.3 |
-
-![Density-gradient fields with tile edges, shock cross-section and evolving density error](results/global-comparison.gif)
 
 ## Two-rate POD/DG DD-FEM against coarse DG
 
@@ -177,6 +181,8 @@ Local scores divide the field-scaled reconstruction RMSE by the RMSE from piecew
 The rational activation reduced the independent local-test error by 2.8% relative to tanh. The per-start histories, learning rates and stopping reasons are in the [training report](results/training.json). Both sets of trained weights and the POD decoder are in the [weight archive](results/weights.npz).
 
 ## Global accuracy and speed
+
+![Unrotated Configuration 3 comparison of full DG, POD and the tanh and rational autoencoders, with density gradients, a shock cross-section and density errors](results/global-comparison.gif)
 
 Errors are final relative spatial L¹ errors against the 128 × 128 full DG trajectory. The two velocity components have equal errors to the precision shown because Configuration 3 is symmetric under exchanging x and y. Times are end-to-end online medians over five warmed runs on macOS arm64 with one BLAS thread. They include encoding, SSP-RK2 stages, 25 full-field outputs and boundary accounting. Local data generation (0.79 s), fitting POD (0.054 s), the six autoencoder fits with validation (14.54 s), file I/O and rendering are outside the online times.
 
