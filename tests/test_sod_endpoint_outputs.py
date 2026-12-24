@@ -1,5 +1,6 @@
 """Compare compiled and interpolated Sod output with independent native-frame solves."""
 
+import json
 import sys
 from pathlib import Path
 from unittest.mock import patch
@@ -15,7 +16,9 @@ with patch.object(sys, "path", [str(EXAMPLE), *sys.path]):
         BatchedDG0, BatchedLinearDG, ContinuousGate, ContinuousPOD, contract_gate_faces,
     )
     from shock_tube import conserved, exact
-    from sod_elements import rollout, save_cell_averages
+    from sod_elements import TABULATED_SILU, rollout, save_cell_averages, tabulated_silu
+    from benchmark_sod_recovery import tuned_gate
+    from tune_autoencoder import SCALES
     from sod_endpoint_elements import common_output, endpoint_rollout, remap_cell_averages
 
 
@@ -85,3 +88,25 @@ def test_material_sensor_selects_the_contact_or_acoustic_trace(pressure, expecte
     faces = means[:, None, :] + fluctuations
     contract_gate_faces(faces, means, 0.9375, 0.75)
     assert_allclose(faces[1] - means[1], expected * fluctuations[1], rtol=0, atol=5e-15)
+
+
+def test_tabulated_silu_matches_exact_on_and_outside_the_interpolation_grid():
+    x = np.r_[np.linspace(-32, 32, 32001), np.nextafter(16.0, 0), np.nextafter(-16.0, 0)]
+    assert_allclose([tabulated_silu(v) for v in x], x / (1 + np.exp(-x)), rtol=0, atol=2.1e-8)
+
+
+def test_tabulated_sod_gate_tracks_all_exact_activation_fields():
+    selection = json.loads((EXAMPLE / "results/ae-tuning-selection.json").read_text())
+    with np.load(EXAMPLE / "results/ae-tuning-weights.npz") as w:
+        gate, info = tuned_gate(4, 1, selection, w)
+    model = ContinuousGate(128, 2, SCALES, gate, steepness=info["spec"]["steepness"])
+    model.threshold = info["threshold"]
+    x = (np.arange(4096) + 0.5) / 4096
+    q = conserved(exact(x, 0))
+    solver = common_output(model, len(x))
+    times, reference, balances = endpoint_rollout(solver, q, 32, 41, 0.2)
+    model.activation = TABULATED_SILU
+    actual_times, fields, actual_balances = endpoint_rollout(solver, q, 32, 41, 0.2)
+    assert_allclose(actual_times, times, atol=0, rtol=0)
+    assert_allclose(fields, reference, atol=3e-9, rtol=0)
+    assert_allclose(actual_balances, balances, atol=1e-13, rtol=0)

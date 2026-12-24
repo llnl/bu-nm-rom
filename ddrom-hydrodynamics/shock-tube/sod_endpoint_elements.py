@@ -109,13 +109,12 @@ def record_gate_endpoints(z, steps, dt, initial, args, threshold, contact, activ
     """Reuse each full spatial decode for both the saved field and the Hancock faces."""
     fields = np.empty((steps + 1, len(initial), 3))
     loads = np.zeros((steps + 1, 3))
-    ends = np.empty((len(z), 2, 3))
     for i in range(steps + 1):
         profile = gate_profile(z, *args, False, threshold, contact, activation, True)
         store_native_bins(profile[:, 1:-1, :], fields[i])
         if i < steps:
-            ends[:, 0, :] = profile[:, 0, :]
-            ends[:, 1, :] = profile[:, -1, :]
+            # The two face planes can be updated in place after storing the interior.
+            ends = profile[:, ::profile.shape[1] - 1, :]
             contract_gate_faces(ends, z, trace_fraction, material_fraction)
             loads[i + 1] = loads[i] + dt * hancock_update(z, ends, dt * len(z), contact)
     return fields, loads

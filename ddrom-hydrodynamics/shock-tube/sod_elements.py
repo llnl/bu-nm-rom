@@ -208,6 +208,32 @@ class LinearElement:
         )
 
 
+def _silu_coefficients():
+    """Cubic Hermite coefficients in unit cell coordinates, 16 intervals per unit."""
+    x = np.linspace(-16.0, 16.0, 513)
+    sigmoid = 1 / (1 + np.exp(-x))
+    value = x * sigmoid
+    slope = (sigmoid + value * (1 - sigmoid)) / 16
+    delta = np.diff(value)
+    return np.column_stack((value[:-1], slope[:-1], 3 * delta - 2 * slope[:-1] - slope[1:],
+                            slope[:-1] + slope[1:] - 2 * delta))
+
+
+TABULATED_SILU = 3
+_SILU_CUBICS = _silu_coefficients()
+
+
+@njit(cache=True, inline="always")
+def tabulated_silu(x):
+    if -16.0 <= x < 16.0:
+        position = x * 16.0 + 256.0
+        i = min(int(position), len(_SILU_CUBICS) - 1)
+        t = position - i
+        a, b, c, d = _SILU_CUBICS[i]
+        return a + t * (b + t * (c + t * d))
+    return x / (1 + np.exp(-x))
+
+
 @njit(cache=True)
 def gate_profile(
     z,
@@ -298,6 +324,8 @@ def gate_profile(
                     elif activation == 1:
                         square = affine * affine
                         value = affine * (27 + square) / (27 + 9 * square)
+                    elif activation == TABULATED_SILU:
+                        value = tabulated_silu(affine)
                     else:
                         value = affine / (1 + np.exp(-affine))
                     pre += output[j] * value

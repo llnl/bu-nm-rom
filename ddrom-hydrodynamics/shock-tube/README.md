@@ -1,5 +1,7 @@
 # 1D Sod shock tube with POD and autoencoder DD-FEM
 
+[Latest 64-element comparison and full Pareto gate](#64-element-dg1-comparison)
+
 The full-order problem solves the nonlinear compressible Euler equations. The animation compares a linear POD basis and a shallow nonlinear autoencoder at the same reduced dimension. Both use the same 16 local training tubes, 4,096-cell mesh, 128 elements of 32 cells, eight coordinates per conserved field and 1,440 time steps. The green autoencoder curve stays closer to a single downward density jump. The orange POD curve exhibits repeated rises and falls around the fronts.
 
 ![Density, velocity and pressure evolve on the Sod tube for full DG, POD DD-FEM, autoencoder DD-FEM and the exact solution. Moving density close-ups follow the contact and shock.](results/sod.gif)
@@ -125,7 +127,7 @@ Around the 0.27471% point, 320- and 384-element meshes allow finer changes in co
 
 ### Eight-element DG(1) comparison
 
-**The autoencoder beats the eight-element, eight-step DG(1) target on both references.** An independent 21-repeat sweep timed all 1,752 candidates and the fine DG reference in a fresh order. The autoencoder beat 52 of 53 coarse-front points against fine DG and 75 of 76 against the analytic Riemann solution. The fastest more accurate autoencoder at the remaining 64-element DG(1) point took 0.3863 ms, versus 0.3851 ms for DG. In 128 balanced pairs DG was faster every time, with a median advantage of 9.4 µs. The full gate stays closed.
+**The autoencoder beats the eight-element, eight-step DG(1) target on both references.** An independent 21-repeat sweep timed all 1,752 candidates and the fine DG reference in a fresh order. The autoencoder beat 52 of 53 coarse-front points against fine DG and 75 of 76 against the analytic Riemann solution. The fastest more accurate autoencoder at the remaining 64-element DG(1) point took 0.3863 ms, versus 0.3851 ms for DG. In 128 balanced pairs DG was faster every time, with a median advantage of 9.4 µs. That sweep failed the full gate.
 
 | Solver | Final error vs. fine DG | Final error vs. analytic | Median runtime, 21 repeats | Paired runs faster than target DG |
 |---|---:|---:|---:|---:|
@@ -144,6 +146,32 @@ The one-bin model also reduced fine-DG error averaged over the 40 positive outpu
 For the nonlinear Sod problem, the small autoencoder advances one conservative mean for each of density, momentum and total energy per element. The four-unit rational gate was trained on four-cell patches from 64 independent local donor tubes. At each shared face it blends a limited linear reconstruction with a conservative sigmoid, then a Hancock half-step predicts both states for a single numerical flux. With one output bin per element, the cell average is exactly the evolved mean. Only the two face states need the learned reconstruction. The sweep also includes two- and four-bin output and the frozen SiLU gates. The short-run solvers all use the same compiled restriction of the initial field and return all 41 full fields on 4,096 cells.
 
 The seven-repeat sweep retained all 1,667 earlier candidates and added 85 small autoencoders. The fastest AE below the eight-element, eight-step DG(1) error used 16 elements, four output bins per element and eight steps. Against fine DG it reduced final error from 15.8191% to 10.0446% and median runtime from 0.3135 to 0.2360 ms. It was faster in 27 of 32 balanced pairs. The full gate still missed the eight-element, 40-step DG(0) control on both references. Its sweep median was 0.2245 ms versus 0.2304 ms for the fastest more accurate AE, although that AE was faster in 30 of 32 paired trials. [Seven-repeat curves](results/sod-ae-small-fronts.png) · [Full gate](results/sod-ae-small-matches.csv) · [Raw timings and parameters](results/sod-ae-small-campaign.json) · [Paired timings](results/sod-ae-small-confirmation.json).
+
+### 64-element DG(1) comparison
+
+**The autoencoder passed the full Pareto gate.** Across 1,979 eligible configurations it beat all 48 coarse-front points against fine DG and all 73 against the analytic solution in both final error and median runtime. POD covered 19/48 and 42/73, respectively. At 36 fine-DG points and 61 analytic-reference points, at least one lower-error AE had a timing upper quartile below DG’s lower quartile. At each remaining point a lower-error AE was faster in at least 102 of 128 independent paired runs. The full 4,096-cell DG(0) reference took 171.01 ms. Nine additional configurations produced inadmissible states (four DG, three AE, two POD) and their rejection reasons appear in the raw campaign.
+
+| 64-element solver | Mean final error vs. fine DG | Mean final error vs. analytic | Median runtime, 21 repeats | Paired runs faster than DG |
+|---|---:|---:|---:|---:|
+| DG(1), 32 steps | 3.10919% | 3.51276% | 0.40425 ms | — |
+| Original SiLU gate, 32 steps | 1.93051% | 2.32666% | 0.40771 ms | 48/128 |
+| Tabulated SiLU gate, 32 steps | 1.93051% | 2.32666% | 0.36413 ms | 106/128 |
+| Compact rational gate, 40 steps, trace fraction 0.9375 | 1.89411% | 2.30358% | 0.35867 ms | 98/128 |
+| Compact rational gate, 28 steps | 2.37566% | 2.76881% | 0.31512 ms | 127/128 |
+
+The tabulated gate also beat the direct SiLU implementation in 119 of 128 head-to-head runs, with a 24.7 µs median saving. Against coarse DG it reduced the fine-DG error averaged over all 40 positive output times from 7.410% to 5.899%.
+
+![Timing differences in 128 paired full rollouts at the 64-element DG target, with errors and win counts.](results/sod-dg64-timings.png)
+
+This sweep revisits the 64-element DG(1) run with two output bins per element and 32 time steps on the nonlinear Sod tube. The matched autoencoder uses the same four-cell donor fit, 16-unit SiLU network, one mean per conserved field, 64 elements and 32 steps as the earlier 1.93051% fine-DG result. A cubic Hermite table replaces the scalar SiLU evaluation on [−16, 16], with the direct formula outside this interval. The weights and shared Hancock flux update are the same. On a 32,001-point activation check the largest absolute difference was below 2.1 × 10⁻⁸. The largest difference in the 41 full conserved fields between the direct and tabulated versions was below 1.4 × 10⁻⁹.
+
+A second DD-FEM uses the four-unit rational gate trained on 64 independent donor tubes. The step-count and trace-fraction sweep includes matched coarse DG and POD controls. All methods return 41 solution fields on the 4,096-cell grid. Every configuration in the previous confirmatory sweep is replayed against both accuracy references.
+
+![Measured accuracy and speedup for POD, autoencoder DD-FEM and coarse DG on both references.](results/sod-dg64-fronts.png)
+
+![Four-cell donor patches, highlighted shared interfaces and final density on the 64-element assembled tube.](results/sod-dg64-assembly.png)
+
+[Target errors and runtimes](results/sod-dg64-targets.csv) · [Balanced paired timings](results/sod-dg64-pairs.json) · [Full Pareto gate](results/sod-dg64-matches.csv) · [Individual timings, configurations and input hashes](results/sod-dg64-campaign.json).
 
 ## From local training to the global solve
 
@@ -214,4 +242,13 @@ python benchmark_sod_endpoints.py --confirmatory
 python ~/.codex/skills/bu-nm-rom-pr-preflight/scripts/check_pareto_gate.py \
   results/sod-ae-small-confirmatory-points.csv --coarse DG --reduced POD AE --errors fine_mean exact_mean \
   > results/sod-ae-small-confirmatory-matches.csv
+```
+
+To reproduce the 64-element comparison, run the full sweep in the same single-thread environment. It records 21 randomized timings per admissible configuration. The independent checks record 128 pairs with each solver first in 64 pairs. The activation check also pairs the tabulated autoencoder directly with the same model using the original SiLU formula.
+
+```sh
+python benchmark_sod_dg64.py
+python ~/.codex/skills/bu-nm-rom-pr-preflight/scripts/check_pareto_gate.py \
+  results/sod-dg64-points.csv --coarse DG --reduced POD AE --errors fine_mean exact_mean \
+  > results/sod-dg64-matches.csv
 ```
