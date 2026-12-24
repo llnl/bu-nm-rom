@@ -67,7 +67,7 @@ All eight meshes encountered an inadmissible run with 192 or 288 steps. The 384-
 
 Selecting the fastest POD/DG mesh for each endpoint gave 276² for 252² DG (459.9 ms, 2.191% worst error, 1.37× faster), 288² for 258² DG (478.8 ms, 2.046%, 1.50×) and 294² for 264² DG (498.5 ms, 1.944%, 1.52×). Each used 384 steps and won all 40 paired timings against its respective DG control. The 312² mesh with 384 steps gave the lowest worst-case error in this sweep, 1.781%, at 546.3 ms.
 
-Taken together, the original sweep and these head-to-head timings cover all 26 points on the original **eight-shock aggregate** coarse-DG front. Checking each shock separately still leaves the 172² DG mesh with 192 steps on `shock_638060` without a POD/DG setting verified to win in both metrics. That point was outside this finer-mesh campaign.
+Taken together, the original sweep and these head-to-head timings cover all 26 points on the original **eight-shock aggregate** coarse-DG front. The 172² DG mesh with 192 steps on `shock_638060` remained uncovered in that campaign. The focused sweep below revisits it.
 
 The comparison times initialization, advancement and 25 complete fields on the 512² output grid. Each of five serial timing blocks randomized shock order and then solver order within each shock. The reported runtime is the mean of the eight per-shock medians. Each setting uses the same mesh and step count across the shocks. [Screening outcomes, per-step extrema, per-shock errors and all timing samples](results/two-rate-fine-mesh.json)
 
@@ -79,6 +79,39 @@ python fine_mesh_study.py audit
 python fine_mesh_study.py time --repeats 5
 python report_fine_mesh.py --from-runs
 ```
+
+### Eight-shock Pareto gate
+
+On `shock_638060`, **192² two-rate POD/DG with 216 fine steps** reduced the mean of the four final relative L¹ errors from **3.7935% to 3.5842%** against the 512² reference. It used the same rank-four 6×6 smooth-patch POD reconstruction, learned basis, shock sensor, DG flux and two-rate schedule as the original study. Only the mesh and fine-step count changed.
+
+| Method | Mesh / fine steps | Final error | Maximum ringing | Median runtime |
+|---|---|---:|---:|---:|
+| Coarse DG | 172² / 192 | 3.7935% | 0.3720% | 219.95 ms |
+| Two-rate POD/DG | 192² / 216 | 3.5842% | 0.2846% | 187.94 ms |
+
+The 192² run peaked at fine step 1. All 217 states had positive density and pressure, and the maximum boundary-corrected conservation defect was 1.94 × 10⁻¹³ or less. POD/DG was faster in all nine randomized timing blocks, giving **1.17×** speedup from the two medians. Both solvers returned 25 full fields on the 512² output grid. The 186²/216 setting also won all nine paired runs (3.6753% error, 188.82 ms). Mesh selection used this shock. [Nine-block timings](results/two-rate-target-timings.json)
+
+The sweep covered six meshes from 174² through 204² and 192, 216, 240, 264 and 288 fine steps. Every successful trajectory was checked at initialization and at every step on all eight shocks. For times between the 1,152 reference steps we took a partial SSPRK2 step from the preceding 512² DG state at the requested time. The reference trajectory continued on its original time grid. Eligibility requires error at most 5%, ringing strictly below 2%, positive density and pressure, and boundary-corrected conservation error at most 10⁻¹⁰ on **every** shock. The focused timing comparison used the same shared-eligibility rule. [Every-step extrema, field errors and failed configurations](results/two-rate-closing-audit.json)
+
+![Accuracy versus speedup for coarse DG, two-rate POD/DG and POD/AE in the original and updated campaigns](results/two-rate-full-gate.png)
+
+**Two-rate POD/DG passed the full gate on the aggregate curve (26/26) and on each of the eight shocks.** The new per-shock coarse fronts contained 20–25 settings. Every point had a POD/DG configuration with both lower error and a shorter median runtime. The additional check retained every previously nondominated coarse mesh/step pair, including those displaced after retiming. All 28 distinct aggregate endpoints from the two campaigns had confirmed POD/DG wins.
+
+Each current setting has three warmed, randomly interleaved timings per shock. Two per-shock comparisons against 138² DG with 144 steps had overlapping block timings. We froze the fastest qualifying POD/DG candidate from the initial timings and ran 15 further randomized pairs. The 144²/192 POD/DG setting won 15/15 pairs on `shock_537006` and 14/15 on `shock_638060`, with median speedups of 1.12× and 1.05×. Both passed the one-sided paired sign test at 0.05. [Independent paired timings](results/two-rate-close-pairs.json)
+
+The original panel preserves all 35 coarse DG, 23 POD/DG and 50 POD/AE settings. The new timing panel reruns all 35 coarse DG settings, 53 qualifying POD/DG settings and the fastest qualifying archived POD/AE control. The latter uses a 6×6 shallow masked rational decoder with rank 12 and hidden width 24 on shock patches, local POD in smooth regions and DEIM flux sampling. The archived AE sweep also includes Q-DEIM, S-OPT and EQP sampling variants. Dots show eligible settings, and lines connect each family’s nondominated points. Each panel compares runtimes measured within its own campaign. Speedups on the horizontal axis use the archived 512² DG reference times. [Archived AE comparators](results/two-rate-ae-comparators.json) · [Full timing blocks](results/two-rate-gate-timings.json)
+
+To replay the gate and regenerate the figure from the published measurements, run `python two_rate_gate.py`. It writes the exact input and witness CSVs for the aggregate and eight per-shock checks under `runs/two-rate-full-gate/`. The optional `--checker PATH` cross-checks every witness against an independent script with the preflight CSV interface. [Gate results and witnesses](results/two-rate-full-gate.json)
+
+To repeat the numerical checks and timings with the same thread settings as above, use the following commands.
+
+```sh
+python closing_mesh_study.py
+python time_closing_mesh.py target
+python time_closing_mesh.py full
+```
+
+The last command retimes all coarse DG and POD/DG settings and saves those measurements under `runs/`. To retime the frozen research AE in the full three-family panel, supply `--ae-study-dir` pointing to the four-quadrant research checkout containing `benchmark_gappy_flux.py` and its trained weights. With fresh three-family timings, run `python two_rate_gate.py --remeasure-close` to repeat the paired checks for any overlapping timings. Replaying the published gate uses the committed measurements and requires only this example’s dependencies.
 
 ## Reducing ringing at the shock interaction
 

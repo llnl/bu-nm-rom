@@ -10,6 +10,7 @@ EXAMPLE = Path(__file__).resolve().parents[1] / "ddrom-hydrodynamics" / "four-qu
 with patch.object(sys, "path", [str(EXAMPLE), *sys.path]):
     from euler2d import primitive, solve
     from fine_mesh_study import audit_setting, timed_settings
+    from two_rate_gate import check_table, confirm_times, repeated_wins, scores
     from two_rate_pod import MODES, decoder, project_outputs, solve_two_rate
     from two_rate_study import DG, density_lines, initial
 
@@ -81,3 +82,40 @@ def test_every_step_ringing_audit_matches_reference_time():
         assert record["observations"] == steps + 1 and record["peak_step"] == step
         assert timed_settings([record], [case]) == []
     assert timed_settings([audit_setting(case, spec, fine, lines)], [case]) == [spec]
+
+
+def test_pareto_gate_requires_one_family_and_strict_wins(tmp_path):
+    # The AE beats the fast coarse mesh and POD beats the accurate one.
+    # Combining those two witnesses must not pass the single-family gate.
+
+    def row(family, error, times):
+        return {
+            "family": family,
+            "cases": {"shock": {"error_pct": error, "seconds": times}},
+        }
+
+    panel = {
+        "C1": row("DG", 3, [1, 1, 1]),
+        "C2": row("DG", 2, [2, 2, 2]),
+        "A": row("AE", 2.5, [0.8, 0.8, 0.8]),
+        "P": row("POD", 1.8, [1.5, 1.5, 1.5]),
+        "same_time": row("POD", 1.7, [1, 1, 1]),
+        "same_error": row("POD", 3, [0.7, 0.7, 0.7]),
+    }
+    table = scores(panel, ["shock"])
+    assert check_table(table, "shock", "split", None, tmp_path)["status"] == 1
+    assert repeated_wins(table, panel, ["shock"], "C1") is None
+    panel["P"] = row("POD", 1.8, [0.8, 0.9, 1.1])
+    table = scores(panel, ["shock"])
+    assert check_table(table, "shock", "median", None, tmp_path)["status"] == 0
+    assert repeated_wins(table, panel, ["shock"], "C1") is None
+    panel["P"] = row("POD", 1.8, [0.8, 0.9, 0.95])
+    assert repeated_wins(scores(panel, ["shock"]), panel, ["shock"], "C1") == "P"
+
+
+def test_close_timing_confirmation_needs_consistent_paired_wins():
+    times = {"DG": {"shock": [1.0] * 15}, "POD": {"shock": [0.9] * 11 + [1.05] * 4}}
+    assert not confirm_times(times, ["shock"], "DG", "POD")["pass"]
+    times["POD"]["shock"][11] = 0.95
+    result = confirm_times(times, ["shock"], "DG", "POD")
+    assert result["faster_pairs"] == 12 and result["pass"]
