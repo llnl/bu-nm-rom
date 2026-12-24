@@ -13,12 +13,16 @@ from time import perf_counter
 
 import matplotlib.pyplot as plt
 import numpy as np
-from benchmark_quadrants import field_errors
-from closing_mesh_study import AUDIT, CASE, CONTROL
 from matplotlib.ticker import NullFormatter
 from threadpoolctl import threadpool_limits
+
+from benchmark_quadrants import field_errors
+from closing_mesh_study import AUDIT, CASE, CONTROL
 from time_closing_mesh import AE, AE_DATA, FINE, TARGET_TIMES, TIMES, ident, inputs
 from two_rate_study import ARCHIVE, DEFAULT_CACHE, DG, RESULTS, ROOT, reference, run
+from worst_error_study import REPORT as REFINEMENT
+from worst_error_study import SELECTED
+from worst_error_study import label as refinement_label
 
 OUTPUT = RESULTS / "two-rate-full-gate.json"
 
@@ -103,6 +107,53 @@ def scores(panel, cases):
             "error": max(r["cases"][c]["error_pct"] for c in cases),
         }
     return result
+
+
+def refinement_panel(cases):
+    """Build the fine-mesh panel from qualified trajectories and paired timing blocks."""
+    data = load(REFINEMENT)
+    env = data["environment"]
+    if env["evaluation"] != cases or env["blocks"] < 3:
+        raise ValueError("Incomplete fine-mesh timing campaign")
+    panel = {}
+    for spec in SELECTED:
+        name = refinement_label(spec)
+        group = {}
+        for case in cases:
+            (audit,) = (
+                r
+                for r in data["audit"]
+                if refinement_label(r) == name and r["case"] == case
+            )
+            errors = np.asarray(audit["field_errors"])
+            if not (
+                errors.shape == (4,)
+                and np.all(np.isfinite(errors))
+                and errors.mean() <= 0.05
+                and audit["observations"] == spec["steps"] + 1
+                and 0 <= audit["peak_ringing"] < 0.02
+                and min(audit["min_density_pressure"]) > 0
+                and audit["balance_defect"] <= 1e-10
+            ):
+                raise ValueError(f"Ineligible fine-mesh trajectory: {name}, {case}")
+            times = sorted(
+                (r["block"], r["seconds"])
+                for r in data["timings"]
+                if refinement_label(r) == name and r["case"] == case
+            )
+            if [i for i, _ in times] != list(range(env["blocks"])) or not all(
+                0 < v < np.inf for _, v in times
+            ):
+                raise ValueError(f"Incomplete fine-mesh timings: {name}, {case}")
+            group[case] = {
+                "error_pct": float(100 * errors.mean()),
+                "seconds": [v for _, v in times],
+            }
+        panel[name] = {
+            "family": "DG" if spec["method"] == DG else "POD",
+            "cases": group,
+        }
+    return panel
 
 
 def front(rows, family):
@@ -321,17 +372,12 @@ def compare_target():
     }
 
 
-def plot(panels, reference_seconds):
+def plot(panels, reference_seconds, output, *, show_ae=True):
     fig, axes = plt.subplots(
-        1, 2, figsize=(10.5, 4.6), layout="constrained", sharex=True, sharey=True
+        1, len(panels), figsize=(4.3 * len(panels), 4.2), layout="constrained"
     )
     baseline = np.mean(list(reference_seconds.values()))
-    for ax, panel, title in zip(
-        axes,
-        panels,
-        ("Original eight-shock sweep", "Full DG mesh menu after tuning"),
-        strict=True,
-    ):
+    for ax, (title, panel) in zip(axes, panels, strict=True):
         rows = scores(panel, list(reference_seconds))
         for m, color, marker, name in (
             ("DG", "#694778", "s", "Coarse DG"),
@@ -339,7 +385,10 @@ def plot(panels, reference_seconds):
             ("AE", "#a75519", "^", "POD/AE"),
         ):
             rr = [r for r in rows.values() if r["family"] == m]
-            fr = [rows[k] for k in front(rows, m)]
+            if not rr or (m == "AE" and not show_ae):
+                continue
+            keys = front(rows, m)
+            fr = [rows[k] for k in keys]
             ax.scatter(
                 [baseline / r["seconds"] for r in rr],
                 [r["error"] for r in rr],
@@ -357,14 +406,34 @@ def plot(panels, reference_seconds):
                 mfc="white",
                 label=name,
             )
+            if title == "Fine-mesh sweep":
+                key = min(keys, key=lambda k: rows[k]["error"])
+                endpoint = rows[key]
+                mesh = next(s["mesh"] for s in SELECTED if refinement_label(s) == key)
+                ax.annotate(
+                    f"{mesh}²",
+                    (baseline / endpoint["seconds"], endpoint["error"]),
+                    xytext=(6, -3) if m == "DG" else (-5, 6),
+                    ha="left" if m == "DG" else "right",
+                    va="top" if m == "DG" else "bottom",
+                    textcoords="offset points",
+                    color=color,
+                    fontsize=9,
+                )
         ax.set(xscale="log", title=title, xlabel="Speedup over archived 512² DG")
+        ticks = [
+            v
+            for v in (10, 15, 20, 30, 50, 75, 100, 200, 300)
+            if ax.get_xlim()[0] <= v <= ax.get_xlim()[1]
+            and (v not in (15, 30, 75) or title == "Fine-mesh sweep")
+        ]
+        ax.set_xticks(ticks, labels=list(map(str, ticks)))
+        ax.xaxis.set_minor_formatter(NullFormatter())
         ax.grid(alpha=0.15, which="both")
         ax.spines[["top", "right"]].set_visible(False)
-    axes[0].set_xticks([10, 20, 50, 100, 200], labels=["10", "20", "50", "100", "200"])
-    axes[0].xaxis.set_minor_formatter(NullFormatter())
     axes[0].set_ylabel("Worst final four-field relative L¹ error (%)")
     axes[0].legend(frameon=False)
-    fig.savefig(RESULTS / "two-rate-full-gate.png", dpi=165)
+    fig.savefig(output, dpi=165)
     plt.close(fig)
 
 
@@ -383,12 +452,13 @@ def main():
     p.add_argument("--reference-dir", type=Path, default=DEFAULT_CACHE)
     a = p.parse_args()
     source, current, cohort, refs = records()
+    refined = refinement_panel(cohort)
     out = ROOT / "runs" / "two-rate-full-gate"
     out.mkdir(parents=True, exist_ok=True)
     report = {
         "sha256": {
             path.name: hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in (ARCHIVE, FINE, AE_DATA, AUDIT, TIMES, TARGET_TIMES)
+            for path in (ARCHIVE, FINE, AE_DATA, AUDIT, TIMES, TARGET_TIMES, REFINEMENT)
         },
         "scope": {},
         "target": compare_target(),
@@ -426,15 +496,23 @@ def main():
                 checked[target] = confirm_times(table[target], cs, target, candidate)
                 if checked[target]["pass"]:
                     chosen[target] = candidate
+        fine_rows = scores(refined, cs)
+        fine_wins = {
+            target: repeated_wins(fine_rows, refined, cs, target)
+            for target in front(fine_rows, "DG")
+        }
         ok = (
             fresh["status"] == 0
             and fresh["coverage"]["POD"] == fresh["coarse_front"]
             and all(chosen.values())
+            and bool(fine_wins)
+            and all(fine_wins.values())
         )
         passed = passed and ok
         report["scope"][scope] = {
             "original": archived,
             "current": fresh,
+            "fine_mesh_paired_witnesses": fine_wins,
             "protected_endpoint_witnesses": chosen,
             "independent_close_pairs": checked,
             "pass": ok,
@@ -458,7 +536,15 @@ def main():
         ).hexdigest()
     report["pass"] = bool(passed)
     OUTPUT.write_text(json.dumps(report, indent=1, allow_nan=False) + "\n")
-    plot((source, current), refs)
+    plot(
+        [
+            ("Original sweep", source),
+            ("Broad mesh sweep", current),
+            ("Fine-mesh sweep", refined),
+        ],
+        refs,
+        RESULTS / "two-rate-full-gate.png",
+    )
     return 0 if passed else 1
 
 

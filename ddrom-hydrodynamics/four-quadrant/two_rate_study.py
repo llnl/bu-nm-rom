@@ -80,7 +80,8 @@ def run(case, setting, observer=None, frames=25):
     method, n, steps = setting["method"], setting["mesh"], setting["steps"]
     q = initial(case, n)
     if method == POD:
-        return solve_two_rate(q, steps, frames=frames, observer=observer)
+        options = {"threshold": setting["threshold"]} if "threshold" in setting else {}
+        return solve_two_rate(q, steps, frames=frames, observer=observer, **options)
     if method != DG:
         raise ValueError(method)
 

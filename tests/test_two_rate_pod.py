@@ -1,5 +1,6 @@
 """Numerical recovery and coupling of the two-rate POD/DG patches."""
 
+import json
 import sys
 from pathlib import Path
 from unittest.mock import patch
@@ -10,9 +11,32 @@ EXAMPLE = Path(__file__).resolve().parents[1] / "ddrom-hydrodynamics" / "four-qu
 with patch.object(sys, "path", [str(EXAMPLE), *sys.path]):
     from euler2d import primitive, solve
     from fine_mesh_study import audit_setting, timed_settings
-    from two_rate_gate import check_table, confirm_times, repeated_wins, scores
+    from two_rate_gate import (
+        check_table,
+        confirm_times,
+        front,
+        refinement_panel,
+        repeated_wins,
+        scores,
+    )
     from two_rate_pod import MODES, decoder, project_outputs, solve_two_rate
-    from two_rate_study import DG, density_lines, initial
+    from two_rate_study import DG, POD, density_lines, initial, run
+    from worst_error_study import REPORT
+
+
+def test_fine_mesh_curves_reproduce_the_audited_scores():
+    data = json.loads(REPORT.read_text())
+    cases = data["environment"]["evaluation"]
+    panel = refinement_panel(cases)
+    rows = scores(panel, cases)
+    assert rows.keys() == data["scores"].keys()
+    for name, expected in data["scores"].items():
+        np.testing.assert_allclose(rows[name]["error"], expected["worst_error_pct"])
+        np.testing.assert_allclose(
+            rows[name]["seconds"], expected["mean_case_median_seconds"]
+        )
+    assert "Two-rate POD/DG 456/576 threshold=0.08" in front(rows, "POD")
+    assert "Coarse DG 384/576" in front(rows, "DG")
 
 
 def test_donor_modes_and_four_average_constraints():
@@ -61,6 +85,15 @@ def test_both_rates_with_switching_preserve_conservation():
     h = solve_two_rate(q, 72, side=60, frames=7, observer=observe)
     assert h.shape == (7, 60, 60, 4) and len(counts) == 73
     assert min(counts) > 0 and max(counts) < 100 and len(set(counts)) > 1
+
+
+def test_study_runs_requested_sensor_threshold():
+    case = "shock_537003"
+    spec = {"method": POD, "mesh": 60, "steps": 72}
+    tuned = run(case, {**spec, "threshold": 0.08}, frames=2)
+    expected = solve_two_rate(initial(case, 60), 72, threshold=0.08, frames=2)
+    np.testing.assert_array_equal(tuned, expected)
+    assert np.max(abs(tuned[-1] - run(case, spec, frames=2)[-1])) > 1e-6
 
 
 def test_every_step_ringing_audit_matches_reference_time():

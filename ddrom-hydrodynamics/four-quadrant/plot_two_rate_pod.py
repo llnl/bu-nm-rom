@@ -1,7 +1,6 @@
 """Plot the measured Pareto curves and the local-to-global POD/DG workflow."""
 
 import argparse
-import json
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -9,53 +8,24 @@ import numpy as np
 from matplotlib.colors import ListedColormap
 from matplotlib.patches import Rectangle
 
+from two_rate_gate import plot, records, refinement_panel
 from two_rate_pod import MODES, solve_two_rate
 from two_rate_study import (
-    ARCHIVE,
     DEFAULT_CACHE,
-    DG,
-    POD,
     RESULTS,
-    front,
     initial,
     reference,
-    summarize,
 )
 
 
 def pareto():
-    rows = summarize(json.loads(ARCHIVE.read_text()))
-    fig, ax = plt.subplots(figsize=(8, 4.8), layout="constrained")
-    for method, color, marker in ((POD, "#126e65", "o"), (DG, "#614477", "s")):
-        settings = [r for r in rows if r["method"] == method]
-        pts = front(settings)
-        ax.scatter(
-            [r["speedup"] for r in settings],
-            [r["error"] for r in settings],
-            s=22,
-            c=color,
-            alpha=0.25,
-            marker=marker,
-        )
-        ax.plot(
-            [r["speedup"] for r in pts],
-            [r["error"] for r in pts],
-            color=color,
-            marker=marker,
-            markersize=4.5,
-            markerfacecolor="white",
-            label=method,
-        )
-    ax.set(
-        xlabel="Speedup over 512² DG",
-        ylabel="Worst final relative error across eight shocks (%)",
-        title="Two-rate POD/DG and coarse DG on the four-quadrant Euler problem",
+    _, broad, cases, refs = records()
+    plot(
+        [("Broad mesh sweep", broad), ("Fine-mesh sweep", refinement_panel(cases))],
+        refs,
+        RESULTS / "two-rate-pod-pareto.png",
+        show_ae=False,
     )
-    ax.grid(alpha=0.22)
-    ax.legend(frameon=False)
-    ax.spines[["top", "right"]].set_visible(False)
-    fig.savefig(RESULTS / "two-rate-pod-pareto.png", dpi=160)
-    plt.close(fig)
 
 
 def workflow(cache):

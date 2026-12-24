@@ -101,7 +101,7 @@ locally. [View the solution animations](ddrom-diffusion/README.md#solution-anima
 
 The [Sod shock tube](ddrom-hydrodynamics/shock-tube/README.md) compares POD and autoencoder DD-FEM with full discontinuous Galerkin and the exact Riemann solution. [Watch the waves evolve](ddrom-hydrodynamics/shock-tube/results/sod.gif) · [Compare the speed–accuracy Pareto fronts](ddrom-hydrodynamics/shock-tube/README.md#speed-versus-accuracy).
 
-The [2D four-quadrant Riemann problem](ddrom-hydrodynamics/four-quadrant/README.md) compares full DG, POD and shallow sparse autoencoders with tanh and rational activations. The default uses the revised 64-case rational decoder. [Watch the global shock interaction](ddrom-hydrodynamics/four-quadrant/results/ringing-comparison.gif) · [Eight-shock Pareto gate](ddrom-hydrodynamics/four-quadrant/README.md#eight-shock-pareto-gate).
+The [2D four-quadrant Riemann problem](ddrom-hydrodynamics/four-quadrant/README.md) compares full DG, POD and shallow sparse autoencoders with tanh and rational activations. The default uses the revised 64-case rational decoder. [Watch full DG, coarse DG and two-rate POD/DG](ddrom-hydrodynamics/four-quadrant/results/two-rate-dg-comparison.gif) · [Eight-shock Pareto gate](ddrom-hydrodynamics/four-quadrant/README.md#eight-shock-pareto-gate).
 
 ### Additional ERF examples
 

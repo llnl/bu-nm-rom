@@ -6,6 +6,7 @@
   "two-rate-closing-audit.json": "4b771ea57b96531702a952c3d27f6bf415d3b9688700439e836679eb13f0d7db",
   "two-rate-gate-timings.json": "979cd3bd72d8d9a067d7f76cd3806a9d2b97c76ccbe669b8978687e1492f797b",
   "two-rate-target-timings.json": "912ec2099238ea58e4118af191b7ea28ecb9de931eb1c4496ea774496ee979bd",
+  "two-rate-worst-error.json": "6b0051fa7837ff0ef6da133428486f09c5f139f8a6a72f9d39194a980e2f6536",
   "two-rate-close-pairs.json": "e5353620d6914bcde8e287afb72b0ece18f7afa23e7a6483e872cce7f20e2723"
  },
  "scope": {
@@ -25,6 +26,11 @@
      "POD": 26,
      "AE": 0
     }
+   },
+   "fine_mesh_paired_witnesses": {
+    "Coarse DG 264/288": "Two-rate POD/DG 312/384",
+    "Coarse DG 348/384": "Two-rate POD/DG 384/576 threshold=0.08",
+    "Coarse DG 384/576": "Two-rate POD/DG 456/576 threshold=0.08"
    },
    "protected_endpoint_witnesses": {
     "Coarse DG||138|144": "Two-rate POD/DG||144|192",
@@ -75,6 +81,11 @@
      "POD": 25,
      "AE": 0
     }
+   },
+   "fine_mesh_paired_witnesses": {
+    "Coarse DG 264/288": "Two-rate POD/DG 312/384",
+    "Coarse DG 348/384": "Two-rate POD/DG 384/576 threshold=0.08",
+    "Coarse DG 384/576": "Two-rate POD/DG 456/576 threshold=0.08"
    },
    "protected_endpoint_witnesses": {
     "Coarse DG||138|144": "Two-rate POD/DG||144|192",
@@ -127,6 +138,11 @@
      "AE": 0
     }
    },
+   "fine_mesh_paired_witnesses": {
+    "Coarse DG 264/288": "Two-rate POD/DG 312/384",
+    "Coarse DG 348/384": "Two-rate POD/DG 384/576 threshold=0.08",
+    "Coarse DG 384/576": "Two-rate POD/DG 456/576 threshold=0.08"
+   },
    "protected_endpoint_witnesses": {
     "Coarse DG||138|144": "Two-rate POD/DG||144|192",
     "Coarse DG||140|192": "Two-rate POD/DG||144|192",
@@ -175,6 +191,11 @@
      "AE": 0
     }
    },
+   "fine_mesh_paired_witnesses": {
+    "Coarse DG 264/288": "Two-rate POD/DG 312/384",
+    "Coarse DG 348/384": "Two-rate POD/DG 384/576 threshold=0.08",
+    "Coarse DG 384/576": "Two-rate POD/DG 456/576 threshold=0.08"
+   },
    "protected_endpoint_witnesses": {
     "Coarse DG||138|144": "Two-rate POD/DG||144|192",
     "Coarse DG||144|192": "Two-rate POD/DG||150|192",
@@ -220,6 +241,11 @@
      "POD": 22,
      "AE": 0
     }
+   },
+   "fine_mesh_paired_witnesses": {
+    "Coarse DG 264/288": "Two-rate POD/DG 312/384",
+    "Coarse DG 348/384": "Two-rate POD/DG 384/576 threshold=0.08",
+    "Coarse DG 384/576": "Two-rate POD/DG 456/576 threshold=0.08"
    },
    "protected_endpoint_witnesses": {
     "Coarse DG||138|144": "Two-rate POD/DG||144|192",
@@ -270,6 +296,11 @@
      "AE": 0
     }
    },
+   "fine_mesh_paired_witnesses": {
+    "Coarse DG 264/288": "Two-rate POD/DG 312/384",
+    "Coarse DG 348/384": "Two-rate POD/DG 384/576 threshold=0.08",
+    "Coarse DG 384/576": "Two-rate POD/DG 456/576 threshold=0.08"
+   },
    "protected_endpoint_witnesses": {
     "Coarse DG||138|144": "Two-rate POD/DG||144|192",
     "Coarse DG||144|192": "Two-rate POD/DG||150|192",
@@ -319,6 +350,11 @@
      "POD": 21,
      "AE": 0
     }
+   },
+   "fine_mesh_paired_witnesses": {
+    "Coarse DG 264/288": "Two-rate POD/DG 312/384",
+    "Coarse DG 348/384": "Two-rate POD/DG 384/576 threshold=0.08",
+    "Coarse DG 384/576": "Two-rate POD/DG 456/576 threshold=0.08"
    },
    "protected_endpoint_witnesses": {
     "Coarse DG||138|144": "Two-rate POD/DG||144|192",
@@ -377,6 +413,11 @@
      "AE": 0
     }
    },
+   "fine_mesh_paired_witnesses": {
+    "Coarse DG 264/288": "Two-rate POD/DG 312/384",
+    "Coarse DG 348/384": "Two-rate POD/DG 384/576 threshold=0.08",
+    "Coarse DG 384/576": "Two-rate POD/DG 456/576 threshold=0.08"
+   },
    "protected_endpoint_witnesses": {
     "Coarse DG||138|144": "Two-rate POD/DG||144|192",
     "Coarse DG||140|192": "Two-rate POD/DG||144|192",
@@ -425,6 +466,11 @@
      "POD": 20,
      "AE": 0
     }
+   },
+   "fine_mesh_paired_witnesses": {
+    "Coarse DG 264/288": "Two-rate POD/DG 312/384",
+    "Coarse DG 348/384": "Two-rate POD/DG 384/576 threshold=0.08",
+    "Coarse DG 384/576": "Two-rate POD/DG 456/576 threshold=0.08"
    },
    "protected_endpoint_witnesses": {
     "Coarse DG||138|144": "Two-rate POD/DG||144|192",

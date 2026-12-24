@@ -16,7 +16,7 @@ from two_rate_study import DG, POD, RESULTS, initial, run
 CASE = "shock_638060"
 FRAMES = 25
 END = 0.25
-SETTINGS = [("Full DG", 512, 1152), (DG, 172, 192), (POD, 192, 216)]
+SETTINGS = [("Full DG", 512, 1152), (DG, 384, 576), (POD, 456, 576)]
 COLORS = ["#202d39", "#bc571c", "#196baa"]
 STYLES = ["-", "--", ":"]
 
@@ -27,16 +27,18 @@ def trajectories():
     np.testing.assert_allclose(budget, 0, atol=1e-10)
     densities = [full[..., 0].astype(np.float32)]
     errors = []
-    audit = json.loads((RESULTS / "two-rate-closing-audit.json").read_text())
+    audit = json.loads((RESULTS / "two-rate-worst-error.json").read_text())["audit"]
     for method, mesh, steps in SETTINGS[1:]:
         setting = {"method": method, "mesh": mesh, "steps": steps}
+        if method == POD:
+            setting["threshold"] = 0.08
         fields = run(CASE, setting, frames=FRAMES)
         relative = np.array(
             [field_errors(q, ref) for q, ref in zip(fields, full, strict=True)]
         )
         (record,) = (
             r
-            for r in audit["settings_by_case"]
+            for r in audit
             if r["case"] == CASE and all(r[k] == v for k, v in setting.items())
         )
         np.testing.assert_allclose(
@@ -62,7 +64,9 @@ def render(densities, errors):
     plots = grid[1].subgridspec(1, 2, width_ratios=(1.3, 1), wspace=0.25)
     cut = fig.add_subplot(plots[0])
     error = fig.add_subplot(plots[1])
-    fig.text(0.068, 0.95, "Four-quadrant shock interaction", weight="bold", fontsize=18)
+    fig.text(
+        0.068, 0.95, f"Four-quadrant interaction · {CASE}", weight="bold", fontsize=18
+    )
     clock = fig.text(0.965, 0.95, "", ha="right", fontsize=14)
     images, profiles, traces = [], [], []
     for i, (method, mesh, steps) in enumerate(SETTINGS):

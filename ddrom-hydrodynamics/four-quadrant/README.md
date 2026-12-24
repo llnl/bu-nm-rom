@@ -2,9 +2,9 @@
 
 ![Synchronized density fields for full DG, coarse DG and two-rate POD/DG above a density cross-section and the error history for each competitor](results/two-rate-dg-comparison.gif)
 
-**Full DG, coarse DG and two-rate POD/DG on the same shock.** The three panels follow `shock_638060`, a rotated four-quadrant interaction from the eight-shock study, at 25 matching times from 0 to 0.25. From left to right they show the 512² full DG reference (1,152 steps), 172² coarse DG (192 steps) and 192² two-rate POD/DG (216 fine steps). All three use the same density scale. The dashed line marks the cut plotted below. The error plot averages the relative spatial L¹ errors in density, both velocities and pressure on the 512² reference grid.
+**Full DG, coarse DG and two-rate POD/DG on the same shock.** The three panels follow `shock_638060`, a rotated four-quadrant interaction from the eight-shock study, at 25 matching times from 0 to 0.25. From left to right they show the 512² full DG reference (1,152 steps), 384² coarse DG (576 steps) and 456² two-rate POD/DG (576 fine steps, 8% refinement threshold). All three use the same density scale. The dashed line marks the cut plotted below. The error plot averages the relative spatial L¹ errors in density, both velocities and pressure on the 512² reference grid.
 
-On this shock, two-rate POD/DG finished with **3.58% error in 188 ms**, compared with **3.79% in 220 ms** for coarse DG. These are median solve times from the paired benchmark. Run `python animate_two_rate.py` from this directory to reproduce the animation. [Eight-shock Pareto results](#eight-shock-pareto-gate)
+On this shock, two-rate POD/DG finished with **0.618% error in 1.164 s**, compared with **0.814% in 2.224 s** for coarse DG. This is a **1.91× speedup on the animated shock**, using the median of five paired timings. Across all eight shocks, the speedup was **2.12×**. Run `python animate_two_rate.py` from this directory to reproduce the animation. [Eight-shock fine-mesh comparison](#lowering-the-worst-final-error-across-eight-shocks)
 
 The unrotated baseline uses the four constant gas states below, which meet at the center of the unit square. Each initial interface produces a shock. The curved fronts and their intersection test how well a reduced element trained on small patches transfers to a larger mesh. We use Configuration 3, ideal-gas Euler with γ = 1.4, transmissive boundaries, and a final time of 0.25. [Kurganov and Tadmor, Configuration 3](https://doi.org/10.1002/num.10025)
 
@@ -17,7 +17,7 @@ The unrotated baseline uses the four constant gas states below, which meet at th
 
 ## Two-rate POD/DG DD-FEM against coarse DG
 
-This hybrid DD-FEM uses a trained linear POD reconstruction on smooth patches and full DG(0) cell states on shock patches to solve the **nonlinear two-dimensional Euler equations**. The density sensor reclassifies each 6×6 patch every six fine steps using neighboring mean jumps and within-patch density variation. Its refinement and coarsening thresholds are 20% and 10% of the patch mean density.
+This hybrid DD-FEM uses a trained linear POD reconstruction on smooth patches and full DG(0) cell states on shock patches to solve the **nonlinear two-dimensional Euler equations**. The density sensor reclassifies each 6×6 patch every six fine steps using neighboring mean jumps and within-patch density variation. The original sweep used refinement and coarsening thresholds of 20% and 10% of the patch mean density. The opening animation uses 8% and 4%.
 
 ![Local donor density and modes, patch assembly with a shared flux, matched global fields and error](results/two-rate-pod-workflow.png)
 
@@ -27,7 +27,9 @@ The modes come from 65,536 mean-free patch fluctuations drawn from 512² DG simu
 
 ![Measured settings and nondominated fronts for two-rate POD/DG and coarse DG](results/two-rate-pod-pareto.png)
 
-Each setting uses one mesh and one fine-step count on all eight shocks. The table gives the fastest eligible shared setting per family under each error ceiling.
+Each point uses one setting on all eight shocks. The left panel shows the broad sweep after tuning. The right panel zooms in on the nine settings in the five-block fine-mesh study. Its most accurate points are 384² DG (0.814% worst error) and 456² POD/DG (0.618%). Each panel uses its own paired timings and shows speedup against the same archived 512² DG reference. Faint markers show tested settings and lines connect nondominated points within each family. [Fine-mesh measurements](results/two-rate-worst-error.json)
+
+The table below gives the fastest eligible shared setting under each error ceiling in the original sweep.
 
 | Worst-error ceiling | Two-rate POD/DG mesh / steps | Worst error | Speedup over 512² DG | Coarse DG mesh / steps | Worst error | Speedup over 512² DG | Coarse time / POD time |
 |---|---|---:|---:|---|---:|---:|---:|
@@ -97,13 +99,13 @@ The 192² run peaked at fine step 1. All 217 states had positive density and pre
 
 The sweep covered six meshes from 174² through 204² and 192, 216, 240, 264 and 288 fine steps. Every successful trajectory was checked at initialization and at every step on all eight shocks. For times between the 1,152 reference steps we took a partial SSPRK2 step from the preceding 512² DG state at the requested time. The reference trajectory continued on its original time grid. Eligibility requires error at most 5%, ringing strictly below 2%, positive density and pressure, and boundary-corrected conservation error at most 10⁻¹⁰ on **every** shock. The focused timing comparison used the same shared-eligibility rule. [Every-step extrema, field errors and failed configurations](results/two-rate-closing-audit.json)
 
-![Accuracy versus speedup for coarse DG, two-rate POD/DG and POD/AE in the original and updated campaigns](results/two-rate-full-gate.png)
+![Accuracy versus speedup for coarse DG, two-rate POD/DG and POD/AE across the original, broad and fine-mesh timing campaigns](results/two-rate-full-gate.png)
 
-**Two-rate POD/DG passed the full gate on the aggregate curve (26/26) and on each of the eight shocks.** The new per-shock coarse fronts contained 20–25 settings. Every point had a POD/DG configuration with both lower error and a shorter median runtime. The additional check retained every previously nondominated coarse mesh/step pair, including those displaced after retiming. All 28 distinct aggregate endpoints from the two campaigns had confirmed POD/DG wins.
+**Two-rate POD/DG passed the full gate on the aggregate curve (26/26) and on each of the eight shocks.** The broad sweep’s per-shock coarse fronts contained 20–25 settings. Every point had a POD/DG configuration with both lower error and a shorter median runtime. The additional check retained every previously nondominated coarse mesh/step pair, including those displaced after retiming. All 28 distinct aggregate endpoints from the two campaigns had confirmed POD/DG wins.
 
-Each current setting has three warmed, randomly interleaved timings per shock. Two per-shock comparisons against 138² DG with 144 steps had overlapping block timings. We froze the fastest qualifying POD/DG candidate from the initial timings and ran 15 further randomized pairs. The 144²/192 POD/DG setting won 15/15 pairs on `shock_537006` and 14/15 on `shock_638060`, with median speedups of 1.12× and 1.05×. Both passed the one-sided paired sign test at 0.05. [Independent paired timings](results/two-rate-close-pairs.json)
+Each setting in the broad mesh sweep has three warmed, randomly interleaved timings per shock. Two per-shock comparisons against 138² DG with 144 steps had overlapping block timings. We froze the fastest qualifying POD/DG candidate from the initial timings and ran 15 further randomized pairs. The 144²/192 POD/DG setting won 15/15 pairs on `shock_537006` and 14/15 on `shock_638060`, with median speedups of 1.12× and 1.05×. Both passed the one-sided paired sign test at 0.05. [Independent paired timings](results/two-rate-close-pairs.json)
 
-The original panel preserves all 35 coarse DG, 23 POD/DG and 50 POD/AE settings. The new timing panel reruns all 35 coarse DG settings, 53 qualifying POD/DG settings and the fastest qualifying archived POD/AE control. The latter uses a 6×6 shallow masked rational decoder with rank 12 and hidden width 24 on shock patches, local POD in smooth regions and DEIM flux sampling. The archived AE sweep also includes Q-DEIM, S-OPT and EQP sampling variants. Dots show eligible settings, and lines connect each family’s nondominated points. Each panel compares runtimes measured within its own campaign. Speedups on the horizontal axis use the archived 512² DG reference times. [Archived AE comparators](results/two-rate-ae-comparators.json) · [Full timing blocks](results/two-rate-gate-timings.json)
+The original panel preserves all 35 coarse DG, 23 POD/DG and 50 POD/AE settings. The middle panel reruns all 35 coarse DG settings, 53 qualifying POD/DG settings and the fastest qualifying archived POD/AE control. The latter uses a 6×6 shallow masked rational decoder with rank 12 and hidden width 24 on shock patches, local POD in smooth regions and DEIM flux sampling. The archived AE sweep also includes Q-DEIM, S-OPT and EQP sampling variants. The right panel shows the six POD/DG and three uniform DG settings timed in the fine-mesh campaign. All three coarse DG points have a faster, more accurate POD/DG witness on the aggregate curve and on each shock, with the witness winning all five timing blocks in each comparison. Dots show eligible settings, and lines connect each family’s nondominated points. Each panel compares runtimes measured within its own campaign. Speedups on the horizontal axis use the archived 512² DG reference times. [Archived AE comparators](results/two-rate-ae-comparators.json) · [Full timing blocks](results/two-rate-gate-timings.json)
 
 To replay the gate and regenerate the figure from the published measurements, run `python two_rate_gate.py`. It writes the exact input and witness CSVs for the aggregate and eight per-shock checks under `runs/two-rate-full-gate/`. The optional `--checker PATH` cross-checks every witness against an independent script with the preflight CSV interface. [Gate results and witnesses](results/two-rate-full-gate.json)
 
@@ -116,6 +118,41 @@ python time_closing_mesh.py full
 ```
 
 The last command retimes all coarse DG and POD/DG settings and saves those measurements under `runs/`. To retime the frozen research AE in the full three-family panel, supply `--ae-study-dir` pointing to the four-quadrant research checkout containing `benchmark_gappy_flux.py` and its trained weights. With fresh three-family timings, run `python two_rate_gate.py --remeasure-close` to repeat the paired checks for any overlapping timings. Replaying the published gate uses the committed measurements and requires only this example’s dependencies.
+
+### Lowering the worst final error across eight shocks
+
+The most accurate settings in the previous sweep reached 2.011% worst final error with 264² uniform DG and 1.781% with 312² two-rate POD/DG. We extended the comparison through 384² uniform DG and 456² POD/DG. Each setting uses one mesh, time step and sensor threshold for all eight shocks. The error for each shock is the mean of four final relative spatial L¹ errors against 512² DG, one each for density, the two velocities and pressure. The worst error is the largest of the eight means.
+
+![Paired final errors for each of the eight shocks against the historical and finer uniform DG controls](results/two-rate-worst-error.png)
+
+Four separate calibration shocks (`shock_426001` through `shock_426004`) were used to screen mesh size, fine-step count and the density sensor threshold. The 360² and 384² meshes each had at least one inadmissible calibration run with 384 steps. With 576 steps the 384² mesh completed all four. We retained the original 6×6 trained POD basis and the same Rusanov flux. Lowering the refinement threshold from 20% to 8% also lowers the coarsening threshold from 10% to 4%, so more patches near a shock keep their DG states. The 456² run refines the 384² POD/DG mesh while holding the 8% threshold and 576 fine steps fixed.
+
+At fixed 348² resolution and 384 fine steps, lowering the POD/DG refinement threshold reduced worst error from **1.414% to 1.256%**. Uniform DG on that mesh reached **1.080%**. At 384² and 576 steps, uniform DG reached **0.814%** and POD/DG reached **1.026%**. Refining POD/DG to 456² brought its worst error down to **0.618%**. It beat 384² DG in final error on every shock. The limiting case for all nine settings was `shock_638060`. These eight shocks were also used in previous studies.
+
+| Method | Mesh / fine steps | Worst final error | Peak ringing | Mean solve time |
+|---|---|---:|---:|---:|
+| Uniform DG | 264² / 288 | 2.011% | 0.853% | 0.521 s |
+| POD/DG, 20% threshold | 312² / 384 | 1.781% | 0.907% | 0.387 s |
+| POD/DG, 8% threshold | 336² / 384 | 1.347% | 0.910% | 0.474 s |
+| POD/DG, 20% threshold | 348² / 384 | 1.414% | 0.938% | 0.459 s |
+| POD/DG, 8% threshold | 348² / 384 | 1.256% | 0.927% | 0.502 s |
+| Uniform DG | 348² / 384 | 1.080% | 0.937% | 1.066 s |
+| POD/DG, 8% threshold | 384² / 576 | 1.026% | 0.887% | 0.784 s |
+| Uniform DG | 384² / 576 | 0.814% | 0.872% | 2.220 s |
+| **POD/DG, 8% threshold** | **456² / 576** | **0.618%** | **0.886%** | **1.049 s** |
+
+The 456² POD/DG solve was **2.12× faster** than 384² DG and won all 40 paired timings. On the limiting shock, an average of 14.4% of its 5,776 patches used full DG during advancement. That gives about 49,637 active coefficients per conserved field, compared with 147,456 cell values per field in 384² uniform DG. At the lower runtime budget, 348² POD/DG beat 264² DG in accuracy on all eight shocks and in runtime on seven by per-shock median. On `shock_638060`, 264² DG was faster.
+
+The per-step audit includes initialization, native density and pressure positivity, boundary-corrected conservation and excess density-line total variation on the common 128² diagnostic grid. Timings include initialization, evolution and 25 complete 512² fields. The same machine ran both methods in five serial, randomized timing blocks with one numerical thread. Reported runtimes average the eight per-shock medians. [Calibration, per-shock audits and paired timing samples](results/two-rate-worst-error.json)
+
+To render the figure from the packaged results, run `python worst_error_study.py plot`. To reproduce the experiment with the one-thread environment above, run the following commands from this directory.
+
+```sh
+python worst_error_study.py screen
+python worst_error_study.py audit
+python worst_error_study.py time --blocks 5
+python worst_error_study.py report
+```
 
 ## Reducing ringing at the shock interaction
 
