@@ -1,0 +1,237 @@
+{
+  "end_time": 0.2,
+  "common_output_cells": 4096,
+  "saved_outputs": 41,
+  "timing_repeats": 9,
+  "platform": "macOS-15.2-arm64-arm-64bit",
+  "numpy": "2.4.6",
+  "field_order": [
+    "density",
+    "velocity",
+    "pressure"
+  ],
+  "methods": {
+    "fine_dg": {
+      "native_output_cells": 4096,
+      "unknowns": 12288,
+      "steps": 2160,
+      "dt": 9.25925925925926e-05,
+      "contact_corrected_flux": true,
+      "median_seconds": 0.1644839581567794,
+      "median_native_output_seconds": 0.1644839581567794,
+      "timing_samples_seconds": [
+        0.16164483409374952,
+        0.1644839581567794,
+        0.15816345787607133,
+        0.1656910830643028,
+        0.16012050001882017,
+        0.17798595898784697,
+        0.16111566708423197,
+        0.1691827499307692,
+        0.16982283303514123
+      ],
+      "speedup_vs_same_flux_fine_DG": 1.0,
+      "final_relative_L1_exact": [
+        0.004003144082725058,
+        0.0059320825717574304,
+        0.002850866030878012
+      ],
+      "final_relative_L1_same_flux_fine_DG": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shock_width_in_fine_cells": 7.664041241845098,
+      "peak_abs_conservation_residual": [
+        2.09969303228974e-16,
+        2.914335439641036e-15,
+        7.699732778448931e-16
+      ]
+    },
+    "coarse_dg": {
+      "native_output_cells": 1024,
+      "unknowns": 3072,
+      "steps": 720,
+      "dt": 0.0002777777777777778,
+      "contact_corrected_flux": true,
+      "median_seconds": 0.017870750045403838,
+      "median_native_output_seconds": 0.01722591696307063,
+      "timing_samples_seconds": [
+        0.01809437503106892,
+        0.017870750045403838,
+        0.017760833026841283,
+        0.018030208069831133,
+        0.017773916944861412,
+        0.01770500000566244,
+        0.01794020808301866,
+        0.017864499939605594,
+        0.018257209099829197
+      ],
+      "speedup_vs_same_flux_fine_DG": 9.204088118231104,
+      "final_relative_L1_exact": [
+        0.01042485723529308,
+        0.018753866576779306,
+        0.008662432170802101
+      ],
+      "final_relative_L1_same_flux_fine_DG": [
+        0.006454413562261047,
+        0.012857576392117367,
+        0.0058218424295206055
+      ],
+      "shock_width_in_fine_cells": 30.72618257924705,
+      "peak_abs_conservation_residual": [
+        7.757466544133784e-17,
+        2.7755575615628914e-16,
+        4.771031660022462e-16
+      ]
+    },
+    "pod": {
+      "native_output_cells": 4096,
+      "unknowns": 3072,
+      "steps": 720,
+      "dt": 0.0002777777777777778,
+      "contact_corrected_flux": true,
+      "median_seconds": 0.036342999897897243,
+      "median_native_output_seconds": 0.036342999897897243,
+      "timing_samples_seconds": [
+        0.036394125083461404,
+        0.03681429103016853,
+        0.036273958859965205,
+        0.036221166141331196,
+        0.036505583906546235,
+        0.03625579201616347,
+        0.036742165917530656,
+        0.03605112503282726,
+        0.036342999897897243
+      ],
+      "speedup_vs_same_flux_fine_DG": 4.525877297385575,
+      "final_relative_L1_exact": [
+        0.004511203256751458,
+        0.007324467033760292,
+        0.0034113010263951064
+      ],
+      "final_relative_L1_same_flux_fine_DG": [
+        0.0005393813202866515,
+        0.0014157525295468356,
+        0.0005687466155981682
+      ],
+      "shock_width_in_fine_cells": 11.076640671965833,
+      "peak_abs_conservation_residual": [
+        1.961592780569399e-16,
+        5.273559366969494e-16,
+        6.667707835514292e-16
+      ]
+    },
+    "ae": {
+      "native_output_cells": 4096,
+      "unknowns": 3072,
+      "steps": 720,
+      "dt": 0.0002777777777777778,
+      "contact_corrected_flux": true,
+      "median_seconds": 0.048817957984283566,
+      "median_native_output_seconds": 0.048817957984283566,
+      "timing_samples_seconds": [
+        0.04875854100100696,
+        0.04865008289925754,
+        0.048817957984283566,
+        0.048752209171652794,
+        0.048647915944457054,
+        0.049038875149562955,
+        0.049221792025491595,
+        0.04893579101189971,
+        0.04943591705523431
+      ],
+      "speedup_vs_same_flux_fine_DG": 3.3693330271973543,
+      "final_relative_L1_exact": [
+        0.0026804848786805466,
+        0.00606444429831057,
+        0.002912889410173605
+      ],
+      "final_relative_L1_same_flux_fine_DG": [
+        0.0015596844447124632,
+        0.0003429671439790145,
+        0.00014428297090869326
+      ],
+      "shock_width_in_fine_cells": 8.259766918975856,
+      "peak_abs_conservation_residual": [
+        1.4202370833202305e-16,
+        5.551115123125783e-16,
+        6.027350927390041e-16
+      ]
+    },
+    "fine_rusanov": {
+      "native_output_cells": 4096,
+      "unknowns": 12288,
+      "steps": 2160,
+      "dt": 9.25925925925926e-05,
+      "contact_corrected_flux": false,
+      "median_seconds": 0.15261387499049306,
+      "median_native_output_seconds": 0.15261387499049306,
+      "timing_samples_seconds": [
+        0.1422244580462575,
+        0.15448383404873312,
+        0.1483374168165028,
+        0.14627379109151661,
+        0.16555929114110768,
+        0.15261387499049306,
+        0.1543890000320971,
+        0.15203470783308148,
+        0.16255437512882054
+      ],
+      "speedup_vs_same_flux_fine_DG": 1.0,
+      "final_relative_L1_exact": [
+        0.004697224417241908,
+        0.005932080889287549,
+        0.002850864955852997
+      ],
+      "final_relative_L1_same_flux_fine_DG": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shock_width_in_fine_cells": 7.6640412274732626,
+      "peak_abs_conservation_residual": [
+        2.4566665975805924e-16,
+        3.3306690738754696e-15,
+        8.281542769258965e-16
+      ]
+    },
+    "coarse_rusanov": {
+      "native_output_cells": 1024,
+      "unknowns": 3072,
+      "steps": 720,
+      "dt": 0.0002777777777777778,
+      "contact_corrected_flux": false,
+      "median_seconds": 0.016568708000704646,
+      "median_native_output_seconds": 0.015929084038361907,
+      "timing_samples_seconds": [
+        0.016496750060468912,
+        0.01656316709704697,
+        0.01645441702567041,
+        0.01645904197357595,
+        0.016812500078231096,
+        0.016698958119377494,
+        0.016568708000704646,
+        0.016691457945853472,
+        0.01681545889005065
+      ],
+      "speedup_vs_same_flux_fine_DG": 9.210970160377174,
+      "final_relative_L1_exact": [
+        0.011652355582756966,
+        0.018754042721865895,
+        0.008662486751576543
+      ],
+      "final_relative_L1_same_flux_fine_DG": [
+        0.0069881811889235534,
+        0.012857765046967267,
+        0.005821899179511161
+      ],
+      "shock_width_in_fine_cells": 30.726167819466355,
+      "peak_abs_conservation_residual": [
+        1.043544591017298e-16,
+        4.996003610813204e-16,
+        3.7616394374384576e-16
+      ]
+    }
+  }
+}

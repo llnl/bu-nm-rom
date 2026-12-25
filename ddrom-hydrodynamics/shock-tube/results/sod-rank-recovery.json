@@ -1,0 +1,44 @@
+[
+  {
+    "family": "POD",
+    "rank": 1,
+    "projected_mean": 0.009762739697900652,
+    "advanced_mean": 0.06047827304561787
+  },
+  {
+    "family": "POD",
+    "rank": 2,
+    "projected_mean": 0.0010365534790466905,
+    "advanced_mean": 0.00278844841571783
+  },
+  {
+    "family": "POD",
+    "rank": 3,
+    "projected_mean": 0.0007213790756999899,
+    "advanced_mean": 0.0025956568181020995
+  },
+  {
+    "family": "POD",
+    "rank": 4,
+    "projected_mean": 1.5619160211580264e-15,
+    "advanced_mean": 7.074952244276636e-16
+  },
+  {
+    "family": "AE",
+    "rank": 1,
+    "projected_mean": 0.0009994440340239683,
+    "advanced_mean": 0.00502546142377095
+  },
+  {
+    "family": "AE",
+    "rank": 2,
+    "projected_mean": 0.0005402740011189868,
+    "advanced_mean": 0.0018925942932907641
+  },
+  {
+    "family": "AE",
+    "rank": 4,
+    "projected_mean": 0.0,
+    "advanced_mean": 0.0
+  }
+]

@@ -70,6 +70,7 @@ this repository.
 ├── ddrom-biology/     # Vascular, lung, cardiac, plant-tissue, leaf and rod examples
 ├── ddrom-burgers/     # 2D viscous Burgers experiments
 │   └── README.md      # Data generation, training, simulation, and comparison
+├── ddrom-hydrodynamics/ # Euler shocks and periodic Kelvin–Helmholtz flow
 ├── ddrom-erf/         # Tracer, vortex and density-current examples
 ├── ddrom-ns/          # 2D incompressible Navier–Stokes experiments
 │   └── README.md      # Data generation, training, benchmarks, and comparison
@@ -96,6 +97,14 @@ explain how to point the simulation configurations to your generated model files
 Follow the [diffusion guide](ddrom-diffusion/README.md) for a smaller Python
 environment and a worked example that generates its training data and results
 locally. [View the solution animations](ddrom-diffusion/README.md#solution-animations).
+
+### Hydrodynamics
+
+The [Sod shock tube](ddrom-hydrodynamics/shock-tube/README.md) compares POD and autoencoder DD-FEM with full discontinuous Galerkin and the exact Riemann solution. [Watch the waves evolve](ddrom-hydrodynamics/shock-tube/results/sod.gif) · [Compare the speed–accuracy Pareto fronts](ddrom-hydrodynamics/shock-tube/README.md#speed-versus-accuracy).
+
+The [2D four-quadrant Riemann problem](ddrom-hydrodynamics/four-quadrant/README.md) compares full DG, POD and shallow sparse autoencoders with tanh and rational activations. The default uses the revised 64-case rational decoder. [Watch full DG, coarse DG and two-rate POD/DG](ddrom-hydrodynamics/four-quadrant/results/two-rate-dg-comparison.gif) · [Eight-shock Pareto gate](ddrom-hydrodynamics/four-quadrant/README.md#eight-shock-pareto-gate).
+
+The [periodic Kelvin–Helmholtz example](ddrom-hydrodynamics/kelvin-helmholtz/README.md) assembles frozen POD and autoencoder tiles on extended domains and compares them with Taylor–Hood full FEM.
 
 ### Additional ERF examples
 
@@ -165,6 +174,8 @@ python -m pytest
 runs both on pull requests and on pushes to `main`.
 
 The ERF tests check tracer and vortex trajectories against independent references, compile the native kernels, and compare a short density-current solve with a separately computed reference. On Linux, install a C++17 compiler with OpenMP and OpenBLAS development headers and libraries before running pytest.
+
+Hydrodynamics tests cover the Sod shock tube, conservative learned elements, and the four-quadrant shock interaction. They verify that the two-rate patch solver recovers monolithic DG and check complete-basis recovery and frozen-model solves for periodic Kelvin–Helmholtz flow. [Two-rate POD/DG comparison](ddrom-hydrodynamics/four-quadrant/README.md#two-rate-poddg-dd-fem-against-coarse-dg)
 
 The suite checks Burgers residuals and Jacobians, the shared nonlinear decoder
 and its reduced assembly, periodic Navier–Stokes partitioning and time stepping,

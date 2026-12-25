@@ -1,0 +1,59 @@
+{
+  "generation_seconds": 2.2397005828097463,
+  "cases": {
+    "original16": {
+      "tubes": 16,
+      "retained_128_cell_sections": 4128,
+      "odd_energy_fraction": 0.9864799565292732,
+      "pod_seconds": 0.014315374894067645,
+      "gate_seconds": 5.07479254109785,
+      "gate_active_training_rows": 240307,
+      "constant_weight_fit": 0.11519242535287234,
+      "optimizer": {
+        "iterations": 251,
+        "converged": true,
+        "stopping_reason": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "gradient_inf_norm": 9.773077000079669e-06
+      }
+    },
+    "random64": {
+      "tubes": 64,
+      "retained_128_cell_sections": 16512,
+      "odd_energy_fraction": 0.9844939094912705,
+      "pod_seconds": 0.05929241701960564,
+      "gate_seconds": 33.419253249885514,
+      "gate_active_training_rows": 958405,
+      "constant_weight_fit": 0.11997546978297127,
+      "optimizer": {
+        "iterations": 380,
+        "converged": true,
+        "stopping_reason": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "gradient_inf_norm": 9.377023996052312e-06
+      }
+    },
+    "targeted64": {
+      "tubes": 64,
+      "retained_128_cell_sections": 16512,
+      "odd_energy_fraction": 0.9866043693868058,
+      "pod_seconds": 0.061850166879594326,
+      "gate_seconds": 32.82946070795879,
+      "gate_active_training_rows": 753165,
+      "constant_weight_fit": 0.1802016407566423,
+      "optimizer": {
+        "iterations": 474,
+        "converged": true,
+        "stopping_reason": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "gradient_inf_norm": 9.987440821242185e-06
+      }
+    }
+  },
+  "base_seed": 73,
+  "additional_random_seed": 5107,
+  "targeted_seeds": {
+    "contact": 8201,
+    "shock": 8202,
+    "broad": 8203
+  },
+  "pod_subelement_size": 8,
+  "ae_subelement_size": 4
+}

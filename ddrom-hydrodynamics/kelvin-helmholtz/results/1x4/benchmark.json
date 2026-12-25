@@ -1,0 +1,3051 @@
+{
+  "domain": [
+    1,
+    4
+  ],
+  "time_horizon": 6.0,
+  "saved_frames": 121,
+  "reference": "fem_fine",
+  "online_seconds": 692.3992064162157,
+  "physics": {
+    "nu": 0.0002,
+    "delta": 0.03,
+    "amplitude": 0.015,
+    "subharmonic_amplitude": 0.00375,
+    "subharmonic_phase": 0.7853981633974483,
+    "long_wave_amplitude": 0.001875,
+    "long_wave_phase": 0.39269908169872414
+  },
+  "source_scores_sha256": "ac55a0e0d1403b4e90255fc104f9256d9eda5544b7084cdedf662525c7467be0",
+  "source_front_manifest_sha256": "b3debccfa04da01c60d65f4f283682ef85123bff0482f4ae9ecb7377e3a0212d",
+  "timing_scope": "One-thread online runtime including saved diagnostics, excluding setup and archive serialization",
+  "recorded_platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "solver_source_sha256": {
+    "kh_fem_horizontal_2x/dd_run.py": "a1ef5942ef83bb4fd55e05b1ee386afc93df144eacfccc08b5a2208bba020cf1",
+    "kh_fem_horizontal_2x/dd_rectangular.py": "03facb298e7243a5e351f5f1c1f2fcf56ffe8fe5e568e8bdf2fbbfa1b1f48f3b",
+    "kh_fem_horizontal_2x/fem_rectangular.py": "86ea062ef61105fd6c99e82e8732d43296bd6650b7cee390a926cafc8e1f2599",
+    "kh_fem_horizontal_2x/initial_condition.py": "f84771470af98b5b78b48aea09a5f96d75b4b925c6ad071d98a90a65b9d95875",
+    "kh_fem_ddfem_t6/dd_core.py": "4d66f486c9cf77f5e706f2ff2992ca745ccb91933294e3c54bdfba0ebbd9de95",
+    "kh_fem_ddfem_t6/run_dd.py": "4ba390c7e26e096685cc9840489f8d4006b4083f7062544649dde2ba435bbc20",
+    "kh_fem_ddfem_hyper/run_hyper.py": "2817a044313a7eaa7f9840ab1b0efb67a1fda244838093ac39332bd317567535",
+    "kh_fem_model_pareto/pod/run_pod.py": "92307dafff518198ceacce685bf922915c0e9673f06cdc58e227f08bd6fb21a0",
+    "kh_fem_model_pareto/ae_online/run_ae.py": "facda21559ada66165e5bd08b559a25e7b7a63c0623e5ef12c8aae54c1e9b03d",
+    "kh_fem_pareto_condensation/run_variant.py": "7d22856590aa47fb42fa6698fa24803522d6f5f1f6ea23d84de7120ea2fb86ee",
+    "kh_fem_pareto_condensation/precomputed_convection.py": "c08a0a82e5d5debee292dd0abba49bce4333647fee009951b50bff383b0df017",
+    "kh_fem_ddfem_eqp/eqp_convection.py": "dbb84a90577af6e1a16ea26a3007390c0a721aa9ae4e4cbef615464f00c7b2e7",
+    "kh_fem_pareto_refined/run_refined_dd.py": "244512122c05a7ff4e6d3b685c5c57e3b39c82f70deb985ebb2c9dcb669b9c7e",
+    "kh_fem_pareto_refined/linear/spectral_stepper.py": "e1c2cc702a0553ffa7d9e5e04d356de6798c634aa8bf51322df0641b3e2e6303",
+    "kh_fem_pareto_sub5_serial/fused_stepper.py": "418863a7def9bdc7b0c88cfd6a074c1d311e5d72ec7d8ae64f1b6f513ef6d63f",
+    "kh_fem_pareto_sub5_serial/modal_update.c": "0a7b83c6a05d6cbd71ce1a441fd50a311fd782a4a1d326a1000e979328a1bb3b",
+    "kh_fem_pareto_sub5_serial/fast_diagnostics.py": "8b676c3b5b2d4988bc3df174abe2aa98202a5e6161c22e882f8505fc2e60e39e",
+    "kh_fem_ae_sub5_serial/direct_interleaved.py": "7c7a878d3fe0840c00c13e91a3c6310f26cf78699e93dd52c570bdcf3c3b3b9a",
+    "kh_fem_ae_sub5_serial/direct_interleaved.c": "ae473d1d306e8371a6ae3ae8faf782a78068014d7fb70b519d9ce1b5206594e4",
+    "kh_fem_periodic_pilot/solver.py": "e577a3a9c31a3ea538d5f90801874886694fb5d91b1424004edc5649e77287ff",
+    "kh_fem_periodic_pilot/fourier_saddle.py": "8b417aab9021c395cdbec508d45caa92ffefbf508de3491997a3c21f8e2e8413",
+    "kh_fem_horizontal_4x/solve.py": "429fd237ba719b75b24ea1b2fa846357bc748dd9ff945b3f432c8ca9b84893a9",
+    "kh_fem_pareto_optimized_full/run_full_fem.py": "ceb084d651cb8d8f768ca7ca5c178658d312d0001c199d6982e681193ac15e4d",
+    "kh_fem_pareto_full_sweep/full_fem_check/verify_full_fem_refinements.py": "c3488392f1e2a3e3aae0cbc82eb77ece510f2c87daeaa8808016addd0a64183b",
+    "kh_fem_pareto_refined/convection/degree5_convection.py": "8ea88b7bf7266fb7d0a0de82bd78c28075ef786a18a730227c5408332111531b",
+    "kh_fem_pareto_refined/convection/degree5_convection.c": "306db1ba0728b0e4a951127cf213fbab0b3b35b9c074697d81b70c28d490b448"
+  },
+  "cases": {
+    "fem_fine": {
+      "family": "fine_fem",
+      "status": "completed",
+      "online_seconds": 692.3992064162157,
+      "setup_seconds": 1.6708692500833422,
+      "speedup_vs_fine_fem": 1.0,
+      "trajectory_sha256": "31bf7b87905ff6ccc35c208c46978ad0fe289f99d7ad106f53e07bd9c86203fa",
+      "protocol_sha256": "c5679636d603a9390c866641448e51c8e3ed7d15b2a20e36488383e813a68e73",
+      "mesh_rows_columns": [
+        128,
+        512
+      ],
+      "dt": 0.0002,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 1
+    },
+    "fem_n96": {
+      "family": "coarse_fem",
+      "status": "completed",
+      "online_seconds": 168.856860750122,
+      "setup_seconds": 1.3453787921462208,
+      "speedup_vs_fine_fem": 4.100509765136774,
+      "trajectory_sha256": "8c84b0ecffcde27b5296ca5db58a02f7a06ebea6866e2bccadc8cf7fa802779c",
+      "protocol_sha256": "6a6e3cfa386d899a47c5dfd99d2a7ce8faf2f03a86dd306379c9ac53a193649d",
+      "mesh_rows_columns": [
+        96,
+        384
+      ],
+      "dt": 0.0003333333333333334,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 1
+    },
+    "fem_n80": {
+      "family": "coarse_fem",
+      "status": "completed",
+      "online_seconds": 92.92855091695674,
+      "setup_seconds": 1.1710123331286013,
+      "speedup_vs_fine_fem": 7.450877040307676,
+      "trajectory_sha256": "d977bc58514f63dfcb60f386babe5c1eed66abee5ff08f9e0e40c46869e5d725",
+      "protocol_sha256": "bc1e966ddf2adda40db199cef6da442840025677018dfee0abd4267f16015a92",
+      "mesh_rows_columns": [
+        80,
+        320
+      ],
+      "dt": 0.0004,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 1
+    },
+    "fem_n72": {
+      "family": "coarse_fem",
+      "status": "completed",
+      "online_seconds": 70.61609674990177,
+      "setup_seconds": 1.0206533330492675,
+      "speedup_vs_fine_fem": 9.80511863843818,
+      "trajectory_sha256": "4f4ca771957d07c7a355c817ff500c0d79eca792aed813ffd65f7c9d5a5dc710",
+      "protocol_sha256": "6ce0e5d95e58f371a36b73346429ad35e692d7af34619169cf9b11ddfbba00d1",
+      "mesh_rows_columns": [
+        72,
+        288
+      ],
+      "dt": 0.0004,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 1
+    },
+    "pod_64_k100_s2": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 21.511866041924804,
+      "setup_seconds": 2.303470666985959,
+      "speedup_vs_fine_fem": 32.18685004205532,
+      "trajectory_sha256": "755603c091217cd37ae0de273ab3f600941d5a45d89bcc6bc2af440460771d9a",
+      "protocol_sha256": "70af69c4ea06ce8d93d3b3846f4b4ed2cbac43bc98d3aaa6e41852a4029253d9",
+      "mesh_rows_columns": [
+        64,
+        256
+      ],
+      "dt": 0.0005,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 8,
+      "learned_coordinates": 128,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "a6d83b76105fe69fa8e237c5223a0329aa495ec2d32e3528269e39c63812f12a",
+      "fit_manifest_sha256": "e724eb05b08a43b835db2a4db713ee9c1c2dd74c3e9ae11ad01cacb03668664e",
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "pod_96_k125_s2": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 43.97730795782991,
+      "setup_seconds": 3.059805791126564,
+      "speedup_vs_fine_fem": 15.744465465693382,
+      "trajectory_sha256": "80727b80953685deb939334679a2957d8ada3e98c641d66ff2a2a058bd64c4e1",
+      "protocol_sha256": "3f6f26af1ed42e22746aea5ee7d94900329cd7473e3c843fc38a69c545a26c7a",
+      "mesh_rows_columns": [
+        96,
+        384
+      ],
+      "dt": 0.0004,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 12,
+      "learned_coordinates": 128,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "abc4c91e0468574b2494b45d7bf94ec0aea92053fa2ef5f0605004734a7dde20",
+      "fit_manifest_sha256": "c50fdf5c63b33f6ee491f33e1b91818e9b714a8171409d33b812ff1440426fb0",
+      "patch_cells_rows_columns": [
+        12,
+        12
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "pod_128_k200_s2": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 181.5306639999617,
+      "setup_seconds": 6.805558250052854,
+      "speedup_vs_fine_fem": 3.814227255932705,
+      "trajectory_sha256": "47e89bed040f482df5d0b47a7ab8e895ee3c450f322c6ae766c1f99aa9ebae35",
+      "protocol_sha256": "ac83d7e29a987c43150f56d9684a056e497e7c123b1a462cd59d3d01f27c5d2d",
+      "mesh_rows_columns": [
+        128,
+        512
+      ],
+      "dt": 0.00025,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 8,
+      "learned_coordinates": 128,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "bd5ed98ecca7416407783ee443bc13930d19c24d29dfb0f27dedd26a9232a393",
+      "fit_manifest_sha256": "c9ddc919279810c70275a0cf53ba9a81be3e0d2f4feb5a642a07ba0eaf1467bd",
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        16,
+        64
+      ]
+    },
+    "ae_sine_k200_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 118.11737479106523,
+      "setup_seconds": 4.613008791813627,
+      "speedup_vs_fine_fem": 5.861958984789348,
+      "trajectory_sha256": "d9d7fefc80acca28db6b20408b39d39004dca22b366327f1ffe7b1aa86cd29ca",
+      "protocol_sha256": "c67361a1177a97423ed9c8548ccbc8405492210bcff0c7878ab6068de132e9b8",
+      "mesh_rows_columns": [
+        128,
+        512
+      ],
+      "dt": 0.00025,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 16,
+      "learned_coordinates": 128,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "5df02bf01d6e00968644688b621f6dc28c18c0708e512e6e176356fee59ac80b",
+      "fit_manifest_sha256": "50bc3cba44c535e0b036305fd9688dc6fb79c25e2d39e01c5263f376d68d2783",
+      "patch_cells_rows_columns": [
+        16,
+        16
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_tanh_k125_s1": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 145.15747158392332,
+      "setup_seconds": 5.042704832972959,
+      "speedup_vs_fine_fem": 4.769986683158108,
+      "trajectory_sha256": "5b5024ef657b394d0d85008cae0147fbab4d6ae02c363d268eb93f643577830f",
+      "protocol_sha256": "79adae2dd94845f66662ac8a1b4e13e80796a7178ceb2ab850eb7d75562f92fa",
+      "mesh_rows_columns": [
+        128,
+        512
+      ],
+      "dt": 0.0004,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 1,
+      "m": 16,
+      "learned_coordinates": 128,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "ccf762c43572f24233269eb147fa5413d013376f84b54ffaf0044024f2eb01b5",
+      "fit_manifest_sha256": "d27349e8be1cc66ea15218750a3683751e68727013ecdf3ad55bd048c2182e17",
+      "patch_cells_rows_columns": [
+        16,
+        16
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n48_m6_r16_tanh_k70_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 5.287782165920362,
+      "setup_seconds": 0.9436780409887433,
+      "speedup_vs_fine_fem": 130.94321677596955,
+      "trajectory_sha256": "09ff7649db2f57bdca7c7ebb5e5258f42097e08e919e0e2ba09bad36457a345e",
+      "protocol_sha256": "dfb82c9088de192db3b964ce09f9c0ed8464ef8abd338cbf9c84e336c54cfdeb",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.0007142857142857143,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 16,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "dfda26d6a7e644bbabc3984828fda06734423470fa82e58812cdda70f5acfa52",
+      "fit_manifest_sha256": "31bba7630f2a5be605d8d7a33cbe28495488b03c7c09324b50f50dd42d0b506d",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n48_m6_r24_tanh_k70_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 6.273457875009626,
+      "setup_seconds": 1.0975472498685122,
+      "speedup_vs_fine_fem": 110.3696271197411,
+      "trajectory_sha256": "3817bd00b25438d533a4737223d1b57b1e67dc1be6367a16b9f3d112f7f7f4c7",
+      "protocol_sha256": "22be9b67ccaba1c4c953fec787cfc557310da4251250364b2fa1e0863e896924",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.0007142857142857143,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 24,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "8a1f1409f111b780f17c07ad546fc17e78ae88e88bf245e44a33be41651a3110",
+      "fit_manifest_sha256": "660a15cf80576d7f4df4decbcecfa30988cee21791f6dcf704e4089a6cc2de29",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n48_m6_r32_tanh_k70_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 6.954814375145361,
+      "setup_seconds": 1.1169981251005083,
+      "speedup_vs_fine_fem": 99.55682050849043,
+      "trajectory_sha256": "489c744d5fd8d06a8af97258cd93aeea45612dfda35e5778a5e4692ab1f70f99",
+      "protocol_sha256": "422deafa1f85cb1855fadff620ffa04344e877f333bc7d1799a0a72df7a05fea",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.0007142857142857143,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 32,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "53f1aab3a0a40ea2323d46d88cf6d25b67090f17210c2d37d0a6aea4e79feda7",
+      "fit_manifest_sha256": "238a40c63dc1b67a7f3f4dc5c50e96e72a32aa3c92a31d72cace09994d2a9efc",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n48_m6_r40_tanh_k59_s3": {
+      "family": "autoencoder",
+      "status": "failed",
+      "protocol_sha256": "374079f9eee001fb737ad3732d88d9eadae775c5642f95f3192294bdec6e1ff1",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.0008474576271186442,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 6,
+      "learned_coordinates": 40,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "2b490c47cdd50edb94d987a8733403416935450d0b87483e5eb40839e39dde32",
+      "fit_manifest_sha256": "930cbfd590477df2cefce130e9a286b848d851cf609769c8ef9078db77a6f192",
+      "failure": {
+        "last_saved_time": 4.65,
+        "error": "Nonfinite DD-FEM modal velocity",
+        "partial_trajectory_sha256": "68e0be182b110f686e9e2e2723375c0dc28a9626bcebf9075c05bbabd6b8fe58"
+      },
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n48_m6_r40_tanh_k60_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 5.950827083084732,
+      "setup_seconds": 1.0386217089835554,
+      "speedup_vs_fine_fem": 116.35344074849114,
+      "trajectory_sha256": "0f02d04dbecc8a7d6f4078816852a15f8c827c1bb1cd894b8b81d1c865d4a39b",
+      "protocol_sha256": "2a8ccbdf20a0bb645f05045516dce0a3261e8f0e1bf2180413e509cb0d26d0fb",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.0008333333333333334,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 40,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "2b490c47cdd50edb94d987a8733403416935450d0b87483e5eb40839e39dde32",
+      "fit_manifest_sha256": "930cbfd590477df2cefce130e9a286b848d851cf609769c8ef9078db77a6f192",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n48_m6_r40_tanh_k80_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 7.745360334170982,
+      "setup_seconds": 1.0196721660904586,
+      "speedup_vs_fine_fem": 89.39535109315557,
+      "trajectory_sha256": "39ee22ca897493d42654286c760156a52db6a842b1f800c9d823e6d9a6df9964",
+      "protocol_sha256": "8e47fbee383490e2046f84ea69736278d4c69a8aae6bc28d4b42fa5ab0df82c7",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.000625,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 40,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "2b490c47cdd50edb94d987a8733403416935450d0b87483e5eb40839e39dde32",
+      "fit_manifest_sha256": "930cbfd590477df2cefce130e9a286b848d851cf609769c8ef9078db77a6f192",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n56_m7_r24_tanh_k80_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 7.645089332945645,
+      "setup_seconds": 1.002518333029002,
+      "speedup_vs_fine_fem": 90.56783724323533,
+      "trajectory_sha256": "ee352d01ff2a0dfde340139fee3a66dfc1cc999f6f04f39f5b5a2529a9cf5c11",
+      "protocol_sha256": "4d85559bbc7fb3e4e802e2876aa8f9891cc71c52b2a39cf7041efbccec221b4e",
+      "mesh_rows_columns": [
+        56,
+        224
+      ],
+      "dt": 0.000625,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 7,
+      "learned_coordinates": 24,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "d243433b508d1127922697b9584e38ce563210c6b2e886f8bdd02bb39a46869f",
+      "fit_manifest_sha256": "e40586bcf42de6e950001bc665e1c90bd4d6f3bdca5498828b0e23e93fd332dd",
+      "patch_cells_rows_columns": [
+        7,
+        7
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n56_m7_r48_tanh_k90_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 11.697618084028363,
+      "setup_seconds": 1.1720250830985606,
+      "speedup_vs_fine_fem": 59.19146970284493,
+      "trajectory_sha256": "ea52bf1e2b99910dd20b0d5ea90f2d2beb1628cfcf7f5bfeef231fc4b6b5a7d1",
+      "protocol_sha256": "9c025fc9ee5b2dcb075bd4112b13710822068918a02a9af0e188560bb8809b15",
+      "mesh_rows_columns": [
+        56,
+        224
+      ],
+      "dt": 0.0005555555555555556,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 7,
+      "learned_coordinates": 48,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "afb0e53b335309c1dce00c44305a1ff48267f35a2845da9aa38fd61264318d04",
+      "fit_manifest_sha256": "b7f5ca22abd35838ed8f4ec07c482b4ec58f2ccb2c3f8ad6dde5e04cf4a4e0ca",
+      "patch_cells_rows_columns": [
+        7,
+        7
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n56_m7_r64_tanh_k90_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 12.135574582964182,
+      "setup_seconds": 1.3626450831070542,
+      "speedup_vs_fine_fem": 57.055329492861425,
+      "trajectory_sha256": "46e8e829042fb60cdd3abdce300cd35c50c351a3042fbe6487c86d979a56d70c",
+      "protocol_sha256": "630fa223ae97bcc1775ae393f109feea46249ab81000d0f52e559a3a0b7c8ebf",
+      "mesh_rows_columns": [
+        56,
+        224
+      ],
+      "dt": 0.0005555555555555556,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 7,
+      "learned_coordinates": 64,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "c025d00f68bb7a03cd5c8193ee3d3b7af3a8efce0ff4c797d632fdd9c8a90aff",
+      "fit_manifest_sha256": "4daca797c0691411a2da1b927a392d69d0a64bca8887c2bcef7de9d97795786f",
+      "patch_cells_rows_columns": [
+        7,
+        7
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n56_m7_r76_tanh_k100_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 15.98002904211171,
+      "setup_seconds": 1.3004434169270098,
+      "speedup_vs_fine_fem": 43.32903304440537,
+      "trajectory_sha256": "95caa2eacf23e1cd475dda0fb653689b4fa2f5fbc665b254e7a43ce367202056",
+      "protocol_sha256": "4383ecad5eff517ee9518a9c01ed41241b54169f9e25a43b0eb1fc54f7180fe6",
+      "mesh_rows_columns": [
+        56,
+        224
+      ],
+      "dt": 0.0005,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 7,
+      "learned_coordinates": 76,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "f17b13006c3e24e846a65cb0692bbf0e45e690ed0fb636008442802758471873",
+      "fit_manifest_sha256": "fda59797c1a6f719b06aadf7e28850def53e176b9360ed41ee5a6dba0350a42a",
+      "patch_cells_rows_columns": [
+        7,
+        7
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n60_m6_r32_compact_k90_s3": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 8.446095625171438,
+      "setup_seconds": 1.0957304169423878,
+      "speedup_vs_fine_fem": 81.97861321303256,
+      "trajectory_sha256": "0f25ded395ecf24b0bbcff8422043012f5fe887e8f2cea983fd691de8bf31548",
+      "protocol_sha256": "c75454f675b2f0f0d9877e2d49af142147376c1c03a728790e3e62259561bc37",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005555555555555556,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 6,
+      "learned_coordinates": 32,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "48a1964f4846b993d3dd785744153ae492226819c564be2a934ca59a24aebdb5",
+      "fit_manifest_sha256": "b2e3d91b77f70b03609b793aad282badef33571d0819509d040258e5582ccdac",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "ae_n60_m6_r32_compact_k100_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 13.199368624947965,
+      "setup_seconds": 1.16779875010252,
+      "speedup_vs_fine_fem": 52.456994428318374,
+      "trajectory_sha256": "ced085741c3a38bb4ff655b245049371fbbc7f044cb3c4eea6c17c347ef501e0",
+      "protocol_sha256": "208c0ef58da3df44d33bc96d080cfac34104a80e9b5c3fd778123e7e94fbeb47",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 32,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "48a1964f4846b993d3dd785744153ae492226819c564be2a934ca59a24aebdb5",
+      "fit_manifest_sha256": "b2e3d91b77f70b03609b793aad282badef33571d0819509d040258e5582ccdac",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "ae_n60_m6_r32_compact_k128_s4": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 8.717246499843895,
+      "setup_seconds": 1.152382249943912,
+      "speedup_vs_fine_fem": 79.42865977560861,
+      "trajectory_sha256": "e1841d36040707596f25e43cf9bc60a9ade60f18b66123a97b5253c6b958d82a",
+      "protocol_sha256": "c23595111d22051d632770c5defa3eb1d2f91a1021f311780abbcebb3b68d848",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.000390625,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 4,
+      "m": 6,
+      "learned_coordinates": 32,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "48a1964f4846b993d3dd785744153ae492226819c564be2a934ca59a24aebdb5",
+      "fit_manifest_sha256": "b2e3d91b77f70b03609b793aad282badef33571d0819509d040258e5582ccdac",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "ae_n60_m6_r31_projected_k95_s3": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 8.182269500102848,
+      "setup_seconds": 1.229293833952397,
+      "speedup_vs_fine_fem": 84.62190183389983,
+      "trajectory_sha256": "9cded2ca5067dc04412f65ec320adb523e2fea455692a7209fb46bac3776d278",
+      "protocol_sha256": "1837ff15ee358f38f8726813cb723fd954d1836d68f3ee0d9ce2160d3c76a095",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005263157894736842,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 6,
+      "learned_coordinates": 31,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "3f069e4ebbbc588e35d36d55f0f24c7d624ce105b378fbe341e4e886dc4f2b18",
+      "fit_manifest_sha256": "d99551dc6656e88b13f21353d9e13f9b979f42b68cca3e320fd90ac22f197955",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "ae_n60_m6_r34_tanh_k100_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 13.99000829202123,
+      "setup_seconds": 1.2124679170083255,
+      "speedup_vs_fine_fem": 49.492408579278994,
+      "trajectory_sha256": "892eb67e3f3ef11d9465aaf0b19b0cd7db8bd79ac286f6ce07382cdf90f64feb",
+      "protocol_sha256": "73a19004202227f5e7b937893576eefa609dc5e1c55d44e1ac9edeb0fbb8342c",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 34,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "4405d0613adb6c45aa16922cf55e1fe1a1177020d8ccb0cc19bfff0dc9b35750",
+      "fit_manifest_sha256": "ceca89f78cf38ed9670da715e0cf923b43644d2b67442a772f9da283da49ff25",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "ae_n60_m6_r40_tanh_k100_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 15.027747499989346,
+      "setup_seconds": 1.2528352499939501,
+      "speedup_vs_fine_fem": 46.074716547952825,
+      "trajectory_sha256": "ff063a588b54dca1aef4071a9288acf403a2d026c6e3469c16d3fe59a350713b",
+      "protocol_sha256": "bf3fde444c9d311d85c5a4127d550e1d5ed6c272c9e297203d2ce56a514cb9d2",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 40,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "5e97b526a026693ce68947a8f605c91b889bfa6f686f19996206dbcd421501f1",
+      "fit_manifest_sha256": "a5f3e3cc4154f1739161132adb5eb76554a64bd35c7def8d641a89ba2da98bbb",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "ae_n60_m6_r40_tanh_k96_s3": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 9.94836545898579,
+      "setup_seconds": 1.2141979159787297,
+      "speedup_vs_fine_fem": 69.59929339857645,
+      "trajectory_sha256": "dd949509d6d4c56d87c6d2c9c03fbbe0fcad380cdb583011d88ecca9ffce6c9e",
+      "protocol_sha256": "4450e9f12a25bd7a1504a4ad7aef139af9f030ed896953aa47f909ede33fc3e0",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005208333333333333,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 6,
+      "learned_coordinates": 40,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "5e97b526a026693ce68947a8f605c91b889bfa6f686f19996206dbcd421501f1",
+      "fit_manifest_sha256": "a5f3e3cc4154f1739161132adb5eb76554a64bd35c7def8d641a89ba2da98bbb",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "ae_n60_m6_r44_tanh_k100_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 14.231330875074491,
+      "setup_seconds": 1.4185537500306964,
+      "speedup_vs_fine_fem": 48.65315918055988,
+      "trajectory_sha256": "03233d399599931748a7fe173727f73aba0f351ae6a4d4e91f1fd4eb75578fef",
+      "protocol_sha256": "9d2850a426c0d37d1f3f72042b3daee7b175040d8ce380661a48a6d41ac36059",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 44,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "4e09cd329ba1370efed2840350ab270946baf0d4c891daf5fa4a1a0968a03415",
+      "fit_manifest_sha256": "4544acf3e6ae9107bf48daccd3aa2ead49ca78b0e28ee472d8eff9bde61efab1",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "ae_n60_m6_r48_tanh_k100_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 15.138938707998022,
+      "setup_seconds": 1.278783166082576,
+      "speedup_vs_fine_fem": 45.73631083204107,
+      "trajectory_sha256": "5096a0ca01677ddcc929b99d8071d8cd750d611dc18969deb844b34cee50158f",
+      "protocol_sha256": "512bc8a6690c8aa0e3899df008c9621584002f215caf8ba8271fea7d35d18dab",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 48,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "da536cad92efc789c31a4e09ec25127fc44858fcc80abe279e7fc61c92c76bb7",
+      "fit_manifest_sha256": "2b0f8b3ac8454f4efef2a9739d49875c9c2b1d6b0103c28f6b607e3977d7347c",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "ae_n60_m10_r64_tanh_k100_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 12.590658500092104,
+      "setup_seconds": 1.2163289580494165,
+      "speedup_vs_fine_fem": 54.99308923446305,
+      "trajectory_sha256": "de371c68cd6816d72e061dad01de44b7cbbee72d5cbe2d47021196d948fe3b0f",
+      "protocol_sha256": "21fc96b0061bd8a67963b47fadbb8f3be10a5bc4b62997fd7b172df1d477213b",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 10,
+      "learned_coordinates": 64,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "fd85db3864f3ae5c5ea12e14e2ab6a578ab102c171eb051ba44284fddae8f3da",
+      "fit_manifest_sha256": "f6462e48a24b0e79db9e3fc9b75a09783cb81bbc00c82342b04b46795fdbf7b4",
+      "patch_cells_rows_columns": [
+        10,
+        10
+      ],
+      "tile_grid_rows_columns": [
+        6,
+        24
+      ]
+    },
+    "ae_n60_m10_r80_tanh_k100_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 13.858240708010271,
+      "setup_seconds": 1.3548765000887215,
+      "speedup_vs_fine_fem": 49.962994654581124,
+      "trajectory_sha256": "49f81f0e583023779ecc365aca8e192a7b412de65852863d56214cbb439c3ef4",
+      "protocol_sha256": "da9ff4aede1f8aee1092e5a830c43255daf5b33af1fb9f4672212135b83bf210",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 10,
+      "learned_coordinates": 80,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "b85b3260dc77b8bdb438c9ed78b76ad5f4ea2dcaf8abca73b8904cc70d9fce44",
+      "fit_manifest_sha256": "495fd643dfc08ae2b013be3a51368b10a9dc21c7be19f829519c9cd501bb7fb5",
+      "patch_cells_rows_columns": [
+        10,
+        10
+      ],
+      "tile_grid_rows_columns": [
+        6,
+        24
+      ]
+    },
+    "ae_n64_m8_r48_tanh_k85_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 11.410720166983083,
+      "setup_seconds": 1.2690071249380708,
+      "speedup_vs_fine_fem": 60.679711384008236,
+      "trajectory_sha256": "e9b6707e8869e007df8e4e1c5a4c74552494457e50e207b132b0d25a81988bb2",
+      "protocol_sha256": "92da6a3f23feca1635c79b2c4929d154a8c398ecc6e9952fd5475ea2b04d0818",
+      "mesh_rows_columns": [
+        64,
+        256
+      ],
+      "dt": 0.0005882352941176471,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 8,
+      "learned_coordinates": 48,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "aac471494fe51ef90fd451234f762491b451c2eff8fdaa88eb1c17568eac76c3",
+      "fit_manifest_sha256": "16e8c006144d5d2e536024ba347edd13999e356eadd9f921846cf7dc92236c88",
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n64_m8_r64_tanh_k90_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 13.805692584021017,
+      "setup_seconds": 1.3376657909248024,
+      "speedup_vs_fine_fem": 50.15316705064202,
+      "trajectory_sha256": "561ec0a3927c308d744088b61de238450710b73b44823718138c591d17969819",
+      "protocol_sha256": "ce00312a0562aeab165cd8bab488996fcbb1eb9e8ea68fe646e39667ccfe4d92",
+      "mesh_rows_columns": [
+        64,
+        256
+      ],
+      "dt": 0.0005555555555555556,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 8,
+      "learned_coordinates": 64,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "0c85188ff84809ba55c460570a15b1d51ffa50c7a7ec9e88f5fa8a0bd4c436cc",
+      "fit_manifest_sha256": "9643ef0aefa53c7f882397dc17ca63754d3ac7c8e0a893bf8402fd98207554f6",
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n64_m8_r96_tanh_k80_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 15.34837666596286,
+      "setup_seconds": 1.6562709170393646,
+      "speedup_vs_fine_fem": 45.11221098396069,
+      "trajectory_sha256": "893b83440074c6fc473a829b1270c9f97183e83ef579d3af82b9770efb10be51",
+      "protocol_sha256": "ed3aa46828fc16c6f99cdc52ad9b8d49f53aa622ee60194cdd090325be84518c",
+      "mesh_rows_columns": [
+        64,
+        256
+      ],
+      "dt": 0.000625,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 8,
+      "learned_coordinates": 96,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "5be797efb8a388b8304ce97e4fbbe625423b4a03591ebca9e56846ff7718d1e8",
+      "fit_manifest_sha256": "012573433ad60d3c65a353a6e193bdbc991e49a58d7f8932ad6a1dc003e422e7",
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n64_m8_r96_tanh_k96_s3": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 12.770864249905571,
+      "setup_seconds": 1.6781950830481946,
+      "speedup_vs_fine_fem": 54.217098613458006,
+      "trajectory_sha256": "b1a28ead4ff28d975dd029409fa9de9beca1f82f94f2e27dfe4f273f09ed8be1",
+      "protocol_sha256": "05030e0c0e52dae467aea303537ba64454fbf4f9db8eddd496d2f25678987a0a",
+      "mesh_rows_columns": [
+        64,
+        256
+      ],
+      "dt": 0.0005208333333333333,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 8,
+      "learned_coordinates": 96,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "5be797efb8a388b8304ce97e4fbbe625423b4a03591ebca9e56846ff7718d1e8",
+      "fit_manifest_sha256": "012573433ad60d3c65a353a6e193bdbc991e49a58d7f8932ad6a1dc003e422e7",
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n64_m8_r96_tanh_k100_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 19.36996987485327,
+      "setup_seconds": 1.6991646669339389,
+      "speedup_vs_fine_fem": 35.74601359164276,
+      "trajectory_sha256": "fb0bd838e52dc487178835a1422c91896102b360b090bd5fb4fc4252f1fe8dd8",
+      "protocol_sha256": "116bdc5a2ccbc2e0dffc75b55ea2daa982f45516bdef3f2b275eb820cf9bffaf",
+      "mesh_rows_columns": [
+        64,
+        256
+      ],
+      "dt": 0.0005,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 8,
+      "learned_coordinates": 96,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "5be797efb8a388b8304ce97e4fbbe625423b4a03591ebca9e56846ff7718d1e8",
+      "fit_manifest_sha256": "012573433ad60d3c65a353a6e193bdbc991e49a58d7f8932ad6a1dc003e422e7",
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n64_m16_r96_tanh_k90_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 13.408268457977101,
+      "setup_seconds": 1.4635379160754383,
+      "speedup_vs_fine_fem": 51.6397183265137,
+      "trajectory_sha256": "71d207c0ec11ace13a5aabc79b1983b4c2ddbc35374cffd8b7932469a3082c79",
+      "protocol_sha256": "0a8e02ab6ac7d4fa54f3c5d2d8a2c8f24cc9c9330c7c1891d01ec6bd66d81f1a",
+      "mesh_rows_columns": [
+        64,
+        256
+      ],
+      "dt": 0.0005555555555555556,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 16,
+      "learned_coordinates": 96,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "cb998b0d82711c5dd9ee06bbd2cf29597a8d32e7ced94586c6856e71d06022ea",
+      "fit_manifest_sha256": "d3bb1f8c2073dea51196913c5ca295703fba9a83ad3bc50d1d9365e4378fb52b",
+      "patch_cells_rows_columns": [
+        16,
+        16
+      ],
+      "tile_grid_rows_columns": [
+        4,
+        16
+      ]
+    },
+    "ae_n96_m12_r96_tanh_k100_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 32.978970624972135,
+      "setup_seconds": 2.501333207823336,
+      "speedup_vs_fine_fem": 20.995173387610876,
+      "trajectory_sha256": "c6fc60371bf305b6d0fa9b3fe78ccf7b921ee85c668a5ddc62b2fb94b38ee35c",
+      "protocol_sha256": "9a0f47ba748a36655e5cc32c8c5613faea43f9692dba904ee69c1d9d1cca6ba1",
+      "mesh_rows_columns": [
+        96,
+        384
+      ],
+      "dt": 0.0005,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 12,
+      "learned_coordinates": 96,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "97cac864334510dac9e94803795263e1b08ccdc49589802b5f60d8ac2bb8c86a",
+      "fit_manifest_sha256": "a0c878e1646d598c7728546cf34c0350d89f9653766302b5ed55d30a5f1888dd",
+      "patch_cells_rows_columns": [
+        12,
+        12
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n128_m8_r96_tanh_k200_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 150.95539008290507,
+      "setup_seconds": 5.116363708861172,
+      "speedup_vs_fine_fem": 4.586780280160572,
+      "trajectory_sha256": "0045975db1ca7cba578e4c6ae8217c6d7e219009f855cee009ebe50d7c41170f",
+      "protocol_sha256": "05a2027af42e0c543449db092273a988a16b829e68b2413a710b31cedb82455f",
+      "mesh_rows_columns": [
+        128,
+        512
+      ],
+      "dt": 0.00025,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 8,
+      "learned_coordinates": 96,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "7f5bd98fb40996c41d299e6006a65d5c076fe7b1853c551b965419e1b488f02f",
+      "fit_manifest_sha256": "0fc4a1617ffdb09ca62c926a8f45fa11c08b29cdf0def76ec812ccc271a37387",
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        16,
+        64
+      ]
+    },
+    "ae_n128_m8_r48_tanh_k200_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 105.38924133311957,
+      "setup_seconds": 3.2504749160725623,
+      "speedup_vs_fine_fem": 6.569923055311175,
+      "trajectory_sha256": "47bf267846e974d5626ffc729abb4c7edb5a28bf0faa9988ef996b45f503fb4a",
+      "protocol_sha256": "cce0106b36554c45e395cb0e2922238faeea388983dcaed5e0d2a03b7f4daf6d",
+      "mesh_rows_columns": [
+        128,
+        512
+      ],
+      "dt": 0.00025,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 8,
+      "learned_coordinates": 48,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "2a156ddc48153eb20b4310e93440a7a9625e556f6db609826a371aafe35950f5",
+      "fit_manifest_sha256": "b2e0048ca064f0dbe8412e1a7e07d817ece836dde0b0529446ac43e3e2f22423",
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        16,
+        64
+      ]
+    },
+    "ae_n128_m8_r96_sine_k200_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 143.5447724161204,
+      "setup_seconds": 5.046279415953904,
+      "speedup_vs_fine_fem": 4.8235766079243,
+      "trajectory_sha256": "54bfcac68a68d01c4fcfe2d7c6ab8d17a17c00013dea79e5a6b9a53e5e1468c1",
+      "protocol_sha256": "8079163cd9ef0a7bb00171b2f320e2d283bab230fd3ada5d51a09099c14a06ee",
+      "mesh_rows_columns": [
+        128,
+        512
+      ],
+      "dt": 0.00025,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 8,
+      "learned_coordinates": 96,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "64322a2425d48178811cf25a8066d3b406777e05e2686a6412e3407297bcb332",
+      "fit_manifest_sha256": "ce4de18282d677cd776dbd108892b373a1a81896dabff4f706fee8aeef17d32d",
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        16,
+        64
+      ]
+    },
+    "ae_n128_m8_r96_softsign_k180_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 122.27265037503093,
+      "setup_seconds": 4.875446832971647,
+      "speedup_vs_fine_fem": 5.662748000411458,
+      "trajectory_sha256": "aefe7b066eddd054725f114eba7a4c802a38744e1064e0b3cf2fed4519b9928d",
+      "protocol_sha256": "aba173651b43e6a51f3d1a25fb9863fa54ea39bd54a604c0ec3f3b0ab929742a",
+      "mesh_rows_columns": [
+        128,
+        512
+      ],
+      "dt": 0.0002777777777777778,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 8,
+      "learned_coordinates": 96,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "813964c1ff714ca1d16ac89373bc2a384d20b943f80649b1b65aa0a496f20e25",
+      "fit_manifest_sha256": "bdb10efd6bc1c02c430684966ec49d466e2fdc7b6d963a15a19bc2e81706c7d1",
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        16,
+        64
+      ]
+    },
+    "ae_n128_m16_r128_sine_k160_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 89.54976299987175,
+      "setup_seconds": 4.545793666969985,
+      "speedup_vs_fine_fem": 7.732004901198984,
+      "trajectory_sha256": "16201ab12f3c1c807d022623709d74dac443f5c96828296b84dbea1ef5c656b9",
+      "protocol_sha256": "43a8dce7c5c653996854cbb7666a487541a890f111a194ba0b907772d0e02d6c",
+      "mesh_rows_columns": [
+        128,
+        512
+      ],
+      "dt": 0.0003125,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 16,
+      "learned_coordinates": 128,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "5df02bf01d6e00968644688b621f6dc28c18c0708e512e6e176356fee59ac80b",
+      "fit_manifest_sha256": "50bc3cba44c535e0b036305fd9688dc6fb79c25e2d39e01c5263f376d68d2783",
+      "patch_cells_rows_columns": [
+        16,
+        16
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n128_m16_r128_sine_k180_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 102.19644162501208,
+      "setup_seconds": 4.539397208020091,
+      "speedup_vs_fine_fem": 6.775179207871308,
+      "trajectory_sha256": "b7c46fb123e4e43f2734cbc6bea1d0a58ecaab8cd8662b623b02942b6db6c161",
+      "protocol_sha256": "097a475171de800d0d1fe4de43f0a02cf42cb253c634f671daeaa1d9ac2fee41",
+      "mesh_rows_columns": [
+        128,
+        512
+      ],
+      "dt": 0.0002777777777777778,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 16,
+      "learned_coordinates": 128,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "5df02bf01d6e00968644688b621f6dc28c18c0708e512e6e176356fee59ac80b",
+      "fit_manifest_sha256": "50bc3cba44c535e0b036305fd9688dc6fb79c25e2d39e01c5263f376d68d2783",
+      "patch_cells_rows_columns": [
+        16,
+        16
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n128_m16_r96_sine_k160_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 79.35991070792079,
+      "setup_seconds": 3.7592599999625236,
+      "speedup_vs_fine_fem": 8.724798204027067,
+      "trajectory_sha256": "4c17bd9254322c37066f2ff53088713f9c253806ea28b97667e6d645f51bb582",
+      "protocol_sha256": "f47d58037983f731fdc7fc86e58bde224733f7597729bce23113b13b626f502b",
+      "mesh_rows_columns": [
+        128,
+        512
+      ],
+      "dt": 0.0003125,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 16,
+      "learned_coordinates": 96,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "e4c8da4affaef4984467e91f7e1ecf0c0689bd1083e8c212ce9db64364e2ea45",
+      "fit_manifest_sha256": "8a2ff69d7189a90771cbc6d92073648a6c42eecf259aff82beba848b741f4447",
+      "patch_cells_rows_columns": [
+        16,
+        16
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n128_m32_r128_sine_k160_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 96.54010037495755,
+      "setup_seconds": 4.258948083035648,
+      "speedup_vs_fine_fem": 7.172140941711966,
+      "trajectory_sha256": "5413a0ed0d5b4db091199b850088db1f427d50ed65707811adda6d86f195a562",
+      "protocol_sha256": "ca842a7efd7a690df82af634214a13eb5ded63390ae61a1d84f3ad8bd9a16a47",
+      "mesh_rows_columns": [
+        128,
+        512
+      ],
+      "dt": 0.0003125,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 32,
+      "learned_coordinates": 128,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "5e1de382b012ae0d5dacc5fe666cec7ef6ac0689d0a1d813f8865d710dcebd82",
+      "fit_manifest_sha256": "0903c965aba6b2ffa8ac3154058f35b43ce260933955e06efa38de3c3bda1f36",
+      "patch_cells_rows_columns": [
+        32,
+        32
+      ],
+      "tile_grid_rows_columns": [
+        4,
+        16
+      ]
+    },
+    "ae_n48_m6_r24_tanh_w4_anchored-band_k65_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 4.560976207954809,
+      "setup_seconds": 0.9522089171223342,
+      "speedup_vs_fine_fem": 151.80943176344587,
+      "trajectory_sha256": "61cc29d47a188683b51340b6b688e4942b3599804a2a25d7ffb1c66a9d15eea0",
+      "protocol_sha256": "385ce79c90cc3c9415ffe21963b8f85bdd8450f8004ac74d2ccbbabc8e72c57d",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.0007692307692307692,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 24,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "fc1caf18f8e2bc9c38958c37d2ce19b7f8c1f08958d649d978c263271af81c5d",
+      "fit_manifest_sha256": "124e9fc412eeb6169115e8487067665c4a71c6facf41883a063f7b864b947983",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n48_m6_r40_silu_w8_modal-band_k80_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 6.8951596659608185,
+      "setup_seconds": 0.9298247909173369,
+      "speedup_vs_fine_fem": 100.41815417768605,
+      "trajectory_sha256": "de3c6112d3756a1717775a88ecf82c7a669c5a05185f16398d1164458a2636b7",
+      "protocol_sha256": "b2015df6e5c9962f768b7cce2eff2205946402b02d18dde73da2af748cfeace2",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.000625,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 40,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "b34b5605cff4b90242616284b2574749c529737eac0d894417c62993ff93196a",
+      "fit_manifest_sha256": "373c072ceb6543d18f42617488010b34e3e79c94397a20c984f935e0142c01a6",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n56_m7_r64_softsign_w24_anchored-band_k90_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 12.084803374949843,
+      "setup_seconds": 1.152262083021924,
+      "speedup_vs_fine_fem": 57.29503285518615,
+      "trajectory_sha256": "62132b98ccd46ad0a8ef626b1f5fafcaf4dff9136e3c1efc4062cf46c45387eb",
+      "protocol_sha256": "3aefdf91ca57aa777ea5d0f1d68169fa469d147a0cedb8c0b252951def081b5c",
+      "mesh_rows_columns": [
+        56,
+        224
+      ],
+      "dt": 0.0005555555555555556,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 7,
+      "learned_coordinates": 64,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "19024c39f7150b5efecf678c271d4665eb9a9066a8d848f940fdf27b80c9f60a",
+      "fit_manifest_sha256": "aa02e65eac83ebe2417c0488a069df58f9b31c93767db6e2fced384c8b3bc526",
+      "patch_cells_rows_columns": [
+        7,
+        7
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n60_m6_r32_tanh_w4_anchored-band_k90_s3": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 8.147100000176579,
+      "setup_seconds": 1.210651749977842,
+      "speedup_vs_fine_fem": 84.98719868434274,
+      "trajectory_sha256": "fb406bae7409c00dbffd42d53e375f0b8864163a2cc70deb90048417cb54a866",
+      "protocol_sha256": "a0fe6f4187e61902e497ec8180b7eedebeb3f59e586f25669273665ca65e6b73",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005555555555555556,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 6,
+      "learned_coordinates": 32,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "8c2a5517b7c846a8731366ad465c3ab571b669489e53312162811a2c53e090e4",
+      "fit_manifest_sha256": "376c338d71f1b8d1613204039b3bcafe32c61337d142f3418e9f3643f9a0d457",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "ae_n60_m6_r32_tanh_w8_anchored-band_k90_s3": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 8.76146849989891,
+      "setup_seconds": 1.2401377910282463,
+      "speedup_vs_fine_fem": 79.0277573244947,
+      "trajectory_sha256": "4ad3729b305e667da6887cf2a6b17282439a1313f968c684b6ae18d276b1207c",
+      "protocol_sha256": "afee31113c51ff89bcf662f782f56c3ba77e7078d83a8b215fbe8821c736ac07",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005555555555555556,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 6,
+      "learned_coordinates": 32,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "a05164f619b8f1169072ef5ad1cbaf3e20ee6cb1361c830ef683354f31b58f3a",
+      "fit_manifest_sha256": "db55d528e1fffc924c26f0d68c3d3de6a1710c7f0812fe6a964769e906a4d7d8",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "ae_n60_m6_r32_tanh_w12_anchored-band_k90_s3": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 9.062834416981786,
+      "setup_seconds": 1.4103837909642607,
+      "speedup_vs_fine_fem": 76.39985180781962,
+      "trajectory_sha256": "ca54c4689eb88a2c782da6a40aadbb8771fb27c056c4a7e7b9b5263d79e666fa",
+      "protocol_sha256": "eb732f09078c467c60b8ff4b124ccc5c01f426146b555d671f28cbbc559cc3bb",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005555555555555556,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 6,
+      "learned_coordinates": 32,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "c3844bc864cfb484a833c2a0ebbe3a1df7cba7a0353d05d8f0047e093958e323",
+      "fit_manifest_sha256": "b4798857553d719502b98837010a6dbacde3780a9675129909ff9352ad3f505a",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "ae_n60_m6_r32_tanh_w8_modal-band_k90_s3": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 8.42403949983418,
+      "setup_seconds": 1.2122703751083463,
+      "speedup_vs_fine_fem": 82.19325258741308,
+      "trajectory_sha256": "c999acfa01f09a6d609008eddbfcfe52be7358846e85e99761bc6bae56b021f5",
+      "protocol_sha256": "38a5e4b0a9b4cdd63c25e13b856075a6b145615bcdb9e47e99664eaf013a313c",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005555555555555556,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 6,
+      "learned_coordinates": 32,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "c2aa3556381870fb9c823c17ee7acebea1c3bff8c41b31ec8fae338372fc8c71",
+      "fit_manifest_sha256": "99196033110ff7f99e128a762f7c4c025801ad52dbd54204aece4b433b1c20be",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "ae_n60_m6_r32_tanh_w8_random_k90_s3": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 8.040404082974419,
+      "setup_seconds": 1.10783416708,
+      "speedup_vs_fine_fem": 86.114976221453,
+      "trajectory_sha256": "a5d515c70ad57bc9f65cf3bb3c022e33d7c9bff6297c816329c7771db962aa9d",
+      "protocol_sha256": "691b89d1f5c7555132d24bf58100e6029283084d589e307fdddd25f7f1b0888d",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005555555555555556,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 6,
+      "learned_coordinates": 32,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "b33ba4cb444cfd7556eea805cd4fee222da715214a336dfc1c9ac344e8524ad1",
+      "fit_manifest_sha256": "85bd19b28c4daf4533571b4ad7985a34ed069640d0e151cdf09b582792c1bb8e",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "ae_n60_m6_r40_silu_w16_modal-band_k100_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 13.618163000093773,
+      "setup_seconds": 1.1790884998627007,
+      "speedup_vs_fine_fem": 50.843803706230275,
+      "trajectory_sha256": "354b672f461de2b4a2ddf475b0d3ae91238c21c7cefe3e819b606af6f23d1473",
+      "protocol_sha256": "939536530509c8502097702f193ce5b21dc74983ce44135bc53c85b665e7c766",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 40,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "1a01088cb36b823e3bb6804a9225d4f3874a7f027f454d46ee9ee67146a80d41",
+      "fit_manifest_sha256": "5eb5df4cc3984f89455978c9da9cab1211d77a889d002046d5f127a8ccc2c487",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "ae_n64_m8_r64_tanh_w12_anchored-band_k90_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 13.527645207941532,
+      "setup_seconds": 1.3265015410725027,
+      "speedup_vs_fine_fem": 51.184015826326984,
+      "trajectory_sha256": "399f9238b0d1750f36f72aa8883d29200d8b44bbfefa394bd9612b65e6a0d21b",
+      "protocol_sha256": "7d2ef4798e230883ebf484a889c62767947503940f1c41cc90ec5ab572a7c612",
+      "mesh_rows_columns": [
+        64,
+        256
+      ],
+      "dt": 0.0005555555555555556,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 8,
+      "learned_coordinates": 64,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "88195f10b30c13196aa872008cd52027230b9e80eb7bd311158da37a1fa8b132",
+      "fit_manifest_sha256": "e814017d94b306ce54323ace31f7dc754bda6f7e2891829e767ac62387b0407b",
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n64_m8_r64_sine_w12_anchored-band_k90_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 13.446637165965512,
+      "setup_seconds": 1.3190825418569148,
+      "speedup_vs_fine_fem": 51.49236927197918,
+      "trajectory_sha256": "c3ed2e6ca3e050e1d858d9ad60548705b4055fac4056d163b03bb8e1902db2c2",
+      "protocol_sha256": "517d151eca141e19883b3db5a4c154c0802869d556ce119cc0d254aaaeddac35",
+      "mesh_rows_columns": [
+        64,
+        256
+      ],
+      "dt": 0.0005555555555555556,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 8,
+      "learned_coordinates": 64,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "c488aa1265fdd2020b273953114741767b49c56e54e8370d9bf010c7fd3a3441",
+      "fit_manifest_sha256": "5988ba873d7d91dbea93e7dd86c44a6839b019ac781d12ea1aee7a1732f900e7",
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n64_m8_r64_softsign_w12_anchored-band_k90_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 13.275698999874294,
+      "setup_seconds": 1.2795837088488042,
+      "speedup_vs_fine_fem": 52.15538604956108,
+      "trajectory_sha256": "480b3a8e82a4b66d1b72a8bcc247548bf2a646beb882e8e227ccd522dcb984b7",
+      "protocol_sha256": "ec9332707ef4ef2c02f0d877c76d972e0decf19185369865141cffa57c74d7dc",
+      "mesh_rows_columns": [
+        64,
+        256
+      ],
+      "dt": 0.0005555555555555556,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 8,
+      "learned_coordinates": 64,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "1c604fa3ec90cf5ec4baebac3568def487bf245339a10a1caace8b428ca1a913",
+      "fit_manifest_sha256": "b874c4e4bc683513d3705b3777ae62c446999b09bb0bc89c02b74a54b3fc7589",
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n64_m8_r64_silu_w12_anchored-band_k90_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 13.240555666852742,
+      "setup_seconds": 1.3223932499531657,
+      "speedup_vs_fine_fem": 52.2938178606516,
+      "trajectory_sha256": "36d3b6e0114b8046c5c24dbff42c0230bb485bdf7d5427d1b7f00b5269f67ab8",
+      "protocol_sha256": "a2bf4e51c8176cd984bd5af2b7eb02c2ab880a22ef0a4d572fa738f608c1ba62",
+      "mesh_rows_columns": [
+        64,
+        256
+      ],
+      "dt": 0.0005555555555555556,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 8,
+      "learned_coordinates": 64,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "bc69d9915d90eca2af86f1f037e353c6110accf4ed95be3b2169d8a9945ff26f",
+      "fit_manifest_sha256": "7180bcc02dfb89fcfc376a1b3f19fb21997a75b9a696baf290ec33e6077bb0a2",
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n96_m12_r96_tanh_w8_modal-band_k125_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 39.72007687506266,
+      "setup_seconds": 2.616310458863154,
+      "speedup_vs_fine_fem": 17.431970451470168,
+      "trajectory_sha256": "dd04363e322b5bf00f454669ab400b750a75e0d76fb4e1cc253b3a3b8ffc91d6",
+      "protocol_sha256": "2d90b58d7f4bbd71cbd3c60919c30f4d430b02308029f24f0698f321864fc526",
+      "mesh_rows_columns": [
+        96,
+        384
+      ],
+      "dt": 0.0004,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 12,
+      "learned_coordinates": 96,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "7637269eacb3d483f6889b027129f3f64cbcd7311b31980dd521eafc3353b78a",
+      "fit_manifest_sha256": "79eeb5dad2a68e3d8fc4bbbbb930fe61d2b9d91987bb00e4304374bc71a26231",
+      "patch_cells_rows_columns": [
+        12,
+        12
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n96_m12_r96_silu_w12_anchored-band_k125_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 39.461634958162904,
+      "setup_seconds": 2.5463133750017732,
+      "speedup_vs_fine_fem": 17.54613581394423,
+      "trajectory_sha256": "ed89b52b23e0858323851b74041521a51f99530990b8ade0bef853a96aa10a14",
+      "protocol_sha256": "b5687cc6fda7a0c9d616f80734dd65b24b5bac2a806538cefc149a3bdfd971e7",
+      "mesh_rows_columns": [
+        96,
+        384
+      ],
+      "dt": 0.0004,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 12,
+      "learned_coordinates": 96,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "4cc5f797f12a026c63df96acc9699f83f0c5b0b55787fcb7465a568a2e07d8d4",
+      "fit_manifest_sha256": "1a815baf7fd160449e2ffebf6e14e4ca63c652ba2a8caf3796bb18e2db76bd4e",
+      "patch_cells_rows_columns": [
+        12,
+        12
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "ae_n128_m16_r96_silu_w8_modal-band_k180_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 88.82798149995506,
+      "setup_seconds": 3.6903860841412097,
+      "speedup_vs_fine_fem": 7.794832154511651,
+      "trajectory_sha256": "af8be1a6d7c35a272bc04de296f478d2a1ff8fe1c5b32088873f361d96cbf491",
+      "protocol_sha256": "b38df0b67aadc0c1858e636e1c8341bc6ead8b5f3bae0d091796e3abb00b07e0",
+      "mesh_rows_columns": [
+        128,
+        512
+      ],
+      "dt": 0.0002777777777777778,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 16,
+      "learned_coordinates": 96,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "40320e10be7f17dd056402656fc69bb6b05c131ba03e34cd50086daff009b855",
+      "fit_manifest_sha256": "1a2f77311a4783b8f4ec93f018fa02eccfb42658e15467f2ac453530a2364466",
+      "patch_cells_rows_columns": [
+        16,
+        16
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "fem_n24_k50": {
+      "family": "coarse_fem",
+      "status": "completed",
+      "online_seconds": 3.1038736670743674,
+      "setup_seconds": 0.3059060829691589,
+      "speedup_vs_fine_fem": 223.07583383986554,
+      "trajectory_sha256": "6e68e66118351fc5dfac5e2e16810921359076a7d467be3908d3604d84f23bc9",
+      "protocol_sha256": "32351b558d2f29fb2aa5b60f821b6067cbb34b47abad40ba113b591e966c2b8c",
+      "mesh_rows_columns": [
+        24,
+        96
+      ],
+      "dt": 0.001,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 1
+    },
+    "fem_n32_k60": {
+      "family": "coarse_fem",
+      "status": "completed",
+      "online_seconds": 6.644354375079274,
+      "setup_seconds": 0.3435377499554306,
+      "speedup_vs_fine_fem": 104.20865103360094,
+      "trajectory_sha256": "536601bbbf3c180b84d3a244ac98ebc04bec346569e56529ea5e15345f755756",
+      "protocol_sha256": "f573b1c1deb35afb8059122a8b823e3bb6de9f14599844aa82a3a13c190583fa",
+      "mesh_rows_columns": [
+        32,
+        128
+      ],
+      "dt": 0.0008333333333333334,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 1
+    },
+    "fem_n40_k70": {
+      "family": "coarse_fem",
+      "status": "completed",
+      "online_seconds": 11.551123792072758,
+      "setup_seconds": 0.39089479204267263,
+      "speedup_vs_fine_fem": 59.942150987195866,
+      "trajectory_sha256": "32413e1501ef0c9ba50dd2f7a406eb5d220667b70a21bb3fd1a4ddeec341e369",
+      "protocol_sha256": "e5cab68eb83135b6d5b5d67dd1b166ba6934b5804b57489edd7a25349e392bdd",
+      "mesh_rows_columns": [
+        40,
+        160
+      ],
+      "dt": 0.0007142857142857143,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 1
+    },
+    "fem_n48_k80": {
+      "family": "coarse_fem",
+      "status": "completed",
+      "online_seconds": 19.573674791958183,
+      "setup_seconds": 0.4609908750280738,
+      "speedup_vs_fine_fem": 35.37400175365573,
+      "trajectory_sha256": "98daaf7806d7131eaaf52de5c4483a47d398c9d13ef93625e0a130d55e071c93",
+      "protocol_sha256": "1a11cf19cb5074b1701dd7fabf72a6773147cd0211914adad8bc06a44eeb76eb",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.000625,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 1
+    },
+    "fem_n48_k125": {
+      "family": "coarse_fem",
+      "status": "completed",
+      "online_seconds": 29.569338500034064,
+      "setup_seconds": 0.4340155830141157,
+      "speedup_vs_fine_fem": 23.416120939446046,
+      "trajectory_sha256": "f7c1ea38cd4a6d00f30c1df9f233d55d808a928627ca2b4c574c118876cd857e",
+      "protocol_sha256": "6060bda11682fb36f3de4bce23549b50bbb8bb9acf6065182721f03da9973eda",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.0004,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 1
+    },
+    "fem_n56_k95": {
+      "family": "coarse_fem",
+      "status": "completed",
+      "online_seconds": 32.78920500003733,
+      "setup_seconds": 0.5635028330143541,
+      "speedup_vs_fine_fem": 21.116681737645898,
+      "trajectory_sha256": "17aeae84d25b4df91d0256ab4eef2bd31e6b80b841ee4bfeb0fc6c7ba03dc604",
+      "protocol_sha256": "fca6a1214af322ff67d898970bfffd002abc02880adf121e50a7463d71c2f639",
+      "mesh_rows_columns": [
+        56,
+        224
+      ],
+      "dt": 0.0005263157894736842,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 1
+    },
+    "fem_n60_k105": {
+      "family": "coarse_fem",
+      "status": "completed",
+      "online_seconds": 40.30609158310108,
+      "setup_seconds": 0.594902333104983,
+      "speedup_vs_fine_fem": 17.178525111735574,
+      "trajectory_sha256": "84815965230d585946c2c6c8c73b9ad8ef46e1282c5adc3a730d845c117212fc",
+      "protocol_sha256": "ee80a893f424967a8e696a52a5faae2c9791328583956cb06a021bde2c9411b4",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0004761904761904762,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 1
+    },
+    "fem_n64_k100": {
+      "family": "coarse_fem",
+      "status": "completed",
+      "online_seconds": 44.25439937482588,
+      "setup_seconds": 0.6924543341156095,
+      "speedup_vs_fine_fem": 15.64588416513652,
+      "trajectory_sha256": "398a8eea8d57c4033e6ceb400a3cf9bd796b9ea9d14d5e3786c536da0a2159b7",
+      "protocol_sha256": "2502be551455eb1886bf172e286dde86dda3e2b706b4b680ea2f275056de0eaf",
+      "mesh_rows_columns": [
+        64,
+        256
+      ],
+      "dt": 0.0005,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 1
+    },
+    "fem_n72_k100": {
+      "family": "coarse_fem",
+      "status": "failed",
+      "protocol_sha256": "8ad0efcddac9f4360fab03551e30f3c6dbdae76b2905176c7172fa415c62189b",
+      "mesh_rows_columns": [
+        72,
+        288
+      ],
+      "dt": 0.0005,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 1,
+      "failure": {
+        "last_saved_time": 5.25,
+        "error": "Nonfinite or physically inconsistent state at t=5.3",
+        "partial_trajectory_sha256": "6dddca5fb1433a3da434a6a79efc63ae69e70b698d75e662efa15af8b0db3257"
+      }
+    },
+    "fem_n80_k110": {
+      "family": "coarse_fem",
+      "status": "failed",
+      "protocol_sha256": "6eb653cf6d2afe60c4c7db9c793ad3db4932ba1010507d59ccca1588be9f7ee3",
+      "mesh_rows_columns": [
+        80,
+        320
+      ],
+      "dt": 0.00045454545454545455,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 1,
+      "failure": {
+        "last_saved_time": 5.2,
+        "error": "Nonfinite or physically inconsistent state at t=5.25",
+        "partial_trajectory_sha256": "d2d7572a62148ad74dbde2672ab3eb58be307bffa4b1e7b312a9de87d6304a72"
+      }
+    },
+    "fem_n88_k130": {
+      "family": "coarse_fem",
+      "status": "completed",
+      "online_seconds": 114.05202600010671,
+      "setup_seconds": 1.0792987500317395,
+      "speedup_vs_fine_fem": 6.07090667916384,
+      "trajectory_sha256": "8eba26d8ff08f3856d4f51d213bbd2418554978514404cae3eba520950070eb1",
+      "protocol_sha256": "e5919e33d64b6364b026b4453c5231f9685f9065cc9e1120be3c5bf705305ae6",
+      "mesh_rows_columns": [
+        88,
+        352
+      ],
+      "dt": 0.0003846153846153846,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 1
+    },
+    "fem_n96_k120": {
+      "family": "coarse_fem",
+      "status": "failed",
+      "protocol_sha256": "8d45edaf5143ca1b21e4acf75f57166d0b6e4ba338ceb39bdeb65fda727c6211",
+      "mesh_rows_columns": [
+        96,
+        384
+      ],
+      "dt": 0.0004166666666666667,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 1,
+      "failure": {
+        "last_saved_time": 4.75,
+        "error": "Nonfinite or physically inconsistent state at t=4.8",
+        "partial_trajectory_sha256": "0ab617172ee5d4058f2b7088cf70edd2be1758e233ea5bdaa02eaea3be8d0eef"
+      }
+    },
+    "fem_n104_k145": {
+      "family": "coarse_fem",
+      "status": "completed",
+      "online_seconds": 193.31403458304703,
+      "setup_seconds": 1.4276406669523567,
+      "speedup_vs_fine_fem": 3.5817327381823563,
+      "trajectory_sha256": "116dee008f1d4d26d563d93eb33a5a9808a06be263800c9d9d5535083c047f05",
+      "protocol_sha256": "421449100076bca4c4cea69ceda9ca801b142047b1dab61c027431151a39af2a",
+      "mesh_rows_columns": [
+        104,
+        416
+      ],
+      "dt": 0.0003448275862068966,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 1
+    },
+    "pod_n48_m6_r24_mass_k60_s2": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 3.8591794171370566,
+      "setup_seconds": 0.8532909580972046,
+      "speedup_vs_fine_fem": 179.41617415908433,
+      "trajectory_sha256": "6929c29af82b80c7ed14a68735d55768dc9e73a89c6522769e8f4cb9f5b16bf8",
+      "protocol_sha256": "30f8c37d3da931fc9b1cbfa4e4e55a91e9b042312e73171c6c09a1cac00932e3",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.0008333333333333334,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 24,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "52e776178d0df5f92607c2ba8e6f27a407c7cf30744b716b05a09e714290e858",
+      "fit_manifest_sha256": "7305a47120e120c210d5431856d9433907f6a039e54a81226d717f9fa049b4ab",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "pod_n48_m6_r32_mass_k60_s2": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 4.084410208975896,
+      "setup_seconds": 0.8762527499347925,
+      "speedup_vs_fine_fem": 169.5224453446424,
+      "trajectory_sha256": "5b67da8f0a70077181d54d3d8ad064ae8831624bc1e7031a6bc94cc076a879f0",
+      "protocol_sha256": "4553968a08dd109f02824c370f40348e1186fc8d3b4abd0c1b3ccc55410fe44f",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.0008333333333333334,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 32,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "52e776178d0df5f92607c2ba8e6f27a407c7cf30744b716b05a09e714290e858",
+      "fit_manifest_sha256": "7305a47120e120c210d5431856d9433907f6a039e54a81226d717f9fa049b4ab",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "pod_n48_m6_r40_mass_k60_s2": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 4.265285374829546,
+      "setup_seconds": 0.9499617500696331,
+      "speedup_vs_fine_fem": 162.33361793380266,
+      "trajectory_sha256": "b30ff0785b10ff6cad3a9e63dcb3a624e7120c61b7ec943d0dfacec0275c4dfd",
+      "protocol_sha256": "9aff909a1ea4af5d435a7f55eee222ade2ab8d09de6ffcc86e4cf3e1c26ffa74",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.0008333333333333334,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 40,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "52e776178d0df5f92607c2ba8e6f27a407c7cf30744b716b05a09e714290e858",
+      "fit_manifest_sha256": "7305a47120e120c210d5431856d9433907f6a039e54a81226d717f9fa049b4ab",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "pod_n48_m6_r64_curl020_k75_s2": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 7.794807457830757,
+      "setup_seconds": 1.0706077499780804,
+      "speedup_vs_fine_fem": 88.82826293812084,
+      "trajectory_sha256": "8d7329115775e58a3e5134dc0a0cf0d9ba013ff0f5ad3da78e0e9e6c751e7000",
+      "protocol_sha256": "b7182f81085ad15568c352ca7fab37899eef10815640048130fd9dee72eca378",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.0006666666666666668,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 64,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "e836e59bc9384886208849c5252fa4e74a3a5d1adc3093ac1ab305ccb03fb9fa",
+      "fit_manifest_sha256": "8578c5bd9fc21ecbea23045d2a5e3ac724466cee02cf756e1491901ae32dd66c",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "pod_n56_m7_r48_mass_k75_s2": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 7.3818687500897795,
+      "setup_seconds": 1.0897129161749035,
+      "speedup_vs_fine_fem": 93.79727950429825,
+      "trajectory_sha256": "1a9815590dc82aee6cceb4b6172adda868dabf5f906c3432917802a23ec42038",
+      "protocol_sha256": "5ebe271467316c27baf2d4690dabd173568e5d41f1a892b9f001d2761c1b3cb4",
+      "mesh_rows_columns": [
+        56,
+        224
+      ],
+      "dt": 0.0006666666666666668,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 7,
+      "learned_coordinates": 48,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "7ff4c7adced05039303455091835047e886f75068f943a5ccc11178aeaf47abe",
+      "fit_manifest_sha256": "cf7374f61770b75bf99c52506f18ecb7c36f22ed36affd0a1350ff7b2d99d5aa",
+      "patch_cells_rows_columns": [
+        7,
+        7
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "pod_n56_m7_r64_mass_k75_s2": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 8.412763708038256,
+      "setup_seconds": 1.141608707839623,
+      "speedup_vs_fine_fem": 82.30341781198963,
+      "trajectory_sha256": "fc7f9ece7145b38297deed85b9a5d40c1c6bf08e1e8b7c636e174aa5f1ca2678",
+      "protocol_sha256": "23738fd3dc5594e8125c7c63c82acd822323514cdf483ef612edb19fe01ebadd",
+      "mesh_rows_columns": [
+        56,
+        224
+      ],
+      "dt": 0.0006666666666666668,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 7,
+      "learned_coordinates": 64,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "7ff4c7adced05039303455091835047e886f75068f943a5ccc11178aeaf47abe",
+      "fit_manifest_sha256": "cf7374f61770b75bf99c52506f18ecb7c36f22ed36affd0a1350ff7b2d99d5aa",
+      "patch_cells_rows_columns": [
+        7,
+        7
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "pod_n56_m7_r80_h1_phase_curl005_k85_s2": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 10.840661915950477,
+      "setup_seconds": 1.3044001669622958,
+      "speedup_vs_fine_fem": 63.870565449278494,
+      "trajectory_sha256": "3a5c587a2ef25b6213e7bdc484ca1a98de4a495246746110514255bf3c7e07fa",
+      "protocol_sha256": "47c89fe96244595c3e06997376380799a0cbae2c3576d0bf45a56a263d93da4f",
+      "mesh_rows_columns": [
+        56,
+        224
+      ],
+      "dt": 0.0005882352941176471,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 7,
+      "learned_coordinates": 80,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "170ac32a2049298eab021c077b8b026fa7c9fea25d9b3edf147e964b9d944f13",
+      "fit_manifest_sha256": "dc0b4df7a5765abcfca23f1d64b119ad83e7c5b260b457a512b02b8bb31cbf1a",
+      "patch_cells_rows_columns": [
+        7,
+        7
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "pod_n60_m6_r32_phase_tangent_k64_s2": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 6.943700792035088,
+      "setup_seconds": 1.041149124968797,
+      "speedup_vs_fine_fem": 99.7161639237748,
+      "trajectory_sha256": "4889c344faa3f346ded94ae8c2e182f13eae0d1b80271dc9cb005b88db2b6401",
+      "protocol_sha256": "7f069a003ad125c692883a617d859147e10b35b3e303608170670ce3592698a8",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.00078125,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 32,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "5e2d6789eff851bfd18fbd0fa66055c2e92fcce9c7b6052ccd037181324ee1fc",
+      "fit_manifest_sha256": "26ce35d994397e8356e4d834da26911c6e9c70f9eb96c313d6a1331f215dff4f",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "pod_n60_m6_r32_phase_tangent_k90_s3": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 6.468547457829118,
+      "setup_seconds": 1.0878082090057433,
+      "speedup_vs_fine_fem": 107.04091002349837,
+      "trajectory_sha256": "600770e87e94006d2f19ff45906ff1082855051293633ea101746c97a218b1c8",
+      "protocol_sha256": "b7efdcc41f438ca5f18aeb2f64878492d9e00088c2afeaf8bd487a7bbab88017",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005555555555555556,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 6,
+      "learned_coordinates": 32,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "5e2d6789eff851bfd18fbd0fa66055c2e92fcce9c7b6052ccd037181324ee1fc",
+      "fit_manifest_sha256": "26ce35d994397e8356e4d834da26911c6e9c70f9eb96c313d6a1331f215dff4f",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "pod_n60_m6_r40_mass_k72_s2": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 8.0099560841918,
+      "setup_seconds": 1.0854383339174092,
+      "speedup_vs_fine_fem": 86.4423224220559,
+      "trajectory_sha256": "4c275197930b74129401fa838930f702c5d919043fb462270b66fdf4c95ad974",
+      "protocol_sha256": "9118ae1fa2d2c689ceb244ff8dc159b33003840f72f6a10667078fc133299eef",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0006944444444444445,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 40,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "93361c35189908a8f5ff0efde3914f04c910ecbd77869fc1e86d75270fd8d444",
+      "fit_manifest_sha256": "ab0fc975505f9cb2a1bf14b2b75e3294c904817eeeec61f6726c453843eb9b52",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "pod_n60_m6_r40_mass_k96_s3": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 7.431869833031669,
+      "setup_seconds": 1.1136920000426471,
+      "speedup_vs_fine_fem": 93.16621818896505,
+      "trajectory_sha256": "bc57e704bd2941c39467a36b79f92d76d47c100b92e176c3c86f428717c6bc53",
+      "protocol_sha256": "f6557906f61000260c1d6f8e2039dc0c82b525c9915830ba7cc1300bd5100768",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005208333333333333,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 6,
+      "learned_coordinates": 40,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "93361c35189908a8f5ff0efde3914f04c910ecbd77869fc1e86d75270fd8d444",
+      "fit_manifest_sha256": "ab0fc975505f9cb2a1bf14b2b75e3294c904817eeeec61f6726c453843eb9b52",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "pod_n60_m10_r96_mass_k90_s2": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 11.346377416048199,
+      "setup_seconds": 1.2835846249945462,
+      "speedup_vs_fine_fem": 61.02381236119411,
+      "trajectory_sha256": "dd827d0b3637476ff457ebaf6ec44208f55d41c42269ff0a4e1cbd8d884e54f2",
+      "protocol_sha256": "fbd00194b1c886000010853c7ae631b94289a4be44c5d912f1497aa18e456b8a",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005555555555555556,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 10,
+      "learned_coordinates": 96,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "30249c44891bf6b33a79990cc055f65d96661c57a31fd68f33a072a016472686",
+      "fit_manifest_sha256": "977b00b5fee8dc8c9163a4b67a3892893bb34d2eb28a6ac92d3df4ba8c5cd74b",
+      "patch_cells_rows_columns": [
+        10,
+        10
+      ],
+      "tile_grid_rows_columns": [
+        6,
+        24
+      ]
+    },
+    "pod_n64_m8_r64_mass_k80_s2": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 9.8728219170589,
+      "setup_seconds": 1.2468662501778454,
+      "speedup_vs_fine_fem": 70.13184398878336,
+      "trajectory_sha256": "5a88ed186a7f18815ae709c1c8468bbe800644cbde5491b0bc0cc42919f1af4c",
+      "protocol_sha256": "ad22f3edae47b6e7467ab993897346d9e70b46e7d46dd835badca54920265589",
+      "mesh_rows_columns": [
+        64,
+        256
+      ],
+      "dt": 0.000625,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 8,
+      "learned_coordinates": 64,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "a6d83b76105fe69fa8e237c5223a0329aa495ec2d32e3528269e39c63812f12a",
+      "fit_manifest_sha256": "e724eb05b08a43b835db2a4db713ee9c1c2dd74c3e9ae11ad01cacb03668664e",
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "pod_n64_m8_r96_mass_k96_s3": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 10.757419583154842,
+      "setup_seconds": 1.5840722909197211,
+      "speedup_vs_fine_fem": 64.36480431612532,
+      "trajectory_sha256": "3dfbb58e42d564c24ddf129e4a2ab71765dcb47df5b22e8c59ed31cac6a53004",
+      "protocol_sha256": "199cb69cc83057c9b456cfcdc62030acf23670f1f91b7296575ec51893a01747",
+      "mesh_rows_columns": [
+        64,
+        256
+      ],
+      "dt": 0.0005208333333333333,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 8,
+      "learned_coordinates": 96,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "a6d83b76105fe69fa8e237c5223a0329aa495ec2d32e3528269e39c63812f12a",
+      "fit_manifest_sha256": "e724eb05b08a43b835db2a4db713ee9c1c2dd74c3e9ae11ad01cacb03668664e",
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "pod_n64_m8_r128_mass_k100_s3": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 13.639857165981084,
+      "setup_seconds": 1.9577762500848621,
+      "speedup_vs_fine_fem": 50.762936736838846,
+      "trajectory_sha256": "3fbebdbaa8f725b60064da9074b48619b7bff269256dacd9a2ad91b5fcad9b25",
+      "protocol_sha256": "ea577e5aa44857937bf3b301c509fe2f729971186df30163428c22ded94300d3",
+      "mesh_rows_columns": [
+        64,
+        256
+      ],
+      "dt": 0.0005,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 8,
+      "learned_coordinates": 128,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "a6d83b76105fe69fa8e237c5223a0329aa495ec2d32e3528269e39c63812f12a",
+      "fit_manifest_sha256": "e724eb05b08a43b835db2a4db713ee9c1c2dd74c3e9ae11ad01cacb03668664e",
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "pod_n96_m12_r128_mass_k105_s2": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 34.52420183294453,
+      "setup_seconds": 2.847379666985944,
+      "speedup_vs_fine_fem": 20.055473252259162,
+      "trajectory_sha256": "2712f28dd7c08848cbbc1fb065f5b9699282cf4819a213d29af2e62553b3cc78",
+      "protocol_sha256": "48ec00dfe8d6a29bf9f8be6e2943aac1312dd67838fbe17bcf5d10a66c18472e",
+      "mesh_rows_columns": [
+        96,
+        384
+      ],
+      "dt": 0.0004761904761904762,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 12,
+      "learned_coordinates": 128,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "abc4c91e0468574b2494b45d7bf94ec0aea92053fa2ef5f0605004734a7dde20",
+      "fit_manifest_sha256": "c50fdf5c63b33f6ee491f33e1b91818e9b714a8171409d33b812ff1440426fb0",
+      "patch_cells_rows_columns": [
+        12,
+        12
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "pod_n128_m16_r128_curl1_k160_s2": {
+      "family": "pod",
+      "status": "completed",
+      "online_seconds": 77.31654883385636,
+      "setup_seconds": 3.9850767499301583,
+      "speedup_vs_fine_fem": 8.955381698478233,
+      "trajectory_sha256": "e73dc0d55c3eb8f9c221a94c561059dbec7c9a1944cf3dca62d9ca5a9a1c3e5b",
+      "protocol_sha256": "8b38faf93dc2362662835ab1d8ebb6f4270dc0af18c65ab1de608f257b7b820f",
+      "mesh_rows_columns": [
+        128,
+        512
+      ],
+      "dt": 0.0003125,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 16,
+      "learned_coordinates": 128,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "84c9f908607b793d79e89554739f77aac860b0eded39cef6c5e7a7b24e3e25ef",
+      "fit_manifest_sha256": "61c5c1c6a136c730747dea3a686335bb8045e2766b37157a2643bb789fdae0f5",
+      "patch_cells_rows_columns": [
+        16,
+        16
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "more_ae_n48_m6_r24_tanh_w4_anchor_k55_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 3.5758511249441653,
+      "setup_seconds": 0.7938072918914258,
+      "speedup_vs_fine_fem": 193.6320003890059,
+      "trajectory_sha256": "09836cf9a2e30a1b966a266a3ae5b0b87daaa2f5901f064a54857fd6057ec80b",
+      "protocol_sha256": "0027a1e942ba665aeba9fffb925b125bdc6500bc522adb6c5b87614896ab35f8",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.0009090909090909091,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 24,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "fc1caf18f8e2bc9c38958c37d2ce19b7f8c1f08958d649d978c263271af81c5d",
+      "fit_manifest_sha256": "124e9fc412eeb6169115e8487067665c4a71c6facf41883a063f7b864b947983",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "more_ae_n48_m6_r38_tanh_w16_k60_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 4.729265708941966,
+      "setup_seconds": 0.917804165976122,
+      "speedup_vs_fine_fem": 146.40733869256835,
+      "trajectory_sha256": "e175ab4390a1839d914d1127c43db1835de141d79d4440ff608875fec5c6cb21",
+      "protocol_sha256": "0b3cc400d7367dfbbf3741ff83fb6c908ad5939335e23644941dc203734cf9ff",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.0008333333333333334,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 38,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "95612009801e3daf780a583573b568c3d1694cd484cd19edce61322c84cc99ab",
+      "fit_manifest_sha256": "86f152819e9c2f77f8fd27ccbdad852546be03c792bee9f4037a46f111358ae0",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "more_ae_n48_m6_r39_tanh_w16_k58_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 4.537500291131437,
+      "setup_seconds": 0.8954002079553902,
+      "speedup_vs_fine_fem": 152.5948566371473,
+      "trajectory_sha256": "41bc2a474652251450fcf08bebf7f0d5b8ea161acbf85065bab3a191405aff7c",
+      "protocol_sha256": "593e11ef67134ed1f85cf0c284fa85097f3273f8ae8c9951cf5543822b6fc439",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.0008620689655172415,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 39,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "c66fde38b76ba8b671dd6134f040a752a327b3beb6169aaa00bbc7c55fb39d65",
+      "fit_manifest_sha256": "63ee1c6af729a6ceb5b35e9fdd3dc5360e7d0cc8ff9a6b7e1505a360547809d7",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "more_ae_n48_m6_r40_silu_w8_band_k60_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 4.7028432500083,
+      "setup_seconds": 0.9025043749716133,
+      "speedup_vs_fine_fem": 147.22991382181274,
+      "trajectory_sha256": "9b4f8eebb8bad4a9270ce186b1b5b391a78b03e75c2982b3120c1e55617df13e",
+      "protocol_sha256": "355f3eb8541a80687b9965d6682ce23c98725830c5fd59f43e95581a4bdcff85",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.0008333333333333334,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 40,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "b34b5605cff4b90242616284b2574749c529737eac0d894417c62993ff93196a",
+      "fit_manifest_sha256": "373c072ceb6543d18f42617488010b34e3e79c94397a20c984f935e0142c01a6",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "more_ae_n48_m6_r44_tanh_w16_k62_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 4.872101458022371,
+      "setup_seconds": 0.8819169579073787,
+      "speedup_vs_fine_fem": 142.11510420746998,
+      "trajectory_sha256": "ab4adfe590d93c5b8c870ffdcad679dc0a66763977c0898ce64b455a8aa80833",
+      "protocol_sha256": "7457a4f4934684d7634df0790a4beed12937731bd816049b28f2ab65bb57061a",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.0008064516129032258,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 44,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "a1146ed47acc0e7fc8b42144ef5d6df236f2075aceb033e472ba047d63df5d40",
+      "fit_manifest_sha256": "20475890444cafccc8fc95640bae214240d833bbf5f4829c7dfa46ed44e17d15",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "more_ae_n48_m6_r48_tanh_w16_k62_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 5.133637458086014,
+      "setup_seconds": 0.9840191251132637,
+      "speedup_vs_fine_fem": 134.87497161016208,
+      "trajectory_sha256": "25487b341e7c170d4669f34d9e0df47ba070461506ecbbad27ab790413016013",
+      "protocol_sha256": "ccb23d2053e619d3643c7db20fce65eef310233baa53738b32a6510bc262ce75",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.0008064516129032258,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 6,
+      "learned_coordinates": 48,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "4ad31ec4d31401ab5c19f7db63a290a304e66dd62b2894941518bb358ec935db",
+      "fit_manifest_sha256": "f306e334706f159ec74fdc25d717ab9c7e50edcafe92339e7dd0084a5e57af9b",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "more_ae_n48_m6_r48_tanh_w16_k76_s3": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 4.383897915948182,
+      "setup_seconds": 0.9537977909203619,
+      "speedup_vs_fine_fem": 157.9414529470079,
+      "trajectory_sha256": "0889b2063fd93c091d2fb441420e98790c7a724f070e700e59aa5f4616f4e419",
+      "protocol_sha256": "cebb86982488eabbb015cc01b9e9cd6a357c465687ce7e49b203dd6cd10f983a",
+      "mesh_rows_columns": [
+        48,
+        192
+      ],
+      "dt": 0.0006578947368421052,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 6,
+      "learned_coordinates": 48,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "4ad31ec4d31401ab5c19f7db63a290a304e66dd62b2894941518bb358ec935db",
+      "fit_manifest_sha256": "f306e334706f159ec74fdc25d717ab9c7e50edcafe92339e7dd0084a5e57af9b",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "more_ae_n56_m7_r72_tanh_w16_k76_s3": {
+      "family": "autoencoder",
+      "status": "failed",
+      "protocol_sha256": "a4a2304ab9288c2e77b4f6c40eb034fb5e8f1b1eaaadae7b54d70aed7426441a",
+      "mesh_rows_columns": [
+        56,
+        224
+      ],
+      "dt": 0.0006578947368421052,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 7,
+      "learned_coordinates": 72,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "da449098309d310cba7ff4718ccc84741c54b242b12fba8a6f0b8543fcdae67b",
+      "fit_manifest_sha256": "ffc93ee2e84d4514b640d66cd2eeb3512c78408338812753c5ff07ae46f7ebbe",
+      "failure": {
+        "last_saved_time": 5.05,
+        "error": "Nonfinite DD-FEM modal velocity",
+        "partial_trajectory_sha256": "d86b513260a2147a8e70e6b96e6f0c01a5a370405c647892bf1c5c4236623142"
+      },
+      "patch_cells_rows_columns": [
+        7,
+        7
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "more_ae_n56_m7_r76_tanh_w16_k72_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 9.045956542016938,
+      "setup_seconds": 1.2657494999002665,
+      "speedup_vs_fine_fem": 76.54239805377557,
+      "trajectory_sha256": "dbabfe4c2c1ad539f8fc497266b5ca3f9d422cb20b6df5028733f4670da95efa",
+      "protocol_sha256": "c19e5ffc1654c03895b0f304603b7707fa0835a8318fd4af76eca1439f976e53",
+      "mesh_rows_columns": [
+        56,
+        224
+      ],
+      "dt": 0.0006944444444444445,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 7,
+      "learned_coordinates": 76,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "f17b13006c3e24e846a65cb0692bbf0e45e690ed0fb636008442802758471873",
+      "fit_manifest_sha256": "fda59797c1a6f719b06aadf7e28850def53e176b9360ed41ee5a6dba0350a42a",
+      "patch_cells_rows_columns": [
+        7,
+        7
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "more_ae_n60_m6_r32_tanh_w8_curl_k84_s3": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 6.349400332896039,
+      "setup_seconds": 1.0836003329604864,
+      "speedup_vs_fine_fem": 109.04954328189352,
+      "trajectory_sha256": "f0d10b22abb78cf6a447f0e61688e61bbcd542508f7de17035b65cfa3a424c41",
+      "protocol_sha256": "792c9f9fd8437e184960eb618a88d7bf2f3949f65c383c2ff35f3ae8147c8da7",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005952380952380953,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 6,
+      "learned_coordinates": 32,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "9fc6010e09c37fc27cf98d93dcbbb2d7f085e5aaa3e0cda32895df06501bbbec",
+      "fit_manifest_sha256": "12089e6206f5efb6050ac97d8ba4161d029e8015df309e0babd6b8d22f7f90f8",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "more_ae_n60_m6_r32_tanh_w4_anchor_k112_s4": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 6.414539500139654,
+      "setup_seconds": 1.0612050420604646,
+      "speedup_vs_fine_fem": 107.94215335350904,
+      "trajectory_sha256": "c726a99e7ad39da7dd3755cd88ac292b9e1f2bf6ac4a910a9a4cabafb8a9816f",
+      "protocol_sha256": "bf21f5c5c5f2dbc22385bc6f63ccbb0c13d774eabcec40fa34996482913ba356",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.00044642857142857147,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 4,
+      "m": 6,
+      "learned_coordinates": 32,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "8c2a5517b7c846a8731366ad465c3ab571b669489e53312162811a2c53e090e4",
+      "fit_manifest_sha256": "376c338d71f1b8d1613204039b3bcafe32c61337d142f3418e9f3643f9a0d457",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "more_ae_n60_m6_r40_tanh_w16_k84_s3": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 6.8601891251746565,
+      "setup_seconds": 1.0851339169312268,
+      "speedup_vs_fine_fem": 100.93004635620562,
+      "trajectory_sha256": "b948878ac241407e69ac60bb5bd977cf4f7693e5b0a82d3a642945c5d527e23a",
+      "protocol_sha256": "8f364ac24fdb7c0c8c4ea01722bcd95c53ecdcc84303b8a3800ca4a0d22bde5b",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005952380952380953,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 6,
+      "learned_coordinates": 40,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "5e97b526a026693ce68947a8f605c91b889bfa6f686f19996206dbcd421501f1",
+      "fit_manifest_sha256": "a5f3e3cc4154f1739161132adb5eb76554a64bd35c7def8d641a89ba2da98bbb",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "more_ae_n60_m6_r40_silu_w16_band_k96_s3": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 7.7682416250463575,
+      "setup_seconds": 1.0902578751556575,
+      "speedup_vs_fine_fem": 89.132037832575,
+      "trajectory_sha256": "2c38ba09215a2dea87c4ad7acd508b4ac647573b3bc1c643acfe5cb92af33d74",
+      "protocol_sha256": "3dc4e28a5c54f64a053eedfe354bbffd2767f0b2160ef4f0a1f7672720095e16",
+      "mesh_rows_columns": [
+        60,
+        240
+      ],
+      "dt": 0.0005208333333333333,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 6,
+      "learned_coordinates": 40,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "1a01088cb36b823e3bb6804a9225d4f3874a7f027f454d46ee9ee67146a80d41",
+      "fit_manifest_sha256": "5eb5df4cc3984f89455978c9da9cab1211d77a889d002046d5f127a8ccc2c487",
+      "patch_cells_rows_columns": [
+        6,
+        6
+      ],
+      "tile_grid_rows_columns": [
+        10,
+        40
+      ]
+    },
+    "more_ae_n64_m8_r64_silu_w12_anchor_k84_s3": {
+      "family": "autoencoder",
+      "status": "failed",
+      "protocol_sha256": "969af84dd67f907d2ef73d6370d361f3ec27ed1accf3e8f4417745ee05bfd33a",
+      "mesh_rows_columns": [
+        64,
+        256
+      ],
+      "dt": 0.0005952380952380953,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 3,
+      "m": 8,
+      "learned_coordinates": 64,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "bc69d9915d90eca2af86f1f037e353c6110accf4ed95be3b2169d8a9945ff26f",
+      "fit_manifest_sha256": "7180bcc02dfb89fcfc376a1b3f19fb21997a75b9a696baf290ec33e6077bb0a2",
+      "failure": {
+        "last_saved_time": 5.1000000000000005,
+        "error": "Nonfinite DD-FEM modal velocity",
+        "partial_trajectory_sha256": "654754cd680f7433d4b3881e28b6cdc35424a90de5f1d964c17b3a005e7059ef"
+      },
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "more_ae_n64_m8_r96_tanh_w16_k112_s4": {
+      "family": "autoencoder",
+      "status": "failed",
+      "protocol_sha256": "6998f16428e1ffd4a0285ad0c8e9fbb358a61640246bb594cd849827e2a137c3",
+      "mesh_rows_columns": [
+        64,
+        256
+      ],
+      "dt": 0.00044642857142857147,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 4,
+      "m": 8,
+      "learned_coordinates": 96,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "5be797efb8a388b8304ce97e4fbbe625423b4a03591ebca9e56846ff7718d1e8",
+      "fit_manifest_sha256": "012573433ad60d3c65a353a6e193bdbc991e49a58d7f8932ad6a1dc003e422e7",
+      "failure": {
+        "last_saved_time": 4.8500000000000005,
+        "error": "Nonfinite DD-FEM modal velocity",
+        "partial_trajectory_sha256": "34ca368e899b27236b84410e854ba3459081b65873709cd80bfb7f572f91fb9b"
+      },
+      "patch_cells_rows_columns": [
+        8,
+        8
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    },
+    "more_ae_n128_m16_r128_tanh_w16_k125_s2": {
+      "family": "autoencoder",
+      "status": "completed",
+      "online_seconds": 62.36003120802343,
+      "setup_seconds": 4.030793540878221,
+      "speedup_vs_fine_fem": 11.103253045311652,
+      "trajectory_sha256": "1f97c38817fc7c408a193f0efd4df6abd9721fa10954561d292c9d7a5780dc49",
+      "protocol_sha256": "a8baf74a4b6adcfb60ca8272009672a054711009c9cbe561279cdee3080d0ac9",
+      "mesh_rows_columns": [
+        128,
+        512
+      ],
+      "dt": 0.0004,
+      "save_dt": 0.05,
+      "T": 6.0,
+      "temporal_stride": 2,
+      "m": 16,
+      "learned_coordinates": 128,
+      "analytic_coordinates": 3,
+      "artifact_sha256": "ccf762c43572f24233269eb147fa5413d013376f84b54ffaf0044024f2eb01b5",
+      "fit_manifest_sha256": "d27349e8be1cc66ea15218750a3683751e68727013ecdf3ad55bd048c2182e17",
+      "patch_cells_rows_columns": [
+        16,
+        16
+      ],
+      "tile_grid_rows_columns": [
+        8,
+        32
+      ]
+    }
+  },
+  "velocity_only": false,
+  "measurements_per_configuration": 1
+}

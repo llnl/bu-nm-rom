@@ -1,0 +1,630 @@
+{
+  "time_horizon": 6.0,
+  "save_dt": 0.05,
+  "domains": {
+    "1x4": {
+      "reference": {
+        "family": "fine_fem",
+        "n": 128,
+        "dt": 0.0002,
+        "stride": 1
+      },
+      "cases": {
+        "fem_n96": {
+          "family": "coarse_fem",
+          "n": 96,
+          "dt": 0.0003333333333333334,
+          "stride": 1
+        },
+        "fem_n80": {
+          "family": "coarse_fem",
+          "n": 80,
+          "dt": 0.0004,
+          "stride": 1
+        },
+        "fem_n72": {
+          "family": "coarse_fem",
+          "n": 72,
+          "dt": 0.0004,
+          "stride": 1
+        },
+        "pod_128_k200_s2": {
+          "family": "pod",
+          "n": 128,
+          "dt": 0.00025,
+          "stride": 2,
+          "artifact": "fixtures/pareto/bd5ed98ecca7/basis.npz",
+          "artifact_sha256": "bd5ed98ecca7416407783ee443bc13930d19c24d29dfb0f27dedd26a9232a393",
+          "measured_fit_manifest_sha256": "c9ddc919279810c70275a0cf53ba9a81be3e0d2f4feb5a642a07ba0eaf1467bd",
+          "portable_fit_manifest_sha256": "1c60b8ef497fa00c23df2d781e1895ebcea659158cdf46e3f1e92985c2549517",
+          "learned_coordinates": 128,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            8,
+            8
+          ],
+          "tile_grid_rows_columns": [
+            16,
+            64
+          ]
+        },
+        "ae_n128_m8_r96_softsign_k180_s2": {
+          "family": "autoencoder",
+          "n": 128,
+          "dt": 0.0002777777777777778,
+          "stride": 2,
+          "artifact": "fixtures/pareto/813964c1ff71/model.npz",
+          "artifact_sha256": "813964c1ff714ca1d16ac89373bc2a384d20b943f80649b1b65aa0a496f20e25",
+          "measured_fit_manifest_sha256": "bdb10efd6bc1c02c430684966ec49d466e2fdc7b6d963a15a19bc2e81706c7d1",
+          "portable_fit_manifest_sha256": "72fbb7020e806ee58afaa4b8075b26b06ba78996fb03973cdd12fbef878b821b",
+          "learned_coordinates": 96,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            8,
+            8
+          ],
+          "tile_grid_rows_columns": [
+            16,
+            64
+          ]
+        },
+        "fem_n24_k50": {
+          "family": "coarse_fem",
+          "n": 24,
+          "dt": 0.001,
+          "stride": 1
+        },
+        "fem_n32_k60": {
+          "family": "coarse_fem",
+          "n": 32,
+          "dt": 0.0008333333333333334,
+          "stride": 1
+        },
+        "fem_n40_k70": {
+          "family": "coarse_fem",
+          "n": 40,
+          "dt": 0.0007142857142857143,
+          "stride": 1
+        },
+        "fem_n48_k80": {
+          "family": "coarse_fem",
+          "n": 48,
+          "dt": 0.000625,
+          "stride": 1
+        },
+        "fem_n48_k125": {
+          "family": "coarse_fem",
+          "n": 48,
+          "dt": 0.0004,
+          "stride": 1
+        },
+        "fem_n56_k95": {
+          "family": "coarse_fem",
+          "n": 56,
+          "dt": 0.0005263157894736842,
+          "stride": 1
+        },
+        "fem_n60_k105": {
+          "family": "coarse_fem",
+          "n": 60,
+          "dt": 0.0004761904761904762,
+          "stride": 1
+        },
+        "fem_n64_k100": {
+          "family": "coarse_fem",
+          "n": 64,
+          "dt": 0.0005,
+          "stride": 1
+        },
+        "fem_n88_k130": {
+          "family": "coarse_fem",
+          "n": 88,
+          "dt": 0.0003846153846153846,
+          "stride": 1
+        },
+        "fem_n104_k145": {
+          "family": "coarse_fem",
+          "n": 104,
+          "dt": 0.0003448275862068966,
+          "stride": 1
+        },
+        "pod_n48_m6_r24_mass_k60_s2": {
+          "family": "pod",
+          "n": 48,
+          "dt": 0.0008333333333333334,
+          "stride": 2,
+          "artifact": "fixtures/pareto/52e776178d0d/basis.npz",
+          "artifact_sha256": "52e776178d0df5f92607c2ba8e6f27a407c7cf30744b716b05a09e714290e858",
+          "measured_fit_manifest_sha256": "7305a47120e120c210d5431856d9433907f6a039e54a81226d717f9fa049b4ab",
+          "portable_fit_manifest_sha256": "d7d95982d2007a78d9149725f381bb97a4dff58bd83a0a7cb3ea2de9ee3a6972",
+          "learned_coordinates": 24,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            6,
+            6
+          ],
+          "tile_grid_rows_columns": [
+            8,
+            32
+          ]
+        },
+        "pod_n64_m8_r64_mass_k80_s2": {
+          "family": "pod",
+          "n": 64,
+          "dt": 0.000625,
+          "stride": 2,
+          "artifact": "fixtures/pareto/a6d83b76105f/basis.npz",
+          "artifact_sha256": "a6d83b76105fe69fa8e237c5223a0329aa495ec2d32e3528269e39c63812f12a",
+          "measured_fit_manifest_sha256": "e724eb05b08a43b835db2a4db713ee9c1c2dd74c3e9ae11ad01cacb03668664e",
+          "portable_fit_manifest_sha256": "a64e4a494a443bccb74c8645a5ffae03a30361df23c424cfb0b372d4807cec0e",
+          "learned_coordinates": 64,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            8,
+            8
+          ],
+          "tile_grid_rows_columns": [
+            8,
+            32
+          ]
+        },
+        "pod_n128_m16_r128_curl1_k160_s2": {
+          "family": "pod",
+          "n": 128,
+          "dt": 0.0003125,
+          "stride": 2,
+          "artifact": "fixtures/pareto/84c9f908607b/basis.npz",
+          "artifact_sha256": "84c9f908607b793d79e89554739f77aac860b0eded39cef6c5e7a7b24e3e25ef",
+          "measured_fit_manifest_sha256": "61c5c1c6a136c730747dea3a686335bb8045e2766b37157a2643bb789fdae0f5",
+          "portable_fit_manifest_sha256": "d21bebe4066151b43c5f74ed291c3a8018399619958936bb31ba970db7ebd857",
+          "learned_coordinates": 128,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            16,
+            16
+          ],
+          "tile_grid_rows_columns": [
+            8,
+            32
+          ]
+        },
+        "more_ae_n48_m6_r24_tanh_w4_anchor_k55_s2": {
+          "family": "autoencoder",
+          "n": 48,
+          "dt": 0.0009090909090909091,
+          "stride": 2,
+          "artifact": "fixtures/pareto/fc1caf18f8e2/model.npz",
+          "artifact_sha256": "fc1caf18f8e2bc9c38958c37d2ce19b7f8c1f08958d649d978c263271af81c5d",
+          "measured_fit_manifest_sha256": "124e9fc412eeb6169115e8487067665c4a71c6facf41883a063f7b864b947983",
+          "portable_fit_manifest_sha256": "8203a0396e09415d60e22c0da03c65503721f0f7e54d8f043f1aa0e9a0143660",
+          "learned_coordinates": 24,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            6,
+            6
+          ],
+          "tile_grid_rows_columns": [
+            8,
+            32
+          ]
+        },
+        "more_ae_n60_m6_r32_tanh_w8_curl_k84_s3": {
+          "family": "autoencoder",
+          "n": 60,
+          "dt": 0.0005952380952380953,
+          "stride": 3,
+          "artifact": "fixtures/pareto/9fc6010e09c3/model.npz",
+          "artifact_sha256": "9fc6010e09c37fc27cf98d93dcbbb2d7f085e5aaa3e0cda32895df06501bbbec",
+          "measured_fit_manifest_sha256": "12089e6206f5efb6050ac97d8ba4161d029e8015df309e0babd6b8d22f7f90f8",
+          "portable_fit_manifest_sha256": "d3d3da610bf7c6dd97012cd66a137b6f4fbd0fe72835ebedc68be609d89b7732",
+          "learned_coordinates": 32,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            6,
+            6
+          ],
+          "tile_grid_rows_columns": [
+            10,
+            40
+          ]
+        },
+        "more_ae_n128_m16_r128_tanh_w16_k125_s2": {
+          "family": "autoencoder",
+          "n": 128,
+          "dt": 0.0004,
+          "stride": 2,
+          "artifact": "fixtures/pareto/ccf762c43572/model.npz",
+          "artifact_sha256": "ccf762c43572f24233269eb147fa5413d013376f84b54ffaf0044024f2eb01b5",
+          "measured_fit_manifest_sha256": "d27349e8be1cc66ea15218750a3683751e68727013ecdf3ad55bd048c2182e17",
+          "portable_fit_manifest_sha256": "b27c385d6bd9ef554915e8fba3f6e5b50df476f924ea166e5e02d45783d3fca6",
+          "learned_coordinates": 128,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            16,
+            16
+          ],
+          "tile_grid_rows_columns": [
+            8,
+            32
+          ]
+        },
+        "pod_n36_m6_r24_k48_s2": {
+          "family": "pod",
+          "n": 36,
+          "dt": 0.0010416666666666667,
+          "stride": 2,
+          "artifact": "fixtures/pareto/e4585fc4f8f2/basis.npz",
+          "artifact_sha256": "e4585fc4f8f211878d599674e17deadcc98e3ce29b52b7c9c0a3c562d3f522a4",
+          "measured_fit_manifest_sha256": "c733d4b43b39a69d393d2307a6946454b0fdc90ce18c6adc910fa134d8afaa1d",
+          "portable_fit_manifest_sha256": "eb3612149d7eecec0ff10e6a1bda648e34a6b49d498040ce96dfa4f2585b558e",
+          "learned_coordinates": 24,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            6,
+            6
+          ],
+          "tile_grid_rows_columns": [
+            6,
+            24
+          ]
+        },
+        "ae_n36_m6_r24_tanh_w4_k48_s2": {
+          "family": "autoencoder",
+          "n": 36,
+          "dt": 0.0010416666666666667,
+          "stride": 2,
+          "artifact": "fixtures/pareto/1295e34eb923/model.npz",
+          "artifact_sha256": "1295e34eb923db98fbb2d059aa6fd21b1911cafbf53f4cc09f1ae40e0753c757",
+          "measured_fit_manifest_sha256": "beb779b4ca87e275555fadf824bade9b35bc411d157192cd454513522477dc63",
+          "portable_fit_manifest_sha256": "0004d60e7d137614b1d7fbeb594049bb93eb3353b5f302171d57e225d5e10ef0",
+          "learned_coordinates": 24,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            6,
+            6
+          ],
+          "tile_grid_rows_columns": [
+            6,
+            24
+          ]
+        },
+        "pod_n128_m8_r64_k200_s2": {
+          "family": "pod",
+          "n": 128,
+          "dt": 0.00025,
+          "stride": 2,
+          "artifact": "fixtures/pareto/bd5ed98ecca7/basis.npz",
+          "artifact_sha256": "bd5ed98ecca7416407783ee443bc13930d19c24d29dfb0f27dedd26a9232a393",
+          "measured_fit_manifest_sha256": "8c0dc614e428c5cef5582a5905fb390ab1e470c6f08c59d5d5a66acd817bf62c",
+          "portable_fit_manifest_sha256": "1c60b8ef497fa00c23df2d781e1895ebcea659158cdf46e3f1e92985c2549517",
+          "learned_coordinates": 64,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            8,
+            8
+          ],
+          "tile_grid_rows_columns": [
+            16,
+            64
+          ]
+        }
+      },
+      "velocity_only": false
+    },
+    "1x8": {
+      "reference": {
+        "family": "fine_fem",
+        "n": 128,
+        "dt": 0.0002,
+        "stride": 1
+      },
+      "cases": {
+        "fem_n24_k50": {
+          "family": "coarse_fem",
+          "n": 24,
+          "dt": 0.001,
+          "stride": 1
+        },
+        "fem_n40_k70": {
+          "family": "coarse_fem",
+          "n": 40,
+          "dt": 0.0007142857142857143,
+          "stride": 1
+        },
+        "fem_n48_k80": {
+          "family": "coarse_fem",
+          "n": 48,
+          "dt": 0.000625,
+          "stride": 1
+        },
+        "fem_n56_k95": {
+          "family": "coarse_fem",
+          "n": 56,
+          "dt": 0.0005263157894736842,
+          "stride": 1
+        },
+        "fem_n64_k100": {
+          "family": "coarse_fem",
+          "n": 64,
+          "dt": 0.0005,
+          "stride": 1
+        },
+        "fem_n72": {
+          "family": "coarse_fem",
+          "n": 72,
+          "dt": 0.0004,
+          "stride": 1
+        },
+        "fem_n80": {
+          "family": "coarse_fem",
+          "n": 80,
+          "dt": 0.0004,
+          "stride": 1
+        },
+        "fem_n88_k130": {
+          "family": "coarse_fem",
+          "n": 88,
+          "dt": 0.0003846153846153846,
+          "stride": 1
+        },
+        "fem_n104_k145": {
+          "family": "coarse_fem",
+          "n": 104,
+          "dt": 0.0003448275862068966,
+          "stride": 1
+        },
+        "pod_n48_m6_r24_mass_k60_s2": {
+          "family": "pod",
+          "n": 48,
+          "dt": 0.0008333333333333334,
+          "stride": 2,
+          "artifact": "fixtures/pareto/52e776178d0d/basis.npz",
+          "artifact_sha256": "52e776178d0df5f92607c2ba8e6f27a407c7cf30744b716b05a09e714290e858",
+          "measured_fit_manifest_sha256": "7305a47120e120c210d5431856d9433907f6a039e54a81226d717f9fa049b4ab",
+          "portable_fit_manifest_sha256": "d7d95982d2007a78d9149725f381bb97a4dff58bd83a0a7cb3ea2de9ee3a6972",
+          "learned_coordinates": 24,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            6,
+            6
+          ],
+          "tile_grid_rows_columns": [
+            8,
+            64
+          ]
+        },
+        "pod_n128_m16_r128_curl1_k160_s2": {
+          "family": "pod",
+          "n": 128,
+          "dt": 0.0003125,
+          "stride": 2,
+          "artifact": "fixtures/pareto/84c9f908607b/basis.npz",
+          "artifact_sha256": "84c9f908607b793d79e89554739f77aac860b0eded39cef6c5e7a7b24e3e25ef",
+          "measured_fit_manifest_sha256": "61c5c1c6a136c730747dea3a686335bb8045e2766b37157a2643bb789fdae0f5",
+          "portable_fit_manifest_sha256": "d21bebe4066151b43c5f74ed291c3a8018399619958936bb31ba970db7ebd857",
+          "learned_coordinates": 128,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            16,
+            16
+          ],
+          "tile_grid_rows_columns": [
+            8,
+            64
+          ]
+        },
+        "pod_128_k200_s2": {
+          "family": "pod",
+          "n": 128,
+          "dt": 0.00025,
+          "stride": 2,
+          "artifact": "fixtures/pareto/bd5ed98ecca7/basis.npz",
+          "artifact_sha256": "bd5ed98ecca7416407783ee443bc13930d19c24d29dfb0f27dedd26a9232a393",
+          "measured_fit_manifest_sha256": "c9ddc919279810c70275a0cf53ba9a81be3e0d2f4feb5a642a07ba0eaf1467bd",
+          "portable_fit_manifest_sha256": "1c60b8ef497fa00c23df2d781e1895ebcea659158cdf46e3f1e92985c2549517",
+          "learned_coordinates": 128,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            8,
+            8
+          ],
+          "tile_grid_rows_columns": [
+            16,
+            128
+          ]
+        },
+        "more_ae_n48_m6_r24_tanh_w4_anchor_k55_s2": {
+          "family": "autoencoder",
+          "n": 48,
+          "dt": 0.0009090909090909091,
+          "stride": 2,
+          "artifact": "fixtures/pareto/fc1caf18f8e2/model.npz",
+          "artifact_sha256": "fc1caf18f8e2bc9c38958c37d2ce19b7f8c1f08958d649d978c263271af81c5d",
+          "measured_fit_manifest_sha256": "124e9fc412eeb6169115e8487067665c4a71c6facf41883a063f7b864b947983",
+          "portable_fit_manifest_sha256": "8203a0396e09415d60e22c0da03c65503721f0f7e54d8f043f1aa0e9a0143660",
+          "learned_coordinates": 24,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            6,
+            6
+          ],
+          "tile_grid_rows_columns": [
+            8,
+            64
+          ]
+        },
+        "more_ae_n60_m6_r32_tanh_w8_curl_k84_s3": {
+          "family": "autoencoder",
+          "n": 60,
+          "dt": 0.0005952380952380953,
+          "stride": 3,
+          "artifact": "fixtures/pareto/9fc6010e09c3/model.npz",
+          "artifact_sha256": "9fc6010e09c37fc27cf98d93dcbbb2d7f085e5aaa3e0cda32895df06501bbbec",
+          "measured_fit_manifest_sha256": "12089e6206f5efb6050ac97d8ba4161d029e8015df309e0babd6b8d22f7f90f8",
+          "portable_fit_manifest_sha256": "d3d3da610bf7c6dd97012cd66a137b6f4fbd0fe72835ebedc68be609d89b7732",
+          "learned_coordinates": 32,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            6,
+            6
+          ],
+          "tile_grid_rows_columns": [
+            10,
+            80
+          ]
+        },
+        "more_ae_n128_m16_r128_tanh_w16_k125_s2": {
+          "family": "autoencoder",
+          "n": 128,
+          "dt": 0.0004,
+          "stride": 2,
+          "artifact": "fixtures/pareto/ccf762c43572/model.npz",
+          "artifact_sha256": "ccf762c43572f24233269eb147fa5413d013376f84b54ffaf0044024f2eb01b5",
+          "measured_fit_manifest_sha256": "d27349e8be1cc66ea15218750a3683751e68727013ecdf3ad55bd048c2182e17",
+          "portable_fit_manifest_sha256": "b27c385d6bd9ef554915e8fba3f6e5b50df476f924ea166e5e02d45783d3fca6",
+          "learned_coordinates": 128,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            16,
+            16
+          ],
+          "tile_grid_rows_columns": [
+            8,
+            64
+          ]
+        },
+        "ae_n128_m8_r96_softsign_k180_s2": {
+          "family": "autoencoder",
+          "n": 128,
+          "dt": 0.0002777777777777778,
+          "stride": 2,
+          "artifact": "fixtures/pareto/813964c1ff71/model.npz",
+          "artifact_sha256": "813964c1ff714ca1d16ac89373bc2a384d20b943f80649b1b65aa0a496f20e25",
+          "measured_fit_manifest_sha256": "bdb10efd6bc1c02c430684966ec49d466e2fdc7b6d963a15a19bc2e81706c7d1",
+          "portable_fit_manifest_sha256": "72fbb7020e806ee58afaa4b8075b26b06ba78996fb03973cdd12fbef878b821b",
+          "learned_coordinates": 96,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            8,
+            8
+          ],
+          "tile_grid_rows_columns": [
+            16,
+            128
+          ]
+        },
+        "fem_n32_k60": {
+          "family": "coarse_fem",
+          "n": 32,
+          "dt": 0.0008333333333333334,
+          "stride": 1
+        },
+        "fem_n48_k125": {
+          "family": "coarse_fem",
+          "n": 48,
+          "dt": 0.0004,
+          "stride": 1
+        },
+        "fem_n60_k105": {
+          "family": "coarse_fem",
+          "n": 60,
+          "dt": 0.0004761904761904762,
+          "stride": 1
+        },
+        "fem_n96": {
+          "family": "coarse_fem",
+          "n": 96,
+          "dt": 0.0003333333333333334,
+          "stride": 1
+        },
+        "pod_n64_m8_r64_mass_k80_s2": {
+          "family": "pod",
+          "n": 64,
+          "dt": 0.000625,
+          "stride": 2,
+          "artifact": "fixtures/pareto/a6d83b76105f/basis.npz",
+          "artifact_sha256": "a6d83b76105fe69fa8e237c5223a0329aa495ec2d32e3528269e39c63812f12a",
+          "measured_fit_manifest_sha256": "e724eb05b08a43b835db2a4db713ee9c1c2dd74c3e9ae11ad01cacb03668664e",
+          "portable_fit_manifest_sha256": "a64e4a494a443bccb74c8645a5ffae03a30361df23c424cfb0b372d4807cec0e",
+          "learned_coordinates": 64,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            8,
+            8
+          ],
+          "tile_grid_rows_columns": [
+            8,
+            64
+          ]
+        },
+        "fem_n112_k180": {
+          "family": "coarse_fem",
+          "n": 112,
+          "dt": 0.0002777777777777778,
+          "stride": 1
+        },
+        "pod_n36_m6_r24_k48_s2": {
+          "family": "pod",
+          "n": 36,
+          "dt": 0.0010416666666666667,
+          "stride": 2,
+          "artifact": "fixtures/pareto/e4585fc4f8f2/basis.npz",
+          "artifact_sha256": "e4585fc4f8f211878d599674e17deadcc98e3ce29b52b7c9c0a3c562d3f522a4",
+          "measured_fit_manifest_sha256": "c733d4b43b39a69d393d2307a6946454b0fdc90ce18c6adc910fa134d8afaa1d",
+          "portable_fit_manifest_sha256": "eb3612149d7eecec0ff10e6a1bda648e34a6b49d498040ce96dfa4f2585b558e",
+          "learned_coordinates": 24,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            6,
+            6
+          ],
+          "tile_grid_rows_columns": [
+            6,
+            48
+          ]
+        },
+        "ae_n36_m6_r24_tanh_w4_k48_s2": {
+          "family": "autoencoder",
+          "n": 36,
+          "dt": 0.0010416666666666667,
+          "stride": 2,
+          "artifact": "fixtures/pareto/1295e34eb923/model.npz",
+          "artifact_sha256": "1295e34eb923db98fbb2d059aa6fd21b1911cafbf53f4cc09f1ae40e0753c757",
+          "measured_fit_manifest_sha256": "beb779b4ca87e275555fadf824bade9b35bc411d157192cd454513522477dc63",
+          "portable_fit_manifest_sha256": "0004d60e7d137614b1d7fbeb594049bb93eb3353b5f302171d57e225d5e10ef0",
+          "learned_coordinates": 24,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            6,
+            6
+          ],
+          "tile_grid_rows_columns": [
+            6,
+            48
+          ]
+        },
+        "pod_n128_m8_r64_k200_s2": {
+          "family": "pod",
+          "n": 128,
+          "dt": 0.00025,
+          "stride": 2,
+          "artifact": "fixtures/pareto/bd5ed98ecca7/basis.npz",
+          "artifact_sha256": "bd5ed98ecca7416407783ee443bc13930d19c24d29dfb0f27dedd26a9232a393",
+          "measured_fit_manifest_sha256": "1c60b8ef497fa00c23df2d781e1895ebcea659158cdf46e3f1e92985c2549517",
+          "portable_fit_manifest_sha256": "1c60b8ef497fa00c23df2d781e1895ebcea659158cdf46e3f1e92985c2549517",
+          "learned_coordinates": 64,
+          "analytic_coordinates": 3,
+          "patch_cells_rows_columns": [
+            8,
+            8
+          ],
+          "tile_grid_rows_columns": [
+            16,
+            128
+          ]
+        }
+      },
+      "velocity_only": true
+    }
+  }
+}

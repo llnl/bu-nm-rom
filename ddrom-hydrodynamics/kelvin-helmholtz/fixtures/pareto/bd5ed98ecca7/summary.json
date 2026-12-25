@@ -1,0 +1,223 @@
+{
+  "n": 128,
+  "m": 8,
+  "learned_coordinates": 192,
+  "analytic_coordinates": 3,
+  "dataset": "enriched8",
+  "donor_manifest_sha256": "b7ab68e9fe5a71543d03a1190b30bdb172e273f7b4d69a221f876e4702ff4c0a",
+  "parents": [
+    {
+      "id": "archived_0",
+      "archive": "runs/kh_fem_ddfem_t6/donor_runs/parent_0/trajectory.npz",
+      "trajectory_sha256": "053fb50d5cf64b496460e0eff1b8d054c084b388cb8b1ea8b972f598a0f55247",
+      "protocol_sha256": "4e0f930f0ce9edebb11a36a3ceaa0ce26fa1f874f0c6d297c9b2e73b977bc6d3",
+      "summary_sha256": "f022ea7b3b624aee9b701ed6cebdb87beabc2ef8f3f79f928b7e1273fd47de40",
+      "initial_velocity_sha256": "320074c061e19108ab296f3ebe5951f5164014909a1de4bc5d4bd77a82723460",
+      "frames": 81,
+      "name": "archived_0",
+      "split": "train",
+      "seed": null,
+      "initial_condition": {
+        "delta": 0.022,
+        "amplitude": 0.012,
+        "phase": 0.25,
+        "shift": 0.018,
+        "harmonic": 0.0
+      },
+      "training_rows": 20480,
+      "snapshot_time_range": [
+        0.0,
+        4.0
+      ]
+    },
+    {
+      "id": "archived_1",
+      "archive": "runs/kh_fem_ddfem_t6/donor_runs/parent_1/trajectory.npz",
+      "trajectory_sha256": "27dd079f429e7f77d5665d9686b7763a53886c53409b56e41a994ac0b90b127b",
+      "protocol_sha256": "0ff34f8c271ce3ba258e8a2423cacec314a8327c6e0c09b7775e08c330405772",
+      "summary_sha256": "e8ce2854f368e0c4a150372acb584bacbc8afc4301e631575676e6c3d88691f8",
+      "initial_velocity_sha256": "e1d2e97e2eadd2238ea092625725aa67c1263399b827fc15b14ad55dfa0f3b21",
+      "frames": 81,
+      "name": "archived_1",
+      "split": "train",
+      "seed": null,
+      "initial_condition": {
+        "delta": 0.027,
+        "amplitude": 0.021,
+        "phase": 1.4,
+        "shift": -0.042,
+        "harmonic": 0.12
+      },
+      "training_rows": 20480,
+      "snapshot_time_range": [
+        0.0,
+        4.0
+      ]
+    },
+    {
+      "id": "archived_2",
+      "archive": "runs/kh_fem_ddfem_t6/donor_runs/parent_2/trajectory.npz",
+      "trajectory_sha256": "3bb2f3c6e5efbdb290e599704dee038cda587f8bcd3879f5dd4d6abb01a0fb56",
+      "protocol_sha256": "38ecb8c4e83e7ae65a60bf395fafd7cb05a6a81dc6069a357980a1a4041e8272",
+      "summary_sha256": "8e8a2ee9c96b4a01b65b017525ec5439e08e4d35ed82bc1a137d60557330df98",
+      "initial_velocity_sha256": "1d4d69255f2fbaa776c5a0d1ee72279fb6ed6d7ed1fabfeeffbf35ad96e4b27e",
+      "frames": 81,
+      "name": "archived_2",
+      "split": "train",
+      "seed": null,
+      "initial_condition": {
+        "delta": 0.032,
+        "amplitude": 0.017,
+        "phase": 2.9,
+        "shift": 0.069,
+        "harmonic": 0.0
+      },
+      "training_rows": 20480,
+      "snapshot_time_range": [
+        0.0,
+        4.0
+      ]
+    },
+    {
+      "id": "archived_3",
+      "archive": "runs/kh_fem_ddfem_t6/donor_runs/parent_3/trajectory.npz",
+      "trajectory_sha256": "f209251e168f8a273cc77aaa2e06a2bccbd6cf6c013341c19cd637844d96bc8b",
+      "protocol_sha256": "a05ed35ccdada01dedee63affc1c0ede9f230d665c4f7176904ac8b5928b49a3",
+      "summary_sha256": "ed8679e32e524b3e242fbb311491b592ef125e746ad684ad9421e90ad042cd4a",
+      "initial_velocity_sha256": "28f1f6e8ecfd8d46a8c70f014a05a7200265fc77d30f8aad84812cd2514ac513",
+      "frames": 81,
+      "name": "archived_3",
+      "split": "train",
+      "seed": null,
+      "initial_condition": {
+        "delta": 0.038,
+        "amplitude": 0.025,
+        "phase": 4.5,
+        "shift": -0.084,
+        "harmonic": -0.15
+      },
+      "training_rows": 20480,
+      "snapshot_time_range": [
+        0.0,
+        4.0
+      ]
+    },
+    {
+      "id": "train_00",
+      "archive": "runs/kh_fem_model_pareto/donors/campaign/train_00/trajectory.npz",
+      "trajectory_sha256": "56e94a9e7638b0378b110b5221eda60395251dd0337a14c6ed7577286e28bc26",
+      "protocol_sha256": "e1f7c84aefe8ce6e35763694c8b6a1d18f4db1d65df3a5a1b0cf032671043150",
+      "summary_sha256": "b86e5a6aa8a996dad445d2de6e2145d74f1afc11ecf0286cd2792d60431982f9",
+      "initial_velocity_sha256": "62e512dcf1f19a44fc6257bf36a0ff1116a8e0e973c67f0dda8dc7834cc8ca99",
+      "frames": 81,
+      "name": "train_00",
+      "split": "train",
+      "seed": 1953363483892853108,
+      "initial_condition": {
+        "delta": 0.029147802433649086,
+        "amplitude": 0.019294258074892476,
+        "phase": 3.3793036504517953,
+        "shift": -0.10062892632566203,
+        "harmonic": 0.11356070232633192
+      },
+      "training_rows": 20480,
+      "snapshot_time_range": [
+        0.0,
+        4.0
+      ]
+    },
+    {
+      "id": "train_01",
+      "archive": "runs/kh_fem_model_pareto/donors/campaign/train_01/trajectory.npz",
+      "trajectory_sha256": "368893252390eb835687df4fe729a4bfa612ff9da57a038c4672a3ed59e641a9",
+      "protocol_sha256": "6d8b0e67348f7209672a576916c4a59f29db2323024b1f86a6e4a1721f01f21b",
+      "summary_sha256": "cf817ecdbd6816b8864c2a29bf377667d31522366c8a348e82d22a7ec113372e",
+      "initial_velocity_sha256": "4c126563576e8bc0e71ffce1aa53fa49436973b1678d061117593f884c48047b",
+      "frames": 81,
+      "name": "train_01",
+      "split": "train",
+      "seed": 17103247565115264768,
+      "initial_condition": {
+        "delta": 0.025593304463743003,
+        "amplitude": 0.013532031182112459,
+        "phase": 0.36612302363932214,
+        "shift": 0.040738769292229186,
+        "harmonic": 0.060421153318692765
+      },
+      "training_rows": 20480,
+      "snapshot_time_range": [
+        0.0,
+        4.0
+      ]
+    },
+    {
+      "id": "train_02",
+      "archive": "runs/kh_fem_model_pareto/donors/campaign/train_02/trajectory.npz",
+      "trajectory_sha256": "921de68691019e58826853d284fd9ef7e7790d251d46cfb4f87205c747d947e7",
+      "protocol_sha256": "9fc42ee9d9c3fcb68e75596c8feff62e715a42901a776d577ee17deb9de4f719",
+      "summary_sha256": "a4b00045e2856dd0623503b3ccf8290ba8231f726f145b48b5715f1c45700adc",
+      "initial_velocity_sha256": "fdef1764c61da72795a8ff3bd37de9c3ef1f3357324b54611ea4f10f2ae9586f",
+      "frames": 81,
+      "name": "train_02",
+      "split": "train",
+      "seed": 12785590539726266332,
+      "initial_condition": {
+        "delta": 0.03347458430397614,
+        "amplitude": 0.023764098114756504,
+        "phase": 0.27471984174664665,
+        "shift": 0.034618041275845994,
+        "harmonic": -0.0713699886628444
+      },
+      "training_rows": 20480,
+      "snapshot_time_range": [
+        0.0,
+        4.0
+      ]
+    },
+    {
+      "id": "train_03",
+      "archive": "runs/kh_fem_model_pareto/donors/campaign/train_03/trajectory.npz",
+      "trajectory_sha256": "4e4352fa6be2555f2aee64e210ba2d72df9644000394b36061a89eb2264b9a09",
+      "protocol_sha256": "0f6570d74c0f627f5febd6af00dffbd506e7e9d491603383d3eeb33887165825",
+      "summary_sha256": "2458a12071572baea7cb7e976b40e24ad7edb285cd96776ab936d9536a0dc93e",
+      "initial_velocity_sha256": "623ca644e73153c9ab33b10361e43dfd9acb3a76e96ebdae28594057d5f5ce1e",
+      "frames": 81,
+      "name": "train_03",
+      "split": "train",
+      "seed": 9484223170401431131,
+      "initial_condition": {
+        "delta": 0.037268226303448754,
+        "amplitude": 0.01478201399867007,
+        "phase": 1.3686876059011766,
+        "shift": -0.007493453869052139,
+        "harmonic": 0.11735957405965358
+      },
+      "training_rows": 20480,
+      "snapshot_time_range": [
+        0.0,
+        4.0
+      ]
+    }
+  ],
+  "training_rows": 163840,
+  "weight": "local P2 velocity mass matrix",
+  "crop_offsets_cells": [
+    0,
+    4
+  ],
+  "snapshot_variable": "velocity increment after subtracting the constrained trace lift",
+  "total_snapshot_energy_excluding_analytic": 0.3082610460245483,
+  "retained_fraction_excluding_analytic": 0.9999999408933377,
+  "max_mode_divergence_moment": 3.788804466450436e-16,
+  "basis_sha256": "bd5ed98ecca7416407783ee443bc13930d19c24d29dfb0f27dedd26a9232a393",
+  "source_sha256": {
+    "fit_basis.py": "255431f4423f0f1ca9d63d00d60edc27ab5039e316b729dccf00208e83d29ec3",
+    "dd_core.py": "4d66f486c9cf77f5e706f2ff2992ca745ccb91933294e3c54bdfba0ebbd9de95",
+    "fit_pod.py": "3c63d18965a4269241562a8dd51463e58d4ad86ac95ef35d5817b1a853a0aee1"
+  },
+  "elapsed_seconds": 2.040397332981229,
+  "archived_donor_manifest_id": "kh_fem_model_pareto/donors/campaign/training_manifest.json",
+  "archived_manifest_sha256": "c9ddc919279810c70275a0cf53ba9a81be3e0d2f4feb5a642a07ba0eaf1467bd",
+  "archived_artifact_id": "kh_fem_pareto_patch_sizes/pod_training/enriched8_m8/basis.npz",
+  "tile_geometry": "p2-p1-zero-trace-v1"
+}
