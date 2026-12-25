@@ -1,0 +1,310 @@
+{
+  "screen": [
+    {
+      "rank": 2,
+      "budget": 6,
+      "samples": 6,
+      "stride": 1,
+      "errors": {
+        "pressure": 0.0009375618577514625,
+        "flow": 0.00042042348362640846,
+        "velocity": 0.00026081345607160755,
+        "outlet_flow": 9.479523757552783e-05
+      }
+    },
+    {
+      "rank": 2,
+      "budget": 6,
+      "samples": 6,
+      "stride": 2,
+      "errors": {
+        "pressure": 0.016893881741792884,
+        "flow": 0.007606735327113865,
+        "velocity": 0.01606159899756024,
+        "outlet_flow": 0.022245812554667635
+      }
+    },
+    {
+      "rank": 2,
+      "budget": 6,
+      "samples": 6,
+      "stride": 4,
+      "errors": {
+        "pressure": 0.04641530990143628,
+        "flow": 0.021317099157652827,
+        "velocity": 0.04420316885046417,
+        "outlet_flow": 0.060380690190585735
+      }
+    },
+    {
+      "rank": 3,
+      "budget": 6,
+      "samples": 6,
+      "stride": 1,
+      "errors": {
+        "pressure": 0.0007830603637159646,
+        "flow": 0.0006957060046423545,
+        "velocity": 0.0007243278110150727,
+        "outlet_flow": 0.0007496418410887553
+      }
+    },
+    {
+      "rank": 3,
+      "budget": 6,
+      "samples": 6,
+      "stride": 2,
+      "errors": {
+        "pressure": 0.016711836686895402,
+        "flow": 0.007572919242500627,
+        "velocity": 0.01586890797742039,
+        "outlet_flow": 0.0220090939401172
+      }
+    },
+    {
+      "rank": 3,
+      "budget": 6,
+      "samples": 6,
+      "stride": 4,
+      "errors": {
+        "pressure": 0.046254324997468343,
+        "flow": 0.02127261079600186,
+        "velocity": 0.04402147602795947,
+        "outlet_flow": 0.06016906922862949
+      }
+    },
+    {
+      "rank": 3,
+      "budget": 8,
+      "samples": 8,
+      "stride": 1,
+      "errors": {
+        "pressure": 0.0006071215837826458,
+        "flow": 0.00013008050282062173,
+        "velocity": 8.208240348692473e-05,
+        "outlet_flow": 2.6162840043182508e-05
+      }
+    },
+    {
+      "rank": 3,
+      "budget": 8,
+      "samples": 8,
+      "stride": 2,
+      "errors": {
+        "pressure": 0.01688270550389247,
+        "flow": 0.007603980018244293,
+        "velocity": 0.01606211081836192,
+        "outlet_flow": 0.02224645590822243
+      }
+    },
+    {
+      "rank": 3,
+      "budget": 8,
+      "samples": 8,
+      "stride": 4,
+      "errors": {
+        "pressure": 0.04641241158362475,
+        "flow": 0.02131953804585913,
+        "velocity": 0.044203790630057194,
+        "outlet_flow": 0.060380688537521564
+      }
+    },
+    {
+      "rank": 3,
+      "budget": 10,
+      "samples": 10,
+      "stride": 1,
+      "errors": {
+        "pressure": 0.0006065180979901255,
+        "flow": 0.00012910469388275827,
+        "velocity": 8.079428494493746e-05,
+        "outlet_flow": 2.2973663074118607e-05
+      }
+    },
+    {
+      "rank": 3,
+      "budget": 10,
+      "samples": 10,
+      "stride": 2,
+      "errors": {
+        "pressure": 0.0168754299953241,
+        "flow": 0.007599377455970198,
+        "velocity": 0.01605519072615783,
+        "outlet_flow": 0.022239167777518845
+      }
+    },
+    {
+      "rank": 3,
+      "budget": 10,
+      "samples": 10,
+      "stride": 4,
+      "errors": {
+        "pressure": 0.04640577570850867,
+        "flow": 0.021315180324252316,
+        "velocity": 0.044197479570645334,
+        "outlet_flow": 0.060374318410076
+      }
+    },
+    {
+      "rank": 3,
+      "budget": 12,
+      "samples": 12,
+      "stride": 1,
+      "errors": {
+        "pressure": 0.0006064473828679013,
+        "flow": 0.0001290195090670939,
+        "velocity": 8.064567717821247e-05,
+        "outlet_flow": 2.22399160511239e-05
+      }
+    },
+    {
+      "rank": 3,
+      "budget": 12,
+      "samples": 12,
+      "stride": 2,
+      "errors": {
+        "pressure": 0.016876471718623356,
+        "flow": 0.007599679378248686,
+        "velocity": 0.016056461754802406,
+        "outlet_flow": 0.022240719863598726
+      }
+    },
+    {
+      "rank": 3,
+      "budget": 12,
+      "samples": 12,
+      "stride": 4,
+      "errors": {
+        "pressure": 0.04640671852696166,
+        "flow": 0.02131545815163723,
+        "velocity": 0.0441986226213807,
+        "outlet_flow": 0.06037566705199655
+      }
+    },
+    {
+      "rank": 4,
+      "budget": 10,
+      "samples": 10,
+      "stride": 1,
+      "errors": {
+        "pressure": 0.0002948598559215954,
+        "flow": 3.998509877284283e-05,
+        "velocity": 2.3632228198810583e-05,
+        "outlet_flow": 9.411673497926727e-06
+      }
+    },
+    {
+      "rank": 4,
+      "budget": 10,
+      "samples": 10,
+      "stride": 2,
+      "errors": {
+        "pressure": 0.01687173101100183,
+        "flow": 0.007597762716974121,
+        "velocity": 0.0160597863952238,
+        "outlet_flow": 0.022245795729874413
+      }
+    },
+    {
+      "rank": 4,
+      "budget": 10,
+      "samples": 10,
+      "stride": 4,
+      "errors": {
+        "pressure": 0.04640679343624015,
+        "flow": 0.021314358176712466,
+        "velocity": 0.04420158852112879,
+        "outlet_flow": 0.06037986156922589
+      }
+    },
+    {
+      "rank": 6,
+      "budget": 16,
+      "samples": 16,
+      "stride": 1,
+      "errors": {
+        "pressure": 3.2626445281516035e-05,
+        "flow": 4.755718994212515e-06,
+        "velocity": 2.3505652284065263e-06,
+        "outlet_flow": 1.9717042940161231e-07
+      }
+    },
+    {
+      "rank": 6,
+      "budget": 16,
+      "samples": 16,
+      "stride": 2,
+      "errors": {
+        "pressure": 0.016868234382085644,
+        "flow": 0.007597460016375296,
+        "velocity": 0.016058167938109658,
+        "outlet_flow": 0.02224390462783712
+      }
+    },
+    {
+      "rank": 6,
+      "budget": 16,
+      "samples": 16,
+      "stride": 4,
+      "errors": {
+        "pressure": 0.04640501719907959,
+        "flow": 0.02131432841742341,
+        "velocity": 0.04420014612251323,
+        "outlet_flow": 0.0603781653173421
+      }
+    },
+    {
+      "rank": 10,
+      "budget": 36,
+      "samples": 36,
+      "stride": 1,
+      "errors": {
+        "pressure": 3.91618703978342e-06,
+        "flow": 5.901070776284662e-07,
+        "velocity": 5.837418495909342e-07,
+        "outlet_flow": 5.805245067195407e-07
+      }
+    },
+    {
+      "rank": 10,
+      "budget": 36,
+      "samples": 36,
+      "stride": 2,
+      "errors": {
+        "pressure": 0.01686836762316037,
+        "flow": 0.00759756420594151,
+        "velocity": 0.01605832164769678,
+        "outlet_flow": 0.02224406364547766
+      }
+    },
+    {
+      "rank": 10,
+      "budget": 36,
+      "samples": 36,
+      "stride": 4,
+      "errors": {
+        "pressure": 0.04640515526640998,
+        "flow": 0.021314429196405624,
+        "velocity": 0.044200285902445874,
+        "outlet_flow": 0.060378303163870335
+      }
+    }
+  ],
+  "original": {
+    "errors": {
+      "pressure": 0.0006088313014736426,
+      "flow": 0.00013544989541637947,
+      "velocity": 8.32800526819891e-05,
+      "outlet_flow": 2.6215043294662057e-05
+    },
+    "max_fork_imbalance": 8.257283745649602e-16
+  },
+  "modulated": {
+    "errors": {
+      "pressure": 0.0010159511623151949,
+      "flow": 0.00021393566422137214,
+      "velocity": 0.0001388052280553149,
+      "outlet_flow": 3.985774967850986e-05
+    },
+    "max_fork_imbalance": 8.743006318923108e-16
+  }
+}

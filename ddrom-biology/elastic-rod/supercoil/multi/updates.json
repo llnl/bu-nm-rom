@@ -1,0 +1,10 @@
+{
+  "full": {
+    "cases": 7,
+    "max_relative_increment_difference": 4.0304059846495284e-08
+  },
+  "sampled": {
+    "cases": 7,
+    "max_relative_increment_difference": 2.9083873572531023e-09
+  }
+}

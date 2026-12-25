@@ -7,6 +7,16 @@ with two analytic endpoint lifts per tile and explicit shared endpoint
 coordinates. The accompanying paper develops a nonlinear shared decoder
 without interface bases.
 
+## Tutorial video
+
+Walk through local training, POD basis construction, shared-trace assembly,
+and the four-solver timing comparison. LLNL release number **LLNL-VIDEO-2027757**.
+
+- [Watch the 1D diffusion tutorial on YouTube](https://youtu.be/FnbBKURQU8k)
+- [DD-FEM Tutorials playlist](https://www.youtube.com/playlist?list=PLHydZQ06uUlo)
+- [Tutorial video and release notes](https://github.com/llnl/bu-nm-rom/releases/tag/ddrom-diffusion-tutorial)
+- [English captions (SRT)](https://github.com/llnl/bu-nm-rom/releases/download/ddrom-diffusion-tutorial/ddfem_heat_tutorial_github.srt)
+
 ## Reproduce the rank-8 benchmark
 
 From the repository root, use Python 3.11 and the tutorial's local requirements.
@@ -34,6 +44,61 @@ output hashes. To generate figures and GIFs from the saved trajectories, run
 ```bash
 .venv/bin/python visualize.py runs/rank8 --maximum-frames 24
 ```
+
+## Reproduce the four-solver timing comparison
+
+After installing the requirements above, run this command from `ddrom-diffusion`.
+Use a fresh output directory for each run.
+
+```bash
+VECLIB_MAXIMUM_THREADS=1 .venv/bin/python benchmark_solvers.py \
+  --output runs/solver-comparison --trials 12
+```
+
+The [benchmark script](benchmark_solvers.py) regenerates the local solutions and rank-8 POD basis, then compares
+full FEM, basic condensed DD-FEM, modal DD-FEM, and prepacked dense DD-FEM.
+Every method uses the same initial field, fine grid on $[0,128]$, 1,200 time
+steps, and 61 saved full-grid fields. All three DD-FEM methods use the same
+local trial space and trace-preserving mass projection.
+
+The benchmark runs two full warmup passes per method, then interleaves 12
+trials while rotating and reversing the solver order. It requests one BLAS
+thread and records detected thread pools. Each timed trial includes initial
+projection for DD-FEM, time stepping, and reconstruction into an in-memory
+output array. Local training, POD, solver setup, warmups, numerical checks,
+and file writes run outside the timer. The five-trial baseline benchmark
+below starts after initial projection.
+
+| Method | Median on Apple Silicon | Speedup vs. full FEM |
+| --- | ---: | ---: |
+| Full P1 FEM | 389.63 ms | 1.00× |
+| Basic condensed DD-FEM | 34.02 ms | 11.45× |
+| Modal DD-FEM | 21.56 ms | 18.07× |
+| Prepacked dense DD-FEM | 15.32 ms | 25.44× |
+
+The [12-trial result](results/four-solvers.json) records the raw samples, trial order,
+input and source hashes, medians and agreement checks with Python 3.11.18,
+NumPy 2.4.6 and SciPy 1.17.1 on arm64 macOS with one BLAS thread. Library
+paths in the published result use filenames. Each rerun writes its own
+`runs/solver-comparison/results.json`. The benchmark
+checks agreement between the three DD-FEM trajectories to an absolute nodal
+tolerance of $2\times 10^{-10}$. Their peak relative P1 $L^2$ error against
+full FEM is about $2.04\times 10^{-7}$ on this problem.
+
+### How the two optimized updates work
+
+Both solvers use the same shared-trace assembly as the basic method. Write
+$A=M+\Delta t K$ for the reduced tile operator and use $b$ for its two trace
+coordinates and $z$ for the interior coordinates.
+
+- **Modal DD-FEM.** Solve $K_{zz}R=M_{zz}R\Lambda$ once with mass-orthonormal
+  eigenvectors. In the rotated coordinates, $A_{zz}$ is diagonal with entries
+  $1+\Delta t\lambda_k$. Each time step applies the precomputed reciprocals.
+- **Prepacked dense DD-FEM.** At setup, use the factorization of $A_{zz}$ to
+  solve $A_{zz}X=M_{z,:}$. Stack $M_{b,:}-A_{bz}X$ over $X$ to form the
+  matrix $B$ used by [PrepackedReduced](optimized_solvers.py). One multiply by $B$ gives the condensed trace
+  right-hand side and the particular interior solution for each tile. The
+  shared-trace solve then provides the temperatures used in interior recovery.
 
 ## From local training to the assembled solution
 

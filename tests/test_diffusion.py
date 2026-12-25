@@ -8,6 +8,8 @@ import pytest
 from threadpoolctl import threadpool_limits
 
 from diffusion import FEM, Settings, run
+from optimized_solvers import ModalReduced, PrepackedReduced
+from verify import assembled_transform, check_conformity, coordinate_map, dense_assembly
 
 
 def test_fem_converges_to_manufactured_heat_solution():
@@ -80,3 +82,42 @@ def test_rank_eight_workflow_reconstructs_fem_frames(tmp_path):
         np.testing.assert_allclose(
             np.max(relative_error), metadata["relative_errors"]["maximum_relative_l2"], rtol=1e-10,
         )
+
+
+@pytest.mark.regression
+@pytest.mark.parametrize("solver_type", [ModalReduced, PrepackedReduced])
+@pytest.mark.parametrize("rank", [3, 8])
+def test_optimized_solver_matches_dense_global_backward_euler(solver_type, rank):
+    tiles, local_elements = 4, 9
+    h, diffusivity, dt = 1 / local_elements, 0.03, 0.002
+    rng = np.random.default_rng(57391)
+    local_x = np.linspace(0, 1, local_elements + 1)
+    interior = np.linalg.qr(rng.normal(size=(local_elements - 1, rank)))[0]
+    transform = np.column_stack((1 - local_x, local_x, np.pad(interior, ((1, 1), (0, 0)))))
+    total_elements = tiles * local_elements
+    initial = np.r_[0., rng.normal(size=total_elements - 1), 0.]
+
+    mass, stiffness = dense_assembly(total_elements, h, diffusivity)
+    indices, coordinates = coordinate_map(tiles, rank)
+    trial = assembled_transform(transform, indices, coordinates)
+    global_mass = trial.T @ mass @ trial
+    global_system = trial.T @ (mass + dt * stiffness) @ trial
+    independent = np.r_[initial[local_elements:-1:local_elements], np.zeros(tiles * rank)]
+    # Hold the shared traces fixed and project the interior in the global mass norm.
+    interior_trial = trial[:, tiles - 1:]
+    independent[tiles - 1:] = np.linalg.solve(
+        global_mass[tiles - 1:, tiles - 1:], interior_trial.T @ mass @ (initial - trial @ independent),
+    )
+
+    solver = solver_type(transform, tiles, h, diffusivity, dt)
+    state = solver.project(initial)
+    np.testing.assert_array_equal(state[:-1, 1], initial[local_elements:-1:local_elements])
+    for _ in range(13):
+        field = solver.reconstruct(state)
+        np.testing.assert_allclose(field, trial @ independent, atol=2e-12, rtol=2e-12)
+        check_conformity(state, field, local_elements)
+        previous = state.copy()
+        next_state = solver.step(state)
+        np.testing.assert_array_equal(state, previous)
+        state = next_state
+        independent = np.linalg.solve(global_system, global_mass @ independent)

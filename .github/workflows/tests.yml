@@ -28,6 +28,23 @@ jobs:
       - uses: mamba-org/setup-micromamba@v3
         with:
           environment-file: tests/environment.yml
+      - name: Build Linux biology kernels
+        run: |
+          sudo apt-get install -y pkg-config liblapacke-dev
+          pkg-config --exists openblas lapacke
+          cd ddrom-biology/plant-tissue
+          c++ -std=c++17 -O3 -fPIC -shared material.cpp -o material.so
+          cd ../lobed-leaf
+          ./build.sh
+      - name: Check native biology backends
+        shell: micromamba-shell {0}
+        run: |
+          cd ddrom-biology/plant-tissue
+          python -c 'from kernel import native; assert native is not None'
+          cd ../lobed-leaf
+          python -c 'from packed import native; assert native is not None'
+          cd ../elastic-rod/supercoil/multi
+          python -c 'from native import library; assert hasattr(library(), "newton")'
       - name: Run unit and regression tests
         run: python -m pytest -ra
         shell: micromamba-shell {0}

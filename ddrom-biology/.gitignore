@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+*.npz
+*.gif
+*.dylib
+*.so
+*.log
+.DS_Store
