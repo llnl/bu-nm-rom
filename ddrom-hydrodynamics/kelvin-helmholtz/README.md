@@ -4,7 +4,9 @@ This example solves the **nonlinear**, constant-density incompressible Navier–
 
 ## From local training to the global solve
 
-![Periodic unit-square donors supply velocity crops to train frozen tile models. The models couple through shared traces on 1×4 and 1×8 domains and reconstruct the vorticity at t=6.](results/workflow.png)
+![A periodic donor and its highlighted six-by-six crop evolve alongside the assembled tile grids and synchronized POD and autoencoder vorticity fields on both extended domains.](results/workflow.gif)
+
+Watch the two shear layers roll into vortices from `t = 0` to `6`. The gold square marks the same tile geometry in the donor and both assemblies. Its dark right edge carries the velocity and pressure traces shared by neighboring tiles. The two lower rows show how the POD and autoencoder solutions evolve across the full `1 × 8` domain.
 
 1. **Generate local snapshots.** Eight independent periodic `1 × 1` donors use the same FEM physics as the online solve. Their shear thickness, vertical shift, perturbation amplitude, and perturbation phases and harmonics vary. On each crop, subtract the initial field and a constrained lift of the boundary increment to obtain zero-trace interior velocity increments. The training panel displays their curl to show the local structure. The snapshots contain both velocity components. [Donor parameters and POD provenance](fixtures/summary.json)
 2. **Freeze tile representations.** Use a mass-weighted constrained POD basis on `6 × 6` cells. The autoencoder uses a fixed FEM mass encoder and a sparse, 16-unit tanh hidden layer in a residual decoder. It adds a 12-mode interior correction that preserves the trace and weak divergence and leaves the fixed-test mass and viscous updates unchanged. The benchmark uses 40 learned coordinates and three analytic coordinates per tile for both models. The autoencoder met its recorded full-training-gradient tolerance. [POD checkpoint](fixtures/basis.npz) · [Autoencoder checkpoint](fixtures/model.npz) · [Autoencoder provenance](fixtures/model.json)
@@ -14,13 +16,15 @@ The full FEM and DD-FEM solvers use Taylor–Hood P2/P1 elements on a rectangula
 
 ### Fast configurations
 
-![The fast configuration transfers a periodic donor to a 36-cell-per-unit grid, learns a shared local tile, assembles larger periodic domains, and reconstructs vorticity at t=6.](results/workflow_fast.png)
+![The 36-cell-per-unit replay follows a larger training crop into the two periodic grids and shows the loss of fine vortex structure in the fast POD and autoencoder solves.](results/workflow_fast.gif)
 
 The fastest coarse FEM case motivates a separate low-resolution setting. Transfer the same eight donor fields to a `36 × 36` grid and extract 34,560 constrained velocity crops on `6 × 6` tiles. Both fast DD-FEM models use 24 learned and three analytic coordinates per tile. The autoencoder adds a four-unit sparse tanh decoder with a 12-mode correction. Both use a convection stride of two and 48 steps per saved frame. These settings trade fine vortex structure for runtime. [Fast POD training record](fixtures/pareto/e4585fc4f8f2/summary.json) · [Fast autoencoder training record](fixtures/pareto/1295e34eb923/model.json)
 
 The 1 × 4 and 1 × 8 domains are held out of all donor fits. The timing campaign reuses them as development benchmarks for selecting online operating points.
 
 ## Accuracy and speed
+
+The dashed line moves through minimum speedups over fine FEM. For each method, the outlined point and the value below each panel show the lowest measured error that meets the current speedup. A dash means no measured case qualifies. The full curves remain visible throughout the sweep.
 
 ### Repeated comparison through `t = 6`
 
@@ -30,13 +34,13 @@ These runs use one numerical thread per solver on an Apple M4 Max MacBook Pro ru
 
 **1 × 4 periodic domain**
 
-![Repeated space–time velocity and vorticity Pareto fronts for the 1×4 domain.](results/repeated/1x4/pareto.png)
+![A rising speedup threshold highlights the best measured velocity and vorticity errors on the repeated 1×4 fronts.](results/repeated/1x4/pareto.gif)
 
 [Repeated timing samples](results/repeated/1x4/repeated_timings.json) · [Gate inputs](results/repeated/1x4/points.csv) · [Timing-range witnesses](results/repeated/1x4/range_matches.csv)
 
 **1 × 8 periodic domain**
 
-![Repeated space–time velocity and vorticity Pareto fronts for the 1×8 domain.](results/repeated/1x8/pareto.png)
+![A rising speedup threshold highlights the best measured velocity and vorticity errors on the repeated 1×8 fronts.](results/repeated/1x8/pareto.gif)
 
 [Repeated timing samples](results/repeated/1x8/repeated_timings.json) · [Gate inputs](results/repeated/1x8/points.csv) · [Timing-range witnesses](results/repeated/1x8/range_matches.csv)
 
@@ -61,11 +65,11 @@ Straight segments connect the nondominated points within each family. Faint mark
 
 **1 × 4 periodic domain**
 
-![Space–time velocity and vorticity error versus fine-FEM speedup for 1×4.](results/1x4/pareto.png)
+![The original 1×4 sweep compares the lowest qualifying errors as the minimum speedup rises to the coarse FEM endpoint.](results/1x4/pareto.gif)
 
 **1 × 8 periodic domain**
 
-![Space–time velocity and vorticity error versus fine-FEM speedup for 1×8.](results/1x8/pareto.png)
+![The original 1×8 sweep compares the lowest qualifying errors as the minimum speedup rises to the coarse FEM endpoint.](results/1x8/pareto.gif)
 
 The archived sweeps vary coarse resolution and time step, and the DD-FEM sweeps vary patch size, POD rank or autoencoder latent size, time step and convection stride. The autoencoder sweep also varies its decoder activation, width and sparsity pattern. Case IDs join the error and timing tables to mesh, partition, rank, protocol and checkpoint hashes.
 
@@ -104,6 +108,18 @@ python score.py --self-check
 
 The verifier compares the complete-space DD-FEM rollout with an independently assembled sparse saddle solve. It also checks the supplied POD and autoencoder against the local mass, stiffness, convection, trace pressure and weak-divergence contracts. The scoring check verifies manufactured cross-mesh velocity and vorticity norms.
 
+### Reproduce the workflow animations
+
+Run the following from the example directory to generate both GIFs. The script runs a fresh `128 × 128` periodic FEM simulation using the recorded `train_00` parameters to illustrate snapshot extraction. It transfers the velocity increment to the highlighted tile and removes the constrained trace lift. The global solves use the published, frozen POD and autoencoder checkpoints on both widths.
+
+```bash
+python animate_workflow.py --output-dir results
+```
+
+Each loop shows 31 synchronized times spaced by 0.2. The color scale saturates at ±35 so the donor, crop and reconstructed fields are comparable. The assembly grids overlay a faded view of the autoencoder solution. The fast configuration has larger vorticity excursions, visible as saturated patches. These visualization runs are separate from the timed comparisons.
+
+### Run the solver benchmarks
+
 Run a short four-solver comparison first. This uses the production configurations and a reduced time horizon.
 
 ```bash
@@ -119,11 +135,11 @@ python benchmark.py --width 8 --repeats 3 --output rerun-1x8
 
 `timings.json` contains the online samples, median, range and median-based speedup. `scores.json` compares the first trial's fields. Its speedup refers to the first trial. The first trial's four trajectories are retained. Individual cases can also be run with [`solve.py --help`](solve.py) and scored with [`score.py --help`](score.py).
 
-To regenerate the archived figures from the measured tables, run the following. Add `--metric peak` and choose a new output path for the peak-error plots.
+To regenerate the original Pareto animations from the measured tables, run the following. Use `--metric peak` and a new output path for peak errors. A `.png` output path produces a static plot.
 
 ```bash
-python plot_pareto.py --scores results/1x4/scores.csv --output pareto-1x4.png
-python plot_pareto.py --scores results/1x8/scores.csv --output pareto-1x8.png
+python plot_pareto.py --scores results/1x4/scores.csv --output results/1x4/pareto.gif
+python plot_pareto.py --scores results/1x8/scores.csv --output results/1x8/pareto.gif
 ```
 
 The two rank-40 checkpoints reproduce the four-configuration benchmark. The archived sweeps also used additional frozen checkpoints. Their measurements and configuration metadata are included for plotting and comparison.
@@ -141,6 +157,6 @@ python score.py --reference fine-1x4/trial-01 --candidate fast-pod-1x4/trial-01 
 The case command runs its repeats sequentially and measures the timings under the reader's local load. Use the recorded scores to regenerate the published figures.
 
 ```bash
-python plot_pareto.py --scores results/repeated/1x4/scores.csv --output repeated-1x4.png
-python plot_pareto.py --scores results/repeated/1x8/scores.csv --output repeated-1x8.png
+python plot_pareto.py --scores results/repeated/1x4/scores.csv --output results/repeated/1x4/pareto.gif
+python plot_pareto.py --scores results/repeated/1x8/scores.csv --output results/repeated/1x8/pareto.gif
 ```

@@ -16,6 +16,7 @@ SPEC = spec_from_file_location("kelvin_helmholtz_verify", EXAMPLE / "verify.py")
 verification = module_from_spec(SPEC)
 with patch.object(sys, "path", [str(EXAMPLE), *sys.path]):
     SPEC.loader.exec_module(verification)
+    from animate_workflow import sample_p2
     from artifacts import load_artifact
     from score import manufactured_check
     from solve import initial_functions, prepare_reduced, reduced_frames
@@ -78,6 +79,20 @@ def test_pod_rank_and_frozen_artifact_integrity(tmp_path):
 def test_p2_cross_mesh_norms_and_space_time_weighting():
     with threadpool_limits(limits=1):
         manufactured_check()
+
+
+def test_animation_samples_periodic_velocity_and_curl_on_both_sides_of_seams():
+    # These quadratics agree at opposite edges but have different one-sided derivatives.
+    n, width = 6, 4
+    grid_x, grid_y = np.meshgrid(np.arange(2 * n * width) / (2 * n), np.arange(2 * n) / (2 * n))
+    velocity = np.stack((grid_y * (1 - grid_y), grid_x * (width - grid_x)))
+    x = np.array([.001, .205, .499, width - .001])
+    y = np.array([.004, .36, .502, .999])
+    xx, yy = np.meshgrid(x, y)
+    samples = sample_p2(n, width, x, y, curl=False) @ velocity[0].ravel()
+    curl = sample_p2(n, width, x, y, curl=True) @ velocity.ravel()
+    np.testing.assert_allclose(samples, (yy * (1 - yy)).ravel(), atol=1e-12, rtol=0.)
+    np.testing.assert_allclose(curl, (width - 2 * xx - 1 + 2 * yy).ravel(), atol=1e-12, rtol=0.)
 
 
 @pytest.mark.regression
