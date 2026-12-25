@@ -1,0 +1,89 @@
+{
+  "family": "pod",
+  "learned_rank": 90,
+  "patch_cells": [
+    4,
+    4
+  ],
+  "case": {
+    "width": 4,
+    "n": 72,
+    "dt": 0.001639344262295082,
+    "center": 0.5,
+    "modes": [
+      [
+        3,
+        0.011,
+        0.37
+      ],
+      [
+        5,
+        0.009,
+        -1.12
+      ],
+      [
+        8,
+        0.006,
+        1.46
+      ],
+      [
+        11,
+        0.004,
+        2.14
+      ]
+    ]
+  },
+  "physics": {
+    "nu": 0.001,
+    "kappa": 0.001,
+    "gprime": 1.0
+  },
+  "delta": 0.04,
+  "T": 6.0,
+  "saved_frames": 31,
+  "source_saved_frames": 61,
+  "invariants_passed": true,
+  "animation_frame_subset": true,
+  "trajectory_sha256": "2da05ac040264b39ac165bf2ca34a460d15d42c80ea27850eef3b2d4231e6027",
+  "source_trajectory_sha256": "b1144d849c66df6821fa4e96bde1b5ae655d580c575f2395b0fe8a5ce9501353",
+  "source_model_sha256": "225ca40c11e99d8321deddc6e10d1a405d776f7eb40727b68f4e55babbf22681",
+  "benchmark_case": "pod-r090-orbit-lean-confirm-03-pod",
+  "benchmark_online_seconds": 12.961426750058308,
+  "fine_reference": {
+    "case": {
+      "width": 4,
+      "n": 72,
+      "dt": 0.000625,
+      "center": 0.5,
+      "modes": [
+        [
+          3,
+          0.011,
+          0.37
+        ],
+        [
+          5,
+          0.009,
+          -1.12
+        ],
+        [
+          8,
+          0.006,
+          1.46
+        ],
+        [
+          11,
+          0.004,
+          2.14
+        ]
+      ]
+    },
+    "online_seconds": 749.7449157501105,
+    "trajectory_sha256": "0b929bfea83180cf9d724d058c6c7a28f389f3b845916ecc09db4e2fb0e85688"
+  },
+  "space_time_relative_l2_percent": {
+    "velocity": 0.0004965581071500179,
+    "vorticity": 0.001191361024853662,
+    "concentration": 0.00043657263883287774
+  }
+}

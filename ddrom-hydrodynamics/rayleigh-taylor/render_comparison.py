@@ -45,16 +45,27 @@ def compare_cases(fine, pod):
     fine_metadata, fine_mesh, fine_times, _ = fine
     pod_metadata, pod_mesh, pod_times, _ = pod
     if (fine_metadata.get("family", "fine_fem") != "fine_fem"
-            or pod_metadata.get("family") != "pod" or fine_mesh.n <= pod_mesh.n):
-        raise ValueError("Select a fine FEM trajectory and a coarser POD trajectory")
+            or pod_metadata.get("family") != "pod" or fine_mesh.n < pod_mesh.n):
+        raise ValueError("Select a fine FEM trajectory and a POD trajectory on the same or a coarser mesh")
     for key in ("width", "center", "modes"):
         if fine_metadata["case"][key] != pod_metadata["case"][key]:
             raise ValueError(f"Trajectory cases differ in {key}")
     for key in ("physics", "delta"):
         if fine_metadata[key] != pod_metadata[key]:
             raise ValueError(f"Trajectory metadata differ in {key}")
-    if fine_times.shape != pod_times.shape or not np.allclose(fine_times, pod_times, rtol=0, atol=1e-11):
+    # Use every other saved time and retain the final state for the inline asset.
+    fine_indices = np.r_[np.arange(0, len(fine_times) - 1, 2), len(fine_times) - 1]
+    expected_times, pod_indices = fine_times, fine_indices
+    if pod_metadata.get("animation_frame_subset") is True:
+        source_sha = pod_metadata.get("source_trajectory_sha256", "")
+        if (pod_metadata.get("source_saved_frames") != len(fine_times)
+                or not isinstance(source_sha, str) or len(source_sha) != 64
+                or any(digit not in "0123456789abcdef" for digit in source_sha)):
+            raise ValueError("The POD animation subset must identify its full source trajectory")
+        expected_times, pod_indices = fine_times[fine_indices], np.arange(len(pod_times))
+    if expected_times.shape != pod_times.shape or not np.allclose(expected_times, pod_times, rtol=0, atol=1e-11):
         raise ValueError("The two solutions must have common saved times")
+    return fine_indices, pod_indices
 
 
 def sampler(grid, pixels=FIELD):
@@ -118,20 +129,18 @@ def make_frame_template(fine_grid, pod_grid, rank, palette):
 def render(fine_path, pod_path, output):
     fine = read_trajectory(fine_path)
     pod = read_trajectory(pod_path)
-    compare_cases(fine, pod)
+    fine_indices, pod_indices = compare_cases(fine, pod)
     _, fine_grid, times, fine_fields = fine
     pod_metadata, pod_grid, _, pod_fields = pod
     palette = palette_image()
     template, time_font = make_frame_template(fine_grid, pod_grid, pod_metadata["learned_rank"], palette)
     sample_fine, sample_pod = sampler(fine_grid), sampler(pod_grid)
-    # Use every other saved time and retain the final state to keep a small inline asset.
-    indices = np.r_[np.arange(0, len(times) - 1, 2), len(times) - 1]
     frames = []
-    for index in indices:
+    for fine_index, pod_index in zip(fine_indices, pod_indices, strict=True):
         canvas = template.copy()
         draw = ImageDraw.Draw(canvas)
-        draw.text((FIELD_X + FIELD[0], 21), f"t = {times[index]:.2f}", fill=INK, font=time_font, anchor="rt")
-        for y, fraction in ((77, sample_fine(fine_fields[index])), (308, sample_pod(pod_fields[index]))):
+        draw.text((FIELD_X + FIELD[0], 21), f"t = {times[fine_index]:.2f}", fill=INK, font=time_font, anchor="rt")
+        for y, fraction in ((77, sample_fine(fine_fields[fine_index])), (308, sample_pod(pod_fields[pod_index]))):
             colors = np.rint(np.clip(fraction, 0, 1) * (COLOR_COUNT - 1)).astype(np.uint8)
             image = Image.fromarray(colors)
             image.putpalette(palette.getpalette())

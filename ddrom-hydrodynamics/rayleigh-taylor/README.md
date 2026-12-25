@@ -12,17 +12,17 @@ This example solves **nonlinear** incompressible miscible Boussinesq flow in two
 
 The benchmark uses triangular Taylor–Hood P2/P1 velocity and pressure elements with P1 concentration. The coarse FEM and basic reduced variants use IMEX Euler startup and IMEX BDF2. High-accuracy reduced points use a variable-step IMEX BDF2/BDF3 blend and periodic Fourier trace factors. The native degree-five and exact Dunavant orbit kernels evaluate the full spatial quadrature in the reported implementations.
 
+### Rayleigh–Taylor roll-up
+
+The animation compares fine FEM with the confirmed rank-90 POD DD-FEM run on the same `72 × 288` mesh through `t = 6`. The POD basis uses `4 × 4`-cell patches, 90 learned coordinates, and three analytic coordinates per patch. It reached **0.001191% space–time vorticity error** and **0.000437% concentration error** at **57.84× online speedup** on one thread. Both panels show the heavy-fluid fraction on a common scale every `0.2` time units. [Animation inputs and benchmark provenance](results/pod-rank90/summary.json) · [Reproduce the animation](#render-the-animation)
+
+![Animated Rayleigh–Taylor roll-up on the 1×4 domain. Fine FEM is above rank-90 POD DD-FEM on the same 72×288 mesh. Both show heavy-fluid fraction from t=0 to t=6.](results/rt_rollup.gif)
+
 ### Compact POD configuration
 
 The low-cost sweep varies the base mesh from 20 to 32 cells per unit length, the tile width, the POD rank, and the number of steps per saved interval. The compact solve uses donors with `24 × 24` cells and an `8 × 8`-cell tile. The POD fit uses 8,640 training snapshots and retains 64 learned coordinates plus three analytic directions out of 450 admissible local interior directions. The resulting 36 tiles form a `3 × 12` array (rows × columns) on a `24 × 96` base mesh. Each online step uses exact degree-five weak loads and an ordered sparse solve on the condensed interface system. The online time step is `0.01`.
 
 ![A training donor on a 24×24 mesh supplies an 8×8-cell crop. The global POD solve assembles 36 tiles and reconstructs heavy-fluid fraction at t=6.](results/rt_fast_workflow.png)
-
-### Rayleigh–Taylor roll-up
-
-The fine FEM solution and the compact rank-64 POD solution show the heavy-fluid fraction on the assembled 1 × 4 domain through `t = 6`. Both panels use the same color scale and show a saved solution every `0.2` time units. [Reproduce the animation](#render-the-animation).
-
-![Animated Rayleigh–Taylor roll-up on the 1×4 domain. The fine FEM solution is above the compact rank-64 POD DD-FEM solution. A shared time label advances from 0 to 6.](results/rt_rollup.gif)
 
 ## Accuracy and speed
 
@@ -97,9 +97,9 @@ The fine reference took about 12.5 minutes in the archived campaign. Archive siz
 
 ### Render the animation
 
-After generating `work/fine` and replaying the frozen compact POD model into `work/pod24-frozen`, render the GIF with both solver summaries beside their trajectories.
+After generating `work/fine`, render the GIF using the included rank-90 POD concentration snapshots. The snapshot file contains the 31 animation frames extracted losslessly from a replay that matched the benchmark trajectory checksum. Both inputs use their adjacent `summary.json` files for validation.
 
 ```bash
 python render_comparison.py --fine work/fine/trajectory.npz \
-    --pod work/pod24-frozen/trajectory.npz --output work/rt_rollup.gif
+    --pod results/pod-rank90/trajectory.npz --output work/rt_rollup.gif
 ```
