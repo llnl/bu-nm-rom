@@ -18,6 +18,12 @@ The low-cost sweep varies the base mesh from 20 to 32 cells per unit length, the
 
 ![A training donor on a 24×24 mesh supplies an 8×8-cell crop. The global POD solve assembles 36 tiles and reconstructs heavy-fluid fraction at t=6.](results/rt_fast_workflow.png)
 
+### Rayleigh–Taylor roll-up
+
+The fine FEM solution and the compact rank-64 POD solution show the heavy-fluid fraction on the assembled 1 × 4 domain through `t = 6`. Both panels use the same color scale and show a saved solution every `0.2` time units. [Reproduce the animation](#render-the-animation).
+
+![Animated Rayleigh–Taylor roll-up on the 1×4 domain. The fine FEM solution is above the compact rank-64 POD DD-FEM solution. A shared time label advances from 0 to 6.](results/rt_rollup.gif)
+
 ## Accuracy and speed
 
 Every case uses the same target initial perturbation, 61 output times from `t = 0` to `t = 6`, and the same fine `72 × 288` full FEM trajectory with `Δt = 0.000625`. Mesh sizes are rows × columns. Width adds columns at fixed physical height. The online `1 × 4` domain was held out of all donor fits and is used as the development benchmark for choosing an online configuration.
@@ -88,3 +94,12 @@ python run.py score --reference work/fine --candidate work/coarse20 --output wor
 ```
 
 The fine reference took about 12.5 minutes in the archived campaign. Archive sizes depend on mesh resolution and output dtype.
+
+### Render the animation
+
+After generating `work/fine` and replaying the frozen compact POD model into `work/pod24-frozen`, render the GIF with both solver summaries beside their trajectories.
+
+```bash
+python render_comparison.py --fine work/fine/trajectory.npz \
+    --pod work/pod24-frozen/trajectory.npz --output work/rt_rollup.gif
+```
