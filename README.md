@@ -70,7 +70,7 @@ this repository.
 ├── ddrom-biology/     # Vascular, lung, cardiac, plant-tissue, leaf and rod examples
 ├── ddrom-burgers/     # 2D viscous Burgers experiments
 │   └── README.md      # Data generation, training, simulation, and comparison
-├── ddrom-hydrodynamics/ # Euler shocks and periodic Kelvin–Helmholtz flow
+├── ddrom-hydrodynamics/ # Euler shocks, Kelvin–Helmholtz and Rayleigh–Taylor flow
 ├── ddrom-erf/         # Tracer, vortex and density-current examples
 ├── ddrom-ns/          # 2D incompressible Navier–Stokes experiments
 │   └── README.md      # Data generation, training, benchmarks, and comparison
@@ -90,9 +90,9 @@ In those guides, “repository root” means `ddrom-burgers/` or `ddrom-ns/`.
 After preparing the shared environment above, continue with data generation in
 the relevant guide.
 
-Datasets, trained models, and simulation results are generated locally using
-those instructions; they are not included in this distribution. The guides also
-explain how to point the simulation configurations to your generated model files.
+The example guides explain how to generate datasets, train models, reproduce
+simulations, and select model files. Some standalone examples include small
+frozen checkpoints and measured results for direct replay.
 
 Follow the [diffusion guide](ddrom-diffusion/README.md) for a smaller Python
 environment and a worked example that generates its training data and results
@@ -105,6 +105,8 @@ The [Sod shock tube](ddrom-hydrodynamics/shock-tube/README.md) compares POD and 
 The [2D four-quadrant Riemann problem](ddrom-hydrodynamics/four-quadrant/README.md) compares full DG, POD and shallow sparse autoencoders with tanh and rational activations. The default uses the revised 64-case rational decoder. [Watch full DG, coarse DG and two-rate POD/DG](ddrom-hydrodynamics/four-quadrant/results/two-rate-dg-comparison.gif) · [Eight-shock Pareto gate](ddrom-hydrodynamics/four-quadrant/README.md#eight-shock-pareto-gate).
 
 The [periodic Kelvin–Helmholtz example](ddrom-hydrodynamics/kelvin-helmholtz/README.md) assembles frozen POD and autoencoder tiles on extended domains and compares them with Taylor–Hood full FEM.
+
+The [Rayleigh–Taylor example](ddrom-hydrodynamics/rayleigh-taylor/README.md) transfers POD and autoencoder tiles from unit-square donors to a 1 × 4 Boussinesq flow. The low-cost POD sweep covers the full measured coarse FEM frontier in velocity, vorticity, and concentration. [See the local-to-global workflow](ddrom-hydrodynamics/rayleigh-taylor/README.md#from-local-training-to-the-global-solve) · [Compare accuracy and speed](ddrom-hydrodynamics/rayleigh-taylor/README.md#accuracy-and-speed)
 
 ### Additional ERF examples
 
@@ -176,6 +178,8 @@ runs both on pull requests and on pushes to `main`.
 The ERF tests check tracer and vortex trajectories against independent references, compile the native kernels, and compare a short density-current solve with a separately computed reference. On Linux, install a C++17 compiler with OpenMP and OpenBLAS development headers and libraries before running pytest.
 
 Hydrodynamics tests cover the Sod shock tube, conservative learned elements, and the four-quadrant shock interaction. They verify that the two-rate patch solver recovers monolithic DG and check complete-basis recovery and frozen-model solves for periodic Kelvin–Helmholtz flow. [Two-rate POD/DG comparison](ddrom-hydrodynamics/four-quadrant/README.md#two-rate-poddg-dd-fem-against-coarse-dg)
+
+The Rayleigh–Taylor tests exercise donor generation, POD fitting, native quadrature, complete-basis recovery, and cross-mesh scoring.
 
 The suite checks Burgers residuals and Jacobians, the shared nonlinear decoder
 and its reduced assembly, periodic Navier–Stokes partitioning and time stepping,
