@@ -1,0 +1,344 @@
+{
+  "parent_counts": {
+    "train": 8,
+    "validation": 2,
+    "test": 2
+  },
+  "manifest_sha256": "f473e2a863b27aabf99b04fd2f218691c02999e85bf3a4e82a8ff449a363469c",
+  "inference_validation_parent": "validation-01",
+  "models": [
+    {
+      "checkpoint": "runs/rmi_dg_fine_20261225/models/t08-r128/model.npz",
+      "checkpoint_sha256": "60aa46675ac6faa3402a0e3f9732aba254249fc84ad6e76bd887ef3098ef9518",
+      "training_source_sha256": "b377741ccf57d5520f2448591087c136ddf47f8e1199b6165c67a85c3dbec651",
+      "optimizer_sha256": "c4cbe8f73ca5504d9eb515e89671446d378d823b9335382e155b79eb18f5c9ac",
+      "tile_cells": 8,
+      "learned_rank": 128,
+      "analytic_rank": 3,
+      "conservative_means": 5,
+      "coordinates": 136,
+      "native_coordinates": 320,
+      "training_rows": 25600,
+      "optimizer_updates": 10188,
+      "maximum_gradient": 9.75905001301259e-06,
+      "gradient_tolerance": 1e-05,
+      "converged": true,
+      "reconstruction": {
+        "train": {
+          "tiles": 25600,
+          "pod_relative_fluctuation_l2": 0.00014832293778994818,
+          "autoencoder_relative_fluctuation_l2": 0.0001401354515404445,
+          "parents": {
+            "train-01": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.00014857289824734215,
+              "autoencoder_relative_fluctuation_l2": 0.00013859099932969358
+            },
+            "train-02": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.00013532045069612875,
+              "autoencoder_relative_fluctuation_l2": 0.00012216041017070354
+            },
+            "train-03": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.0001409464977750775,
+              "autoencoder_relative_fluctuation_l2": 0.00013461602511669475
+            },
+            "train-04": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.00016286103792222313,
+              "autoencoder_relative_fluctuation_l2": 0.0001543127644496948
+            },
+            "train-05": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.00014999885167362478,
+              "autoencoder_relative_fluctuation_l2": 0.00014378991009448647
+            },
+            "train-06": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.000139074590723751,
+              "autoencoder_relative_fluctuation_l2": 0.0001313612736720115
+            },
+            "train-07": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.00016601501340146417,
+              "autoencoder_relative_fluctuation_l2": 0.0001610368012357681
+            },
+            "train-08": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.0001512291914221128,
+              "autoencoder_relative_fluctuation_l2": 0.00014276412235379594
+            }
+          },
+          "maximum_nonlinear_correction_mean_defect": 1.403088230927581e-17,
+          "nonlinear_residual_fraction": 1.373602601924991
+        },
+        "validation": {
+          "tiles": 6400,
+          "pod_relative_fluctuation_l2": 0.0011176783037217968,
+          "autoencoder_relative_fluctuation_l2": 0.0011169747006798617,
+          "parents": {
+            "validation-01": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.0012299811511219075,
+              "autoencoder_relative_fluctuation_l2": 0.0012297341924798085
+            },
+            "validation-02": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.00103494402177782,
+              "autoencoder_relative_fluctuation_l2": 0.001033868972830697
+            }
+          },
+          "maximum_nonlinear_correction_mean_defect": 1.2782486591235795e-17,
+          "nonlinear_residual_fraction": 1.258573398336754
+        },
+        "test": {
+          "tiles": 6400,
+          "pod_relative_fluctuation_l2": 0.0010375660060049897,
+          "autoencoder_relative_fluctuation_l2": 0.0010362986079964364,
+          "parents": {
+            "test-01": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.0006567121812940012,
+              "autoencoder_relative_fluctuation_l2": 0.0006540165102599632
+            },
+            "test-02": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.0014134372524116764,
+              "autoencoder_relative_fluctuation_l2": 0.0014129643883768557
+            }
+          },
+          "maximum_nonlinear_correction_mean_defect": 1.5089304765874953e-17,
+          "nonlinear_residual_fraction": 1.1409355776943853
+        }
+      },
+      "inference_checks": {
+        "independent_export_max_abs": 0.0,
+        "tile_mean_max_abs": 4.440892098500626e-15,
+        "fixed_encoder_max_abs": 1.1368683772161603e-13
+      }
+    },
+    {
+      "checkpoint": "runs/rmi_dg_fine_20261225/models/t08-r064-ae4/model.npz",
+      "checkpoint_sha256": "a8f884033709ad9647053bc7cdb6c4df8b91a4c07e4b0b044ed2879f96257b40",
+      "training_source_sha256": "b377741ccf57d5520f2448591087c136ddf47f8e1199b6165c67a85c3dbec651",
+      "optimizer_sha256": "9ed72a97a327fb690b508ae6fe0105ca5e5a553e1964df51f69eb11e322b03c3",
+      "tile_cells": 8,
+      "learned_rank": 64,
+      "analytic_rank": 3,
+      "conservative_means": 5,
+      "coordinates": 72,
+      "native_coordinates": 320,
+      "training_rows": 25600,
+      "optimizer_updates": 7840,
+      "maximum_gradient": 8.88374215961504e-06,
+      "gradient_tolerance": 1e-05,
+      "converged": true,
+      "reconstruction": {
+        "train": {
+          "tiles": 25600,
+          "pod_relative_fluctuation_l2": 0.002740145263842764,
+          "autoencoder_relative_fluctuation_l2": 0.0026972778396710034,
+          "parents": {
+            "train-01": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.0030169221438536994,
+              "autoencoder_relative_fluctuation_l2": 0.002950978447656721
+            },
+            "train-02": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.002453081649883365,
+              "autoencoder_relative_fluctuation_l2": 0.0024121655838236474
+            },
+            "train-03": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.0029746143610025586,
+              "autoencoder_relative_fluctuation_l2": 0.0029326202710633696
+            },
+            "train-04": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.0029902466017489894,
+              "autoencoder_relative_fluctuation_l2": 0.002952533342155914
+            },
+            "train-05": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.0025847223143186807,
+              "autoencoder_relative_fluctuation_l2": 0.002542753303766626
+            },
+            "train-06": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.002963231252741269,
+              "autoencoder_relative_fluctuation_l2": 0.002948515207079262
+            },
+            "train-07": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.003137666031357699,
+              "autoencoder_relative_fluctuation_l2": 0.0030599232039268914
+            },
+            "train-08": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.0023886007454656816,
+              "autoencoder_relative_fluctuation_l2": 0.0023510524411596216
+            }
+          },
+          "maximum_nonlinear_correction_mean_defect": 2.1934149217790494e-17,
+          "nonlinear_residual_fraction": 0.9335717004032482
+        },
+        "validation": {
+          "tiles": 6400,
+          "pod_relative_fluctuation_l2": 0.005555990779618819,
+          "autoencoder_relative_fluctuation_l2": 0.00555845608610681,
+          "parents": {
+            "validation-01": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.0053702770780330875,
+              "autoencoder_relative_fluctuation_l2": 0.005379705737288103
+            },
+            "validation-02": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.0056780045993531664,
+              "autoencoder_relative_fluctuation_l2": 0.005676017818487069
+            }
+          },
+          "maximum_nonlinear_correction_mean_defect": 1.0360327507864681e-17,
+          "nonlinear_residual_fraction": 0.7884372485357632
+        },
+        "test": {
+          "tiles": 6400,
+          "pod_relative_fluctuation_l2": 0.004609583813922265,
+          "autoencoder_relative_fluctuation_l2": 0.004545210541440055,
+          "parents": {
+            "test-01": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.0040112613135117724,
+              "autoencoder_relative_fluctuation_l2": 0.0039449048066966495
+            },
+            "test-02": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 0.005349061169624839,
+              "autoencoder_relative_fluctuation_l2": 0.005285404196838489
+            }
+          },
+          "maximum_nonlinear_correction_mean_defect": 1.2205782047576007e-17,
+          "nonlinear_residual_fraction": 0.7077353062233294
+        }
+      },
+      "inference_checks": {
+        "independent_export_max_abs": 0.0,
+        "tile_mean_max_abs": 3.552713678800501e-15,
+        "fixed_encoder_max_abs": 1.5631940186722204e-13
+      }
+    },
+    {
+      "checkpoint": "runs/rmi_dg_fine_20261225/models/t04-r068-ae4-continued/model.npz",
+      "checkpoint_sha256": "266bb5f29b99e292f9d0365480509a662ad21355f352d22fc1918a5d471fb32e",
+      "training_source_sha256": "012c0fa4f64d2e5cc314a29a2d20fbb0f2fa2a5c8dc9689c44998171fe818c95",
+      "optimizer_sha256": "eb415c60b8ff7b6f5a5d3f1590823c5d7f1018449b99b0c17917a5b548385c27",
+      "tile_cells": 4,
+      "learned_rank": 68,
+      "analytic_rank": 3,
+      "conservative_means": 5,
+      "coordinates": 76,
+      "native_coordinates": 80,
+      "training_rows": 25600,
+      "optimizer_updates": 21360,
+      "maximum_gradient": 9.809336472073113e-06,
+      "gradient_tolerance": 1e-05,
+      "converged": true,
+      "reconstruction": {
+        "train": {
+          "tiles": 25600,
+          "pod_relative_fluctuation_l2": 1.0973781930903327e-05,
+          "autoencoder_relative_fluctuation_l2": 9.840783448609363e-06,
+          "parents": {
+            "train-01": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 9.470032744016785e-06,
+              "autoencoder_relative_fluctuation_l2": 8.276955475703941e-06
+            },
+            "train-02": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 1.0780793417853653e-05,
+              "autoencoder_relative_fluctuation_l2": 9.688327212351762e-06
+            },
+            "train-03": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 1.5263525177317266e-05,
+              "autoencoder_relative_fluctuation_l2": 1.3348647475510114e-05
+            },
+            "train-04": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 1.1991879047375548e-05,
+              "autoencoder_relative_fluctuation_l2": 1.1095760138396554e-05
+            },
+            "train-05": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 1.1165582184187265e-05,
+              "autoencoder_relative_fluctuation_l2": 9.359440778011842e-06
+            },
+            "train-06": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 8.272275843417938e-06,
+              "autoencoder_relative_fluctuation_l2": 8.25837066282271e-06
+            },
+            "train-07": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 1.178959274967561e-05,
+              "autoencoder_relative_fluctuation_l2": 1.0704419212955793e-05
+            },
+            "train-08": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 8.082062761216414e-06,
+              "autoencoder_relative_fluctuation_l2": 7.760526184743621e-06
+            }
+          },
+          "maximum_nonlinear_correction_mean_defect": 2.1059748646977378e-17,
+          "nonlinear_residual_fraction": 1.2895603745484054
+        },
+        "validation": {
+          "tiles": 6400,
+          "pod_relative_fluctuation_l2": 1.9197082096293677e-05,
+          "autoencoder_relative_fluctuation_l2": 2.0533464219913644e-05,
+          "parents": {
+            "validation-01": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 1.1885227345606232e-05,
+              "autoencoder_relative_fluctuation_l2": 1.1932654192780415e-05
+            },
+            "validation-02": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 2.3670377440539268e-05,
+              "autoencoder_relative_fluctuation_l2": 2.563645827210254e-05
+            }
+          },
+          "maximum_nonlinear_correction_mean_defect": 1.2135204000713062e-17,
+          "nonlinear_residual_fraction": 1.105570747112159
+        },
+        "test": {
+          "tiles": 6400,
+          "pod_relative_fluctuation_l2": 5.5816178151155526e-05,
+          "autoencoder_relative_fluctuation_l2": 5.604038035556136e-05,
+          "parents": {
+            "test-01": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 7.25439077202658e-05,
+              "autoencoder_relative_fluctuation_l2": 7.301360062272914e-05
+            },
+            "test-02": {
+              "tiles": 3200,
+              "pod_relative_fluctuation_l2": 1.634007571100435e-05,
+              "autoencoder_relative_fluctuation_l2": 1.5318270729105724e-05
+            }
+          },
+          "maximum_nonlinear_correction_mean_defect": 1.7413745651247445e-17,
+          "nonlinear_residual_fraction": 1.0842340698661974
+        }
+      },
+      "inference_checks": {
+        "independent_export_max_abs": 0.0,
+        "tile_mean_max_abs": 1.7763568394002505e-15,
+        "fixed_encoder_max_abs": 3.552713678800501e-14
+      }
+    }
+  ]
+}

@@ -1,0 +1,1014 @@
+{
+  "development_only": true,
+  "original": 44.62125605287828,
+  "candidates": [
+    {
+      "bands": 12,
+      "gain": 1.0,
+      "width": 1.55,
+      "variant": "all",
+      "mixing": 33.99723409976219
+    },
+    {
+      "bands": 12,
+      "gain": 1.0,
+      "width": 1.9,
+      "variant": "all",
+      "mixing": 34.3671184598208
+    },
+    {
+      "bands": 12,
+      "gain": 1.0,
+      "width": 1.25,
+      "variant": "all",
+      "mixing": 34.42988528035414
+    },
+    {
+      "bands": 12,
+      "gain": 1.2,
+      "width": 1.9,
+      "variant": "all",
+      "mixing": 34.51635461403485
+    },
+    {
+      "bands": 12,
+      "gain": 1.2,
+      "width": 1.55,
+      "variant": "all",
+      "mixing": 34.654903352692216
+    },
+    {
+      "bands": 12,
+      "gain": 1.2,
+      "width": 1.25,
+      "variant": "all",
+      "mixing": 35.77927016613794
+    },
+    {
+      "bands": 6,
+      "gain": 1.0,
+      "width": 1.9,
+      "variant": "all",
+      "mixing": 36.00403620869184
+    },
+    {
+      "bands": 6,
+      "gain": 1.0,
+      "width": 1.55,
+      "variant": "all",
+      "mixing": 36.006279588145546
+    },
+    {
+      "bands": 6,
+      "gain": 1.2,
+      "width": 1.9,
+      "variant": "all",
+      "mixing": 36.21720335238729
+    },
+    {
+      "bands": 12,
+      "gain": 1.0,
+      "width": 1.0,
+      "variant": "all",
+      "mixing": 36.27590924961001
+    },
+    {
+      "bands": 12,
+      "gain": 1.0,
+      "width": 1.9,
+      "variant": "odd",
+      "mixing": 36.37402809568572
+    },
+    {
+      "bands": 12,
+      "gain": 1.0,
+      "width": 1.55,
+      "variant": "odd",
+      "mixing": 36.457510236191624
+    },
+    {
+      "bands": 6,
+      "gain": 1.2,
+      "width": 1.55,
+      "variant": "all",
+      "mixing": 36.60762250581232
+    },
+    {
+      "bands": 6,
+      "gain": 1.0,
+      "width": 1.25,
+      "variant": "all",
+      "mixing": 36.71394657086697
+    },
+    {
+      "bands": 12,
+      "gain": 1.2,
+      "width": 1.9,
+      "variant": "odd",
+      "mixing": 36.90016386445831
+    },
+    {
+      "bands": 12,
+      "gain": 1.2,
+      "width": 1.55,
+      "variant": "odd",
+      "mixing": 37.31664471238604
+    },
+    {
+      "bands": 12,
+      "gain": 1.0,
+      "width": 1.25,
+      "variant": "odd",
+      "mixing": 37.49672178927157
+    },
+    {
+      "bands": 6,
+      "gain": 1.0,
+      "width": 1.9,
+      "variant": "odd",
+      "mixing": 37.596481311326585
+    },
+    {
+      "bands": 6,
+      "gain": 1.0,
+      "width": 1.55,
+      "variant": "odd",
+      "mixing": 37.8578678719662
+    },
+    {
+      "bands": 6,
+      "gain": 1.2,
+      "width": 1.25,
+      "variant": "all",
+      "mixing": 37.883748358799025
+    },
+    {
+      "bands": 12,
+      "gain": 1.0,
+      "width": 0.85,
+      "variant": "all",
+      "mixing": 37.90268143196055
+    },
+    {
+      "bands": 6,
+      "gain": 1.2,
+      "width": 1.9,
+      "variant": "odd",
+      "mixing": 37.903418134931464
+    },
+    {
+      "bands": 12,
+      "gain": 1.2,
+      "width": 1.0,
+      "variant": "all",
+      "mixing": 38.16163890191036
+    },
+    {
+      "bands": 4,
+      "gain": 1.0,
+      "width": 1.9,
+      "variant": "all",
+      "mixing": 38.17513991062349
+    },
+    {
+      "bands": 4,
+      "gain": 1.2,
+      "width": 1.9,
+      "variant": "all",
+      "mixing": 38.18863276668445
+    },
+    {
+      "bands": 6,
+      "gain": 1.2,
+      "width": 1.55,
+      "variant": "odd",
+      "mixing": 38.53589630617541
+    },
+    {
+      "bands": 6,
+      "gain": 1.0,
+      "width": 1.0,
+      "variant": "all",
+      "mixing": 38.66941813244543
+    },
+    {
+      "bands": 4,
+      "gain": 1.0,
+      "width": 1.55,
+      "variant": "all",
+      "mixing": 38.73479967960003
+    },
+    {
+      "bands": 12,
+      "gain": 1.2,
+      "width": 1.25,
+      "variant": "odd",
+      "mixing": 38.79545984704571
+    },
+    {
+      "bands": 4,
+      "gain": 1.0,
+      "width": 1.9,
+      "variant": "odd",
+      "mixing": 38.84480595307824
+    },
+    {
+      "bands": 4,
+      "gain": 1.2,
+      "width": 1.9,
+      "variant": "odd",
+      "mixing": 38.9740474885042
+    },
+    {
+      "bands": 4,
+      "gain": 1.2,
+      "width": 1.55,
+      "variant": "all",
+      "mixing": 38.98158881944605
+    },
+    {
+      "bands": 12,
+      "gain": 0.8,
+      "width": 1.9,
+      "variant": "all",
+      "mixing": 39.06109411060867
+    },
+    {
+      "bands": 6,
+      "gain": 1.0,
+      "width": 1.25,
+      "variant": "odd",
+      "mixing": 39.14360067919739
+    },
+    {
+      "bands": 4,
+      "gain": 1.0,
+      "width": 1.55,
+      "variant": "odd",
+      "mixing": 39.552515553063365
+    },
+    {
+      "bands": 4,
+      "gain": 1.2,
+      "width": 1.55,
+      "variant": "odd",
+      "mixing": 39.822557233157944
+    },
+    {
+      "bands": 4,
+      "gain": 1.0,
+      "width": 1.25,
+      "variant": "all",
+      "mixing": 39.850923281395524
+    },
+    {
+      "bands": 12,
+      "gain": 1.2,
+      "width": 0.85,
+      "variant": "all",
+      "mixing": 39.97165010725988
+    },
+    {
+      "bands": 12,
+      "gain": 1.0,
+      "width": 1.0,
+      "variant": "odd",
+      "mixing": 40.0461952720853
+    },
+    {
+      "bands": 6,
+      "gain": 1.2,
+      "width": 1.25,
+      "variant": "odd",
+      "mixing": 40.15260396063741
+    },
+    {
+      "bands": 6,
+      "gain": 1.0,
+      "width": 0.85,
+      "variant": "all",
+      "mixing": 40.29328195612801
+    },
+    {
+      "bands": 6,
+      "gain": 1.2,
+      "width": 1.0,
+      "variant": "all",
+      "mixing": 40.34780238468568
+    },
+    {
+      "bands": 6,
+      "gain": 0.8,
+      "width": 1.9,
+      "variant": "all",
+      "mixing": 40.36471435671163
+    },
+    {
+      "bands": 4,
+      "gain": 1.2,
+      "width": 1.25,
+      "variant": "all",
+      "mixing": 40.53071870080001
+    },
+    {
+      "bands": 12,
+      "gain": 0.8,
+      "width": 1.9,
+      "variant": "odd",
+      "mixing": 40.58346122519202
+    },
+    {
+      "bands": 12,
+      "gain": 0.8,
+      "width": 1.55,
+      "variant": "all",
+      "mixing": 40.593992181756384
+    },
+    {
+      "bands": 4,
+      "gain": 1.0,
+      "width": 1.25,
+      "variant": "odd",
+      "mixing": 41.090702413084465
+    },
+    {
+      "bands": 12,
+      "gain": 1.0,
+      "width": 0.65,
+      "variant": "all",
+      "mixing": 41.34495684211191
+    },
+    {
+      "bands": 4,
+      "gain": 1.2,
+      "width": 1.25,
+      "variant": "odd",
+      "mixing": 41.42608458381576
+    },
+    {
+      "bands": 12,
+      "gain": 1.2,
+      "width": 1.0,
+      "variant": "odd",
+      "mixing": 41.59494971091997
+    },
+    {
+      "bands": 6,
+      "gain": 0.8,
+      "width": 1.9,
+      "variant": "odd",
+      "mixing": 41.63456428317036
+    },
+    {
+      "bands": 6,
+      "gain": 1.0,
+      "width": 1.0,
+      "variant": "odd",
+      "mixing": 41.79154935457448
+    },
+    {
+      "bands": 12,
+      "gain": 1.0,
+      "width": 0.85,
+      "variant": "odd",
+      "mixing": 41.97214213250741
+    },
+    {
+      "bands": 6,
+      "gain": 0.8,
+      "width": 1.55,
+      "variant": "all",
+      "mixing": 42.03570389113259
+    },
+    {
+      "bands": 4,
+      "gain": 1.0,
+      "width": 1.0,
+      "variant": "all",
+      "mixing": 42.0704519160626
+    },
+    {
+      "bands": 6,
+      "gain": 1.2,
+      "width": 0.85,
+      "variant": "all",
+      "mixing": 42.16120017439694
+    },
+    {
+      "bands": 12,
+      "gain": 0.8,
+      "width": 1.25,
+      "variant": "all",
+      "mixing": 42.23632122966192
+    },
+    {
+      "bands": 12,
+      "gain": 0.8,
+      "width": 1.55,
+      "variant": "odd",
+      "mixing": 42.24084379911422
+    },
+    {
+      "bands": 4,
+      "gain": 0.8,
+      "width": 1.9,
+      "variant": "all",
+      "mixing": 42.251510135782496
+    },
+    {
+      "bands": 3,
+      "gain": 1.0,
+      "width": 1.9,
+      "variant": "all",
+      "mixing": 42.823717879361936
+    },
+    {
+      "bands": 4,
+      "gain": 0.8,
+      "width": 1.9,
+      "variant": "odd",
+      "mixing": 42.84428060760013
+    },
+    {
+      "bands": 6,
+      "gain": 1.2,
+      "width": 1.0,
+      "variant": "odd",
+      "mixing": 42.97564522453781
+    },
+    {
+      "bands": 3,
+      "gain": 1.2,
+      "width": 1.9,
+      "variant": "all",
+      "mixing": 43.048990143618546
+    },
+    {
+      "bands": 3,
+      "gain": 1.0,
+      "width": 1.55,
+      "variant": "all",
+      "mixing": 43.229345462498515
+    },
+    {
+      "bands": 4,
+      "gain": 1.2,
+      "width": 1.0,
+      "variant": "all",
+      "mixing": 43.245914779825526
+    },
+    {
+      "bands": 6,
+      "gain": 0.8,
+      "width": 1.55,
+      "variant": "odd",
+      "mixing": 43.37676777411989
+    },
+    {
+      "bands": 12,
+      "gain": 1.2,
+      "width": 0.85,
+      "variant": "odd",
+      "mixing": 43.57335818533416
+    },
+    {
+      "bands": 12,
+      "gain": 1.2,
+      "width": 0.65,
+      "variant": "all",
+      "mixing": 43.63007838571533
+    },
+    {
+      "bands": 6,
+      "gain": 1.0,
+      "width": 0.85,
+      "variant": "odd",
+      "mixing": 43.69175306273642
+    },
+    {
+      "bands": 6,
+      "gain": 1.0,
+      "width": 0.65,
+      "variant": "all",
+      "mixing": 43.719828104533015
+    },
+    {
+      "bands": 3,
+      "gain": 1.2,
+      "width": 1.55,
+      "variant": "all",
+      "mixing": 43.725389842626335
+    },
+    {
+      "bands": 4,
+      "gain": 1.0,
+      "width": 0.85,
+      "variant": "all",
+      "mixing": 43.761052089385984
+    },
+    {
+      "bands": 4,
+      "gain": 1.0,
+      "width": 1.0,
+      "variant": "odd",
+      "mixing": 43.792695670320406
+    },
+    {
+      "bands": 6,
+      "gain": 0.8,
+      "width": 1.25,
+      "variant": "all",
+      "mixing": 43.868407441606735
+    },
+    {
+      "bands": 3,
+      "gain": 1.0,
+      "width": 1.25,
+      "variant": "all",
+      "mixing": 44.07107480200321
+    },
+    {
+      "bands": 12,
+      "gain": 0.8,
+      "width": 1.25,
+      "variant": "odd",
+      "mixing": 44.166389273085564
+    },
+    {
+      "bands": 4,
+      "gain": 0.8,
+      "width": 1.55,
+      "variant": "all",
+      "mixing": 44.20714024433539
+    },
+    {
+      "bands": 4,
+      "gain": 1.2,
+      "width": 1.0,
+      "variant": "odd",
+      "mixing": 44.22578829567583
+    },
+    {
+      "bands": 12,
+      "gain": 0.8,
+      "width": 1.0,
+      "variant": "all",
+      "mixing": 44.57279729366752
+    },
+    {
+      "bands": 3,
+      "gain": 1.0,
+      "width": 1.9,
+      "variant": "odd",
+      "mixing": 44.68214498667936
+    },
+    {
+      "bands": 4,
+      "gain": 0.8,
+      "width": 1.55,
+      "variant": "odd",
+      "mixing": 44.782834210802704
+    },
+    {
+      "bands": 3,
+      "gain": 1.2,
+      "width": 1.25,
+      "variant": "all",
+      "mixing": 44.81646720846415
+    },
+    {
+      "bands": 6,
+      "gain": 1.2,
+      "width": 0.85,
+      "variant": "odd",
+      "mixing": 44.93274814054807
+    },
+    {
+      "bands": 4,
+      "gain": 1.2,
+      "width": 0.85,
+      "variant": "all",
+      "mixing": 45.152947761824116
+    },
+    {
+      "bands": 3,
+      "gain": 1.2,
+      "width": 1.9,
+      "variant": "odd",
+      "mixing": 45.32550299140377
+    },
+    {
+      "bands": 6,
+      "gain": 0.8,
+      "width": 1.25,
+      "variant": "odd",
+      "mixing": 45.39251234178396
+    },
+    {
+      "bands": 3,
+      "gain": 1.0,
+      "width": 1.55,
+      "variant": "odd",
+      "mixing": 45.582846147185236
+    },
+    {
+      "bands": 4,
+      "gain": 1.0,
+      "width": 0.85,
+      "variant": "odd",
+      "mixing": 45.69096179573185
+    },
+    {
+      "bands": 12,
+      "gain": 1.0,
+      "width": 0.65,
+      "variant": "odd",
+      "mixing": 45.710385076601746
+    },
+    {
+      "bands": 6,
+      "gain": 1.2,
+      "width": 0.65,
+      "variant": "all",
+      "mixing": 45.75390786671786
+    },
+    {
+      "bands": 3,
+      "gain": 1.0,
+      "width": 1.0,
+      "variant": "all",
+      "mixing": 45.82725366275504
+    },
+    {
+      "bands": 3,
+      "gain": 0.8,
+      "width": 1.9,
+      "variant": "all",
+      "mixing": 45.8441245968691
+    },
+    {
+      "bands": 12,
+      "gain": 0.8,
+      "width": 0.85,
+      "variant": "all",
+      "mixing": 46.16883355045282
+    },
+    {
+      "bands": 4,
+      "gain": 1.2,
+      "width": 0.85,
+      "variant": "odd",
+      "mixing": 46.175307941877186
+    },
+    {
+      "bands": 6,
+      "gain": 0.8,
+      "width": 1.0,
+      "variant": "all",
+      "mixing": 46.30085185203407
+    },
+    {
+      "bands": 4,
+      "gain": 0.8,
+      "width": 1.25,
+      "variant": "all",
+      "mixing": 46.30900683144896
+    },
+    {
+      "bands": 3,
+      "gain": 1.2,
+      "width": 1.55,
+      "variant": "odd",
+      "mixing": 46.584101436425826
+    },
+    {
+      "bands": 3,
+      "gain": 1.2,
+      "width": 1.0,
+      "variant": "all",
+      "mixing": 46.79582784865873
+    },
+    {
+      "bands": 12,
+      "gain": 0.8,
+      "width": 1.0,
+      "variant": "odd",
+      "mixing": 46.86449737443462
+    },
+    {
+      "bands": 4,
+      "gain": 0.8,
+      "width": 1.25,
+      "variant": "odd",
+      "mixing": 47.046393716977434
+    },
+    {
+      "bands": 3,
+      "gain": 1.0,
+      "width": 1.25,
+      "variant": "odd",
+      "mixing": 47.13914108416662
+    },
+    {
+      "bands": 3,
+      "gain": 0.8,
+      "width": 1.9,
+      "variant": "odd",
+      "mixing": 47.17876234308477
+    },
+    {
+      "bands": 4,
+      "gain": 1.0,
+      "width": 0.65,
+      "variant": "all",
+      "mixing": 47.18849428578207
+    },
+    {
+      "bands": 3,
+      "gain": 1.0,
+      "width": 0.85,
+      "variant": "all",
+      "mixing": 47.22155785631371
+    },
+    {
+      "bands": 12,
+      "gain": 1.2,
+      "width": 0.65,
+      "variant": "odd",
+      "mixing": 47.40052408029682
+    },
+    {
+      "bands": 6,
+      "gain": 1.0,
+      "width": 0.65,
+      "variant": "odd",
+      "mixing": 47.40506610099424
+    },
+    {
+      "bands": 3,
+      "gain": 0.8,
+      "width": 1.55,
+      "variant": "all",
+      "mixing": 47.65788985819779
+    },
+    {
+      "bands": 6,
+      "gain": 0.8,
+      "width": 0.85,
+      "variant": "all",
+      "mixing": 47.908854394711874
+    },
+    {
+      "bands": 6,
+      "gain": 0.8,
+      "width": 1.0,
+      "variant": "odd",
+      "mixing": 48.21879343525809
+    },
+    {
+      "bands": 3,
+      "gain": 1.2,
+      "width": 0.85,
+      "variant": "all",
+      "mixing": 48.226443125050736
+    },
+    {
+      "bands": 3,
+      "gain": 1.2,
+      "width": 1.25,
+      "variant": "odd",
+      "mixing": 48.43132095690632
+    },
+    {
+      "bands": 12,
+      "gain": 0.8,
+      "width": 0.85,
+      "variant": "odd",
+      "mixing": 48.633391915429286
+    },
+    {
+      "bands": 6,
+      "gain": 1.2,
+      "width": 0.65,
+      "variant": "odd",
+      "mixing": 48.68720080757705
+    },
+    {
+      "bands": 4,
+      "gain": 1.2,
+      "width": 0.65,
+      "variant": "all",
+      "mixing": 48.81076772307026
+    },
+    {
+      "bands": 4,
+      "gain": 0.8,
+      "width": 1.0,
+      "variant": "all",
+      "mixing": 48.960207709236705
+    },
+    {
+      "bands": 3,
+      "gain": 0.8,
+      "width": 1.55,
+      "variant": "odd",
+      "mixing": 49.226975875638644
+    },
+    {
+      "bands": 12,
+      "gain": 0.8,
+      "width": 0.65,
+      "variant": "all",
+      "mixing": 49.32110019827295
+    },
+    {
+      "bands": 4,
+      "gain": 1.0,
+      "width": 0.65,
+      "variant": "odd",
+      "mixing": 49.351898285848876
+    },
+    {
+      "bands": 3,
+      "gain": 0.8,
+      "width": 1.25,
+      "variant": "all",
+      "mixing": 49.4396242662943
+    },
+    {
+      "bands": 3,
+      "gain": 1.0,
+      "width": 1.0,
+      "variant": "odd",
+      "mixing": 49.731793377457564
+    },
+    {
+      "bands": 4,
+      "gain": 1.2,
+      "width": 0.65,
+      "variant": "odd",
+      "mixing": 49.92819528565332
+    },
+    {
+      "bands": 6,
+      "gain": 0.8,
+      "width": 0.85,
+      "variant": "odd",
+      "mixing": 50.011203163671766
+    },
+    {
+      "bands": 4,
+      "gain": 0.8,
+      "width": 1.0,
+      "variant": "odd",
+      "mixing": 50.02597825385754
+    },
+    {
+      "bands": 3,
+      "gain": 1.0,
+      "width": 0.65,
+      "variant": "all",
+      "mixing": 50.15293173857258
+    },
+    {
+      "bands": 4,
+      "gain": 0.8,
+      "width": 0.85,
+      "variant": "all",
+      "mixing": 50.630688362637166
+    },
+    {
+      "bands": 6,
+      "gain": 0.8,
+      "width": 0.65,
+      "variant": "all",
+      "mixing": 51.03900156346954
+    },
+    {
+      "bands": 3,
+      "gain": 1.2,
+      "width": 0.65,
+      "variant": "all",
+      "mixing": 51.09159615396352
+    },
+    {
+      "bands": 3,
+      "gain": 1.2,
+      "width": 1.0,
+      "variant": "odd",
+      "mixing": 51.23508359209465
+    },
+    {
+      "bands": 3,
+      "gain": 0.8,
+      "width": 1.25,
+      "variant": "odd",
+      "mixing": 51.318304791728245
+    },
+    {
+      "bands": 3,
+      "gain": 1.0,
+      "width": 0.85,
+      "variant": "odd",
+      "mixing": 51.507888317999054
+    },
+    {
+      "bands": 3,
+      "gain": 0.8,
+      "width": 1.0,
+      "variant": "all",
+      "mixing": 51.78969976827903
+    },
+    {
+      "bands": 4,
+      "gain": 0.8,
+      "width": 0.85,
+      "variant": "odd",
+      "mixing": 51.85831066916181
+    },
+    {
+      "bands": 12,
+      "gain": 0.8,
+      "width": 0.65,
+      "variant": "odd",
+      "mixing": 51.96749880092651
+    },
+    {
+      "bands": 3,
+      "gain": 1.2,
+      "width": 0.85,
+      "variant": "odd",
+      "mixing": 53.040325102347694
+    },
+    {
+      "bands": 3,
+      "gain": 0.8,
+      "width": 0.85,
+      "variant": "all",
+      "mixing": 53.31593311648756
+    },
+    {
+      "bands": 6,
+      "gain": 0.8,
+      "width": 0.65,
+      "variant": "odd",
+      "mixing": 53.319960318726714
+    },
+    {
+      "bands": 4,
+      "gain": 0.8,
+      "width": 0.65,
+      "variant": "all",
+      "mixing": 53.75292796210724
+    },
+    {
+      "bands": 3,
+      "gain": 0.8,
+      "width": 1.0,
+      "variant": "odd",
+      "mixing": 54.07641882606574
+    },
+    {
+      "bands": 3,
+      "gain": 1.0,
+      "width": 0.65,
+      "variant": "odd",
+      "mixing": 54.8740869297475
+    },
+    {
+      "bands": 4,
+      "gain": 0.8,
+      "width": 0.65,
+      "variant": "odd",
+      "mixing": 55.14476458338209
+    },
+    {
+      "bands": 3,
+      "gain": 0.8,
+      "width": 0.85,
+      "variant": "odd",
+      "mixing": 55.79550805649508
+    },
+    {
+      "bands": 3,
+      "gain": 0.8,
+      "width": 0.65,
+      "variant": "all",
+      "mixing": 56.16980374413437
+    },
+    {
+      "bands": 3,
+      "gain": 1.2,
+      "width": 0.65,
+      "variant": "odd",
+      "mixing": 56.36838188790184
+    },
+    {
+      "bands": 3,
+      "gain": 0.8,
+      "width": 0.65,
+      "variant": "odd",
+      "mixing": 58.861886506690986
+    }
+  ]
+}

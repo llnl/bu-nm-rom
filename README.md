@@ -106,6 +106,8 @@ The [2D four-quadrant Riemann problem](ddrom-hydrodynamics/four-quadrant/README.
 
 The [periodic Kelvin–Helmholtz example](ddrom-hydrodynamics/kelvin-helmholtz/README.md) assembles frozen POD and autoencoder tiles on extended domains and compares them with Taylor–Hood full FEM.
 
+The [Richtmyer–Meshkov example](ddrom-hydrodynamics/richtmyer-meshkov/README.md) assembles learned Euler tiles on a wider shock–interface problem and compares their trajectories with fine and coarse DG.
+
 ### Additional ERF examples
 
 The [ERF examples](ddrom-erf/README.md) demonstrate shared local POD bases
@@ -176,6 +178,8 @@ runs both on pull requests and on pushes to `main`.
 The ERF tests check tracer and vortex trajectories against independent references, compile the native kernels, and compare a short density-current solve with a separately computed reference. On Linux, install a C++17 compiler with OpenMP and OpenBLAS development headers and libraries before running pytest.
 
 Hydrodynamics tests cover the Sod shock tube, conservative learned elements, and the four-quadrant shock interaction. They verify that the two-rate patch solver recovers monolithic DG and check complete-basis recovery and frozen-model solves for periodic Kelvin–Helmholtz flow. [Two-rate POD/DG comparison](ddrom-hydrodynamics/four-quadrant/README.md#two-rate-poddg-dd-fem-against-coarse-dg)
+
+The Richtmyer–Meshkov tests compile and run full DG, POD and autoencoder kernels, verify the fourth-case replay package and decode its README animation.
 
 The suite checks Burgers residuals and Jacobians, the shared nonlinear decoder
 and its reduced assembly, periodic Navier–Stokes partitioning and time stepping,

@@ -1,0 +1,24 @@
+{
+  "source": "c9f9c856aa029fcab0beb3c42b15aa6e115288eba826de6adc52a07f14936c22",
+  "file": "shoulders.npz",
+  "model_sha256": "a65aea32f39620bd6913cd05d4f8cb35f3631304e3c85836c5a46741de3a9b53",
+  "donor_manifest": "f473e2a863b27aabf99b04fd2f218691c02999e85bf3a4e82a8ff449a363469c",
+  "training": {
+    "train-01": "a2db5093a1121172d83eea3d107873cdd0370ce08907fa2406d7a8e1b9592c76",
+    "train-02": "c08b5cc9ef9e1c38bc7d8d7101e8a0e3efc11aebf553ff918a24e4595b7317ac",
+    "train-03": "1ff769268441e4aaeedb9b27141d4390fdfd28143a2c22d57d3f2beca5504514",
+    "train-04": "39797cc6b1b7a2e3a27cdca6bc06b895f88496719a9b9aa921ecd21c949ec341",
+    "train-05": "da1c5ae6032cbc2e4fe95df9f6e31712ef471f1fe0450f8c6ae65ac5217282c4",
+    "train-06": "79642cdadfb277d973fbcaa66d6aaf9cbe8ce1f86d58808b51d268a79c06aba9",
+    "train-07": "2900eebd2b49cc56f7785315673654f12ab90461b7e79c2500bc4587a18dc92a",
+    "train-08": "d50efec256d2d2d2605f74fc944cf95414c515bf0923168d3a573c4c6692feb9"
+  },
+  "seed": 36395207,
+  "optimizer": "closed-form normalized Gaussian regression",
+  "samples": 240,
+  "center": "volume lift from light material column",
+  "max_coordinate": 1.7525406554924698,
+  "bandwidth": 0.085,
+  "bins": 12,
+  "reference_amplitude": 0.09
+}

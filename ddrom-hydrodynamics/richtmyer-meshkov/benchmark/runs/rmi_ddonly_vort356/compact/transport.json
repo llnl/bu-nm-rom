@@ -1,0 +1,26 @@
+{
+  "training_ids": [
+    "train-01",
+    "train-02",
+    "train-03",
+    "train-04",
+    "train-05",
+    "train-06",
+    "train-07",
+    "train-08"
+  ],
+  "manifest_sha256": "f473e2a863b27aabf99b04fd2f218691c02999e85bf3a4e82a8ff449a363469c",
+  "fit_source": "203cb98ab4ee19a9f8d82c7675b24e6a7a0ac2611450af9f7a3c44c7100a6abe",
+  "helper_source": "0b87b11a95d20870c14a4899c595eb1dac75845340c5841a581e01fe689159e6",
+  "seed": null,
+  "solver": "scipy.optimize.least_squares, tol=1e-11, no random initialization",
+  "nfev": 8,
+  "snapshots": 206,
+  "coefficients": [
+    0.8406016564194903,
+    0.9317298869110999,
+    0.028828824227895997,
+    0.016456514494439557
+  ],
+  "donor_relative_error": 0.11694784272005901
+}

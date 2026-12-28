@@ -1,0 +1,62 @@
+{
+  "60": {
+    "pod": {
+      "maximum_error": 1.2630261725377068e-07,
+      "native_latent": 68,
+      "learned": 60,
+      "analytic": 3,
+      "means": 5,
+      "patches": 48,
+      "seed": 4541717
+    },
+    "autoencoder": {
+      "maximum_error": 1.2057488962824436e-07,
+      "native_latent": 68,
+      "learned": 60,
+      "analytic": 3,
+      "means": 5,
+      "patches": 48,
+      "seed": 4541717
+    }
+  },
+  "64": {
+    "pod": {
+      "maximum_error": 1.2448723696323327e-07,
+      "native_latent": 72,
+      "learned": 64,
+      "analytic": 3,
+      "means": 5,
+      "patches": 48,
+      "seed": 4541717
+    },
+    "autoencoder": {
+      "maximum_error": 1.22028455784573e-07,
+      "native_latent": 72,
+      "learned": 64,
+      "analytic": 3,
+      "means": 5,
+      "patches": 48,
+      "seed": 4541717
+    }
+  },
+  "68": {
+    "pod": {
+      "maximum_error": 1.199116108629994e-07,
+      "native_latent": 76,
+      "learned": 68,
+      "analytic": 3,
+      "means": 5,
+      "patches": 48,
+      "seed": 4541717
+    },
+    "autoencoder": {
+      "maximum_error": 1.210559612552231e-07,
+      "native_latent": 76,
+      "learned": 68,
+      "analytic": 3,
+      "means": 5,
+      "patches": 48,
+      "seed": 4541717
+    }
+  }
+}
