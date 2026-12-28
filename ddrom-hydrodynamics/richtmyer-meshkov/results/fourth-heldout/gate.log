@@ -1,0 +1,13 @@
+vorticity: pod beats 10/10 coarse-front points
+vorticity: autoencoder beats 10/10 coarse-front points
+velocity: pod beats 10/10 coarse-front points
+velocity: autoencoder beats 10/10 coarse-front points
+density: pod beats 10/10 coarse-front points
+density: autoencoder beats 10/10 coarse-front points
+concentration: pod beats 10/10 coarse-front points
+concentration: autoencoder beats 10/10 coarse-front points
+mixing_layer_concentration: pod beats 10/10 coarse-front points
+mixing_layer_concentration: autoencoder beats 10/10 coarse-front points
+interface_amplitude: pod beats 10/10 coarse-front points
+interface_amplitude: autoencoder beats 10/10 coarse-front points
+Full-front winner(s) across all references: pod, autoencoder

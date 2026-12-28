@@ -1,0 +1,142 @@
+{
+  "start": "2026-12-27T17:55:38.491488+00:00",
+  "case": "c11-r68-autoencoder",
+  "dg": "dg-96x24",
+  "count": 30,
+  "scope": "Unchanged solver calls, same fine denominator and output, one thread. No warmup or trial deletion.",
+  "question": "Is the preregistered AE witness faster than DG for the only unresolved AE median win?",
+  "cut": "Both lower median and two-sided exact 95.7 percent sign interval with strictly positive lower endpoint. Original campaign unchanged if inconclusive.",
+  "interval": "DG minus AE paired wall times, order statistics 10 and 21 of 30. Exact two-sided binomial sign test ignoring ties.",
+  "order": [
+    [
+      "dg-96x24",
+      "c11-r68-autoencoder"
+    ],
+    [
+      "c11-r68-autoencoder",
+      "dg-96x24"
+    ],
+    [
+      "dg-96x24",
+      "c11-r68-autoencoder"
+    ],
+    [
+      "c11-r68-autoencoder",
+      "dg-96x24"
+    ],
+    [
+      "dg-96x24",
+      "c11-r68-autoencoder"
+    ],
+    [
+      "c11-r68-autoencoder",
+      "dg-96x24"
+    ],
+    [
+      "dg-96x24",
+      "c11-r68-autoencoder"
+    ],
+    [
+      "c11-r68-autoencoder",
+      "dg-96x24"
+    ],
+    [
+      "dg-96x24",
+      "c11-r68-autoencoder"
+    ],
+    [
+      "c11-r68-autoencoder",
+      "dg-96x24"
+    ],
+    [
+      "dg-96x24",
+      "c11-r68-autoencoder"
+    ],
+    [
+      "c11-r68-autoencoder",
+      "dg-96x24"
+    ],
+    [
+      "dg-96x24",
+      "c11-r68-autoencoder"
+    ],
+    [
+      "c11-r68-autoencoder",
+      "dg-96x24"
+    ],
+    [
+      "dg-96x24",
+      "c11-r68-autoencoder"
+    ],
+    [
+      "c11-r68-autoencoder",
+      "dg-96x24"
+    ],
+    [
+      "dg-96x24",
+      "c11-r68-autoencoder"
+    ],
+    [
+      "c11-r68-autoencoder",
+      "dg-96x24"
+    ],
+    [
+      "dg-96x24",
+      "c11-r68-autoencoder"
+    ],
+    [
+      "c11-r68-autoencoder",
+      "dg-96x24"
+    ],
+    [
+      "dg-96x24",
+      "c11-r68-autoencoder"
+    ],
+    [
+      "c11-r68-autoencoder",
+      "dg-96x24"
+    ],
+    [
+      "dg-96x24",
+      "c11-r68-autoencoder"
+    ],
+    [
+      "c11-r68-autoencoder",
+      "dg-96x24"
+    ],
+    [
+      "dg-96x24",
+      "c11-r68-autoencoder"
+    ],
+    [
+      "c11-r68-autoencoder",
+      "dg-96x24"
+    ],
+    [
+      "dg-96x24",
+      "c11-r68-autoencoder"
+    ],
+    [
+      "c11-r68-autoencoder",
+      "dg-96x24"
+    ],
+    [
+      "dg-96x24",
+      "c11-r68-autoencoder"
+    ],
+    [
+      "c11-r68-autoencoder",
+      "dg-96x24"
+    ]
+  ],
+  "sources": {
+    "runs/rmi_pr_preflight/heldout/frozen.json": "ca3bf1283d5923c2ea3876e4c643829e047160cc021ec3e75aa72d795b70842b",
+    "runs/rmi_pr_preflight/heldout/results/verified.json": "ecbb1db1bd7134a177ef25f1d93dbe4c5cba7b176d083d114f7bc44d84fed72e",
+    "runs/rmi_pr_preflight/heldout/results/coverage.csv": "dd246136e63a44a474d416d7bfa1643007de8e6968234058987b5564e8261bbd",
+    "runs/rmi_pr_preflight/heldout/confirm.py": "e1290909291a69f48aa8003fc5f3abcea1a9b9a67fd62a29ff311e42dcb2f284",
+    "runs/rmi_pr_preflight/heldout/measurements/c11-r68-autoencoder/summary.json": "8b9d366eb5ae52f23ed6aaf4c8df24502a41f040b1b9bf6d2d8df1facf219489",
+    "runs/rmi_pr_preflight/heldout/measurements/c11-r68-autoencoder/timing-1.json": "3c9ba5b2f32ca62b339c9711dabe4cc4e3bcaad361fef24da593a64d0d9c1e74",
+    "runs/rmi_pr_preflight/heldout/measurements/dg-96x24/summary.json": "1247a8e4bc19305b5f54b02c07a6ae5d600fd6252c77485f45fa0fb4e443f93e",
+    "runs/rmi_pr_preflight/heldout/measurements/dg-96x24/timing-1.json": "5abca817303a673537353191e9e08e120e4b93a1df99e7071c032c3620b4cb01"
+  }
+}

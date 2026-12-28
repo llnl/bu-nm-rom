@@ -1,0 +1,1218 @@
+{
+  "campaign_sha256": "15bbb40a6fe914922608ff5cefbe6e28243c5470c0b6b0510d4d53873dd1162a",
+  "config": {
+    "nx": 768,
+    "ny": 192,
+    "width": 4.0,
+    "height": 1.0,
+    "final_time": 5.2,
+    "frames": 105,
+    "cfl": 0.5,
+    "mach": 1.3421997667906242,
+    "density_left": 1.0,
+    "density_right": 2.5280645336924357,
+    "pressure": 1.0,
+    "shock_x": 0.35991126776756655,
+    "interface_x": 1.0999142332500018,
+    "amplitude": 0.08844752708320419,
+    "mode": 2,
+    "phase": 0.0,
+    "gamma": 1.4,
+    "interface_thickness": 0.01
+  },
+  "models": {
+    "pod": {
+      "path": "runs/rmi_dg_fine_20261225/models/t04-r068",
+      "model_sha256": "2ba637be10def8298c9eebfdfa9a025059beec086f09c2d445051f421db2b35a",
+      "training": "runs/rmi_dg_fine_20261225/models/t04-r068/model.json"
+    },
+    "autoencoder": {
+      "path": "runs/rmi_dg_fine_20261225/models/t04-r068-ae4-continued",
+      "model_sha256": "266bb5f29b99e292f9d0365480509a662ad21355f352d22fc1918a5d471fb32e",
+      "training": "runs/rmi_dg_fine_20261225/models/t04-r068-ae4-continued/model.json"
+    }
+  },
+  "methods": {
+    "donormix-r68-pod": {
+      "family": "pod",
+      "rank": 68,
+      "settings": {
+        "mode": "sampled-pod",
+        "m": 3,
+        "cutoff": 20.0,
+        "tracer": 20.0,
+        "stride": 2,
+        "floor": 20.0,
+        "pad": 0,
+        "quiet": 0.2,
+        "archive": false,
+        "frames": 105,
+        "velocity_weight": 0.0,
+        "contact_floor": 1.0,
+        "tail_floor": 0.03,
+        "tail_start": 24000,
+        "tail_pad": 1,
+        "tracer_mode": 0,
+        "condense_budget": true,
+        "harmonic_everywhere": false,
+        "outer_width": 4,
+        "fine_floor": 20.0,
+        "kernel": "paired.c",
+        "compensate": false,
+        "linear": 0.0,
+        "tracer_slack": 1e-06,
+        "phases": 3,
+        "mix_weight": 4.0
+      },
+      "production": {
+        "driver": "runs/rmi_pr_preflight/mixing_transfer/fan/adapter.py",
+        "source": "runs/rmi_pr_preflight/mixing_transfer/fan/paired.c",
+        "python_dirs": [
+          "runs/rmi_pr_preflight/mixing_transfer/fan",
+          "runs/rmi_pr_preflight/decoder_followup/reduced",
+          "runs/rmi_ddonly_full_gate/ultrafast/shape"
+        ],
+        "compiler": "compile_native",
+        "advance": "calculate",
+        "report_type": "Report"
+      },
+      "input_files": [
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/fit.py",
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/run_sampled.py",
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/transverse.json",
+        "runs/rmi_dg_eqp3/flux_v1.h",
+        "runs/rmi_dg_eqp3/solver_bulk.c",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/driver.py",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/fan.json",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/fit_donors.py",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/train_fan.py",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/adapter.py",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/contact.c",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/contact.h",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/paired.c",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/shoulders.json",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/shoulders.npz",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/tracer.h",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/train.py",
+        "runs/rmi_pr_preflight/rmi_next/core/initial.h",
+        "runs/rmi_pr_preflight/rmi_next/decoder/decoder.h"
+      ]
+    },
+    "donormix-r68-autoencoder": {
+      "family": "autoencoder",
+      "rank": 68,
+      "settings": {
+        "mode": "sampled-pod",
+        "m": 3,
+        "cutoff": 20.0,
+        "tracer": 20.0,
+        "stride": 2,
+        "floor": 20.0,
+        "pad": 0,
+        "quiet": 0.2,
+        "archive": false,
+        "frames": 105,
+        "velocity_weight": 0.0,
+        "contact_floor": 1.0,
+        "tail_floor": 0.03,
+        "tail_start": 24000,
+        "tail_pad": 1,
+        "tracer_mode": 0,
+        "condense_budget": true,
+        "harmonic_everywhere": false,
+        "outer_width": 4,
+        "fine_floor": 20.0,
+        "kernel": "paired.c",
+        "compensate": false,
+        "linear": 0.0,
+        "tracer_slack": 1e-06,
+        "phases": 3,
+        "mix_weight": 4.0
+      },
+      "production": {
+        "driver": "runs/rmi_pr_preflight/mixing_transfer/fan/adapter.py",
+        "source": "runs/rmi_pr_preflight/mixing_transfer/fan/paired.c",
+        "python_dirs": [
+          "runs/rmi_pr_preflight/mixing_transfer/fan",
+          "runs/rmi_pr_preflight/decoder_followup/reduced",
+          "runs/rmi_ddonly_full_gate/ultrafast/shape"
+        ],
+        "compiler": "compile_native",
+        "advance": "calculate",
+        "report_type": "Report"
+      },
+      "input_files": [
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/fit.py",
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/run_sampled.py",
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/transverse.json",
+        "runs/rmi_dg_eqp3/flux_v1.h",
+        "runs/rmi_dg_eqp3/solver_bulk.c",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/driver.py",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/fan.json",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/fit_donors.py",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/train_fan.py",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/adapter.py",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/contact.c",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/contact.h",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/paired.c",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/shoulders.json",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/shoulders.npz",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/tracer.h",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/train.py",
+        "runs/rmi_pr_preflight/rmi_next/core/initial.h",
+        "runs/rmi_pr_preflight/rmi_next/decoder/decoder.h"
+      ]
+    },
+    "strip128-r68-pod": {
+      "family": "pod",
+      "rank": 68,
+      "settings": {
+        "mode": "sampled-pod",
+        "m": 5,
+        "cutoff": 0.62,
+        "tracer": 0.036,
+        "stride": 192,
+        "pad": 0,
+        "quiet": 1.2,
+        "weak": 0.32,
+        "buffer": 1,
+        "strong": 1.5,
+        "front": 3.0,
+        "gradient": 100000.0,
+        "delay": 2,
+        "enrich": 5.0,
+        "onset": 0,
+        "hold": 0,
+        "archive": false,
+        "frames": 105,
+        "kernel": "strip.c",
+        "compensate": false,
+        "linear": 0.0,
+        "tracer_slack": 1e-06
+      },
+      "production": {
+        "driver": "runs/rmi_pr_preflight/mixing_transfer/strip/strip.py",
+        "source": "runs/rmi_pr_preflight/mixing_transfer/strip/strip.c",
+        "python_dirs": [
+          "runs/rmi_ddonly_full_gate/density_packed"
+        ],
+        "compiler": "compile_native",
+        "advance": "calculate",
+        "report_type": "Report"
+      },
+      "input_files": [
+        "runs/rmi_ddonly_full_gate/density_packed/fit.py",
+        "runs/rmi_ddonly_full_gate/density_packed/g16246.c",
+        "runs/rmi_ddonly_full_gate/density_packed/run_sampled.py",
+        "runs/rmi_ddonly_full_gate/density_packed/transverse.json",
+        "runs/rmi_dg_eqp3/flux_v1.h",
+        "runs/rmi_dg_eqp3/solver_bulk.c",
+        "runs/rmi_pr_preflight/mixing_transfer/strip/emit.h",
+        "runs/rmi_pr_preflight/mixing_transfer/strip/strip.c",
+        "runs/rmi_pr_preflight/mixing_transfer/strip/strip.py"
+      ]
+    },
+    "strip128-r68-autoencoder": {
+      "family": "autoencoder",
+      "rank": 68,
+      "settings": {
+        "mode": "sampled-pod",
+        "m": 5,
+        "cutoff": 0.62,
+        "tracer": 0.036,
+        "stride": 192,
+        "pad": 0,
+        "quiet": 1.2,
+        "weak": 0.32,
+        "buffer": 1,
+        "strong": 1.5,
+        "front": 3.0,
+        "gradient": 100000.0,
+        "delay": 2,
+        "enrich": 5.0,
+        "onset": 0,
+        "hold": 0,
+        "archive": false,
+        "frames": 105,
+        "kernel": "strip.c",
+        "compensate": false,
+        "linear": 0.0,
+        "tracer_slack": 1e-06
+      },
+      "production": {
+        "driver": "runs/rmi_pr_preflight/mixing_transfer/strip/strip.py",
+        "source": "runs/rmi_pr_preflight/mixing_transfer/strip/strip.c",
+        "python_dirs": [
+          "runs/rmi_ddonly_full_gate/density_packed"
+        ],
+        "compiler": "compile_native",
+        "advance": "calculate",
+        "report_type": "Report"
+      },
+      "input_files": [
+        "runs/rmi_ddonly_full_gate/density_packed/fit.py",
+        "runs/rmi_ddonly_full_gate/density_packed/g16246.c",
+        "runs/rmi_ddonly_full_gate/density_packed/run_sampled.py",
+        "runs/rmi_ddonly_full_gate/density_packed/transverse.json",
+        "runs/rmi_dg_eqp3/flux_v1.h",
+        "runs/rmi_dg_eqp3/solver_bulk.c",
+        "runs/rmi_pr_preflight/mixing_transfer/strip/emit.h",
+        "runs/rmi_pr_preflight/mixing_transfer/strip/strip.c",
+        "runs/rmi_pr_preflight/mixing_transfer/strip/strip.py"
+      ]
+    },
+    "donormix-separate-r68-pod": {
+      "family": "pod",
+      "rank": 68,
+      "settings": {
+        "mode": "sampled-pod",
+        "m": 3,
+        "cutoff": 20.0,
+        "tracer": 20.0,
+        "stride": 2,
+        "floor": 20.0,
+        "pad": 0,
+        "quiet": 0.2,
+        "archive": false,
+        "frames": 105,
+        "velocity_weight": 0.0,
+        "contact_floor": 1.0,
+        "tail_floor": 0.03,
+        "tail_start": 24000,
+        "tail_pad": 1,
+        "tracer_mode": 0,
+        "condense_budget": true,
+        "harmonic_everywhere": false,
+        "outer_width": 4,
+        "fine_floor": 20.0,
+        "kernel": "separate.c",
+        "compensate": false,
+        "linear": 0.0,
+        "tracer_slack": 1e-06,
+        "phases": 3,
+        "mix_weight": 4.0
+      },
+      "production": {
+        "driver": "runs/rmi_pr_preflight/mixing_transfer/fan/adapter.py",
+        "source": "runs/rmi_pr_preflight/mixing_transfer/fan/separate.c",
+        "python_dirs": [
+          "runs/rmi_pr_preflight/mixing_transfer/fan",
+          "runs/rmi_pr_preflight/decoder_followup/reduced",
+          "runs/rmi_ddonly_full_gate/ultrafast/shape"
+        ],
+        "compiler": "compile_native",
+        "advance": "calculate",
+        "report_type": "Report"
+      },
+      "input_files": [
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/fit.py",
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/run_sampled.py",
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/transverse.json",
+        "runs/rmi_dg_eqp3/flux_v1.h",
+        "runs/rmi_dg_eqp3/solver_bulk.c",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/driver.py",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/fan.json",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/fit_donors.py",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/train_fan.py",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/adapter.py",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/contact.c",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/contact.h",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/separate.c",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/shoulders.json",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/shoulders.npz",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/tracer.h",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/train.py",
+        "runs/rmi_pr_preflight/rmi_next/core/initial.h",
+        "runs/rmi_pr_preflight/rmi_next/decoder/decoder.h"
+      ]
+    },
+    "donormix-separate-r68-autoencoder": {
+      "family": "autoencoder",
+      "rank": 68,
+      "settings": {
+        "mode": "sampled-pod",
+        "m": 3,
+        "cutoff": 20.0,
+        "tracer": 20.0,
+        "stride": 2,
+        "floor": 20.0,
+        "pad": 0,
+        "quiet": 0.2,
+        "archive": false,
+        "frames": 105,
+        "velocity_weight": 0.0,
+        "contact_floor": 1.0,
+        "tail_floor": 0.03,
+        "tail_start": 24000,
+        "tail_pad": 1,
+        "tracer_mode": 0,
+        "condense_budget": true,
+        "harmonic_everywhere": false,
+        "outer_width": 4,
+        "fine_floor": 20.0,
+        "kernel": "separate.c",
+        "compensate": false,
+        "linear": 0.0,
+        "tracer_slack": 1e-06,
+        "phases": 3,
+        "mix_weight": 4.0
+      },
+      "production": {
+        "driver": "runs/rmi_pr_preflight/mixing_transfer/fan/adapter.py",
+        "source": "runs/rmi_pr_preflight/mixing_transfer/fan/separate.c",
+        "python_dirs": [
+          "runs/rmi_pr_preflight/mixing_transfer/fan",
+          "runs/rmi_pr_preflight/decoder_followup/reduced",
+          "runs/rmi_ddonly_full_gate/ultrafast/shape"
+        ],
+        "compiler": "compile_native",
+        "advance": "calculate",
+        "report_type": "Report"
+      },
+      "input_files": [
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/fit.py",
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/run_sampled.py",
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/transverse.json",
+        "runs/rmi_dg_eqp3/flux_v1.h",
+        "runs/rmi_dg_eqp3/solver_bulk.c",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/driver.py",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/fan.json",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/fit_donors.py",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/train_fan.py",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/adapter.py",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/contact.c",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/contact.h",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/separate.c",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/shoulders.json",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/shoulders.npz",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/tracer.h",
+        "runs/rmi_pr_preflight/mixing_transfer/fan/train.py",
+        "runs/rmi_pr_preflight/rmi_next/core/initial.h",
+        "runs/rmi_pr_preflight/rmi_next/decoder/decoder.h"
+      ]
+    },
+    "harmonic32-r68-pod": {
+      "family": "pod",
+      "rank": 68,
+      "settings": {
+        "mode": "sampled-pod",
+        "m": 3,
+        "cutoff": 20.0,
+        "tracer": 20.0,
+        "stride": 2,
+        "floor": 20.0,
+        "pad": 0,
+        "quiet": 0.2,
+        "archive": false,
+        "frames": 105,
+        "velocity_weight": 0.0,
+        "contact_floor": 1.0,
+        "tail_floor": 0.03,
+        "tail_start": 24000,
+        "tail_pad": 1,
+        "tracer_mode": 0,
+        "condense_budget": true,
+        "harmonic_everywhere": false,
+        "outer_width": 4,
+        "fine_floor": 20.0,
+        "kernel": "fan.c",
+        "compensate": false,
+        "linear": 0.0,
+        "tracer_slack": 1e-06,
+        "shear_rank": 24
+      },
+      "production": {
+        "driver": "runs/rmi_pr_preflight/vorticity_transfer/harmonic/adapter.py",
+        "source": "runs/rmi_pr_preflight/vorticity_transfer/harmonic/fan.c",
+        "python_dirs": [
+          "runs/rmi_pr_preflight/decoder_followup/reduced",
+          "runs/rmi_ddonly_full_gate/ultrafast/shape",
+          "runs/rmi_ddonly_vort356/modal"
+        ],
+        "compiler": "compile_native",
+        "advance": "calculate",
+        "report_type": "Report"
+      },
+      "input_files": [
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/fit.py",
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/run_sampled.py",
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/transverse.json",
+        "runs/rmi_ddonly_vort356/modal/learn.py",
+        "runs/rmi_ddonly_vort356/modal/model.npz",
+        "runs/rmi_ddonly_vort356/modal/train.py",
+        "runs/rmi_ddonly_vort356/modal/training.json",
+        "runs/rmi_dg_eqp3/flux_v1.h",
+        "runs/rmi_dg_eqp3/solver_bulk.c",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/driver.py",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/fan.json",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/fit_donors.py",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/train_fan.py",
+        "runs/rmi_pr_preflight/mixing_transfer/strip/emit.h",
+        "runs/rmi_pr_preflight/rmi_next/core/initial.h",
+        "runs/rmi_pr_preflight/vorticity_transfer/harmonic/adapter.py",
+        "runs/rmi_pr_preflight/vorticity_transfer/harmonic/axial.h",
+        "runs/rmi_pr_preflight/vorticity_transfer/harmonic/fan.c",
+        "runs/rmi_pr_preflight/vorticity_transfer/harmonic/fan.h"
+      ]
+    },
+    "harmonic32-r68-autoencoder": {
+      "family": "autoencoder",
+      "rank": 68,
+      "settings": {
+        "mode": "sampled-pod",
+        "m": 3,
+        "cutoff": 20.0,
+        "tracer": 20.0,
+        "stride": 2,
+        "floor": 20.0,
+        "pad": 0,
+        "quiet": 0.2,
+        "archive": false,
+        "frames": 105,
+        "velocity_weight": 0.0,
+        "contact_floor": 1.0,
+        "tail_floor": 0.03,
+        "tail_start": 24000,
+        "tail_pad": 1,
+        "tracer_mode": 0,
+        "condense_budget": true,
+        "harmonic_everywhere": false,
+        "outer_width": 4,
+        "fine_floor": 20.0,
+        "kernel": "fan.c",
+        "compensate": false,
+        "linear": 0.0,
+        "tracer_slack": 1e-06,
+        "shear_rank": 24
+      },
+      "production": {
+        "driver": "runs/rmi_pr_preflight/vorticity_transfer/harmonic/adapter.py",
+        "source": "runs/rmi_pr_preflight/vorticity_transfer/harmonic/fan.c",
+        "python_dirs": [
+          "runs/rmi_pr_preflight/decoder_followup/reduced",
+          "runs/rmi_ddonly_full_gate/ultrafast/shape",
+          "runs/rmi_ddonly_vort356/modal"
+        ],
+        "compiler": "compile_native",
+        "advance": "calculate",
+        "report_type": "Report"
+      },
+      "input_files": [
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/fit.py",
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/run_sampled.py",
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/transverse.json",
+        "runs/rmi_ddonly_vort356/modal/learn.py",
+        "runs/rmi_ddonly_vort356/modal/model.npz",
+        "runs/rmi_ddonly_vort356/modal/train.py",
+        "runs/rmi_ddonly_vort356/modal/training.json",
+        "runs/rmi_dg_eqp3/flux_v1.h",
+        "runs/rmi_dg_eqp3/solver_bulk.c",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/driver.py",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/fan.json",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/fit_donors.py",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/train_fan.py",
+        "runs/rmi_pr_preflight/mixing_transfer/strip/emit.h",
+        "runs/rmi_pr_preflight/rmi_next/core/initial.h",
+        "runs/rmi_pr_preflight/vorticity_transfer/harmonic/adapter.py",
+        "runs/rmi_pr_preflight/vorticity_transfer/harmonic/axial.h",
+        "runs/rmi_pr_preflight/vorticity_transfer/harmonic/fan.c",
+        "runs/rmi_pr_preflight/vorticity_transfer/harmonic/fan.h"
+      ]
+    },
+    "stream32-r68-pod": {
+      "family": "pod",
+      "rank": 68,
+      "settings": {
+        "mode": "sampled-pod",
+        "m": 3,
+        "cutoff": 20.0,
+        "tracer": 20.0,
+        "stride": 2,
+        "floor": 20.0,
+        "pad": 0,
+        "quiet": 0.2,
+        "archive": false,
+        "frames": 105,
+        "velocity_weight": 0.0,
+        "contact_floor": 1.0,
+        "tail_floor": 0.03,
+        "tail_start": 24000,
+        "tail_pad": 1,
+        "tracer_mode": 0,
+        "condense_budget": true,
+        "harmonic_everywhere": false,
+        "outer_width": 4,
+        "fine_floor": 20.0,
+        "kernel": "stream.c",
+        "compensate": false,
+        "linear": 0.0,
+        "tracer_slack": 1e-06,
+        "shear_rank": 24
+      },
+      "production": {
+        "driver": "runs/rmi_pr_preflight/vorticity_transfer/harmonic/adapter.py",
+        "source": "runs/rmi_pr_preflight/vorticity_transfer/harmonic/stream.c",
+        "python_dirs": [
+          "runs/rmi_pr_preflight/decoder_followup/reduced",
+          "runs/rmi_ddonly_full_gate/ultrafast/shape",
+          "runs/rmi_ddonly_vort356/modal"
+        ],
+        "compiler": "compile_native",
+        "advance": "calculate",
+        "report_type": "Report"
+      },
+      "input_files": [
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/fit.py",
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/run_sampled.py",
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/transverse.json",
+        "runs/rmi_ddonly_vort356/modal/learn.py",
+        "runs/rmi_ddonly_vort356/modal/model.npz",
+        "runs/rmi_ddonly_vort356/modal/train.py",
+        "runs/rmi_ddonly_vort356/modal/training.json",
+        "runs/rmi_dg_eqp3/flux_v1.h",
+        "runs/rmi_dg_eqp3/solver_bulk.c",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/driver.py",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/fan.json",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/fit_donors.py",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/train_fan.py",
+        "runs/rmi_pr_preflight/mixing_transfer/strip/emit.h",
+        "runs/rmi_pr_preflight/rmi_next/core/initial.h",
+        "runs/rmi_pr_preflight/vorticity_transfer/harmonic/adapter.py",
+        "runs/rmi_pr_preflight/vorticity_transfer/harmonic/corridor.h",
+        "runs/rmi_pr_preflight/vorticity_transfer/harmonic/stream.c",
+        "runs/rmi_pr_preflight/vorticity_transfer/harmonic/stream.h"
+      ]
+    },
+    "stream32-r68-autoencoder": {
+      "family": "autoencoder",
+      "rank": 68,
+      "settings": {
+        "mode": "sampled-pod",
+        "m": 3,
+        "cutoff": 20.0,
+        "tracer": 20.0,
+        "stride": 2,
+        "floor": 20.0,
+        "pad": 0,
+        "quiet": 0.2,
+        "archive": false,
+        "frames": 105,
+        "velocity_weight": 0.0,
+        "contact_floor": 1.0,
+        "tail_floor": 0.03,
+        "tail_start": 24000,
+        "tail_pad": 1,
+        "tracer_mode": 0,
+        "condense_budget": true,
+        "harmonic_everywhere": false,
+        "outer_width": 4,
+        "fine_floor": 20.0,
+        "kernel": "stream.c",
+        "compensate": false,
+        "linear": 0.0,
+        "tracer_slack": 1e-06,
+        "shear_rank": 24
+      },
+      "production": {
+        "driver": "runs/rmi_pr_preflight/vorticity_transfer/harmonic/adapter.py",
+        "source": "runs/rmi_pr_preflight/vorticity_transfer/harmonic/stream.c",
+        "python_dirs": [
+          "runs/rmi_pr_preflight/decoder_followup/reduced",
+          "runs/rmi_ddonly_full_gate/ultrafast/shape",
+          "runs/rmi_ddonly_vort356/modal"
+        ],
+        "compiler": "compile_native",
+        "advance": "calculate",
+        "report_type": "Report"
+      },
+      "input_files": [
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/fit.py",
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/run_sampled.py",
+        "runs/rmi_ddonly_full_gate/ultrafast/shape/transverse.json",
+        "runs/rmi_ddonly_vort356/modal/learn.py",
+        "runs/rmi_ddonly_vort356/modal/model.npz",
+        "runs/rmi_ddonly_vort356/modal/train.py",
+        "runs/rmi_ddonly_vort356/modal/training.json",
+        "runs/rmi_dg_eqp3/flux_v1.h",
+        "runs/rmi_dg_eqp3/solver_bulk.c",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/driver.py",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/fan.json",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/fit_donors.py",
+        "runs/rmi_pr_preflight/decoder_followup/reduced/train_fan.py",
+        "runs/rmi_pr_preflight/mixing_transfer/strip/emit.h",
+        "runs/rmi_pr_preflight/rmi_next/core/initial.h",
+        "runs/rmi_pr_preflight/vorticity_transfer/harmonic/adapter.py",
+        "runs/rmi_pr_preflight/vorticity_transfer/harmonic/corridor.h",
+        "runs/rmi_pr_preflight/vorticity_transfer/harmonic/stream.c",
+        "runs/rmi_pr_preflight/vorticity_transfer/harmonic/stream.h"
+      ]
+    },
+    "trace96-r68-pod": {
+      "family": "pod",
+      "rank": 68,
+      "settings": {
+        "mode": "sampled-pod",
+        "rank": 24,
+        "m": 3,
+        "cutoff": 20.0,
+        "tracer": 20.0,
+        "stride": 2,
+        "floor": 20.0,
+        "pad": 0,
+        "quiet": 0.2,
+        "archive": false,
+        "frames": 105,
+        "velocity_weight": 0.0,
+        "contact_floor": 1.0,
+        "tail_floor": 0.03,
+        "tail_start": 24000,
+        "tail_pad": 1,
+        "tracer_mode": 0,
+        "condense_budget": true,
+        "harmonic_everywhere": false,
+        "outer_width": 4,
+        "fine_floor": 20.0,
+        "kernel": "compact.c",
+        "compensate": false,
+        "linear": 0.0,
+        "tracer_slack": 1e-06
+      },
+      "production": {
+        "driver": "runs/rmi_pr_preflight/vorticity_transfer/shear/driver.py",
+        "source": "runs/rmi_pr_preflight/vorticity_transfer/shear/compact.c",
+        "python_dirs": [
+          "runs/rmi_ddonly_vort356/modal"
+        ],
+        "compiler": "compile_native",
+        "advance": "calculate",
+        "report_type": "Report"
+      },
+      "input_files": [
+        "runs/rmi_ddonly_vort356/modal/fit.py",
+        "runs/rmi_ddonly_vort356/modal/learn.py",
+        "runs/rmi_ddonly_vort356/modal/model.npz",
+        "runs/rmi_ddonly_vort356/modal/run_sampled.py",
+        "runs/rmi_ddonly_vort356/modal/shear.h",
+        "runs/rmi_ddonly_vort356/modal/t96.c",
+        "runs/rmi_ddonly_vort356/modal/train.py",
+        "runs/rmi_ddonly_vort356/modal/transverse.json",
+        "runs/rmi_dg_eqp3/flux_v1.h",
+        "runs/rmi_dg_eqp3/solver_bulk.c",
+        "runs/rmi_pr_preflight/rmi_next/core/initial.h",
+        "runs/rmi_pr_preflight/vorticity_transfer/shear/compact.c",
+        "runs/rmi_pr_preflight/vorticity_transfer/shear/compact.h",
+        "runs/rmi_pr_preflight/vorticity_transfer/shear/driver.py",
+        "runs/rmi_pr_preflight/vorticity_transfer/shear/flanks.h"
+      ]
+    },
+    "trace96-r68-autoencoder": {
+      "family": "autoencoder",
+      "rank": 68,
+      "settings": {
+        "mode": "sampled-pod",
+        "rank": 24,
+        "m": 3,
+        "cutoff": 20.0,
+        "tracer": 20.0,
+        "stride": 2,
+        "floor": 20.0,
+        "pad": 0,
+        "quiet": 0.2,
+        "archive": false,
+        "frames": 105,
+        "velocity_weight": 0.0,
+        "contact_floor": 1.0,
+        "tail_floor": 0.03,
+        "tail_start": 24000,
+        "tail_pad": 1,
+        "tracer_mode": 0,
+        "condense_budget": true,
+        "harmonic_everywhere": false,
+        "outer_width": 4,
+        "fine_floor": 20.0,
+        "kernel": "compact.c",
+        "compensate": false,
+        "linear": 0.0,
+        "tracer_slack": 1e-06
+      },
+      "production": {
+        "driver": "runs/rmi_pr_preflight/vorticity_transfer/shear/driver.py",
+        "source": "runs/rmi_pr_preflight/vorticity_transfer/shear/compact.c",
+        "python_dirs": [
+          "runs/rmi_ddonly_vort356/modal"
+        ],
+        "compiler": "compile_native",
+        "advance": "calculate",
+        "report_type": "Report"
+      },
+      "input_files": [
+        "runs/rmi_ddonly_vort356/modal/fit.py",
+        "runs/rmi_ddonly_vort356/modal/learn.py",
+        "runs/rmi_ddonly_vort356/modal/model.npz",
+        "runs/rmi_ddonly_vort356/modal/run_sampled.py",
+        "runs/rmi_ddonly_vort356/modal/shear.h",
+        "runs/rmi_ddonly_vort356/modal/t96.c",
+        "runs/rmi_ddonly_vort356/modal/train.py",
+        "runs/rmi_ddonly_vort356/modal/transverse.json",
+        "runs/rmi_dg_eqp3/flux_v1.h",
+        "runs/rmi_dg_eqp3/solver_bulk.c",
+        "runs/rmi_pr_preflight/rmi_next/core/initial.h",
+        "runs/rmi_pr_preflight/vorticity_transfer/shear/compact.c",
+        "runs/rmi_pr_preflight/vorticity_transfer/shear/compact.h",
+        "runs/rmi_pr_preflight/vorticity_transfer/shear/driver.py",
+        "runs/rmi_pr_preflight/vorticity_transfer/shear/flanks.h"
+      ]
+    },
+    "trace96-packet-r68-pod": {
+      "family": "pod",
+      "rank": 68,
+      "settings": {
+        "mode": "sampled-pod",
+        "rank": 24,
+        "m": 3,
+        "cutoff": 20.0,
+        "tracer": 20.0,
+        "stride": 2,
+        "floor": 20.0,
+        "pad": 0,
+        "quiet": 0.2,
+        "archive": false,
+        "frames": 105,
+        "velocity_weight": 0.0,
+        "contact_floor": 1.0,
+        "tail_floor": 0.03,
+        "tail_start": 24000,
+        "tail_pad": 1,
+        "tracer_mode": 0,
+        "condense_budget": true,
+        "harmonic_everywhere": false,
+        "outer_width": 4,
+        "fine_floor": 20.0,
+        "kernel": "packet.c",
+        "compensate": false,
+        "linear": 0.0,
+        "tracer_slack": 1e-06
+      },
+      "production": {
+        "driver": "runs/rmi_pr_preflight/vorticity_transfer/shear/driver.py",
+        "source": "runs/rmi_pr_preflight/vorticity_transfer/shear/packet.c",
+        "python_dirs": [
+          "runs/rmi_ddonly_vort356/modal"
+        ],
+        "compiler": "compile_native",
+        "advance": "calculate",
+        "report_type": "Report"
+      },
+      "input_files": [
+        "runs/rmi_ddonly_vort356/modal/fit.py",
+        "runs/rmi_ddonly_vort356/modal/learn.py",
+        "runs/rmi_ddonly_vort356/modal/model.npz",
+        "runs/rmi_ddonly_vort356/modal/run_sampled.py",
+        "runs/rmi_ddonly_vort356/modal/shear.h",
+        "runs/rmi_ddonly_vort356/modal/t96.c",
+        "runs/rmi_ddonly_vort356/modal/train.py",
+        "runs/rmi_ddonly_vort356/modal/transverse.json",
+        "runs/rmi_dg_eqp3/flux_v1.h",
+        "runs/rmi_dg_eqp3/solver_bulk.c",
+        "runs/rmi_pr_preflight/rmi_next/core/initial.h",
+        "runs/rmi_pr_preflight/vorticity_transfer/shear/compact.h",
+        "runs/rmi_pr_preflight/vorticity_transfer/shear/driver.py",
+        "runs/rmi_pr_preflight/vorticity_transfer/shear/packet.c",
+        "runs/rmi_pr_preflight/vorticity_transfer/shear/packet.h"
+      ]
+    },
+    "trace96-packet-r68-autoencoder": {
+      "family": "autoencoder",
+      "rank": 68,
+      "settings": {
+        "mode": "sampled-pod",
+        "rank": 24,
+        "m": 3,
+        "cutoff": 20.0,
+        "tracer": 20.0,
+        "stride": 2,
+        "floor": 20.0,
+        "pad": 0,
+        "quiet": 0.2,
+        "archive": false,
+        "frames": 105,
+        "velocity_weight": 0.0,
+        "contact_floor": 1.0,
+        "tail_floor": 0.03,
+        "tail_start": 24000,
+        "tail_pad": 1,
+        "tracer_mode": 0,
+        "condense_budget": true,
+        "harmonic_everywhere": false,
+        "outer_width": 4,
+        "fine_floor": 20.0,
+        "kernel": "packet.c",
+        "compensate": false,
+        "linear": 0.0,
+        "tracer_slack": 1e-06
+      },
+      "production": {
+        "driver": "runs/rmi_pr_preflight/vorticity_transfer/shear/driver.py",
+        "source": "runs/rmi_pr_preflight/vorticity_transfer/shear/packet.c",
+        "python_dirs": [
+          "runs/rmi_ddonly_vort356/modal"
+        ],
+        "compiler": "compile_native",
+        "advance": "calculate",
+        "report_type": "Report"
+      },
+      "input_files": [
+        "runs/rmi_ddonly_vort356/modal/fit.py",
+        "runs/rmi_ddonly_vort356/modal/learn.py",
+        "runs/rmi_ddonly_vort356/modal/model.npz",
+        "runs/rmi_ddonly_vort356/modal/run_sampled.py",
+        "runs/rmi_ddonly_vort356/modal/shear.h",
+        "runs/rmi_ddonly_vort356/modal/t96.c",
+        "runs/rmi_ddonly_vort356/modal/train.py",
+        "runs/rmi_ddonly_vort356/modal/transverse.json",
+        "runs/rmi_dg_eqp3/flux_v1.h",
+        "runs/rmi_dg_eqp3/solver_bulk.c",
+        "runs/rmi_pr_preflight/rmi_next/core/initial.h",
+        "runs/rmi_pr_preflight/vorticity_transfer/shear/compact.h",
+        "runs/rmi_pr_preflight/vorticity_transfer/shear/driver.py",
+        "runs/rmi_pr_preflight/vorticity_transfer/shear/packet.c",
+        "runs/rmi_pr_preflight/vorticity_transfer/shear/packet.h"
+      ]
+    }
+  },
+  "common": [
+    "experiments/rmi_dg_2d/fom.py",
+    "experiments/rmi_dg_2d/reduced.py",
+    "experiments/rmi_dg_2d/donors.py",
+    "experiments/rmi_dg_2d/diagnostics.py",
+    "runs/rmi_dg_fine_20261225/score.py",
+    "runs/rmi_dg_eqp_20261225/run_case.py",
+    "runs/rmi_dg_eqp_20261225/fold_check.py",
+    "runs/rmi_dg_fine_20261225/audit/persistent_folds.py",
+    "runs/rmi_dg_eqp2/run_new.py",
+    "runs/rmi_dg_eqp3/run_fast.py"
+  ],
+  "files": {
+    "experiments/rmi_dg_2d/diagnostics.py": {
+      "sha256": "fb2219d0fcfce89f9a4739bd83084b01bf39f41a4e5f54f62850952e71721291",
+      "locked_sha256": "fb2219d0fcfce89f9a4739bd83084b01bf39f41a4e5f54f62850952e71721291",
+      "restore_trailing": {}
+    },
+    "experiments/rmi_dg_2d/donors.py": {
+      "sha256": "8f86558162e320eb8cd6dcfd377027ee93ca231bd86fa1a8f9f58e3aca8330c0",
+      "locked_sha256": "8f86558162e320eb8cd6dcfd377027ee93ca231bd86fa1a8f9f58e3aca8330c0",
+      "restore_trailing": {}
+    },
+    "experiments/rmi_dg_2d/fom.py": {
+      "sha256": "2b14d957d81246439dc29ee7f51cd221d90fa00e4a0c38b5ffe3f0d645d47e3c",
+      "locked_sha256": "2b14d957d81246439dc29ee7f51cd221d90fa00e4a0c38b5ffe3f0d645d47e3c",
+      "restore_trailing": {}
+    },
+    "experiments/rmi_dg_2d/reduced.py": {
+      "sha256": "16d730183ab491f728dd224d4d74b364ef45b8930a8958f428a074730231730d",
+      "locked_sha256": "16d730183ab491f728dd224d4d74b364ef45b8930a8958f428a074730231730d",
+      "restore_trailing": {}
+    },
+    "runs/rmi_ddonly_full_gate/density_packed/fit.py": {
+      "sha256": "11470430c500945ed190f4768ee19cd29f1869a3ebe4c8f4c096e9e21a60e9d9",
+      "locked_sha256": "11470430c500945ed190f4768ee19cd29f1869a3ebe4c8f4c096e9e21a60e9d9",
+      "restore_trailing": {}
+    },
+    "runs/rmi_ddonly_full_gate/density_packed/g16246.c": {
+      "sha256": "1cafc0e8f5546ea04c59dbc9e51e84920fb703584bf1fa3d863dbd09d9d2fac3",
+      "locked_sha256": "ff52bcae408ac45c1ee6475a235f6171eab2fe4cc12d09fe3b078598840e3b27",
+      "restore_trailing": {
+        "1394": " "
+      }
+    },
+    "runs/rmi_ddonly_full_gate/density_packed/run_sampled.py": {
+      "sha256": "0ec9f12d7e18dabc05d4dc5ac3ddccc2c51e81a675474a991ba2e17bf0557fae",
+      "locked_sha256": "0ec9f12d7e18dabc05d4dc5ac3ddccc2c51e81a675474a991ba2e17bf0557fae",
+      "restore_trailing": {}
+    },
+    "runs/rmi_ddonly_full_gate/density_packed/transverse.json": {
+      "sha256": "64b68477787fa252a06b2ad3150ddad09712a18d20c2104f0942b04f6b8cdbe5",
+      "locked_sha256": "64b68477787fa252a06b2ad3150ddad09712a18d20c2104f0942b04f6b8cdbe5",
+      "restore_trailing": {}
+    },
+    "runs/rmi_ddonly_full_gate/ultrafast/shape/fit.py": {
+      "sha256": "4a7ef6b3c9ab81507a96f3d23c61c6cb3db05baccd443de5f616c83f9b17ab0b",
+      "locked_sha256": "4a7ef6b3c9ab81507a96f3d23c61c6cb3db05baccd443de5f616c83f9b17ab0b",
+      "restore_trailing": {}
+    },
+    "runs/rmi_ddonly_full_gate/ultrafast/shape/run_sampled.py": {
+      "sha256": "ed4585bdad4ba23862bd70dda8972100881b515bccf2ba11a2dffac0f1901018",
+      "locked_sha256": "ed4585bdad4ba23862bd70dda8972100881b515bccf2ba11a2dffac0f1901018",
+      "restore_trailing": {}
+    },
+    "runs/rmi_ddonly_full_gate/ultrafast/shape/transverse.json": {
+      "sha256": "64b68477787fa252a06b2ad3150ddad09712a18d20c2104f0942b04f6b8cdbe5",
+      "locked_sha256": "64b68477787fa252a06b2ad3150ddad09712a18d20c2104f0942b04f6b8cdbe5",
+      "restore_trailing": {}
+    },
+    "runs/rmi_ddonly_vort356/modal/fit.py": {
+      "sha256": "4a7ef6b3c9ab81507a96f3d23c61c6cb3db05baccd443de5f616c83f9b17ab0b",
+      "locked_sha256": "4a7ef6b3c9ab81507a96f3d23c61c6cb3db05baccd443de5f616c83f9b17ab0b",
+      "restore_trailing": {}
+    },
+    "runs/rmi_ddonly_vort356/modal/learn.py": {
+      "sha256": "2a88298b45742ba0bf44e07b9e0e56727d7a380a0bf82c18934999fcc308b2ca",
+      "locked_sha256": "2a88298b45742ba0bf44e07b9e0e56727d7a380a0bf82c18934999fcc308b2ca",
+      "restore_trailing": {}
+    },
+    "runs/rmi_ddonly_vort356/modal/model.npz": {
+      "sha256": "beca3e33e65cf6db4bc7000a562c08a598665134901e4a3ba5ed276ccd840b75",
+      "locked_sha256": "beca3e33e65cf6db4bc7000a562c08a598665134901e4a3ba5ed276ccd840b75",
+      "restore_trailing": {}
+    },
+    "runs/rmi_ddonly_vort356/modal/run_sampled.py": {
+      "sha256": "9d5cf22d41d41934278e002b33b72758435569ddc4806b4d9c1b01f0bedb335e",
+      "locked_sha256": "9d5cf22d41d41934278e002b33b72758435569ddc4806b4d9c1b01f0bedb335e",
+      "restore_trailing": {}
+    },
+    "runs/rmi_ddonly_vort356/modal/shear.h": {
+      "sha256": "d07f64a0e92f6455d514db328f0422db8846301d59c0ea29fcc4670bc51967e4",
+      "locked_sha256": "d07f64a0e92f6455d514db328f0422db8846301d59c0ea29fcc4670bc51967e4",
+      "restore_trailing": {}
+    },
+    "runs/rmi_ddonly_vort356/modal/t96.c": {
+      "sha256": "5e3e76e2d1d3266de849a599a2c377da828317b7a572f36a83170950223b31c0",
+      "locked_sha256": "bb6ed93860d0cfeb482cda4c4e3c3ea6bf988d19089a907c0b63a6bb6ffaae5c",
+      "restore_trailing": {
+        "989": " "
+      }
+    },
+    "runs/rmi_ddonly_vort356/modal/train.py": {
+      "sha256": "bec385f08ed080f07b9d7cb0b9d3db747ad6703c3aaf52480c6497cac95616e2",
+      "locked_sha256": "bec385f08ed080f07b9d7cb0b9d3db747ad6703c3aaf52480c6497cac95616e2",
+      "restore_trailing": {}
+    },
+    "runs/rmi_ddonly_vort356/modal/training.json": {
+      "sha256": "826cb79919ae69cea1e9bd807423dbb6a58455a5c34aa4c99c04b0fee2657e93",
+      "locked_sha256": "826cb79919ae69cea1e9bd807423dbb6a58455a5c34aa4c99c04b0fee2657e93",
+      "restore_trailing": {}
+    },
+    "runs/rmi_ddonly_vort356/modal/transverse.json": {
+      "sha256": "64b68477787fa252a06b2ad3150ddad09712a18d20c2104f0942b04f6b8cdbe5",
+      "locked_sha256": "64b68477787fa252a06b2ad3150ddad09712a18d20c2104f0942b04f6b8cdbe5",
+      "restore_trailing": {}
+    },
+    "runs/rmi_dg_eqp2/run_new.py": {
+      "sha256": "96514fb73f3bf6b0206e7f2ca8953546bba9c90a17dd42de0bbc17b5f7f6cda9",
+      "locked_sha256": "96514fb73f3bf6b0206e7f2ca8953546bba9c90a17dd42de0bbc17b5f7f6cda9",
+      "restore_trailing": {}
+    },
+    "runs/rmi_dg_eqp3/flux_v1.h": {
+      "sha256": "83067640263c64a069d28f14e615246c333a7b94d666986a2b0eec7e0c09bce5",
+      "locked_sha256": "83067640263c64a069d28f14e615246c333a7b94d666986a2b0eec7e0c09bce5",
+      "restore_trailing": {}
+    },
+    "runs/rmi_dg_eqp3/run_fast.py": {
+      "sha256": "e0e082a4a21bbcc2b057a3afe064c92ad70d54c199cd4a7cc7c24ac1168a3397",
+      "locked_sha256": "e0e082a4a21bbcc2b057a3afe064c92ad70d54c199cd4a7cc7c24ac1168a3397",
+      "restore_trailing": {}
+    },
+    "runs/rmi_dg_eqp3/solver_bulk.c": {
+      "sha256": "754eaf694e854ed1e9c73a59efbe447976577abd0ad3bcfb40f0f81f9c9f15df",
+      "locked_sha256": "754eaf694e854ed1e9c73a59efbe447976577abd0ad3bcfb40f0f81f9c9f15df",
+      "restore_trailing": {}
+    },
+    "runs/rmi_dg_eqp_20261225/fold_check.py": {
+      "sha256": "6c4c6c57aa0e7888091dd69b8f42e25daf2c299787657ee7e7293402e76980ef",
+      "locked_sha256": "6c4c6c57aa0e7888091dd69b8f42e25daf2c299787657ee7e7293402e76980ef",
+      "restore_trailing": {}
+    },
+    "runs/rmi_dg_eqp_20261225/run_case.py": {
+      "sha256": "1cc2bd3cb292f58624bac5dc5da037191e4ef386ade11c7dc6dc3776acca64e4",
+      "locked_sha256": "1cc2bd3cb292f58624bac5dc5da037191e4ef386ade11c7dc6dc3776acca64e4",
+      "restore_trailing": {}
+    },
+    "runs/rmi_dg_fine_20261225/audit/persistent_folds.py": {
+      "sha256": "bfc7965890f0e909a5710ea66b3134068cdcaa392fcfc3adc8afe4fe03022cb3",
+      "locked_sha256": "bfc7965890f0e909a5710ea66b3134068cdcaa392fcfc3adc8afe4fe03022cb3",
+      "restore_trailing": {}
+    },
+    "runs/rmi_dg_fine_20261225/models/t04-r068-ae4-continued/model.json": {
+      "sha256": "adf2de1dad779bdf0692aa7bb5213d55ce777804705cc8f54bba2302e5bbb954",
+      "locked_sha256": "adf2de1dad779bdf0692aa7bb5213d55ce777804705cc8f54bba2302e5bbb954",
+      "restore_trailing": {}
+    },
+    "runs/rmi_dg_fine_20261225/models/t04-r068-ae4-continued/model.npz": {
+      "sha256": "266bb5f29b99e292f9d0365480509a662ad21355f352d22fc1918a5d471fb32e",
+      "locked_sha256": "266bb5f29b99e292f9d0365480509a662ad21355f352d22fc1918a5d471fb32e",
+      "restore_trailing": {}
+    },
+    "runs/rmi_dg_fine_20261225/models/t04-r068/model.json": {
+      "sha256": "59fd8940a77bedce65c3cdb1c69ed884d0256e9eae2df8aea2119a83e740f5c7",
+      "locked_sha256": "59fd8940a77bedce65c3cdb1c69ed884d0256e9eae2df8aea2119a83e740f5c7",
+      "restore_trailing": {}
+    },
+    "runs/rmi_dg_fine_20261225/models/t04-r068/model.npz": {
+      "sha256": "2ba637be10def8298c9eebfdfa9a025059beec086f09c2d445051f421db2b35a",
+      "locked_sha256": "2ba637be10def8298c9eebfdfa9a025059beec086f09c2d445051f421db2b35a",
+      "restore_trailing": {}
+    },
+    "runs/rmi_dg_fine_20261225/score.py": {
+      "sha256": "ee6f90e0b6065f1c9426bce434da99301d131640d291cae18df8970288df41b1",
+      "locked_sha256": "ee6f90e0b6065f1c9426bce434da99301d131640d291cae18df8970288df41b1",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/decoder_followup/reduced/driver.py": {
+      "sha256": "2431f62924f25646c692c5a53f8c04f7b052b0eb838be38bc6eb8c7a3c18f883",
+      "locked_sha256": "2431f62924f25646c692c5a53f8c04f7b052b0eb838be38bc6eb8c7a3c18f883",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/decoder_followup/reduced/fan.json": {
+      "sha256": "a1350f2a58ef584e18297e96acdbd19ba6deea5819e264a3e33d6e405eb57bf3",
+      "locked_sha256": "a1350f2a58ef584e18297e96acdbd19ba6deea5819e264a3e33d6e405eb57bf3",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/decoder_followup/reduced/fit_donors.py": {
+      "sha256": "f9569a6eeb00dbed0943a6238cf64f5d3635903747e95d5979296cd4dfbf5b6e",
+      "locked_sha256": "f9569a6eeb00dbed0943a6238cf64f5d3635903747e95d5979296cd4dfbf5b6e",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/decoder_followup/reduced/train_fan.py": {
+      "sha256": "92aac0ee4f93fe57fe4bd9d8aa98f96182bc87cd0a0e976e7317be0dd06bb440",
+      "locked_sha256": "92aac0ee4f93fe57fe4bd9d8aa98f96182bc87cd0a0e976e7317be0dd06bb440",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/mixing_transfer/fan/adapter.py": {
+      "sha256": "501633c7b92167f6bd0c364e96756c8410a30e2856ee11aaf555055029f74492",
+      "locked_sha256": "501633c7b92167f6bd0c364e96756c8410a30e2856ee11aaf555055029f74492",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/mixing_transfer/fan/contact.c": {
+      "sha256": "576d4953cac631c6f1983fd7949a6b53bae8c1a8503d4dc5eaf273648b5ec0e1",
+      "locked_sha256": "576d4953cac631c6f1983fd7949a6b53bae8c1a8503d4dc5eaf273648b5ec0e1",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/mixing_transfer/fan/contact.h": {
+      "sha256": "3ec4aad8fffcbe849cd8eb375c35a5dbda20c4a6d485bf14f965f1cb786d2d6e",
+      "locked_sha256": "3ec4aad8fffcbe849cd8eb375c35a5dbda20c4a6d485bf14f965f1cb786d2d6e",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/mixing_transfer/fan/paired.c": {
+      "sha256": "e6e557e5dc7553fb5b671b62c0533d45de9a50357de787050091aa8b8dd25fea",
+      "locked_sha256": "e6e557e5dc7553fb5b671b62c0533d45de9a50357de787050091aa8b8dd25fea",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/mixing_transfer/fan/separate.c": {
+      "sha256": "05b721ae0f272b6ceecd753d1d50fa7cef8e913878b439f30e1b4970d4697d35",
+      "locked_sha256": "05b721ae0f272b6ceecd753d1d50fa7cef8e913878b439f30e1b4970d4697d35",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/mixing_transfer/fan/shoulders.json": {
+      "sha256": "3698fc12f45da21800a7e56a638fa35bf38ae3284b902dae985988ca33e9fd9e",
+      "locked_sha256": "3698fc12f45da21800a7e56a638fa35bf38ae3284b902dae985988ca33e9fd9e",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/mixing_transfer/fan/shoulders.npz": {
+      "sha256": "a65aea32f39620bd6913cd05d4f8cb35f3631304e3c85836c5a46741de3a9b53",
+      "locked_sha256": "a65aea32f39620bd6913cd05d4f8cb35f3631304e3c85836c5a46741de3a9b53",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/mixing_transfer/fan/tracer.h": {
+      "sha256": "fa32dc85f1fe69a1a4c6a1fc420182aecc7da60edf944b914148e0e6ac767639",
+      "locked_sha256": "fa32dc85f1fe69a1a4c6a1fc420182aecc7da60edf944b914148e0e6ac767639",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/mixing_transfer/fan/train.py": {
+      "sha256": "c9f9c856aa029fcab0beb3c42b15aa6e115288eba826de6adc52a07f14936c22",
+      "locked_sha256": "c9f9c856aa029fcab0beb3c42b15aa6e115288eba826de6adc52a07f14936c22",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/mixing_transfer/strip/emit.h": {
+      "sha256": "83147b775c8fce9404a3414f232a2acccd3b0dd886526f30d9481fd755f51216",
+      "locked_sha256": "83147b775c8fce9404a3414f232a2acccd3b0dd886526f30d9481fd755f51216",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/mixing_transfer/strip/strip.c": {
+      "sha256": "4b30bcb9119e45dc811e63a8e0f13c603946c4651c8318b2ccd9a0fbdf7851d8",
+      "locked_sha256": "4b30bcb9119e45dc811e63a8e0f13c603946c4651c8318b2ccd9a0fbdf7851d8",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/mixing_transfer/strip/strip.py": {
+      "sha256": "ea4b1b1abd4245dc8e773e8e344c243c1a73fd9f954a23cedf0edabf47f4f5e2",
+      "locked_sha256": "ea4b1b1abd4245dc8e773e8e344c243c1a73fd9f954a23cedf0edabf47f4f5e2",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/rmi_next/core/initial.h": {
+      "sha256": "8ba22ebce86fd886729820f830bd39c5c6ac6e958528a61c2d2c5b36e43cca0a",
+      "locked_sha256": "8ba22ebce86fd886729820f830bd39c5c6ac6e958528a61c2d2c5b36e43cca0a",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/rmi_next/decoder/decoder.h": {
+      "sha256": "7af79fb8d83bfdcaaa29f81039cc27a94393315ef16900464ffaa9fb272bc9c6",
+      "locked_sha256": "7af79fb8d83bfdcaaa29f81039cc27a94393315ef16900464ffaa9fb272bc9c6",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/vorticity_transfer/harmonic/adapter.py": {
+      "sha256": "e639a21fb7ff722e3b5a3288f45b97e5c57b25da7a527d3f3aca6b99221973df",
+      "locked_sha256": "e639a21fb7ff722e3b5a3288f45b97e5c57b25da7a527d3f3aca6b99221973df",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/vorticity_transfer/harmonic/axial.h": {
+      "sha256": "abdd63316fcd3dc7a912a8a94a03b599897171c4de051fbddac5b5d0e2657d17",
+      "locked_sha256": "abdd63316fcd3dc7a912a8a94a03b599897171c4de051fbddac5b5d0e2657d17",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/vorticity_transfer/harmonic/corridor.h": {
+      "sha256": "c15bdb7307bbd87d673f0ce40417ef7c1b7d3dde54c636922496760f55f42a38",
+      "locked_sha256": "c15bdb7307bbd87d673f0ce40417ef7c1b7d3dde54c636922496760f55f42a38",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/vorticity_transfer/harmonic/fan.c": {
+      "sha256": "6df92515bdfc146eacbd3727299f95a25066367fc8979854a83664720ecf4b8d",
+      "locked_sha256": "6df92515bdfc146eacbd3727299f95a25066367fc8979854a83664720ecf4b8d",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/vorticity_transfer/harmonic/fan.h": {
+      "sha256": "72719189ec801727a7318ddd38efad1382dc6200a5003345611cd9541bb34507",
+      "locked_sha256": "72719189ec801727a7318ddd38efad1382dc6200a5003345611cd9541bb34507",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/vorticity_transfer/harmonic/stream.c": {
+      "sha256": "32e464abd53c653bc718998bbd745c5d76af90b2b73133dc7cd4c50e16e4e14b",
+      "locked_sha256": "32e464abd53c653bc718998bbd745c5d76af90b2b73133dc7cd4c50e16e4e14b",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/vorticity_transfer/harmonic/stream.h": {
+      "sha256": "5fa5243a3fcdbf9212e69ae4c5c5e2dcb22e94f21a41c4b92ccc9e78888e9ce6",
+      "locked_sha256": "5fa5243a3fcdbf9212e69ae4c5c5e2dcb22e94f21a41c4b92ccc9e78888e9ce6",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/vorticity_transfer/shear/compact.c": {
+      "sha256": "b28a38f0ab262a67ef2e13e680159000baeb469a3c9a13c39978db76b66f6bf7",
+      "locked_sha256": "b28a38f0ab262a67ef2e13e680159000baeb469a3c9a13c39978db76b66f6bf7",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/vorticity_transfer/shear/compact.h": {
+      "sha256": "8047e924b31abfd4e0c3f9a41020f4ccc7cb7e8c49718ec0ac569d8a14fb1c1b",
+      "locked_sha256": "463c578ab9806f133adc30f012ff460f78e614fb397bd11c2eb1241ab34a4e8a",
+      "restore_trailing": {
+        "995": " "
+      }
+    },
+    "runs/rmi_pr_preflight/vorticity_transfer/shear/driver.py": {
+      "sha256": "7197690101fc206db61ce6ddc3e08f97e2f1bef6318767b60a760a798e2ea9cb",
+      "locked_sha256": "7197690101fc206db61ce6ddc3e08f97e2f1bef6318767b60a760a798e2ea9cb",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/vorticity_transfer/shear/flanks.h": {
+      "sha256": "71359a27c8f486e9e768b5cdea90cd06db981cf949d9e2ff16b1c8530c1114eb",
+      "locked_sha256": "71359a27c8f486e9e768b5cdea90cd06db981cf949d9e2ff16b1c8530c1114eb",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/vorticity_transfer/shear/packet.c": {
+      "sha256": "ac2b7f02c1cc192de4821b5ce572c7f1f87d80dcc60efb56810c3a24ff48a47f",
+      "locked_sha256": "ac2b7f02c1cc192de4821b5ce572c7f1f87d80dcc60efb56810c3a24ff48a47f",
+      "restore_trailing": {}
+    },
+    "runs/rmi_pr_preflight/vorticity_transfer/shear/packet.h": {
+      "sha256": "afe97b861ab1c1523e18c50ccb12a79fa4007d4ab9204b01333c42129600a199",
+      "locked_sha256": "afe97b861ab1c1523e18c50ccb12a79fa4007d4ab9204b01333c42129600a199",
+      "restore_trailing": {}
+    }
+  }
+}
