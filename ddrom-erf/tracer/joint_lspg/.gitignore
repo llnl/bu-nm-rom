@@ -1,0 +1,4 @@
+# Retain this example's nested evidence under ddrom-erf.
+!results/**/*.png
+!results/**/*.json
+!upstream/results/*.json

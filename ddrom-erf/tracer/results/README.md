@@ -1,5 +1,10 @@
 # Sheared-wind tracer performance
 
+The [joint LSPG study](../joint_lspg/README.md) adds mixed-size patches,
+[matched comparisons with this solver](../joint_lspg/upstream/README.md)
+and exact-transport errors. Its speedups use a fine Fourier baseline.
+The historical results below use the original sparse baseline.
+
 With the single-threaded NumPy decoder, the eight-plume solver achieved
 **2.43× at 80 steps and 2.50× at 800 steps** against the serial SciPy
 reference. Parallel C++ decoding raised the reported ratios to 5.23× and

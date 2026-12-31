@@ -105,6 +105,11 @@ portable regression checks and native benchmarks for macOS and Linux.
 Follow the [reproduction guide](ddrom-erf/README.md#reproduce-the-published-results)
 to regenerate the videos, benchmark tables and scaling plot.
 
+The [passive tracer study](ddrom-erf/tracer/joint_lspg/README.md) shows how
+local POD patches of different sizes assemble into a larger joint LSPG solve.
+It compares three transport workloads against coarse meshes and the existing
+tracer solver, with native and exact transport error references.
+
 ![Four sharp and four smooth vortices move across the grid. The rank map tracks patches with 3, 64 or 160 modes.](ddrom-erf/vortex/results/ERF-DD-FEM-Vortex-Mixed.gif)
 
 The right panel shows how each patch changes its local basis as vortices
@@ -164,7 +169,7 @@ python -m pytest
 `python -m pytest -m 'not regression'` runs the unit checks. GitHub Actions
 runs both on pull requests and on pushes to `main`.
 
-The ERF tests check tracer and vortex trajectories against independent references, compile the native kernels, and compare a short density-current solve with a separately computed reference. On Linux, install a C++17 compiler with OpenMP and OpenBLAS development headers and libraries before running pytest.
+The joint tracer tests cover full-order recovery, local training, reconstruction and the measured Pareto comparisons. The ERF tests check tracer and vortex trajectories against independent references, compile the native kernels, and compare a short density-current solve with a separately computed reference. On Linux, install a C++17 compiler with OpenMP and OpenBLAS development headers and libraries before running pytest.
 
 The suite checks Burgers residuals and Jacobians, the shared nonlinear decoder
 and its reduced assembly, periodic Navier–Stokes partitioning and time stepping,

@@ -1,8 +1,9 @@
 # Shared local POD for three ERF-inspired examples
 
 These examples use domain decomposition with a linear subspace reduced-order
-model (DD-LS-ROM). Each 8 × 8 patch uses a shared proper orthogonal decomposition
-(POD) basis. The solvers project discrete flux balances onto local modes.
+model (DD-LS-ROM). The original examples share a proper orthogonal decomposition
+(POD) basis on 8 × 8 patches. The joint tracer study also tests 4 × 4
+and 16 × 16 patches and prescribed Legendre modes. The solvers project discrete flux balances onto local modes.
 They use finite-volume or staggered-grid stencils. The historical `ERF-DD-FEM`
 file prefix is retained for compatibility with existing scripts and results.
 
@@ -14,9 +15,15 @@ Timing comparisons use the standalone full-grid solvers in this directory.
 
 ## Animated previews
 
-Git tracks the seven looping GIFs. The reproduction commands below generate full-resolution MP4s locally.
+The seven original looping GIFs and the joint tracer animation are tracked here. The reproduction commands below generate full-resolution MP4s locally.
 
 ### Tracer transport in sheared wind
+
+The [mixed-patch joint LSPG study](tracer/joint_lspg/README.md) compares
+local linear bases, coarse controls and the original solver. It includes
+[separate replay instructions](tracer/joint_lspg/README.md#reproduce).
+
+![Local tracer training and assembly followed by the 800-step coupled solution and its error](tracer/joint_lspg/results/transport.gif)
 
 [Local training, patch assembly and global solve](tracer/results/README.md#from-local-training-to-the-global-solve)
 

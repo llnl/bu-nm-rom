@@ -1,0 +1,200 @@
+{
+  "single": {
+    "space_time": {
+      "tolerance": 0.001,
+      "native": 0.006064991782521042,
+      "native_pass": false,
+      "finest_block_max": 9.948833078523984e-05,
+      "finest_axis_change": 7.836375353181386e-05,
+      "refined_pass": true
+    },
+    "worst_frame": {
+      "tolerance": 0.001,
+      "native": 0.009456036860968305,
+      "native_pass": false,
+      "finest_block_max": 0.00015441152185333268,
+      "finest_axis_change": 0.0001224589407192934,
+      "refined_pass": true
+    },
+    "final": {
+      "tolerance": 0.001,
+      "native": 0.009456036860968305,
+      "native_pass": false,
+      "finest_block_max": 0.00015441152185333268,
+      "finest_axis_change": 0.0001224589407192934,
+      "refined_pass": true
+    },
+    "peak": {
+      "tolerance": 0.001,
+      "native": 0.00281552499944826,
+      "native_pass": false,
+      "finest_block_max": 5.222739886456829e-06,
+      "finest_axis_change": 4.5264415929890944e-06,
+      "refined_pass": true
+    },
+    "square_final": {
+      "tolerance": 0.001,
+      "native": 0.009456036860968334,
+      "native_pass": false,
+      "finest_block_max": 0.0001491970063923179,
+      "finest_axis_change": null,
+      "refined_pass": true
+    },
+    "square_mass_error": {
+      "tolerance": 0.001,
+      "native": 8.173398753585914e-06,
+      "native_pass": true,
+      "finest_block_max": 2.6539790365376348e-09,
+      "finest_axis_change": null,
+      "refined_pass": true
+    },
+    "mass_drift": {
+      "tolerance": 1e-10,
+      "native": 1.1102230246251565e-16,
+      "native_pass": true,
+      "finest_block_max": 2.220446049250313e-16,
+      "finest_axis_change": null,
+      "refined_pass": true
+    },
+    "square_mass_drift": {
+      "tolerance": 1e-10,
+      "native": 1.1102230246251565e-16,
+      "native_pass": true,
+      "finest_block_max": 2.220446049250313e-16,
+      "finest_axis_change": null,
+      "refined_pass": true
+    }
+  },
+  "eight": {
+    "space_time": {
+      "tolerance": 0.001,
+      "native": 0.0035064895088748336,
+      "native_pass": false,
+      "finest_block_max": 5.702410923987501e-05,
+      "finest_axis_change": 4.447384060828282e-05,
+      "refined_pass": true
+    },
+    "worst_frame": {
+      "tolerance": 0.001,
+      "native": 0.005428624875183729,
+      "native_pass": false,
+      "finest_block_max": 8.481559914222743e-05,
+      "finest_axis_change": 6.618989248347153e-05,
+      "refined_pass": true
+    },
+    "final": {
+      "tolerance": 0.001,
+      "native": 0.005428624875183729,
+      "native_pass": false,
+      "finest_block_max": 8.464160347002112e-05,
+      "finest_axis_change": 6.613060626028346e-05,
+      "refined_pass": true
+    },
+    "peak": {
+      "tolerance": 0.001,
+      "native": 0.0012482089577640076,
+      "native_pass": false,
+      "finest_block_max": 2.0571932571877838e-06,
+      "finest_axis_change": 1.7435936781051709e-06,
+      "refined_pass": true
+    },
+    "square_final": {
+      "tolerance": 0.001,
+      "native": 0.005428624875183732,
+      "native_pass": false,
+      "finest_block_max": 8.57190088828764e-05,
+      "finest_axis_change": null,
+      "refined_pass": true
+    },
+    "square_mass_error": {
+      "tolerance": 0.001,
+      "native": 8.79497129568918e-08,
+      "native_pass": true,
+      "finest_block_max": 4.3837755647757604e-10,
+      "finest_axis_change": null,
+      "refined_pass": true
+    },
+    "mass_drift": {
+      "tolerance": 1e-10,
+      "native": 1.1102230246251565e-16,
+      "native_pass": true,
+      "finest_block_max": 3.3306690738754696e-16,
+      "finest_axis_change": null,
+      "refined_pass": true
+    },
+    "square_mass_drift": {
+      "tolerance": 1e-10,
+      "native": 0.0,
+      "native_pass": true,
+      "finest_block_max": 2.220446049250313e-16,
+      "finest_axis_change": null,
+      "refined_pass": true
+    }
+  },
+  "long": {
+    "space_time": {
+      "tolerance": 0.001,
+      "native": 0.018864440734229646,
+      "native_pass": false,
+      "finest_block_max": 0.0002441520968853976,
+      "finest_axis_change": 0.00019061735127456008,
+      "refined_pass": true
+    },
+    "worst_frame": {
+      "tolerance": 0.001,
+      "native": 0.02989101397634627,
+      "native_pass": false,
+      "finest_block_max": 0.00036755253967380217,
+      "finest_axis_change": 0.00028720773752350645,
+      "refined_pass": true
+    },
+    "final": {
+      "tolerance": 0.001,
+      "native": 0.02989101397634627,
+      "native_pass": false,
+      "finest_block_max": 0.00036755253967380217,
+      "finest_axis_change": 0.00028720773752350645,
+      "refined_pass": true
+    },
+    "peak": {
+      "tolerance": 0.001,
+      "native": 0.00800205669894516,
+      "native_pass": false,
+      "finest_block_max": 2.0863393730086166e-05,
+      "finest_axis_change": 1.7683819446112636e-05,
+      "refined_pass": true
+    },
+    "square_final": {
+      "tolerance": 0.001,
+      "native": 0.02989101397634621,
+      "native_pass": false,
+      "finest_block_max": 0.0003676443704359304,
+      "finest_axis_change": null,
+      "refined_pass": true
+    },
+    "square_mass_error": {
+      "tolerance": 0.001,
+      "native": 8.79497129568918e-08,
+      "native_pass": true,
+      "finest_block_max": 4.3837755647757604e-10,
+      "finest_axis_change": null,
+      "refined_pass": true
+    },
+    "mass_drift": {
+      "tolerance": 1e-10,
+      "native": 1.1102230246251565e-16,
+      "native_pass": true,
+      "finest_block_max": 3.3306690738754696e-16,
+      "finest_axis_change": null,
+      "refined_pass": true
+    },
+    "square_mass_drift": {
+      "tolerance": 1e-10,
+      "native": 0.0,
+      "native_pass": true,
+      "finest_block_max": 1.1102230246251565e-16,
+      "finest_axis_change": null,
+      "refined_pass": true
+    }
+  }
+}

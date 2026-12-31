@@ -1,0 +1,35 @@
+{
+  "upstream": "edf049323246c5d62880e4b270b9c7fe79e55db0",
+  "sha256": {
+    "demo.py": "4be3b661e4fbccd38ac96590790bdf00903617b86b61367ef9148bd71098f394",
+    "fast_decode.py": "c11ce609a80906dc42a1eae75e208e640d79f000fce0a7a07466571dcaa353c0",
+    "decode.cpp": "19a4881debc8fe2d080b10ecd396d9b39cd5ef8670e99bd6fd89b6d1a300b9f9",
+    "../erf_native.py": "6332787713dc25f68c41b125ddc22d4c6c63a877c4748c81d6b57b42482d7057",
+    "../parallel.hpp": "9cf6db3ddcc8a299fda495752911af28305f1295d99f65948aa625aec1cead06",
+    "wide_pod_12.npy": "368f52120056808ecc20dc21b3587d1448ea124d95583d4a827cee34f0fb51b7"
+  },
+  "python": "3.11.18",
+  "platform": "macOS-15.2-arm64-arm-64bit",
+  "processor": "arm",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "numba": "0.68.1",
+  "pools": [
+    {
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "version": "0.3.34"
+    },
+    {
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "version": null
+    }
+  ],
+  "seed": 24017,
+  "rounds": 31,
+  "warmups": 2,
+  "full_rank_relative": 5.272252471568953e-15,
+  "full_rank_max_abs": 1.722233466949774e-14,
+  "modes_sha256": "7300122bb75c6c8203eb8aed2548ea3dcf863ed7c54f3ad65f293c396906e128"
+}
